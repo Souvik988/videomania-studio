@@ -26,7 +26,7 @@ mood, look, audience.
 
 | The request | Do |
 |---|---|
-| Generic: "edit this video", "make a video about X", "make it cool" | **Always show the menu.** Never pick a style silently |
+| Generic automatic edit | Search the Pocket and direct the treatment using the brief and atlas plan. Offer options when requested. |
 | Names a style or treatment: "Vox poster explainer", "pixel art" | Search to confirm it exists, show that option plus two neighbours, ask only if a real choice remains |
 | A follow-up on a film in progress | No menu. Use `brief/picks.json` |
 | "What can you do?", "what styles do you have?" | `P stats`, then a menu for the kind they ask about |

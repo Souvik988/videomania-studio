@@ -1,0 +1,176 @@
+<template>
+  <!-- s13 · 81.88–86.60 · "Aur website, taaki Google pe "best biryani near me" mein aap dikho."
+       · 0.04 AUR WEBSITE — a desktop browser window BUILDS ITSELF like Tetris: the chrome bar slams, the URL types
+         "tadkahouse.in", the hero block (biryani + "Indiranagar ki best biryani.") drops and bounces, four info tiles
+         fall in one by one with dust, the Android / iPhone badges click in last.
+       · 0.96 TAAKI GOOGLE PE — the browser swings away on its hinge into the corner; the phone rises with a search
+         screen.
+       · 2.07 "BEST BIRYANI NEAR ME" — the query types in word-for-word with the voice, each word also slamming in the
+         headline; on "near" a radar sweep pings out of the phone; on "me" a giant location pin drops.
+       · 3.37 MEIN — the results cascade in; Tadka House starts THIRD …
+       · 3.80 AAP DIKHO — … and ROCKETS to the top past the other two; the camera crash-zooms on it, a gold "#1" medal
+         stamps on, confetti, Souvik points up from below: "Sabse upar! ☝️". -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f7f9; font-family: Inter, sans-serif; color: #1a1a1a; }
+    #s13-bg { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 55%, rgba(66,133,244,.14), rgba(0,0,0,0) 70%), linear-gradient(rgba(26,115,232,.06) 2px, transparent 2px) 0 0 / 60px 60px, linear-gradient(90deg, rgba(26,115,232,.06) 2px, transparent 2px) 0 0 / 60px 60px; }
+    #s13-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #s13-bgfx, #s13-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s13-bgfx { z-index: 3; } #s13-fx { z-index: 88; }
+    #s13-br { position: absolute; left: 70px; top: 560px; width: 940px; height: 760px; z-index: 20; opacity: 0; border-radius: 28px; background: #14100c; box-shadow: 0 50px 100px rgba(10,20,60,.35); transform-origin: 0 50%; }
+    #s13-br .bar { position: absolute; left: 0; right: 0; top: 0; height: 80px; border-radius: 28px 28px 0 0; background: #e8eaed; display: flex; align-items: center; padding: 0 26px; gap: 12px; }
+    #s13-br .bar i { width: 20px; height: 20px; border-radius: 10px; }
+    #s13-br .url { margin-left: 24px; flex: 1; height: 50px; border-radius: 25px; background: #fff; display: flex; align-items: center; padding: 0 22px; font: 600 26px Inter; color: #333; white-space: nowrap; }
+    #s13-br .url b { width: 3px; height: 30px; background: #1a73e8; margin-left: 3px; }
+    #s13-hero { position: absolute; left: 0; right: 0; top: 80px; height: 340px; background: radial-gradient(80% 80% at 70% 70%, #5a2a10, #14100c); overflow: hidden; opacity: 0; color: #fff3e0; }
+    #s13-hero img { position: absolute; right: 30px; top: 40px; width: 380px; filter: drop-shadow(0 26px 30px rgba(0,0,0,.6)); }
+    #s13-hero .h { position: absolute; left: 40px; top: 80px; font: 900 64px Inter; letter-spacing: -.03em; line-height: 1.02; }
+    #s13-hero .h em { font-style: normal; color: #ffb347; }
+    #s13-hero .n { position: absolute; left: 40px; top: 26px; display: flex; align-items: center; gap: 10px; font: 900 26px Inter; }
+    .s13-tile { position: absolute; top: 444px; width: 205px; height: 130px; border-radius: 20px; background: #221a12; color: #fff3e0; opacity: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 18px; font: 800 22px Inter; }
+    .s13-tile span { font-size: 38px; }
+    .s13-bd { position: absolute; top: 600px; width: 420px; height: 110px; border-radius: 20px; background: #000; border: 3px solid #555; color: #fff; opacity: 0; display: flex; align-items: center; justify-content: center; gap: 12px; font: 900 28px Inter; }
+    #s13-pw { position: absolute; inset: 0; z-index: 50; pointer-events: none; transform-origin: 540px 1079px; }
+    #s13-p0 { position: absolute; inset: 0; }
+    #s13-pin { position: absolute; left: 820px; top: 520px; width: 170px; height: 230px; z-index: 60; opacity: 0; transform-origin: 50% 100%; }
+    #s13-pin svg { width: 100%; height: 100%; filter: drop-shadow(0 20px 16px rgba(0,0,0,.35)); }
+    #s13-med { position: absolute; left: 800px; top: 960px; width: 220px; height: 220px; z-index: 70; opacity: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffcf33 45%, #c08a00); box-shadow: 0 24px 40px rgba(0,0,0,.4), inset 0 0 0 12px rgba(255,255,255,.3); display: flex; align-items: center; justify-content: center; font: 900 96px Inter; color: #7a4a00; letter-spacing: -.05em; }
+    #s13-med:after { content: ''; position: absolute; left: 70px; top: 200px; width: 80px; height: 90px; background: linear-gradient(90deg, #c8102e 50%, #1a73e8 50%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); z-index: -1; }
+    #s13-mas { position: absolute; left: -10px; top: 1330px; height: 600px; z-index: 74; opacity: 0; transform-origin: 50% 100%; }
+    #s13-mas img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(0,0,0,.35)); }
+    .s13-bub { position: absolute; z-index: 76; padding: 18px 28px; border-radius: 30px; background: #1a73e8; color: #fff; font: 900 44px Inter; white-space: nowrap; box-shadow: 0 16px 30px rgba(0,0,0,.3); opacity: 0; transform-origin: 20% 100%; }
+    .s13-bub:after { content: ''; position: absolute; left: 50px; bottom: -22px; border: 14px solid transparent; border-top: 16px solid #1a73e8; }
+    #s13-sb { position: absolute; left: 70px; top: 420px; width: 940px; height: 130px; z-index: 66; opacity: 0; border-radius: 65px; background: #fff; box-shadow: 0 30px 60px rgba(10,30,80,.22), 0 0 0 3px rgba(26,115,232,.25); display: flex; align-items: center; gap: 22px; padding: 0 40px; font: 700 54px Inter; color: #202124; white-space: nowrap; transform-origin: 50% 50%; }
+    #s13-sb i { width: 4px; height: 62px; background: #1a73e8; }
+    #s13-deb { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+    #s13-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 92; pointer-events: none; }
+    #s13-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s13-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+    <div id="s13-bg"></div>
+    <div id="s13-cam">
+      <canvas id="s13-bgfx" width="1080" height="1920"></canvas>
+      <div id="s13-br">
+        <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒&nbsp;<span id="s13-url"></span><b></b></div></div>
+        <div id="s13-hero"><div class="n"><span id="s13-hmk"></span>Tadka House</div><div class="h">Indiranagar ki<br><em>best biryani.</em></div><img src="assets/gen2/biryani.png" /></div>
+        <div class="s13-tile" style="left:24px"><span>⏰</span>Open till 11</div>
+        <div class="s13-tile" style="left:252px"><span>📍</span>Indiranagar</div>
+        <div class="s13-tile" style="left:480px"><span>⭐</span>4.9 rating</div>
+        <div class="s13-tile" style="left:708px"><span>🍽</span>120+ dishes</div>
+        <div class="s13-bd" style="left:24px">🤖 Get it on Android</div>
+        <div class="s13-bd" style="left:494px">🍎 Download on iPhone</div>
+      </div>
+      <div id="s13-pw"><div id="s13-p0"></div></div>
+      <div id="s13-sb"><span style="font-size:54px">🔍</span><span id="s13-sq"></span><i id="s13-sc"></i></div>
+      <div id="s13-pin"></div>
+      <div id="s13-med">#1</div>
+      <div id="s13-mas"><img src="assets/gen3/m-up.png" /></div>
+      <div class="s13-bub" id="s13-b0" style="left:380px;top:1420px">Sabse upar! ☝️</div>
+      <div id="s13-deb"></div>
+    </div>
+    <div id="s13-hd"></div>
+    <canvas id="s13-fx" width="1080" height="1920"></canvas>
+    <div id="s13-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q), $$ = (q) => Array.from(document.querySelectorAll(q));
+      const DUR = 4.72;
+      const T = { aur: 0.04, website: 0.20, taaki: 0.96, google: 1.32, pe: 1.72, best: 2.07, biryani: 2.44, near: 2.92, me: 3.16, mein: 3.37, aap: 3.80, dikho: 4.04 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s13-bgfx').getContext('2d'), fx = $('#s13-fx').getContext('2d');
+      const st = { hinge: 0, radar: 0, zoom: 0 };
+
+      // ================================================================== build
+      const PB = 14, PL = 290, PT = 600;
+      const { ph: p0, s: gs } = APP.phoneWith($('#s13-p0'), RB.google(), { left: PL, top: PT, w: 500, h: 1040, r: 74, b: PB, depth: 32, color: '#2a2a32' });
+      const K = p0.sw / 390, pg = (sx, sy) => [PL + PB + sx * K, PT + PB + sy * K];
+      const GQ = (k) => RB.q(gs, k);
+      gsap.set(p0.el, { opacity: 0 });
+      gsap.set(GQ('pk-0'), { y: 150 }); gsap.set([GQ('pk-1'), GQ('pk-2')], { y: -80 });
+      $('#s13-hmk').innerHTML = RA.mark(34);
+      $('#s13-pin').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 80"><path d="M30 78C30 78 4 46 4 28a26 26 0 0 1 52 0c0 18-26 50-26 50z" fill="#ea4335" stroke="#a50e0e" stroke-width="2"/><circle cx="30" cy="28" r="11" fill="#fff"/></svg>';
+
+      // ================================================================== headlines
+      const H = (text, size, color, dark) => { const w = RX.word($('#s13-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const out = (w, t, seed) => RX.blast(tl, w.spans, t, { power: 700, seed, dur: 0.35, up: 140 });
+      const words = (w, groups, seed) => groups.forEach(([a, b, t], k) => RX.slamLetters(tl, w.spans.slice(a, b), t, { stagger: 0.03, seed: seed + k, from: 3, rot: 30, dur: 0.12 }));
+      const H1 = H('AUR WEBSITE 🌐', 108, '#1a1a1a', '#b8c4d6'); words(H1, [[0, 3, T.aur], [4, 30, T.website]], 3); out(H1, T.taaki - 0.06, 5);
+      const H2 = H('TAAKI GOOGLE PE 🔍', 92, '#1a73e8', '#0b2a5a'); words(H2, [[0, 5, T.taaki], [6, 12, T.google], [13, 30, T.pe]], 7); out(H2, T.best - 0.08, 10);
+      const H3 = H('"BEST BIRYANI NEAR ME"', 70, '#ea4335', '#5a0a0a'); words(H3, [[0, 5, T.best], [6, 13, T.biryani], [14, 18, T.near], [19, 30, T.me]], 11); out(H3, T.aap - 0.08, 15);
+      const H4 = H('AAP DIKHO! 🏆', 116, '#1a1a1a', '#ffcf33'); words(H4, [[0, 3, T.aap], [4, 30, T.dikho]], 21);
+
+      // ================================================================== 0.04 AUR WEBSITE — the browser builds itself
+      tl.fromTo('#s13-br', { y: -1100, rotation: -6 }, { y: 0, rotation: 0, duration: 0.2, ease: 'power4.in', immediateRender: false }, T.aur - 0.04);
+      MK.shake(tl, '#s13-cam', T.aur + 0.16, { amp: 12, dur: 0.22, rot: 0.4 });
+      FX.shock(tl, '#s13-deb', 540, 940, T.aur + 0.16, { n: 2, color: 'rgba(26,115,232,.8)', size: 1000, dur: 0.45, width: 10 });
+      MK.drive(tl, 0, DUR, (lt) => { const s = 'tadkahouse.in', p = clamp((lt - T.website) / 0.4); $('#s13-url').textContent = s.slice(0, Math.round(p * s.length)); });
+      tl.fromTo('#s13-hero', { opacity: 1, y: -600 }, { opacity: 1, y: 0, duration: 0.18, ease: 'bounce.out', immediateRender: false }, T.website + 0.12);
+      FX.debris(tl, '#s13-deb', 540, 980, T.website + 0.28, { n: 12, seed: 3, colors: ['#ffb347', '#d9c7b0', '#fff'], size: [6, 16], power: 700, gravity: 2400, dur: 0.6 });
+      $$('.s13-tile').forEach((e, i) => {
+        tl.fromTo(e, { opacity: 1, y: -900, rotation: (i % 2 ? 1 : -1) * 18 }, { opacity: 1, y: 0, rotation: 0, duration: 0.14, ease: 'power3.in', immediateRender: false }, T.website + 0.3 + i * 0.07);
+        FX.debris(tl, '#s13-deb', 70 + 24 + 102 + i * 228, 1134, T.website + 0.44 + i * 0.07, { n: 6, seed: 5 + i, colors: ['#d9c7b0', '#fff'], size: [5, 12], power: 500, gravity: 2400, dur: 0.5 });
+      });
+      $$('.s13-bd').forEach((e, i) => tl.fromTo(e, { opacity: 1, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.14, ease: 'back.out(3)', immediateRender: false }, T.website + 0.62 + i * 0.06));
+      MK.shake(tl, '#s13-cam', T.website + 0.6, { amp: 8, dur: 0.18, rot: 0.2 });
+      // ================================================================== 0.96 TAAKI GOOGLE PE — browser swings away on its hinge, phone rises
+      stl.fromTo(st, { hinge: 0 }, { hinge: 1, duration: 0.32, ease: 'power3.in' }, T.taaki - 0.06);
+      tl.fromTo(p0.el, { opacity: 1, y: 1300, rotation: 10 }, { opacity: 1, y: 0, rotation: 0, duration: 0.32, ease: 'back.out(1.2)', immediateRender: false }, T.taaki + 0.12);
+      FX.shock(tl, '#s13-deb', 540, 1120, T.google + 0.02, { n: 3, color: 'rgba(52,168,83,.8)', size: 1000, dur: 0.5, width: 10 });
+      MK.shake(tl, '#s13-cam', T.google + 0.02, { amp: 12, dur: 0.22, rot: 0.4 });
+      // ================================================================== 2.07 the query types word-for-word; radar on "near"; pin on "me"
+      const Q = [['best', T.best], ['biryani', T.biryani], ['near', T.near], ['me', T.me]];
+      MK.drive(tl, 0, DUR, (lt) => {
+        let s = ''; Q.forEach(([w, t]) => { const p = clamp((lt - t) / 0.18); if (p > 0) s += (s ? ' ' : '') + w.slice(0, Math.max(1, Math.round(p * w.length))); });
+        GQ('qt').textContent = s; $('#s13-sq').textContent = s; $('#s13-sc').style.opacity = Math.floor(lt * 4) % 2 ? 1 : 0.2; GQ('cr').style.opacity = lt > T.best - 0.3 && lt < T.mein ? (Math.floor(lt * 4) % 2 ? 1 : 0.2) : 0;
+      });
+      // the big floating search bar mirrors the query, then dives into the phone's own bar
+      tl.fromTo('#s13-sb', { opacity: 1, scale: 1.6, y: -200 }, { opacity: 1, scale: 1, y: 0, duration: 0.2, ease: 'power4.in', immediateRender: false }, T.pe - 0.06);
+      FX.shock(tl, '#s13-deb', 540, 485, T.pe + 0.14, { n: 2, color: 'rgba(26,115,232,.8)', size: 900, dur: 0.4, width: 8 });
+      [T.best, T.biryani, T.near, T.me].forEach((t, k) => tl.fromTo('#s13-sb', { scale: 1 }, { scale: 1.05, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, t));
+      { const [bx, by] = pg(195, 166); tl.to('#s13-sb', { x: bx - 540, y: by - 485, scale: 0.36, opacity: 0, duration: 0.24, ease: 'power3.in' }, T.mein - 0.14); }
+      stl.fromTo(st, { radar: 0 }, { radar: 1, duration: 1.0, ease: 'none' }, T.near);
+      tl.fromTo('#s13-pin', { opacity: 1, y: -800, scale: 1.3 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power4.in', immediateRender: false }, T.me);
+      tl.fromTo('#s13-pin', { scaleY: 1 }, { scaleY: 0.72, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, T.me + 0.16);
+      FX.shock(tl, '#s13-deb', 905, 750, T.me + 0.16, { n: 3, color: 'rgba(234,67,53,.85)', size: 500, dur: 0.4, width: 8 });
+      tl.to('#s13-pin', { opacity: 0, y: -60, duration: 0.2 }, T.aap - 0.1);
+      // ================================================================== 3.37 MEIN — results cascade, Tadka is third …
+      tl.fromTo(GQ('res'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out', immediateRender: false }, T.mein);
+      [0, 1, 2].forEach((i) => tl.fromTo(GQ('pin-' + i), { y: -80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: 'bounce.out', immediateRender: false }, T.mein + 0.05 + i * 0.06));
+      // ================================================================== 3.80 AAP DIKHO — … rockets to #1, crash zoom, medal, Souvik points up
+      tl.to(GQ('pk-0'), { y: 0, duration: 0.22, ease: 'back.out(1.8)' }, T.aap);
+      tl.to([GQ('pk-1'), GQ('pk-2')], { y: 0, duration: 0.22, ease: 'power3.out' }, T.aap);
+      stl.fromTo(st, { zoom: 0 }, { zoom: 1, duration: 0.24, ease: 'power3.out' }, T.aap + 0.14);
+      tl.fromTo('#s13-med', { opacity: 1, scale: 3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 10, duration: 0.14, ease: 'power4.in', immediateRender: false }, T.dikho);
+      FX.shock(tl, '#s13-deb', 910, 1070, T.dikho + 0.14, { n: 3, color: 'rgba(255,207,51,.95)', size: 900, dur: 0.5, width: 12 });
+      MK.shake(tl, '#s13-cam', T.dikho + 0.14, { amp: 18, dur: 0.3, rot: 0.7 });
+      RF.confetti(tl, '#s13-deb', 540, 1000, T.dikho + 0.14, { n: 60, seed: 9 });
+      tl.fromTo('#s13-mas', { opacity: 1, y: 700 }, { opacity: 1, y: 0, duration: 0.26, ease: 'back.out(1.5)', immediateRender: false }, T.aap + 0.1);
+      tl.fromTo('#s13-b0', { opacity: 0, scale: 0.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.2, ease: 'back.out(2.6)', immediateRender: false }, T.dikho + 0.2);
+
+      // ================================================================== draw loop
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        p0.setTilt(Math.sin(lt * 1.3) * 3, -4 + Math.sin(lt * 0.9) * 4, 0);
+        // the browser swings on its left hinge (one owner of its 3D + its scale)
+        const h = st.hinge;
+        gsap.set('#s13-br', { rotationY: h * 80, scale: 1 - 0.55 * h, x: -h * 120, transformPerspective: 1600, filter: `blur(${(h * 6).toFixed(1)}px)`, opacity: h < 0.99 && lt > T.aur - 0.04 ? 1 : 0 });
+        // crash zoom on the #1 row
+        gsap.set('#s13-pw', { scale: 1 + 0.32 * st.zoom });
+        bgx.clearRect(0, 0, 1080, 1920);
+        // radar from the phone's map on "near"
+        if (st.radar > 0 && st.radar < 1) {
+          const [cx, cy] = pg(80, 290), a = st.radar * Math.PI * 4;
+          bgx.save(); const g = bgx.createRadialGradient(cx, cy, 10, cx, cy, 700); g.addColorStop(0, 'rgba(26,115,232,.35)'); g.addColorStop(1, 'rgba(26,115,232,0)');
+          bgx.fillStyle = g; bgx.beginPath(); bgx.moveTo(cx, cy); bgx.arc(cx, cy, 700, a - 0.6, a); bgx.closePath(); bgx.fill(); bgx.restore();
+          RX.rings(bgx, cx, cy, lt, { n: 3, period: 0.6, r0: 60, r1: 700, color: '26,115,232', width: 5, a: 0.4 * (1 - st.radar) });
+        }
+        fx.clearRect(0, 0, 1080, 1920);
+        if (lt > T.aap && lt < T.aap + 0.3) RX.lines(fx, lt, { n: 22, dir: -1, a: 0.35, seed: 5, y0: 900, y1: 1250 });
+        if (lt > T.dikho + 0.14) RX.rings(fx, 910, 1070, lt, { n: 2, period: 0.7, r0: 130, r1: 400, color: '255,207,51', width: 6, a: 0.45 });
+      });
+      window.__timelines['s13'] = tl;
+    })();
+  </script>
+</template>

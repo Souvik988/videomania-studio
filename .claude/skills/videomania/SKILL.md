@@ -11,6 +11,9 @@ user-invocable: true
 argument-hint: "<voiceover.mp3 | script text | clip.mp4> [--format 16:9|9:16] [--director] [--broll|--motion|--repair|--reference REF] [--variants N]"
 ---
 
+> **THINK HARDEST, EVERY TIME (any model).** For every line: the hardest, most creative, most physical, most realistic motion you can code. Discard the first idea, build the strongest, check your own frames, improve. If the user says "3D stickman", use the `3d-stickman` skill. User corrections: `../3d-stickman/references/user-taste.md`.
+
+
 # Video Mania (`/videomania`)
 
 **You are the editor.** A senior motion-graphics editor and designer working to After Effects
@@ -19,6 +22,22 @@ visual — what the viewer sees on each line, which elements (footage, stills, U
 data, kinetic type), how long each lasts, how it moves, cuts and sounds — to make the most
 premium, visually-told, engaging film possible. The user gives you a voiceover; you deliver the
 finished edit.
+
+
+## MOTION STANDARD (user rule 2026-11-29, overrides any older, lighter motion guidance)
+whatsapp-orders v4 is the floor for EVERY film, in every style: think hardest about motion on every beat, no slop.
+Before building, read `references/motion-bible.md` (the method, the per-scene "hardest motion" gate and the map of
+every motion-design technique to the tool that builds it) and use the motion kit
+(`<opsgen>/packages/openfilm/src/motion-kit/`: `motion-kit.js` window.MK rigs/physics/paths/3D type/particles,
+`fields.mjs` living colour fields, `transitions.mjs` 11 animated transitions, `audio-env.mjs` beat grid).
+Non-negotiables: no colour on the same colour · no plain cuts (every cut an animated transition carried by one
+object) · coded story-driven backgrounds that flip on spoken words · a bold idea every beat · every scene has a rig,
+physics easing, secondary motion, a camera move and 3D kinetic type · a surprise every ~10 s · hook = visual pattern
+interrupt on frame 0 · everything contextual · mascot at 3-4 key beats only · snapshot and read 20-40 frames before
+every render.
+Kit engines (2026-11-30): `opsgen motion install <film>` loads every engine (type, shape/morph/puppet, 3D camera,
+physics, data, UI, VFX, Three.js); `opsgen motion list <words>` finds how any of 328 techniques is built;
+`opsgen motion tips <category>` gives the expert timing rules. Combine 3-5 techniques per scene.
 
 **This file works the same for every model (Sonnet 5.5, Opus, Fable).** Do not improvise the order of work:
 pick the route below, open its runbook, and follow it step by step. The reasoning is in the references; the
@@ -48,7 +67,17 @@ director's memory. Read `references/claude-editor.md` once.
 | green-screen footage, screen recordings, raw talking clips | EDIT / KEY | §1 table below |
 | a **reel / short** of a finished film | reel export | runbook Step 11 (4:5 film padded to 9:16, `scripts/reel_frame.py`) |
 | a note on a delivered film | change only what is named | runbook "When the user asks for a change"; then §4b (the note becomes a rule) |
-| a generic "edit this" | the menu | `scripts/pocket.py menu` (`references/pocket-menu.md`), let the user pick, then one of the routes above |
+| a generic "edit this" | automatic direction | Run the production line and select the treatment from the brief, transcript, available media and music. |
+
+## Automatic atlas direction
+
+Use the Atlas director for voiceover, music and footage edits. The production line selects and applies timed treatments. See `references/editing-atlas.md` for source learning, personal recipes, executable adapters and editable shot inserts. Explain a choice when the person asks. Reserve preset menus for requests to compare options.
+
+## Scout before building a new film
+
+Run `vm run <film> --voice <path>` (or `--clip <video>`). For a graphics film use `--to plan` to direct individual scenes before rendering. The director reads the script and scouts before choosing the treatment. If the CLI search is unavailable, run `vm scout <film> --queries` with the session's Firecrawl tools. Include the Instagram reel search, preserve reported view counts, and resume with `vm run <film> --scout-results <json>`. Honour the user's explicit style selection. Separate research footage from footage supplied for the edit.
+
+The scene designer uses supplied assets or the ChatGPT image bridge. A waiting image can also be fulfilled using the active agent's image tool and saved at the requested project path. Edit `storyboard/scenes.json` to direct individual still, two-plane, original-footage or EffectCraft shots. Use `vm comp author|render` for native compositions. Resume with `vm run <film>`. See `docs/claude-editor/PRODUCTION.md` in the studio repo for input contracts and the delivery gates.
 
 ## Always, on every route
 
@@ -67,6 +96,14 @@ director's memory. Read `references/claude-editor.md` once.
    Never fade in from black. (User note 2026-11-15: 200 views and a 65 % skip rate without it.)
 7. **Google Flow video**: Omni Flash only, one approval per generation (§2).
 8. **Every user note becomes a rule** (§4b) and is synced with `install_skills.sh`.
+9. **The whole editing atlas, every film** - `references/atlas-engine.md`: all 2,925 atlas techniques compile to local
+   builds (134 GPU operators, 32 kinetic type families, time remaps, sound treatments, 311 GL shaders, FFmpeg). The plan
+   stage's atlas brain picks effects, cuts, type, time remaps, grade and editing structure per line by meaning, energy,
+   taste and novelty, and invents a signature effect for each film. Never pick effects by hand from a fixed list;
+   read `storyboard/atlas_direction.md`, adjust with `vm atlas direct` / `vm atlas brain --take`, and when a look is
+   missing, forge it (`vm atlas invent forge`). After the person's verdict: `vm atlas rate FILM 1-5`.
+   The editor is the workspace: open OpsGen first, edit with live clips (`vm atlas add/rm/live`), learn from the
+   person's hand edits (`vm atlas learn`), replicate references (`vm atlas detect`).
 
 ## Where everything is
 
@@ -88,7 +125,7 @@ Engine: **OpenMontage** (pipeline `voiceover-film`, checkpoints, gates) · rende
 
 1. **The Pocket** (`scripts/pocket.py`, `references/pocket-menu.md`): the searchable index of every style,
    treatment, transition, effect, text animation, template, sound, decoded move and prompt across all engines.
-   A generic request **always** starts with `pocket.py menu`. Styles are looked up, never recalled from memory.
+   Use the Pocket to research style options. The director selects a treatment for an automatic edit.
 2. **The crew** (`crew/README.md`): nine jobs, one page each (producer, director, storyboard artist, art
    director, animator, editor, sound designer, critic, teacher). Each page says what to read, what to do, the
    file to hand over and the check to pass. Do one job at a time with its page open.
@@ -140,8 +177,7 @@ tool list for `mcp__google-flow__*`; if absent say "Google Flow: not connected" 
 
 **The menu (crew job 1, `crew/01-producer.md`).** Before planning, run
 `pocket.py menu "<request + subject + mood>" --has <footage,voiceover,topic,product>`. If the request
-is generic, show the user the ways to treat it and the looks (your recommendation first), let them
-pick, then confirm the plan on one screen. If the request already names a style, confirm it exists in
+is generic, select a treatment automatically and record the reasons. Present alternatives when asked. If the request already names a style, confirm it exists in
 the Pocket and go on. Record picks with `pocket.py pick` and in `brief/picks.json`, and read every file
 `pocket.py show <id>` lists for each pick. → `references/pocket-menu.md`
 
@@ -327,3 +363,9 @@ A specific reason to stay by 3 s · every open loop closes with the same object 
 families in films over 15 s · no invented brands, UI claims, metrics or testimonials · every asset
 has provenance · clips used as Flow delivers them · seek-deterministic compositions · draft before final · honest
 scores (a real 78 beats a fake 99).
+
+
+**Footage montage and editor shelves (2026-11-18):** `vm montage <film> --voice V --reels DIR [--words W --music M]` cuts a folder of clips to a voice-over (beats on pauses and long words, energy-matched pieces, hook on frame 0, effects + sounds); `vm library build` puts the motion styles, 296 film looks and hook sounds into the OpsGen panels. See `references/opsgen.md`.
+
+
+**Study before you build (2026-11-19):** `vm dissect <video|url>` reads any video like code (shots, camera, effects, text, sound, why it works) into a recipe; `vm run <film> --recipe <video|url|id>` builds the person's voice in it and scores the result against the reference. See `docs/claude-editor/PRODUCTION.md` (Dissection). The director sees (`vm see <id> --sheet`: measured per shot + one look to judge) and plans (`vm story <film>`: each phrase's job mapped to the reference beat doing it, every decision with its timestamp; emphasis words light in the reference's accent).

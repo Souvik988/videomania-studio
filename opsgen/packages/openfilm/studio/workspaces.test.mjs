@@ -54,11 +54,21 @@ async function withWorkspace(run, {hasChat=true, clips=[]}={}) {
       } };
       addEventListener('DOMContentLoaded', place); addEventListener('resize', place);
     });
+    /* these tests are of the layout system (seams, splits, presets, placement), from the full layout: chat, properties and
+       the library in the chat shown. A new person starts from Claude Editor's clean one (lib/workspaces DEFAULT_WORKSPACE),
+       its panels behind the left rail. */
+    await page.addInitScript(() => {
+      if (window.top !== window || localStorage.getItem('openfilm.workspace.current.v3')) return;
+      localStorage.setItem('openfilm.workspace.current.v3', JSON.stringify({ version: 2, edit: { mode: 'edit', tree: null, assets: false, layers: false, timeline: true, inspector: true, chat: true,
+        libraryDock: 'chat', chatSide: 'left', layersSide: 'left', inspectorSide: 'right', timelineEdge: 'bottom', assetsWidth: 320, libraryHeight: 280, layersWidth: 240, inspectorWidth: 360, timelineHeight: null, chatWidth: 420 },
+        canvas: { mode: 'canvas', tree: null, assets: false, layers: false, timeline: false, inspector: false, chat: true,
+        libraryDock: 'chat', chatSide: 'left', layersSide: 'left', inspectorSide: 'right', timelineEdge: 'bottom', assetsWidth: 320, libraryHeight: 280, layersWidth: 240, inspectorWidth: 360, timelineHeight: null, chatWidth: 420 } }));
+    });
     await page.goto(`${studio.origin}/projects/${project.id}?key=${studio.key}`);
     await page.locator('[data-work-mode="edit"]').waitFor();
     try { await run(page); assert.deepEqual(errors, []); }
     catch (error) {
-      console.error('Workspace failure:', await page.evaluate(() => ({ text: document.body.innerText.slice(-2200), profile: localStorage.getItem('openfilm.workspace.current.v2') })), errors);
+      console.error('Workspace failure:', await page.evaluate(() => ({ text: document.body.innerText.slice(-2200), profile: localStorage.getItem('openfilm.workspace.current.v3') })), errors);
       if (output) await page.screenshot({ path: join(output, 'workspace-failure.png') });
       throw error;
     }
@@ -75,12 +85,12 @@ async function closeLayout(page) { if (await menu(page).count()) await page.keyb
 async function rect(locator) { const value = await locator.boundingBox(); assert.ok(value); return value; }
 async function profile(page, mode = 'edit', { hasTree, libraryDock, changedFrom } = {}) {
   await page.waitForFunction(({ mode, hasTree, libraryDock, changedFrom }) => {
-    const value = JSON.parse(localStorage.getItem('openfilm.workspace.current.v2') ?? 'null')?.[mode];
+    const value = JSON.parse(localStorage.getItem('openfilm.workspace.current.v3') ?? 'null')?.[mode];
     return value && (hasTree === undefined || Boolean(value.tree) === hasTree)
       && (libraryDock === undefined || value.libraryDock === libraryDock)
       && (changedFrom === undefined || JSON.stringify(value) !== changedFrom);
   }, { mode, hasTree, libraryDock, changedFrom });
-  return page.evaluate(mode => JSON.parse(localStorage.getItem('openfilm.workspace.current.v2'))[mode], mode);
+  return page.evaluate(mode => JSON.parse(localStorage.getItem('openfilm.workspace.current.v3'))[mode], mode);
 }
 async function shot(page, name) { if (output) await page.screenshot({ path: join(output,name) }); }
 
@@ -116,7 +126,7 @@ test('dragging the chat edge with its library open keeps the library and active 
       if (mode === 'canvas') await page.locator('[data-work-mode="edit"]').click();
       await page.evaluate(() => window.openfilmHost.panel.setAssetsOpen(true));
       await library(page).waitFor();
-      await page.waitForFunction(mode => JSON.parse(localStorage.getItem('openfilm.workspace.current.v2'))?.[mode]?.assets, mode);
+      await page.waitForFunction(mode => JSON.parse(localStorage.getItem('openfilm.workspace.current.v3'))?.[mode]?.assets, mode);
       const chat = page.locator('#test-chat');
       const start = await rect(chat);
       const seam = await rect(page.getByRole('separator', { name: 'Chat', exact: true }));
@@ -127,14 +137,17 @@ test('dragging the chat edge with its library open keeps the library and active 
       await page.mouse.move(x + delta, y, { steps: 6 });
       const aligned = () => page.waitForFunction(({ width, panel }) => {
         const edge = document.querySelector('#test-chat').getBoundingClientRect().right;
+        /* the edit's left rail (components/LeftRail) sits between the chat and the picture */
+        const rail = document.querySelector('[data-studio-left-rail]')?.getBoundingClientRect();
+        const railWidth = rail && Math.abs(rail.left - edge) <= 1 ? rail.width : 0;
         return Math.abs(edge - width) <= 1
           && Math.abs(document.querySelector('[data-workspace-library]').getBoundingClientRect().right - edge) <= 1
-          && Math.abs(document.querySelector(panel).getBoundingClientRect().left - edge) <= 1;
+          && Math.abs(document.querySelector(panel).getBoundingClientRect().left - edge - railWidth) <= 1;
       }, { width: start.width + delta, panel }, { timeout: 3500 });
       await aligned();
       await page.mouse.up();
       await aligned();
-      await page.waitForFunction(({ mode, width }) => JSON.parse(localStorage.getItem('openfilm.workspace.current.v2'))?.[mode]?.chatWidth === width, { mode, width: start.width + delta });
+      await page.waitForFunction(({ mode, width }) => JSON.parse(localStorage.getItem('openfilm.workspace.current.v3'))?.[mode]?.chatWidth === width, { mode, width: start.width + delta });
     }
     await page.locator('[data-work-mode="canvas"]').click();
     await page.waitForFunction(() => document.querySelector('#test-chat').getBoundingClientRect().width === 540
@@ -389,7 +402,8 @@ test('preset thumbnail panel bounds match actual panels at the current window si
           const svg=button.locator('[data-workspace-preview]');
           assert.equal(await svg.getAttribute('viewBox'),`0 0 ${viewport.width} ${viewport.height}`);
           const bounds=await svg.locator('[data-preview-panel]').evaluateAll(items=>items.map(el=>({panel:el.dataset.previewPanel,x:Number(el.getAttribute('x')),y:Number(el.getAttribute('y')),width:Number(el.getAttribute('width')),height:Number(el.getAttribute('height'))})));
-          assert.equal(bounds.some(r=>r.panel==='chat'),hasChat&&preset==='Default');
+          /* Claude Editor's clean Default keeps the chat behind the left rail's Agent button: no preset shows it */
+          assert.equal(bounds.some(r=>r.panel==='chat'),false);
           const selectors={chat:'#test-chat',viewer:'[data-viewer-pane]',canvas:'[data-studio-canvas]',library:'[data-workspace-library]',inspector:'[data-workspace-inspector]',layers:'[data-workspace-layers]',timeline:'[data-workspace-timeline]'};
           for(const expected of bounds){
             const actual=await rect(page.locator(selectors[expected.panel]));

@@ -1,0 +1,308 @@
+<template>
+  <!-- s04 · 22.44–29.24 · "Poora menu, photos ke saath. Har dish ka spice level, portion, aaj ke offers... sab kuch."
+       · 0.04 POORA — the OLD stained paper menu (squiggles, no photos, a "photo? 🤷" sticky) crashes onto the cream
+         table-cloth; dust ring.
+       · 0.36 MENU — Tadka House's phone RISES from below; the paper menu is SUCKED into the screen in a spiral (paper scraps
+         spray), the screen flashes and the real photo menu builds card by card.
+       · 1.12 PHOTOS — camera SHUTTER: an iris closes over the whole frame and snaps open with a white flash; six polaroids
+         (the menu's own dish photos) shoot OUT of the phone and fan into two columns, each with its own flash pop.
+       · 1.48 SAATH — the polaroids float in 3D (each its own bob + yaw) around the phone.
+       · 2.28 HAR DISH — the polaroids get pulled back into their cards; the finger taps Dum Biryani; the biryani FLIES
+         out of its card into the hero slot as the charcoal dish sheet slides up.
+       · 2.84 SPICE LEVEL — camera pushes in on the slider; the finger drags the knob: chillies ignite 3 → 5, "EXTRA HOT 🔥",
+         flames lick up from the bottom of the frame, ten giant chillies burst out of the screen; Chef Souvik slides in,
+         steam out of his ears, "Itna teekha? 🥵"; the knob settles back on HOT.
+       · 4.04 PORTION — pull back; tap FULL: the pill slides, ₹219 counts to ₹349, the biryani on screen pumps up and a giant
+         plate outside the phone grows HALF → FULL with a flipping label.
+       · 4.60 AAJ KE OFFERS — the sheet drops away; the "Aaj ka offer" banner POPS OUT of the phone as a full-width 3D
+         card; a 20% OFF starburst stamps onto it; ₹279 gets struck through → ₹223; a shine sweeps.
+       · 5.84 SAB KUCH — the card flies off; the phone does a full 360° spin and all six dishes burst out into a 3D ring
+         orbiting it (front ones over the phone, back ones behind); Chef pops up: "Chef's kiss 🤌". -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #fbf3e4; font-family: Inter, sans-serif; color: #3a0a12; }
+    #s04-paper { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 55%, rgba(255,179,71,.28), rgba(255,179,71,0) 70%), radial-gradient(rgba(58,10,18,.07) 2px, transparent 3px) 0 0 / 44px 44px; }
+    #s04-cam { position: absolute; inset: 0; transform-origin: 540px 1100px; }
+    #s04-bgfx, #s04-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s04-bgfx { z-index: 2; } #s04-fx { z-index: 95; }
+    #s04-old { position: absolute; left: 240px; top: 520px; width: 600px; z-index: 56; opacity: 0; transform-origin: 50% 50%; }
+    #s04-old img { display: block; width: 100%; filter: drop-shadow(0 30px 30px rgba(90,40,0,.35)); }
+    #s04-old .stk { position: absolute; right: -30px; top: 120px; padding: 14px 22px; background: #fff27a; color: #3a1a0a; font: 900 38px 'Comic Sans MS', 'Segoe Print', cursive; transform: rotate(9deg); box-shadow: 0 10px 18px rgba(0,0,0,.22); white-space: nowrap; }
+    #s04-ph { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+    #s04-scrflash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 20; }
+    .s04-pol { position: absolute; left: 0; top: 0; width: 220px; height: 262px; margin: -131px 0 0 -110px; z-index: 60; opacity: 0; background: #fff; border-radius: 8px; padding: 12px 12px 0; box-shadow: 0 24px 40px rgba(90,40,0,.35); }
+    .s04-pol .ph { height: 186px; border-radius: 4px; background: radial-gradient(closest-side, #fde7c4, #f0c98e); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .s04-pol .ph img { max-width: 186px; max-height: 160px; filter: drop-shadow(0 10px 10px rgba(0,0,0,.3)); }
+    .s04-pol b { display: block; text-align: center; font: 900 22px 'Segoe Print', 'Comic Sans MS', cursive; color: #3a0a12; margin-top: 10px; white-space: nowrap; }
+    .s04-pol i { position: absolute; inset: 0; border-radius: 8px; background: #fff; opacity: 0; }
+    #s04-fly { position: absolute; left: 0; top: 0; z-index: 62; opacity: 0; pointer-events: none; filter: drop-shadow(0 20px 20px rgba(0,0,0,.45)); }
+    #s04-deb { position: absolute; inset: 0; z-index: 80; pointer-events: none; }
+    #s04-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 90; pointer-events: none; }
+    #s04-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s04-chef { position: absolute; left: 760px; top: 1290px; height: 640px; z-index: 70; opacity: 0; transform-origin: 50% 100%; }
+    #s04-chef img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(90,40,0,.35)); }
+    .s04-bub { position: absolute; z-index: 72; padding: 18px 28px; border-radius: 30px; background: #fff; color: #2a1408; font: 900 40px Inter; white-space: nowrap; box-shadow: 0 16px 30px rgba(90,40,0,.3); opacity: 0; transform-origin: 80% 100%; }
+    .s04-bub:after { content: ''; position: absolute; right: 70px; bottom: -22px; border: 14px solid transparent; border-top: 16px solid #fff; }
+    #s04-plt { position: absolute; left: 20px; top: 1180px; width: 300px; height: 330px; z-index: 66; opacity: 0; transform-origin: 50% 70%; }
+    #s04-plt img { position: absolute; left: 10px; top: 40px; width: 280px; filter: drop-shadow(0 20px 20px rgba(90,40,0,.4)); }
+    #s04-plt .lab { position: absolute; left: 50px; right: 50px; top: 0; height: 64px; border-radius: 32px; background: #3a0a12; color: #ffd9a8; font: 900 34px Inter; display: flex; align-items: center; justify-content: center; letter-spacing: .08em; }
+    #s04-offer { position: absolute; left: 90px; top: 300px; width: 900px; height: 270px; z-index: 75; opacity: 0; border-radius: 44px; overflow: hidden; color: #fff; background: linear-gradient(110deg, #ff8a1f, #e2590f 60%, #b8320a); box-shadow: 0 40px 70px rgba(150,50,0,.45); padding: 34px 44px; transform-origin: 50% 50%; }
+    #s04-offer .k { font: 800 24px Inter; letter-spacing: .26em; opacity: .9; }
+    #s04-offer .big { font: 900 96px Inter; letter-spacing: -.04em; line-height: 1; margin-top: 8px; text-shadow: 0 6px 0 rgba(120,30,0,.35); }
+    #s04-offer .sub { font: 800 32px Inter; margin-top: 8px; }
+    #s04-offer img { position: absolute; right: -10px; top: 10px; width: 330px; transform: rotate(-8deg); filter: drop-shadow(0 18px 20px rgba(0,0,0,.35)); }
+    #s04-oshine { position: absolute; left: -200px; top: -60px; width: 120px; height: 420px; background: rgba(255,255,255,.4); transform: rotate(20deg); }
+    #s04-price { position: absolute; left: 200px; top: 600px; z-index: 76; height: 96px; padding: 0 34px; border-radius: 48px; background: #fff; display: flex; align-items: center; gap: 22px; font: 900 52px Inter; color: #2a1408; box-shadow: 0 20px 34px rgba(90,40,0,.3); opacity: 0; white-space: nowrap; }
+    #s04-price .old { position: relative; color: #9a7a5a; }
+    #s04-price .old i { position: absolute; left: -6px; right: -6px; top: 50%; height: 7px; margin-top: -3px; background: #e5321b; border-radius: 4px; transform-origin: 0 50%; transform: scaleX(0); }
+    #s04-price .new { color: #1a9b4b; }
+    #s04-badge { position: absolute; left: 800px; top: 340px; width: 230px; height: 230px; z-index: 78; opacity: 0; }
+    #s04-badge svg { position: absolute; inset: 0; }
+    #s04-badge b { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 900 62px Inter; color: #3a0a12; line-height: .9; letter-spacing: -.03em; }
+    #s04-badge b small { font-size: 34px; letter-spacing: .06em; }
+    #s04-ring { position: absolute; inset: 0; pointer-events: none; }
+    #s04-ring img { position: absolute; left: 0; top: 0; width: 220px; margin: -90px 0 0 -110px; opacity: 0; filter: drop-shadow(0 20px 20px rgba(90,40,0,.4)); }
+    #s04-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+    <div id="s04-paper"></div>
+    <div id="s04-cam">
+      <canvas id="s04-bgfx" width="1080" height="1920"></canvas>
+      <div id="s04-ring"></div>
+      <div id="s04-ph"></div>
+      <div id="s04-old"><img src="assets/gen2/oldmenu.png" /><div class="stk">photo? 🤷</div></div>
+      <div id="s04-pols"></div>
+      <img id="s04-fly" src="assets/gen2/biryani.png" />
+      <div id="s04-plt"><img src="assets/gen2/biryani.png" /><div class="lab" id="s04-pltl">HALF</div></div>
+      <div id="s04-chef"><img src="assets/gen2/m-chef.png" /></div>
+      <div class="s04-bub" id="s04-b1" style="left:520px;top:1150px">Itna teekha? 🥵</div>
+      <div class="s04-bub" id="s04-b2" style="left:500px;top:1150px">Chef's kiss 🤌</div>
+      <div id="s04-deb"></div>
+    </div>
+    <div id="s04-offer"><div class="k">AAJ KA OFFER</div><div class="big">20% OFF</div><div class="sub">on all Tikkas 🔥</div><img src="assets/gen2/paneer.png" /><i id="s04-oshine"></i></div>
+    <div id="s04-price"><span>Paneer Tikka</span><span class="old">₹279<i id="s04-strike"></i></span><span class="new" id="s04-new">₹223</span></div>
+    <div id="s04-badge"><svg viewBox="0 0 230 230" id="s04-star"></svg><b>20%<small>OFF</small></b></div>
+    <div id="s04-hd"></div>
+    <canvas id="s04-fx" width="1080" height="1920"></canvas>
+    <div id="s04-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q), $$ = (q) => Array.from(document.querySelectorAll(q));
+      const DUR = 6.80;
+      const T = { poora: 0.04, menu: 0.36, photos: 1.12, ke: 1.36, saath: 1.48, har: 2.28, dish: 2.44, ka: 2.68, spice: 2.84, level: 3.24, portion: 4.04, aaj: 4.60, ke2: 4.84, offers: 5.00, sab: 5.84, kuch: 6.04 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s04-bgfx').getContext('2d'), fx = $('#s04-fx').getContext('2d');
+      const st = { sp: 0.5, heat: 0, iris: 0, spin: 0, ring: 0, ringOn: 0, tilt: 1, cam: 0 };
+      const FOODS = ['biryani', 'butter', 'paneer', 'dosa', 'lassi', 'lava'];
+      const NAMES = ['Dum Biryani', 'Butter Chicken', 'Paneer Tikka', 'Masala Dosa', 'Mango Lassi', 'Lava Cake'];
+
+      // ================================================================== build: the phone + its two screens
+      const PL = 290, PT = 600, PW = 500, PH = 1040, PB = 14;
+      const { ph, s: menu } = APP.phoneWith($('#s04-ph'), RB.menu(), { left: PL, top: PT, w: PW, h: PH, r: 74, b: PB, depth: 32, color: '#3a0a12' });
+      const K = ph.sw / 390, SX = PL + PB, SY = PT + PB;
+      const pg = (sx, sy) => [SX + sx * K, SY + sy * K];               // screen units → page px
+      const cardImg = (i) => pg(20 + (i % 2) * 181 + 84.5, 260 + Math.floor(i / 2) * 200 + 52);
+      const MQ = (k) => RB.q(menu, k);
+      const flashL = document.createElement('div'); flashL.id = 's04-scrflash'; ph.scr.appendChild(flashL);
+      // the dish sheet lives in a clipped holder so it can slide up over the menu
+      const holder = document.createElement('div'); holder.style.overflow = 'hidden'; holder.style.pointerEvents = 'none';
+      APP.mount(ph.scr, holder, { z: 5, w: ph.sw, h: ph.shh });
+      const dish = RB.dish(); holder.appendChild(dish); gsap.set(dish, { y: 900 });
+      const DQ = (k) => RB.q(dish, k);
+      gsap.set(ph.el, { opacity: 0 });
+      RB.qa(menu, 'card-').forEach((c) => gsap.set(c, { opacity: 0 }));
+      gsap.set(DQ('heroimg'), { opacity: 0 });
+      // polaroids
+      const POS = [[150, 760], [930, 760], [150, 1060], [930, 1060], [150, 1360], [930, 1360]];
+      const POL = FOODS.map((f, i) => { const d = document.createElement('div'); d.className = 's04-pol'; d.innerHTML = `<div class="ph"><img src="assets/gen2/${f}.png"/></div><b>${NAMES[i]}</b><i></i>`; $('#s04-pols').appendChild(d); return d; });
+      // orbit ring of dishes
+      const RING = FOODS.map((f) => { const im = document.createElement('img'); im.src = `assets/gen2/${f}.png`; $('#s04-ring').appendChild(im); return im; });
+      // 20% OFF starburst
+      (() => { let p = ''; for (let i = 0; i < 32; i++) { const a = (i / 32) * Math.PI * 2, r = i % 2 ? 98 : 114; p += `${i ? 'L' : 'M'}${(115 + Math.cos(a) * r).toFixed(1)} ${(115 + Math.sin(a) * r).toFixed(1)} `; } $('#s04-star').innerHTML = `<path d="${p}Z" fill="#ffd21f" stroke="#3a0a12" stroke-width="6" stroke-linejoin="round"/><circle cx="115" cy="115" r="80" fill="none" stroke="#3a0a12" stroke-width="3" stroke-dasharray="6 8"/>`; })();
+      // a real (xmlns) chilli for the burst
+      const CHILI = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 3c1 1 1.2 2.2.6 3.2C19 7 21 10 19 14c-2 4-8 7-14 7 3-2 7-6 8.5-10.5.6-1.8.6-3.2.5-4.2C14 5.6 14.4 4 15 3z" fill="#e5321b"/><path d="M15 3c.4 1.1 1.4 2.4 3.4 2.9" stroke="#2f8f3a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M12 9c-1 3-3 6-5 8" stroke="rgba(255,255,255,.45)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>');
+      const finger = RB.finger($('#s04-cam'));
+
+      // ================================================================== headlines (each its own 3D word)
+      const H = (text, size, color, dark) => { const w = RX.word($('#s04-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const H1 = H('POORA MENU', 124, '#3a0a12', '#e2590f');
+      const H2 = H('PHOTOS KE SAATH 📸', 84, '#3a0a12', '#ffb347');
+      const H2b = H('HAR DISH 👆', 120, '#3a0a12', '#e2590f');
+      const H3 = H('SPICE LEVEL 🌶️', 104, '#e5321b', '#5a0010');
+      const H4 = H('HALF → FULL', 112, '#3a0a12', '#ffb347');
+      const H5 = H('AAJ KE OFFERS 🔥', 92, '#e2590f', '#5a0010');
+      const H6 = H('SAB KUCH ✓', 136, '#3a0a12', '#3ddc84');
+      const show = (w, t, out, seed) => { RX.slamLetters(tl, w.spans, t, { stagger: 0.025, seed, from: 3, rot: 30, dur: 0.12 }); if (out) RX.blast(tl, w.spans, out, { power: 700, seed: seed + 1, dur: 0.35, up: 140 }); };
+      show(H1, T.poora, T.photos - 0.08, 11);
+      show(H2, T.photos, T.har - 0.06, 21);
+      show(H2b, T.har, T.spice - 0.06, 31);
+      show(H3, T.spice, T.portion - 0.05, 41);
+      show(H4, T.portion, T.aaj - 0.06, 51);
+      show(H5, T.aaj, T.sab - 0.08, 61);
+      show(H6, T.sab, 0, 71);
+
+      // ================================================================== 0.04 POORA — the old paper menu crashes in
+      tl.fromTo('#s04-old', { opacity: 1, y: -1500, rotation: -28, scale: 1.1 }, { opacity: 1, y: 0, rotation: -4, scale: 1, duration: 0.24, ease: 'power4.in', immediateRender: false }, 0);
+      tl.fromTo('#s04-old', { scaleY: 1 }, { scaleY: 0.92, duration: 0.05, yoyo: true, repeat: 1, immediateRender: false }, 0.24);
+      FX.shock(tl, '#s04-deb', 540, 1220, 0.24, { n: 2, color: 'rgba(160,100,40,.55)', size: 900, dur: 0.5, width: 12 });
+      FX.debris(tl, '#s04-deb', 540, 1240, 0.24, { n: 14, seed: 4, colors: ['rgba(214,170,110,.9)', 'rgba(180,130,70,.8)', 'rgba(250,230,190,.9)'], size: [10, 26], power: 700, gravity: 1600, dur: 0.7 });
+      MK.shake(tl, '#s04-cam', 0.24, { amp: 14, dur: 0.25, rot: 0.5 });
+      tl.fromTo('#s04-old .stk', { scale: 0, rotation: 40 }, { scale: 1, rotation: 9, duration: 0.2, ease: 'back.out(3)', immediateRender: false }, 0.28);
+      // ================================================================== 0.36 MENU — phone rises, the paper is sucked in
+      tl.fromTo(ph.el, { opacity: 1, y: 1500, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'back.out(1.3)', immediateRender: false }, T.menu - 0.08);
+      MK.drive(tl, T.menu + 0.08, 0.42, (lt, p) => {
+        if (lt <= 0) return; const e = gsap.parseEase('power3.in')(p);
+        gsap.set('#s04-old', { x: lerp(0, 0, e), y: lerp(0, 1090 - 886, e), rotation: -4 + e * 760, scale: lerp(1, 0.02, e), opacity: p < 0.98 ? 1 : 0 });
+      });
+      FX.debris(tl, '#s04-deb', 540, 1090, T.menu + 0.45, { n: 18, seed: 9, colors: ['#f0d6a8', '#d9b27a', '#fff2d4', '#c8102e'], size: [12, 30], power: 1100, gravity: 1800, dur: 0.8 });
+      tl.fromTo(flashL, { opacity: 0 }, { opacity: 1, duration: 0.05, immediateRender: false }, T.menu + 0.48);
+      tl.to(flashL, { opacity: 0, duration: 0.3 }, T.menu + 0.53);
+      FX.shock(tl, '#s04-deb', 540, 1090, T.menu + 0.5, { n: 2, color: 'rgba(226,89,15,.7)', size: 800, dur: 0.5, width: 10 });
+      RB.qa(menu, 'card-').forEach((c, i) => tl.fromTo(c, { opacity: 0, y: 80, scale: 0.6, rotation: i % 2 ? 6 : -6 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, T.menu + 0.5 + i * 0.04));
+      tl.fromTo(MQ('offer'), { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, T.menu + 0.46);
+      // ================================================================== 1.12 PHOTOS — shutter + polaroids fly out
+      stl.fromTo(st, { iris: 0 }, { iris: 1, duration: 0.08, ease: 'power2.in' }, T.photos - 0.08);
+      stl.to(st, { iris: 0, duration: 0.14, ease: 'power2.out' }, T.photos);
+      tl.fromTo('#s04-flash', { opacity: 0 }, { opacity: 0.85, duration: 0.03, immediateRender: false }, T.photos);
+      tl.to('#s04-flash', { opacity: 0, duration: 0.25 }, T.photos + 0.03);
+      POL.forEach((p, i) => {
+        const [x0, y0] = cardImg(i), [x1, y1] = POS[i], t0 = T.photos + 0.02 + i * 0.05, rot = (i % 2 ? 1 : -1) * (6 + i);
+        tl.fromTo(p, { opacity: 1, x: x0, y: y0, scale: 0.3, rotation: 0, rotationY: 0, transformPerspective: 1200 }, { opacity: 1, x: x1, y: y1, scale: 1, rotation: rot, rotationY: (i % 2 ? -1 : 1) * 18, duration: 0.34, ease: 'back.out(1.5)', immediateRender: false }, t0);
+        tl.fromTo(p.querySelector('i'), { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, t0 + 0.3);
+        tl.fromTo(MQ('img-' + i), { scale: 1 }, { scale: 1.25, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, t0 - 0.02);
+        // 1.48 SAATH: each floats with its own bob + yaw
+        tl.to(p, { y: y1 - 18, rotationY: (i % 2 ? -1 : 1) * 4, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 1 }, T.saath + i * 0.03);
+        // 2.05 → back into their cards
+        tl.to(p, { x: x0, y: y0, scale: 0.25, rotation: 0, rotationY: 0, opacity: 0, duration: 0.24, ease: 'power3.in' }, T.har - 0.24 + i * 0.02);
+      });
+      // ================================================================== 2.28 HAR DISH — tap biryani, shared-element flight, sheet up
+      RB.tap(tl, MQ('card-0'), T.dish, { color: 'rgba(226,89,15,.35)' });
+      const [fx0, fy0] = cardImg(0), [fx1, fy1] = pg(195, 180);
+      MK.drive(tl, T.dish + 0.02, 0.36, (lt, p) => {
+        const e = gsap.parseEase('power3.inOut')(p), [x, y] = FX.arcPt(fx0, fy0, fx1, fy1, 260, e), w = lerp(155, 363, e);
+        gsap.set('#s04-fly', { x: x - w / 2, y: y - w * 0.42, width: w, rotation: Math.sin(p * Math.PI) * 25, opacity: lt > 0 && p < 0.99 ? 1 : 0 });
+      });
+      tl.fromTo(dish, { y: 900 }, { y: 0, duration: 0.32, ease: 'power3.out', immediateRender: false }, T.dish + 0.06);
+      tl.set(DQ('heroimg'), { opacity: 1 }, T.dish + 0.38);
+      tl.fromTo(DQ('heroimg'), { scale: 1.12 }, { scale: 1, duration: 0.3, ease: 'elastic.out(1,0.5)', immediateRender: false }, T.dish + 0.38);
+      // ================================================================== 2.84 SPICE LEVEL — push-in, drag, fire, chillies, chef
+      const [kx0, ky] = pg(24, 548);
+      tl.fromTo('#s04-cam', { scale: 1 }, { scale: 1.32, duration: 0.3, ease: 'power3.out', immediateRender: false }, T.spice - 0.08);
+      tl.set('#s04-cam', { transformOrigin: `540px ${ky}px` }, T.spice - 0.08);
+      tl.to('#s04-cam', { scale: 1, duration: 0.3, ease: 'power3.inOut' }, T.portion - 0.2);
+      stl.fromTo(st, { sp: 0.5 }, { sp: 1, duration: 0.4, ease: 'power2.inOut' }, T.spice + 0.06);
+      stl.to(st, { sp: 0.75, duration: 0.25, ease: 'power2.inOut' }, T.level + 0.36);
+      stl.fromTo(st, { heat: 0 }, { heat: 1, duration: 0.3 }, T.spice + 0.2);
+      stl.to(st, { heat: 0.45, duration: 0.3 }, T.level + 0.4);
+      stl.to(st, { heat: 0, duration: 0.3 }, T.portion - 0.1);
+      RX.burstImgs(tl, '#s04-deb', 540, ky, T.level, [CHILI], { n: 10, seed: 17, size: [90, 170], power: 1400, gravity: 2400, dur: 1.0, spin: 900 });
+      FX.shock(tl, '#s04-deb', 540, ky, T.level, { n: 3, color: 'rgba(229,50,27,.8)', size: 900, dur: 0.55, width: 12 });
+      MK.shake(tl, '#s04-cam', T.level, { amp: 16, dur: 0.35, rot: 0.6 });
+      tl.fromTo('#s04-chef', { opacity: 1, x: 420, rotation: 8 }, { opacity: 1, x: 0, rotation: 0, duration: 0.3, ease: 'back.out(1.6)', immediateRender: false }, T.level - 0.02);
+      tl.fromTo('#s04-b1', { opacity: 0, scale: 0.2, rotation: 10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.24, ease: 'back.out(2.6)', immediateRender: false }, T.level + 0.18);
+      tl.to('#s04-b1', { opacity: 0, scale: 0.6, duration: 0.14 }, T.portion - 0.1);
+      tl.to('#s04-chef', { x: 440, rotation: 10, duration: 0.25, ease: 'power3.in' }, T.portion - 0.06);
+      // ================================================================== 4.04 PORTION — tap FULL, price counts, plate grows
+      tl.to(DQ('segpill'), { x: 171, duration: 0.26, ease: 'back.out(2)' }, T.portion + 0.08);
+      tl.to(DQ('half'), { color: '#fff3e0', duration: 0.1 }, T.portion + 0.12);
+      tl.to(DQ('full'), { color: '#17120f', duration: 0.1 }, T.portion + 0.12);
+      RB.tap(tl, DQ('full'), T.portion + 0.06, { color: 'rgba(226,89,15,.4)' });
+      RB.count(tl, DQ('price'), 219, 349, T.portion + 0.1, 0.4, (v) => '₹' + Math.round(v));
+      tl.to(DQ('heroimg'), { scale: 1.16, duration: 0.3, ease: 'back.out(3)' }, T.portion + 0.1);
+      tl.fromTo('#s04-plt', { opacity: 1, scale: 0, rotation: -20 }, { opacity: 1, scale: 0.6, rotation: -6, duration: 0.2, ease: 'back.out(2)', immediateRender: false }, T.portion - 0.02);
+      tl.to('#s04-plt', { scale: 1.05, rotation: 0, duration: 0.35, ease: 'elastic.out(1,0.45)' }, T.portion + 0.12);
+      tl.fromTo('#s04-pltl', { rotationX: 0, transformPerspective: 500 }, { rotationX: 360, duration: 0.3, ease: 'power2.inOut', immediateRender: false }, T.portion + 0.1);
+      MK.drive(tl, T.portion + 0.1, 0.4, (lt, p) => { $('#s04-pltl').textContent = lt > 0 && p > 0.4 ? 'FULL ✓' : 'HALF'; });
+      FX.shock(tl, '#s04-deb', 170, 1360, T.portion + 0.14, { n: 2, color: 'rgba(255,179,71,.9)', size: 500, dur: 0.4, width: 8 });
+      tl.to('#s04-plt', { x: -420, rotation: -30, opacity: 0, duration: 0.22, ease: 'power3.in' }, T.aaj - 0.12);
+      // ================================================================== 4.60 AAJ KE OFFERS — sheet drops, banner pops out
+      tl.to(dish, { y: 900, duration: 0.24, ease: 'power3.in' }, T.aaj - 0.12);
+      const [ox, oy] = pg(195, 152);
+      tl.set(MQ('offer'), { opacity: 0 }, T.aaj);
+      tl.fromTo('#s04-offer', { opacity: 1, x: ox - 540, y: oy - 435, scale: 0.47, rotationX: 0, transformPerspective: 1400 }, { opacity: 1, x: 0, y: 0, scale: 1, rotationX: -12, duration: 0.3, ease: 'back.out(1.4)', immediateRender: false }, T.aaj);
+      tl.to('#s04-offer', { rotationX: 0, duration: 0.5, ease: 'elastic.out(1,0.5)' }, T.aaj + 0.3);
+      RF.stamp(tl, '#s04-badge', T.ke2, { rot: -12, from: 3.4, dur: 0.22 });
+      FX.shock(tl, '#s04-deb', 915, 455, T.ke2 + 0.14, { n: 2, color: 'rgba(255,210,31,.9)', size: 520, dur: 0.45, width: 9 });
+      tl.fromTo('#s04-oshine', { x: 0 }, { x: 1300, duration: 0.45, ease: 'power2.inOut', immediateRender: false }, T.offers);
+      tl.fromTo('#s04-price', { opacity: 0, y: 60, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, T.offers - 0.04);
+      tl.fromTo('#s04-strike', { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: 'power2.out', immediateRender: false }, T.offers + 0.22);
+      tl.fromTo('#s04-new', { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.25, ease: 'back.out(3)', immediateRender: false }, T.offers + 0.36);
+      RF.sparks(tl, '#s04-deb', 700, 650, T.offers + 0.38, { n: 8, seed: 5, r: 160, size: 30 });
+      tl.to(['#s04-offer', '#s04-price', '#s04-badge'], { y: -900, rotationX: 40, opacity: 0, duration: 0.26, ease: 'power3.in', stagger: 0.03 }, T.sab - 0.2);
+      tl.set(MQ('offer'), { opacity: 1 }, T.sab - 0.05);
+      // ================================================================== 5.84 SAB KUCH — 360° spin + dish ring + chef
+      stl.fromTo(st, { spin: 0 }, { spin: 360, duration: 0.7, ease: 'power3.inOut' }, T.sab);
+      stl.fromTo(st, { ring: 0 }, { ring: 1, duration: DUR - T.sab, ease: 'none' }, T.sab);
+      stl.fromTo(st, { ringOn: 0 }, { ringOn: 1, duration: 0.4, ease: 'back.out(1.6)' }, T.sab);
+      MK.shake(tl, '#s04-cam', T.sab, { amp: 12, dur: 0.3, rot: 0.5 });
+      FX.shock(tl, '#s04-deb', 540, 1120, T.sab, { n: 3, color: 'rgba(61,220,132,.8)', size: 1100, dur: 0.6, width: 12 });
+      RF.confetti(tl, '#s04-deb', 540, 1000, T.kuch, { n: 46, seed: 12 });
+      tl.fromTo('#s04-chef', { x: 0, y: 700, rotation: 0 }, { x: 0, y: 0, rotation: 0, duration: 0.35, ease: 'back.out(1.5)', immediateRender: false }, T.sab + 0.1);
+      tl.fromTo('#s04-b2', { opacity: 0, scale: 0.2, rotation: 10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.24, ease: 'back.out(2.6)', immediateRender: false }, T.kuch + 0.12);
+
+      // ================================================================== finger (one owner: this drive)
+      const [c0x, c0y] = pg(104, 354), [fux, fuy] = pg(280, 642);
+      const KEYS = [[T.har - 0.04, 760, 1700, 0], [T.dish - 0.04, c0x, c0y, 1], [T.dish + 0.08, c0x, c0y, 1], [T.spice + 0.02, kx0 + 342 * K * 0.5, ky, 1]];
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt <= 0) return;
+        let x = 0, y = 0, on = 0, press = 0;
+        if (lt >= KEYS[0][0] && lt < T.spice + 0.02) { for (let i = 1; i < KEYS.length; i++) { if (lt < KEYS[i][0]) { const p = gsap.parseEase('power2.inOut')(clamp((lt - KEYS[i - 1][0]) / (KEYS[i][0] - KEYS[i - 1][0]))); x = lerp(KEYS[i - 1][1], KEYS[i][1], p); y = lerp(KEYS[i - 1][2], KEYS[i][2], p); break; } } on = 1; press = Math.abs(lt - T.dish) < 0.06 ? 1 : 0; }
+        else if (lt >= T.spice + 0.02 && lt < T.portion - 0.1) { x = kx0 + 342 * K * st.sp; y = ky; on = 1; press = 1; }
+        else if (lt >= T.portion - 0.1 && lt < T.portion + 0.3) { const p = gsap.parseEase('power2.inOut')(clamp((lt - (T.portion - 0.1)) / 0.16)); x = lerp(kx0 + 342 * K * 0.75, fux, p); y = lerp(ky, fuy, p); on = 1 - clamp((lt - T.portion - 0.2) / 0.1); press = Math.abs(lt - T.portion - 0.08) < 0.06 ? 1 : 0; }
+        gsap.set(finger, { x, y: y + (press ? 6 : 0), scale: press ? 0.88 : 1, opacity: on });
+      });
+
+      // ================================================================== draw loop
+      let lastN = -1;
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        // phone: idle sway + the 360 spin
+        ph.setTilt(Math.sin(lt * 1.4) * 4, -5 + Math.sin(lt * 0.9) * 6 + st.spin, 0);
+        // spice slider
+        const n = Math.round(1 + st.sp * 4);
+        gsap.set(DQ('knob'), { left: (st.sp * 100).toFixed(2) + '%' }); gsap.set(DQ('spfill'), { width: (st.sp * 100).toFixed(2) + '%' });
+        if (n !== lastN) { lastN = n; for (let j = 0; j < 5; j++) DQ('ch-' + j).innerHTML = RB.chili(j < n, 24); DQ('spname').textContent = n <= 2 ? 'MILD' : n === 3 ? 'MEDIUM' : n === 4 ? 'HOT' : '🔥 EXTRA HOT'; }
+        // chillies on the slider jump as they ignite
+        for (let j = 0; j < 5; j++) { const on = j < n; gsap.set(DQ('ch-' + j), { y: on && st.heat > 0.3 ? -Math.abs(Math.sin(lt * 14 + j)) * 6 * st.heat : 0 }); }
+        // dish ring around the phone
+        RING.forEach((im, i) => {
+          if (st.ringOn <= 0) { im.style.opacity = '0'; return; }
+          const a = st.ring * 260 + i * 60, rad = (a * Math.PI) / 180, z = Math.cos(rad), r = 470 * st.ringOn;
+          const x = 540 + Math.sin(rad) * r, y = 1120 + z * 150 * st.ringOn - 40, k = 0.72 + 0.32 * (z * 0.5 + 0.5);
+          gsap.set(im, { x, y, scale: k * st.ringOn, rotation: Math.sin(lt * 3 + i) * 8, opacity: Math.min(1, st.ringOn) * (0.55 + 0.45 * (z * 0.5 + 0.5)) });
+          im.style.zIndex = z >= 0 ? '60' : '10';
+          im.style.filter = z < -0.2 ? `blur(${(-z * 3).toFixed(1)}px) drop-shadow(0 20px 20px rgba(90,40,0,.4))` : 'drop-shadow(0 20px 20px rgba(90,40,0,.4))';
+        });
+        // ---------------- background: drifting spice motes + heat glow + flames
+        bgx.clearRect(0, 0, 1080, 1920);
+        const R = RX.rng(44);
+        for (let i = 0; i < 34; i++) { const x = (R() * 1080 + lt * (20 + R() * 40)) % 1080, y = (R() * 1920 - lt * (40 + R() * 60) + 1920) % 1920, s = 4 + R() * 8; bgx.fillStyle = `rgba(${R() > 0.5 ? '226,89,15' : '58,10,18'},${0.12 + R() * 0.12})`; bgx.beginPath(); bgx.ellipse(x, y, s, s * 0.5, lt + i, 0, Math.PI * 2); bgx.fill(); }
+        if (st.heat > 0) {
+          const g = bgx.createRadialGradient(540, 1250, 50, 540, 1250, 900); g.addColorStop(0, `rgba(255,90,20,${0.55 * st.heat})`); g.addColorStop(1, 'rgba(255,90,20,0)'); bgx.fillStyle = g; bgx.fillRect(0, 0, 1080, 1920);
+          for (let i = 0; i < 16; i++) {
+            const x = i * 72 + Math.sin(lt * 5 + i) * 14, h = (220 + ((i * 53) % 7) * 40) * st.heat * (0.75 + 0.25 * Math.sin(lt * 13 + i * 2)), w = 90;
+            const fg = bgx.createLinearGradient(0, 1920, 0, 1920 - h); fg.addColorStop(0, `rgba(255,60,10,${0.9 * st.heat})`); fg.addColorStop(0.5, `rgba(255,160,30,${0.75 * st.heat})`); fg.addColorStop(1, 'rgba(255,230,120,0)');
+            bgx.fillStyle = fg; bgx.beginPath(); bgx.moveTo(x - w / 2, 1920); bgx.quadraticCurveTo(x - w * 0.6, 1920 - h * 0.5, x + Math.sin(lt * 9 + i) * 20, 1920 - h); bgx.quadraticCurveTo(x + w * 0.6, 1920 - h * 0.5, x + w / 2, 1920); bgx.fill();
+          }
+        }
+        // ---------------- foreground: shutter iris, embers, chef steam
+        fx.clearRect(0, 0, 1080, 1920);
+        if (st.iris > 0.01) {
+          const r = 1200 * (1 - st.iris); fx.save(); fx.fillStyle = '#120806'; fx.beginPath(); fx.rect(0, 0, 1080, 1920);
+          for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 + st.iris * 1.2; k ? fx.lineTo(540 + Math.cos(a) * r, 1100 + Math.sin(a) * r) : fx.moveTo(540 + Math.cos(a) * r, 1100 + Math.sin(a) * r); }
+          fx.closePath(); fx.fill('evenodd');
+          fx.strokeStyle = 'rgba(255,255,255,.18)'; fx.lineWidth = 4; for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 + st.iris * 1.2; fx.beginPath(); fx.moveTo(540 + Math.cos(a) * r, 1100 + Math.sin(a) * r); fx.lineTo(540 + Math.cos(a + 1.3) * 1400, 1100 + Math.sin(a + 1.3) * 1400); fx.stroke(); }
+          fx.restore();
+        }
+        if (st.heat > 0.05) {
+          const E = RX.rng(9);
+          for (let i = 0; i < 40; i++) { const x = E() * 1080, sp = 300 + E() * 500, y = 1920 - (((lt * sp) + E() * 1920) % 1400), s = 3 + E() * 6; fx.fillStyle = `rgba(255,${150 + Math.round(E() * 90)},40,${0.8 * st.heat})`; fx.beginPath(); fx.arc(x + Math.sin(lt * 4 + i) * 20, y, s, 0, Math.PI * 2); fx.fill(); }
+          if (lt > T.level && lt < T.portion) { RX.steam(fx, 885, 1330, lt, { n: 4, h: 200, w: 30, a: 0.6 * st.heat, seed: 3 }); RX.steam(fx, 960, 1330, lt, { n: 4, h: 200, w: 30, a: 0.6 * st.heat, seed: 8 }); }
+        }
+        if (lt > T.offers) RX.rings(fx, 915, 455, lt, { n: 2, period: 0.8, r0: 120, r1: 220, color: '255,210,31', width: 5, a: 0.5 * clamp((T.sab - lt) * 3) });
+      });
+      window.__timelines['s04'] = tl;
+    })();
+  </script>
+</template>

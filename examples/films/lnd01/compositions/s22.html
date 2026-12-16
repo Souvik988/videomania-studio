@@ -1,0 +1,309 @@
+<template>
+  <!-- s22 · 107.05–112.80 · "Aapka... ya kisi aur ka? Follow karo, aur comment karo... LAUNDRY."
+       Style: THE CROWN DUEL → THE REAL @shotlin_official PROFILE → BOLT END CARD.
+
+       PART 1 · THE CHOICE (0.00–2.17)
+       · 0.00 black. A spotlight snaps on. A thick, extruded gold app tile "AAPKA BRAND" corkscrews up out of the floor
+         (540° Y spin), lands with a dust ring. The eight laundry icons from the lane (s21) orbit it on a tilted ring.
+       · 0.55 a coded gold crown (SVG, jewels) drops and seats itself on the tile — bounce + sparkle.
+       · 0.99 "YA": the frame CRACKS down the middle (jagged canvas crack with sparks). The left half stays warm gold,
+         the right half drains to cold steel. The gold tile slides left, the orbiting icons scatter.
+       · 1.13 "KISI": a grey extruded tile "KISI AUR KA?" SLAMS down on the right — shockwave, shake; the gold tile
+         glitches (RGB-split clones) on the impact.
+       · 1.41 "AUR": the impact launches the crown — it flips like a coin (front gold / back grey), arcing up to the
+         centre of the crack.
+       · 1.63 "KA?": the crown hangs there spinning, a ring of text "AAPKA? ✦ YA KISI AUR KA? ✦" orbits it, a neon "?"
+         pulses behind, both tiles lean in toward it.
+       · 1.95 the crown spins up into the camera — its gold fills the frame — and wipes into part 2.
+
+       PART 2 · THE ACTION (2.17–5.75) — the real @shotlin_official Instagram profile (APP.sProfile, as in u05/rest02)
+       · 2.17 "FOLLOW KARO": the profile phone swings up; Souvik points at it; the finger taps Follow → "Following ✓",
+         followers tick 31.2K → 31.3K, a heart fountain.
+       · 3.01 "COMMENT KARO": the phone flips (Y) to the comment sheet; "LAUNDRY" types into the field.
+       · 4.05 "LAUNDRY": send → the comment lands on top; a giant extruded "LAUNDRY" slams from the camera (shock,
+         confetti, shake).
+       · 4.80 end card: the phone drops away; the Shotlin bolt slams in the centre with "@shotlin_official" and
+         "Comment LAUNDRY 👇". -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #05070f; font-family: Inter, sans-serif; }
+    #y-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #y-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    /* part 1 */
+    #y-duel { position: absolute; inset: 0; z-index: 5; perspective: 2200px; }
+    .y-tile { position: absolute; width: 360px; height: 360px; margin: -180px 0 0 -180px; transform-style: preserve-3d; }
+    .y-tile .ly { position: absolute; inset: 0; border-radius: 96px; }
+    .y-tile .fc { position: absolute; inset: 0; border-radius: 96px; display: grid; place-items: center; text-align: center; font: 900 66px/1.02 Inter; letter-spacing: -.01em; box-shadow: inset 0 10px 0 rgba(255,255,255,.35), inset 0 -14px 0 rgba(0,0,0,.18); backface-visibility: hidden; }
+    #y-gold .fc { background: linear-gradient(155deg, #fff0a8, #ffd23f 40%, #e0a100); color: #3a2600; }
+    #y-grey .fc { background: linear-gradient(155deg, #c9ced8, #8a929e 45%, #4b525c); color: #f2f4f7; }
+    #y-gold .ly { background: #a87400; }
+    #y-grey .ly { background: #353a42; }
+    .y-ghost { position: absolute; inset: 0; border-radius: 96px; mix-blend-mode: screen; opacity: 0; }
+    #y-crownw { position: absolute; left: 0; top: 0; width: 260px; height: 200px; margin: -100px 0 0 -130px; z-index: 8; transform-style: preserve-3d; opacity: 0; }
+    #y-crownw svg { position: absolute; inset: 0; backface-visibility: hidden; filter: drop-shadow(0 16px 18px rgba(0,0,0,.5)); }
+    #y-crownw .bk { transform: rotateY(180deg); }
+    .y-orbi { position: absolute; left: 0; top: 0; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 28px; display: grid; place-items: center; font: 900 50px Inter; color: #fff; box-shadow: 0 10px 0 rgba(0,0,0,.3); opacity: 0; }
+    .y-lab { position: absolute; top: 1215px; width: 460px; text-align: center; font: 900 44px Inter; letter-spacing: .08em; white-space: nowrap; opacity: 0; }
+    #y-orb { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+    #y-qm { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; z-index: 4; font: 900 520px/1 Inter; color: transparent; -webkit-text-stroke: 8px #ffd23f; opacity: 0; }
+    #y-wipe { position: absolute; inset: 0; z-index: 60; background: radial-gradient(circle at 50% 45%, #fff6c8, #ffd23f 45%, #d99a00); opacity: 0; pointer-events: none; }
+    /* part 2 */
+    #y-act { position: absolute; inset: 0; z-index: 20; opacity: 0; }
+    #y-bg2 { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #0f4a5c 0%, #072634 55%, #030c12 100%); }
+    #y-rays { position: absolute; left: 540px; top: 960px; width: 2600px; height: 2600px; margin: -1300px 0 0 -1300px; border-radius: 50%; background: repeating-conic-gradient(rgba(63,227,217,.09) 0deg 7deg, rgba(63,227,217,0) 7deg 18deg); }
+    .y-phw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 22; transform-origin: 540px 1000px; }
+    #y-title { position: absolute; left: 0; width: 1080px; top: 170px; text-align: center; z-index: 40; opacity: 0; white-space: nowrap; }
+    #y-end { position: absolute; inset: 0; z-index: 38; pointer-events: none; }
+    #y-bolt { position: absolute; left: 400px; top: 640px; width: 280px; height: 522px; opacity: 0; filter: drop-shadow(0 0 40px rgba(255,210,63,.55)) drop-shadow(0 24px 30px rgba(0,0,0,.6)); }
+    #y-boltring { position: absolute; left: 290px; top: 650px; width: 500px; height: 500px; border-radius: 50%; border: 10px solid rgba(255,255,255,.9); box-shadow: 0 0 40px rgba(63,227,217,.6), inset 0 0 40px rgba(63,227,217,.4); opacity: 0; }
+    #y-handle { position: absolute; left: 0; width: 1080px; top: 1240px; text-align: center; opacity: 0; }
+    #y-handle span { display: inline-block; padding: 18px 46px; border-radius: 60px; background: #fff; color: #05070f; font: 900 64px Inter; box-shadow: 0 12px 0 #9fb3bb, 0 30px 50px rgba(0,0,0,.5); white-space: nowrap; }
+    #y-cta { position: absolute; left: 0; width: 1080px; top: 1420px; text-align: center; opacity: 0; }
+    #y-cta span { display: inline-block; padding: 12px 34px; border-radius: 22px; background: #ffd23f; color: #1a1200; font: 900 46px Inter; white-space: nowrap; transform: rotate(-3deg); box-shadow: 0 10px 0 #a87d00; }
+    #y-fx { position: absolute; inset: 0; z-index: 70; pointer-events: none; }
+    #y-head { position: absolute; left: 0; width: 1080px; top: 150px; z-index: 50; text-align: center; }
+    #y-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s22" data-width="1080" data-height="1920">
+    <div id="y-cam">
+      <canvas id="y-cv" width="1080" height="1920"></canvas>
+      <div id="y-qm">?</div>
+      <div id="y-duel">
+        <div class="y-tile" id="y-gold"><div class="fc">AAPKA<br/>BRAND</div><div class="y-ghost" style="background:#ff2d3d"></div><div class="y-ghost" style="background:#14c8c0"></div></div>
+        <div class="y-tile" id="y-grey"><div class="fc">KISI<br/>AUR<br/>KA?</div></div>
+        <div id="y-crownw"></div>
+      </div>
+      <div class="y-lab" id="y-l1" style="left:70px;color:#ffd23f">AAPKA</div>
+      <div class="y-lab" id="y-l2" style="left:550px;color:#c9ced8">KISI AUR KA</div>
+      <div id="y-orb"></div>
+      <div id="y-act">
+        <div id="y-bg2"></div><div id="y-rays"></div>
+        <div class="y-phw" id="y-p1"></div>
+        <div class="y-phw" id="y-p2"></div>
+        <div id="y-end">
+          <div id="y-boltring"></div>
+          <img id="y-bolt" src="assets/gen/shotlin-bolt.png" />
+          <div id="y-handle"><span>@shotlin_official</span></div>
+          <div id="y-cta"><span>Comment "LAUNDRY" 👇</span></div>
+        </div>
+        <div id="y-title"></div>
+      </div>
+      <div id="y-head"></div>
+      <div id="y-fx"></div>
+    </div>
+    <div id="y-wipe"></div>
+    <div id="y-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#y-cam'), fxl = $('#y-fx');
+      const DUR = 5.75;
+      const T = { aapka: 0.17, ya: 0.99, kisi: 1.13, aur: 1.41, ka: 1.63, follow: 2.17, karo: 2.41, aur2: 2.81, comment: 3.01, karo2: 3.31, laundry: 4.05 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#y-cv').getContext('2d');
+      const CRACK = T.ya - 0.03, SLAM = T.kisi + 0.02, LAUNCH = T.aur - 0.02, ZOOM = 1.95, ACT = T.follow - 0.1;
+
+      // ================================================================== PART 1 · THE CROWN DUEL
+      // extruded tiles: 9 back layers give each tile real thickness when it turns
+      ['#y-gold', '#y-grey'].forEach((id) => { const t = $(id), fc = t.querySelector('.fc'); for (let k = 9; k >= 1; k--) { const l = document.createElement('div'); l.className = 'ly'; l.style.transform = `translateZ(${-k * 4}px)`; l.style.filter = `brightness(${1 - k * 0.04})`; t.insertBefore(l, fc); } });
+      // the crown: front gold, back grey (it flips like a coin)
+      const crownSVG = (body, band, gem) => `<svg viewBox="0 0 260 200" width="260" height="200"><path d="M20 70 L70 120 L130 30 L190 120 L240 70 L220 170 L40 170 Z" fill="${body}" stroke="rgba(0,0,0,.25)" stroke-width="6" stroke-linejoin="round"/><rect x="36" y="158" width="188" height="30" rx="10" fill="${band}"/><circle cx="20" cy="66" r="14" fill="${band}"/><circle cx="130" cy="26" r="16" fill="${band}"/><circle cx="240" cy="66" r="14" fill="${band}"/><circle cx="130" cy="120" r="18" fill="${gem[0]}"/><circle cx="80" cy="140" r="12" fill="${gem[1]}"/><circle cx="180" cy="140" r="12" fill="${gem[2]}"/><path d="M50 150 L210 150" stroke="rgba(255,255,255,.45)" stroke-width="5" stroke-linecap="round"/></svg>`;
+      $('#y-crownw').innerHTML = crownSVG('#ffd23f', '#e0a100', ['#ff2d3d', '#1747ff', '#14c8c0']).replace('<svg', '<svg class="fr"') + crownSVG('#9aa3ae', '#5b6270', ['#3a3f47', '#3a3f47', '#3a3f47']).replace('<svg', '<svg class="bk"');
+      // the eight laundry icons from the lane orbit the gold tile
+      const ICON = [['F', '#ff5a4e'], ['S', '#6c3cff'], ['P', '#ff4fa3'], ['C', '#16c46b'], ['S', '#ffd23f'], ['F', '#a78bff'], ['M', '#ff8a1f'], ['S', '#14c8c0']];
+      const orbis = ICON.map(([l, col]) => L.div($('#y-duel'), 'y-orbi', l, `background:${col}`));
+
+      const GOLD0 = [540, 960], GOLD1 = [300, 1000], GREY = [790, 1000];
+      const goldPos = (lt) => { const s = E('power3.inOut')(clamp((lt - CRACK) / 0.3)); return [lerp(GOLD0[0], GOLD1[0], s), lerp(GOLD0[1], GOLD1[1], s)]; };
+      MK.drive(tl, 0, DUR, (lt) => {
+        const on = lt < ACT + 0.05;
+        $('#y-duel').style.opacity = on ? '1' : '0';
+        if (!on) return;
+        // gold tile: corkscrew rise, land, then lean toward the crown
+        const rise = clamp((lt - 0.02) / 0.5), re = E('back.out(1.3)')(rise);
+        const [gx, gy] = goldPos(lt);
+        const hit = lt > SLAM ? Math.exp(-(lt - SLAM) * 9) : 0;
+        const lean = E('power2.out')(clamp((lt - T.ka) / 0.3));
+        const gs = lerp(0.4, 1, re) * (1 - (lt > CRACK ? 0.1 * E('power2.out')(clamp((lt - CRACK) / 0.3)) : 0));
+        gsap.set('#y-gold', { x: gx + Math.sin(lt * 90) * 18 * hit, y: gy + lerp(900, 0, re) - Math.abs(Math.sin(lt * 2.4)) * 10, rotationY: lerp(-540, -14, E('power3.out')(rise)) + Math.sin(lt * 1.3) * 8 + lean * 16, rotationX: 10 + Math.sin(lt * 1.7) * 4, rotationZ: lean * 6, scale: gs });
+        // glitch ghosts on the slam
+        const gl = lt > SLAM && lt < SLAM + 0.35 ? 1 : 0;
+        $('#y-gold').querySelectorAll('.y-ghost').forEach((g, i) => { g.style.opacity = gl ? String(0.55 * (Math.floor(lt * 30 + i) % 2)) : '0'; gsap.set(g, { x: gl ? (i ? 1 : -1) * (12 + Math.sin(lt * 70) * 10) : 0 }); });
+        // grey tile: slams from above at "kisi"
+        const sl = clamp((lt - SLAM + 0.16) / 0.16);
+        const after = lt > SLAM ? lt - SLAM : 0;
+        gsap.set('#y-grey', { opacity: sl > 0 ? 1 : 0, x: GREY[0] - lean * 20, y: GREY[1] + lerp(-1500, 0, E('power4.in')(sl)) - Math.abs(Math.sin(after * 14)) * 40 * Math.exp(-after * 6), rotationY: 16 - lean * 18 + Math.sin(lt * 1.1) * 5, rotationX: 10, rotationZ: -lean * 6 + (sl < 1 ? 20 * (1 - sl) : 0), scaleY: lt > SLAM ? 1 - 0.18 * Math.exp(-after * 14) : 1, scaleX: lt > SLAM ? 1 + 0.12 * Math.exp(-after * 14) : 1 });
+        // labels
+        gsap.set('#y-l1', { opacity: clamp((lt - CRACK - 0.1) / 0.2), y: lerp(40, 0, clamp((lt - CRACK - 0.1) / 0.2)) });
+        gsap.set('#y-l2', { opacity: clamp((lt - SLAM - 0.05) / 0.2), y: lerp(40, 0, clamp((lt - SLAM - 0.05) / 0.2)) });
+        // orbiting icons: ring around the gold tile, scatter on the crack
+        const sc = E('power2.in')(clamp((lt - CRACK) / 0.35));
+        orbis.forEach((o, i) => { const a = lt * 1.6 + (i / 8) * Math.PI * 2, rx = 290, ry = 90;
+          const appear = clamp((lt - T.aapka - 0.1 - i * 0.03) / 0.2);
+          const ox = gx + Math.cos(a) * rx + sc * Math.cos(a) * 900, oy = gy - 40 + Math.sin(a) * ry + sc * (Math.sin(a) * 600 - 300);
+          const front = Math.sin(a) > 0;
+          o.style.opacity = String(appear * (1 - sc)); o.style.zIndex = front ? 6 : 1;
+          gsap.set(o, { x: ox, y: oy, scale: (front ? 1.05 : 0.75) * lerp(0.3, 1, appear), rotation: sc * 400 * (i % 2 ? 1 : -1) }); });
+        // crown: drop onto the tile, launched by the slam, flips like a coin, hangs at "ka?", then zooms into the camera
+        const cr = $('#y-crownw');
+        const drop = clamp((lt - 0.55) / 0.3);
+        const fly = clamp((lt - LAUNCH) / 0.32), zm = E('power3.in')(clamp((lt - ZOOM) / 0.22));
+        let cx, cy, rY, sc2 = 1, rZ = 0;
+        const seatX = gx, seatY = gy + lerp(900, 0, re) - 230 * gs;
+        if (lt < LAUNCH) { cx = seatX; cy = drop < 1 ? lerp(-300, seatY, E('bounce.out')(drop)) : seatY; rY = Math.sin(lt * 2) * 14; rZ = lt > SLAM ? Math.sin((lt - SLAM) * 60) * 10 * Math.exp(-(lt - SLAM) * 8) : -6; }
+        else { const e = E('power2.out')(fly); cx = lerp(seatX, 540, e); cy = lerp(seatY, 600, e) - Math.sin(fly * Math.PI) * 220; rY = (lt - LAUNCH) * 1100; sc2 = lerp(1, 1.25, e) * lerp(1, 9, zm); rZ = Math.sin(lt * 3) * 6; }
+        cr.style.opacity = drop > 0 ? '1' : '0';
+        gsap.set(cr, { x: cx, y: cy, rotationY: rY, rotationZ: rZ, scale: sc2 });
+        // "?" behind the crown + the wipe
+        gsap.set('#y-qm', { opacity: clamp((lt - T.ka + 0.05) / 0.15) * (0.6 + 0.4 * Math.sin(lt * 14)) * (1 - zm), scale: lerp(1.4, 1, E('back.out(2)')(clamp((lt - T.ka) / 0.25))) });
+        gsap.set('#y-wipe', { opacity: clamp((lt - ZOOM - 0.12) / 0.08) * (1 - clamp((lt - ACT) / 0.15)) });
+      });
+      const orb = FX.orbit($('#y-orb'), 'AAPKA? ✦ YA KISI AUR KA? ✦ AAPKA? ✦ YA KISI AUR KA? ✦', { cx: 540, cy: 640, r: 250, size: 42, color: '#ffffff', tilt: 74 });
+      MK.drive(tl, 0, DUR, (lt) => { const o = clamp((lt - T.ka + 0.05) / 0.2) * (1 - clamp((lt - ZOOM) / 0.1)); orb.draw(lt * 2.4, 74, o); });
+
+      // ---------------------------------------------------------------- part 1 canvas: spotlight, the crack, warm vs cold halves, sparks, dust
+      const crackPts = (() => { const q = R(4242), pts = [[540, -20]]; let x = 540; for (let y = 60; y <= 1960; y += 70) { x = 540 + (q() - 0.5) * 120; pts.push([x, y]); } return pts; })();
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt > ACT + 0.1) { c.clearRect(0, 0, 1080, 1920); return; }
+        c.fillStyle = '#05070f'; c.fillRect(0, 0, 1080, 1920);
+        const sp = lt > 0.04 ? 1 - 0.3 * Math.exp(-(lt - 0.04) * 25) * (Math.floor(lt * 50) % 2) : 0;
+        const split = E('power3.out')(clamp((lt - CRACK) / 0.25));
+        // warm spotlight (left / centre)
+        const cxL = lerp(540, 300, split);
+        let g = c.createLinearGradient(0, 0, 0, 1500); g.addColorStop(0, `rgba(255,226,150,${0.34 * sp})`); g.addColorStop(1, 'rgba(255,226,150,0)');
+        c.fillStyle = g; c.beginPath(); c.moveTo(cxL - 70, -20); c.lineTo(cxL + 70, -20); c.lineTo(cxL + 330, 1500); c.lineTo(cxL - 330, 1500); c.closePath(); c.fill();
+        c.fillStyle = `rgba(255,226,150,${0.16 * sp})`; c.beginPath(); c.ellipse(cxL, 1220, 300, 50, 0, 0, 6.283); c.fill();
+        // cold right half after the crack
+        if (split > 0) {
+          c.save(); c.beginPath(); c.moveTo(1080, -20); crackPts.forEach(([x, y]) => c.lineTo(lerp(540, x, 1), y)); c.lineTo(1080, 1960); c.closePath(); c.clip();
+          const cg = c.createLinearGradient(540, 0, 1080, 1920); cg.addColorStop(0, `rgba(70,80,96,${0.55 * split})`); cg.addColorStop(1, `rgba(20,24,32,${0.8 * split})`); c.fillStyle = cg; c.fillRect(540, 0, 540, 1920);
+          const g2 = c.createLinearGradient(0, 0, 0, 1500); g2.addColorStop(0, `rgba(190,205,220,${0.3 * clamp((lt - SLAM) / 0.1)})`); g2.addColorStop(1, 'rgba(190,205,220,0)');
+          c.fillStyle = g2; c.beginPath(); c.moveTo(720, -20); c.lineTo(860, -20); c.lineTo(1100, 1500); c.lineTo(480, 1500); c.closePath(); c.fill();
+          // icy specks drifting on the cold side
+          for (let i = 0; i < 30; i++) { const q = R(1500 + i), x = 560 + q() * 520, y = (q() * 1920 + lt * 60) % 1920; c.fillStyle = `rgba(210,225,240,${0.25 * q() * split})`; c.fillRect(x, y, 3, 3); }
+          c.restore();
+          // the crack itself: draws top → bottom, glowing edge
+          const p = clamp((lt - CRACK) / 0.18), n = Math.max(2, Math.floor(crackPts.length * p));
+          c.strokeStyle = '#fff6c8'; c.lineWidth = 8; c.shadowColor = '#ffd23f'; c.shadowBlur = 30; c.beginPath(); crackPts.slice(0, n).forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.shadowBlur = 0;
+          // branch cracks
+          c.lineWidth = 3; c.strokeStyle = 'rgba(255,246,200,.7)';
+          crackPts.slice(1, n).forEach(([x, y], i) => { if (i % 3) return; const q = R(900 + i), d = q() > 0.5 ? 1 : -1; c.beginPath(); c.moveTo(x, y); c.lineTo(x + d * (40 + q() * 60), y + 30 + q() * 40); c.stroke(); });
+          // sparks flying off the crack tip while it runs, and on the slam
+          const tipY = crackPts[n - 1][1];
+          [[CRACK, tipY, 0.4], [SLAM, 1180, 0.6]].forEach(([t0, y0, life], k) => { if (lt < t0 || lt > t0 + life) return; const pp = (lt - t0) / life;
+            for (let i = 0; i < 24; i++) { const q = R(700 + i + k * 40), a = -Math.PI / 2 + (q() - 0.5) * 2.6, v = 400 + q() * 700; const x = (k ? 790 : crackPts[Math.min(n - 1, Math.floor(q() * n))][0]) + Math.cos(a) * v * pp * 0.6, y = (k ? y0 : crackPts[Math.min(n - 1, Math.floor(q() * n))][1]) + Math.sin(a) * v * pp * 0.6 + 900 * pp * pp;
+              c.strokeStyle = `rgba(255,${200 + Math.round(55 * q())},120,${1 - pp})`; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y); c.lineTo(x - Math.cos(a) * 26, y - Math.sin(a) * 26); c.stroke(); } });
+        }
+        // dust ring when the gold tile lands, shockwave on the slam
+        L.ring(c, 540, 1160, clamp((lt - 0.5) / 0.5), { r: 480, col: '255,226,150', w: 10 });
+        L.ring(c, 790, 1180, clamp((lt - SLAM) / 0.5), { r: 700, col: '210,225,240', w: 14 });
+        L.ring(c, 540, 600, clamp((lt - T.ka) / 0.6), { r: 520, col: '255,210,63', w: 8 });
+        // sparkles around the seated crown
+        if (lt > 0.85 && lt < LAUNCH) { for (let i = 0; i < 10; i++) { const q = R(1800 + i), a = q() * 6.283, d = 120 + q() * 90, [gx, gy] = goldPos(lt); const s = Math.max(0, Math.sin(lt * 9 + i * 1.7)) * (12 + q() * 14); c.fillStyle = '#fff6c8'; c.save(); c.translate(gx + Math.cos(a) * d, gy - 230 + Math.sin(a) * d * 0.6); c.rotate(0.785); c.fillRect(-s / 2, -s / 8, s, s / 4); c.fillRect(-s / 8, -s / 2, s / 4, s); c.restore(); } }
+      });
+
+      // ================================================================== PART 2 · THE REAL @shotlin_official PROFILE
+      const G = { left: 330, top: 520, w: 470, h: 1017, r: 66, b: 14, depth: 22 };
+      const SC = G.w / 390;
+      const A = APP.phoneWith($('#y-p1'), APP.sProfile(), G).ph;
+      const B = APP.phoneWith($('#y-p2'), APP.sComments(), G).ph;
+      const q = (ph, k) => ph.scr.querySelector(`[data-k="${k}"]`);
+      const fbtn = q(A, 'follow'), flbl = q(A, 'flbl'), fol = q(A, 'fol');
+      const typed = q(B, 'typed'), caret = q(B, 'caret'), mine = q(B, 'mine'), send = q(B, 'send'), list = q(B, 'list');
+      // this film's comments: the CTA word is LAUNDRY
+      { const cs = [['ravi.k', 'Mere shehar mein chahiye! 🔥'], ['fresh.fold', 'LAUNDRY'], ['sharma_laundry', 'Hostel orders bhi? 🧺']];
+        cs.forEach(([u, t], i) => { const row = q(B, 'c' + i); if (!row) return; const d = row.children[1]; if (d && d.children.length >= 2) { d.children[0].textContent = `${u} · ${['2m', '3m', '5m'][i]}`; d.children[1].textContent = t; } });
+        const big = mine && mine.querySelector('div[style*="ffcf33"][style*="font:900"]'); if (big) big.textContent = 'LAUNDRY'; else if (mine) mine.querySelectorAll('div').forEach((d) => { if (d.textContent === 'DUKAAN') d.textContent = 'LAUNDRY'; }); }
+      const FOLLOW = [G.left + 105 * SC, G.top + 345 * SC], SEND = [G.left + 350 * SC, G.top + 800 * SC];
+      const FLIP = T.comment - 0.05, TAPF = T.follow + 0.2, SENT = T.laundry - 0.02, END = 4.8;
+      MK.drive(tl, 0, DUR, (lt) => {
+        const on = clamp((lt - ACT) / 0.12);
+        gsap.set('#y-act', { opacity: on });
+        if (lt < ACT) return;
+        const up = E('back.out(1.4)')(clamp((lt - ACT) / 0.4));
+        const fp = clamp((lt - FLIP) / 0.3), half = fp < 0.5;
+        const away = E('power3.in')(clamp((lt - END) / 0.35));
+        const base = { y: lerp(1000, 0, up) + away * 1900 + Math.sin(lt * 2) * 8, rotation: lerp(18, -3, up) + away * 14 + Math.sin(lt * 1.4) * 1 };
+        gsap.set('#y-p1', { ...base, opacity: half ? 1 : 0, scaleX: half ? Math.cos(fp * Math.PI) : 0 });
+        gsap.set('#y-p2', { ...base, opacity: half ? 0 : 1, scaleX: half ? 0 : -Math.cos(fp * Math.PI) });
+        A.setTilt(Math.sin(lt * 1.1) * 5, -6 + Math.sin(lt * 0.8) * 4); B.setTilt(Math.sin(lt * 1.1) * 5, -6 + Math.sin(lt * 0.8) * 4);
+        gsap.set('#y-rays', { rotation: lt * 14 });
+        // follow state + follower tick
+        const fo = lt > TAPF + 0.08;
+        flbl.textContent = fo ? 'Following ✓' : 'Follow';
+        fbtn.style.background = fo ? '#26262e' : '#3b5bff';
+        fol.textContent = (fo ? 31.2 + clamp((lt - TAPF - 0.08) / 0.6) * 0.1 : 31.2).toFixed(1) + 'K';
+        // type LAUNDRY after "comment karo", send on the word
+        const word = 'LAUNDRY', k = clamp((lt - T.karo2 - 0.12) / 0.5);
+        const sent = lt > SENT + 0.06;
+        typed.textContent = sent ? '' : word.slice(0, Math.round(word.length * k));
+        caret.style.opacity = Math.floor(lt * 4) % 2 ? 1 : 0.15;
+        const m = clamp((lt - SENT - 0.06) / 0.3);
+        mine.style.opacity = m; mine.style.transform = `translateY(${(1 - E('back.out(2)')(m)) * 120}px)`;
+        list.style.transform = `translateY(${m * 6}px)`;
+        send.style.transform = `scale(${lt > SENT - 0.02 && lt < SENT + 0.12 ? 0.85 : 1})`;
+      });
+      const fin = FX.finger(fxl, { size: 190, z: 90 });
+      FX.press(tl, fin, FOLLOW[0], FOLLOW[1], TAPF, { from: [300, 500], dur: 0.2, hold: 0.07, out: [340, 600], size: 190 });
+      APP.tap2(tl, fbtn, TAPF + 0.02);
+      FX.press(tl, fin, SEND[0], SEND[1], SENT, { from: [260, 500], dur: 0.16, hold: 0.06, out: [300, 600], size: 190 });
+
+      // the LAUNDRY slam
+      FX.block($('#y-title'), 'LAUNDRY', { size: 200, color: '#ffffff', dark: '#0a6f78', n: 18, step: 2 });
+      FX.slam(tl, $('#y-title'), T.laundry + 0.06, { from: 3.6, dur: 0.22, shakeHost: cam, amp: 26 });
+      FX.shock(tl, root, 540, 280, T.laundry + 0.28, { n: 3, color: 'rgba(255,255,255,.95)', size: 1600, dur: 0.7, width: 14 });
+      FX.confetti(tl, fxl, 540, 320, T.laundry + 0.28, { n: 110, seed: 12, power: 1700, gravity: 1600, dur: 1.6, spread: 2.6 });
+      MK.drive(tl, 0, DUR, (lt) => { if (lt < T.laundry + 0.29) return; gsap.set('#y-title', { rotation: Math.sin(lt * 4) * 1.5, scale: 1 + Math.sin(lt * 5) * 0.015 }); });
+
+      // end card: the Shotlin bolt + the handle (no product name, no button)
+      MK.drive(tl, 0, DUR, (lt) => {
+        const t0 = END + 0.12;
+        if (lt < t0) { gsap.set(['#y-bolt', '#y-boltring', '#y-handle', '#y-cta'], { opacity: 0 }); return; }
+        const qq = lt - t0, f = clamp(qq / 0.2);
+        gsap.set('#y-bolt', { opacity: 1, scale: lerp(3.2, 1, E('power4.in')(f)) * (1 + 0.03 * Math.sin(lt * 6)), rotation: lerp(-30, -4, f) + Math.sin(lt * 2) * 2 });
+        gsap.set('#y-boltring', { opacity: clamp((qq - 0.15) / 0.15), scale: lerp(0.4, 1, E('back.out(2)')(clamp((qq - 0.15) / 0.3))), rotation: lt * 40 });
+        const hd = clamp((qq - 0.3) / 0.25); gsap.set('#y-handle', { opacity: hd, y: lerp(60, 0, E('back.out(1.8)')(hd)) });
+        const ct = clamp((qq - 0.45) / 0.2); gsap.set('#y-cta', { opacity: ct, scale: lerp(2, 1, E('power4.in')(ct)) });
+      });
+      FX.shock(tl, root, 540, 900, END + 0.32, { n: 2, color: 'rgba(255,210,63,.9)', size: 1300, dur: 0.6 });
+
+      // Souvik points at the profile, then thumbs up after the comment
+      const me = U5.mascot(root, ['ms-point', 'm-thumbs'], { left: -30, top: 1220, w: 380, h: 640, z: 45 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < ACT + 0.1) { me.hide(); return; }
+        const u = E('back.out(1.8)')(clamp((lt - ACT - 0.1) / 0.3)), away = E('power2.in')(clamp((lt - END) / 0.3));
+        gsap.set(me.el, { x: lerp(-450, 0, u) - away * 500, rotation: Math.sin(lt * 5) * 2, y: Math.abs(Math.sin(lt * 6)) * -10 });
+        me.show(lt < SENT ? 'ms-point' : 'm-thumbs', lt < SENT ? clamp((lt - ACT - 0.1) / 0.3) : clamp((lt - SENT) / 0.2));
+      });
+      // hearts on follow
+      const hc = L.div(fxl, '', '<canvas width="1080" height="1920" style="width:1080px;height:1920px"></canvas>', 'position:absolute;inset:0');
+      const h = hc.querySelector('canvas').getContext('2d');
+      MK.drive(tl, 0, DUR, (lt) => {
+        h.clearRect(0, 0, 1080, 1920);
+        const hf = lt - TAPF - 0.08; if (hf < 0 || hf > 1.3) return;
+        h.font = '900 64px Inter'; h.textAlign = 'center';
+        for (let i = 0; i < 16; i++) { const r = R(i + 77), qq = clamp(hf / (0.8 + r() * 0.5)); if (qq >= 1) continue; const x = FOLLOW[0] + (r() - 0.5) * 360 + Math.sin(qq * 6 + i) * 30, y = FOLLOW[1] - qq * (500 + r() * 500); h.globalAlpha = 1 - qq; h.fillText(['❤️', '💙', '💛'][i % 3], x, y); }
+        h.globalAlpha = 1;
+      });
+
+      // ---------------------------------------------------------------- headlines
+      const HL = [['AAPKA…', T.aapka, T.ya - 0.04, '#ffd23f', '#5a3d00', 150], ['YA KISI AUR KA?', T.ya, ZOOM, '#e9eef3', '#2a2f3a', 108], ['FOLLOW KARO', T.follow, T.comment - 0.05, '#ffffff', '#1747ff', 120], ['COMMENT KARO', T.comment, T.laundry, '#ffffff', '#1747ff', 112]];
+      HL.forEach(([txt, a, z, col, dk, size]) => { const w = L.word($('#y-head'), txt, { size, color: col, dark: dk, n: 12, step: 1.6 });
+        w.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: 90, rotationX: -90, transformPerspective: 600 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.2, ease: 'back.out(2.4)', immediateRender: false }, a + i * 0.016));
+        w.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: -50, duration: 0.08 }, z - 0.04 + i * 0.003)); });
+
+      // ---------------------------------------------------------------- camera
+      FX.kick(tl, cam, 0.5, { s: 1.03, r: -0.6, dur: 0.3 });
+      FX.kick(tl, cam, 0.85, { s: 1.03, r: 0.6, dur: 0.3 });
+      FX.kick(tl, cam, CRACK + 0.05, { s: 1.05, r: -1.2, dur: 0.35 });
+      FX.kick(tl, cam, SLAM, { s: 1.08, r: 1.8, dur: 0.45 });
+      MK.shake(tl, cam, SLAM, { amp: 20, dur: 0.3, rot: 1 });
+      FX.kick(tl, cam, T.ka, { s: 1.04, r: -0.8, dur: 0.3 });
+      FX.kick(tl, cam, TAPF + 0.1, { s: 1.04, r: -1, dur: 0.3 });
+      FX.kick(tl, cam, END + 0.32, { s: 1.06, r: 1.2, dur: 0.4 });
+      tl.fromTo('#y-flash', { opacity: 0.6 }, { opacity: 0, duration: 0.12, immediateRender: false }, SLAM);
+      tl.fromTo('#y-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.25, immediateRender: false }, T.laundry + 0.28);
+      window.__timelines['s22'] = tl;
+    })();
+  </script>
+</template>

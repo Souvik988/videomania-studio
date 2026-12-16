@@ -1,0 +1,56 @@
+<template>
+  <!-- s13 · 51.58–54.72 · "Isliye sasta app... sabse mehenga padta hai."
+       STYLE: INK returns (the same salesman, now a boss under a lamp, counting). Payoff of the hook: the price tag turns round.
+       · 0.00 lamp swings on, halftone light cone, he counts; notes rain in ink · 0.70 "SASTA APP": a big 3D toon tag drops on a string: SASTA
+       · 1.61 "SABSE": the tag starts to spin, string twists, each half-turn it grows a zero: ₹ → ₹₹ → ₹₹₹
+       · 1.93 "MEHENGA": it slams face-on, now red: SABSE MEHENGA; coins burst; 2.20 smash-cut to his grin, gold tooth, laughing shake -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #110a3a; }
+    #s13-a, #s13-gl, #s13-b { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+    <canvas id="s13-a" width="1080" height="1920"></canvas>
+    <canvas id="s13-gl" width="1080" height="1920"></canvas>
+    <canvas id="s13-b" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s13', 3.14, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K; const a = c('#s13-a'), b = c('#s13-b');
+      const T = { isl: 0.25, sasta: 0.70, app: 1.09, sabse: 1.61, meh: 1.93, padta: 2.35, hai: 2.67 };
+      const st = T3.stage(q('#s13-gl'), { fov: 34, exposure: 1.25, vig: 0, grain: 0 }); const S = st.scene; T3.light(S, 'day', { sh: 8 }); st.cam.position.set(0, 0, 14); st.cam.lookAt(0, 0, 0);
+
+      // ------------------------------------------------------------ the tag: thick toon card, two printed faces
+      const face = (bg, paint) => T3.ctex(900, 640, (x, w, h, lt = 0) => { x.fillStyle = bg; x.fillRect(0, 0, w, h); D2.halftone(x, { x1: w, y1: h, step: 26, col: 'rgba(22,16,31,.2)', f: (u, v) => v * 0.8 }); x.strokeStyle = '#16101f'; x.lineWidth = 12; x.setLineDash([34, 20]); x.beginPath(); x.roundRect(34, 34, w - 68, h - 68, 50); x.stroke(); x.setLineDash([]); paint(x, w, h); });
+      const f1 = face('#ffd23f', (x, w) => { D2.comic(x, 'SASTA', w / 2, 360, 220, { fill: '#e8352b', rot: -0.05, maxW: 740 }); D2.comic(x, 'app', w / 2, 520, 140, { fill: '#fff3d6', rot: 0.03 }); });
+      const f2 = face('#e8352b', (x, w) => { D2.comic(x, 'SABSE', w / 2, 270, 150, { fill: '#fff3d6', rot: -0.03 }); D2.comic(x, 'MEHENGA', w / 2, 470, 210, { fill: '#ffd23f', rot: -0.03, maxW: 780 }); });
+      const shape = new THREE.Shape(); [[-3, -2.1], [3, -2.1], [3, 1.2], [1.6, 2.5], [-1.6, 2.5], [-3, 1.2]].forEach(([x, y], i) => (i ? shape.lineTo(x, y) : shape.moveTo(x, y))); const hole = new THREE.Path(); hole.absarc(0, 1.95, 0.28, 0, 6.283, true); shape.holes.push(hole); const tag = new THREE.Group(), slab = T3.mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.5, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 2 }), T3.toon(0xf2b01e)); slab.position.z = -0.25; slab.material = T3.toon(0xffe9b8); T3.outline(slab, 0.09, 0x16101f); tag.add(slab);
+      const p1 = T3.plane(5.5, 3.9, new THREE.MeshBasicMaterial({ map: f1.tex, toneMapped: false })), p2 = T3.plane(5.5, 3.9, new THREE.MeshBasicMaterial({ map: f2.tex, toneMapped: false })); T3.at(p1, 0, -0.45, 0.36); T3.at(p2, 0, -0.45, -0.36); p2.rotation.y = Math.PI; tag.add(p1, p2); [p1, p2].forEach((p) => p.scale.set(0.98, 0.82, 1)); const cord = T3.cyl(0.07, 0.07, 9, T3.toon(0x16101f), 8); cord.position.y = 6.3; tag.add(cord); S.add(tag);
+      // coins
+      const coins = []; { const r = R(71); for (let i = 0; i < 42; i++) { const g = T3.cyl(0.42, 0.42, 0.12, T3.toon(0xffc62e), 24); T3.outline(g, 0.04, 0x16101f); const in2 = T3.cyl(0.28, 0.28, 0.15, T3.toon(0xffe27a), 20); g.add(in2); g.k = [r(), r(), r(), r()]; S.add(g); coins.push(g); } }
+      const rain = []; { const r = R(15); for (let i = 0; i < 26; i++) rain.push([r(), r(), r(), r()]); }
+      const note = (g, x, y, rot, sy, s) => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s * sy); g.fillStyle = '#f7ecca'; g.strokeStyle = '#16101f'; g.lineWidth = 7; g.beginPath(); g.moveTo(-90, -40); g.quadraticCurveTo(0, -60, 90, -40); g.lineTo(90, 40); g.quadraticCurveTo(0, 20, -90, 40); g.closePath(); g.fill(); g.stroke(); g.lineWidth = 5; g.beginPath(); g.arc(0, -4, 21, 0, 7); g.stroke(); g.fillStyle = '#2b36a8'; g.font = "900 32px 'Poppins ExtraBold'"; g.textAlign = 'center'; g.fillText('₹', 0, 8); g.restore(); };
+
+      return (lt) => {
+        a.setTransform(1, 0, 0, 1, 0, 0); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, 1080, 1920); const grin = lt >= T.padta - 0.06;
+        const sh = [[T.sasta + 0.02, 14], [T.meh, 44], [T.padta - 0.06, 26]].reduce((p, [t, k]) => { const s = T3.shake(lt, t, k, 0.34); return [p[0] + s[0], p[1] + s[1]]; }, [0, 0]); const laugh = grin ? Math.abs(Math.sin(lt * 21)) * 22 : Math.abs(Math.sin(lt * 9)) * 5;
+        a.fillStyle = '#110a3a'; a.fillRect(0, 0, 1080, 1920);
+        if (!grin) {
+          const inn = E('power3.out')(clamp(lt / 0.4)), z = lerp(1.5, 1.04, inn) + K(lt, T.sabse, T.padta, 'power2.in') * 0.5; a.save(); a.translate(sh[0], sh[1] - laugh); D2.cover(a, 'ink-boss', { z, y: lerp(-160, 20, inn) - K(lt, T.sabse, T.padta, 'power2.in') * -180, rot: Math.sin(lt * 2) * 0.006 }); a.restore();
+          // lamp light: halftone cone that swings on
+          const on = lt < 0.06 ? 0 : lt < 0.1 ? 1 : lt < 0.14 ? 0.2 : 1; a.save(); a.globalAlpha = (1 - on) * 0.85; a.fillStyle = '#0a0626'; a.fillRect(0, 0, 1080, 1920); a.restore(); a.save(); a.globalCompositeOperation = 'screen'; a.globalAlpha = 0.5 * on; const sx = Math.sin(lt * 3) * 90; a.beginPath(); a.moveTo(440, 560); a.lineTo(640, 560); a.lineTo(1180 + sx, 1920); a.lineTo(-100 + sx, 1920); a.closePath(); a.clip(); D2.halftone(a, { y0: 540, step: 30, col: 'rgba(255,196,90,.4)', f: (u, v) => 1 - v * 0.9 }); a.restore();
+          rain.forEach(([u, v, w, e], i) => { const y = ((v * 2200 + lt * (500 + w * 500)) % 2300) - 180; note(a, u * 1080 + Math.sin(lt * 4 + i) * 60, y, Math.sin(lt * 3 + i) * 0.9, Math.cos(lt * 6 + i * 2), 0.6 + e * 0.5); });
+          if (lt > T.sabse - 0.05) D2.speed(a, 540, 760, lt, { col: `rgba(255,210,63,${0.9 * K(lt, T.sabse, T.meh)})`, r0: 430, n: 80, w: 0.03 });
+        } else { const t = lt - T.padta + 0.06, z = lerp(1.5, 1.14, E('power3.out')(clamp(t / 0.22))) + t * 0.05; a.save(); a.translate(sh[0], sh[1] - laugh); D2.cover(a, 'ink-face', { z, y: 90, rot: Math.sin(lt * 21) * 0.012 }); a.restore(); const g = K(t, 0.1, 0.26) * (1 - K(t, 0.34, 0.6)); a.save(); a.translate(744, 1290 - laugh); a.rotate(t * 4); a.fillStyle = '#fffbe0'; a.beginPath(); for (let i = 0; i < 8; i++) { const an = (i * Math.PI) / 4, r = (i % 2 ? 22 : 190) * g; a.lineTo(Math.cos(an) * r, Math.sin(an) * r); } a.fill(); a.restore(); D2.comic(a, 'HA HA HA', 540, 1500, 130, { fill: '#fff3d6', rot: -0.05 + Math.sin(lt * 21) * 0.02, s: E('back.out(2)')(clamp(t / 0.2)) }); }
+
+        // ---- the tag
+        const dr = K(lt, T.sasta - 0.16, T.sasta + 0.02, 'power3.in'), l = lt - T.sasta - 0.02, spin = K(lt, T.sabse - 0.04, T.meh, 'power2.in'), hit = lt - T.meh; tag.visible = dr > 0; const up = grin ? E('power3.out')(K(lt, T.padta - 0.06, T.padta + 0.14)) : 0;
+        tag.position.set(0, lerp(lerp(11, 1.9, dr), 2.75, up) + (l > 0 ? Math.exp(-l * 8) * Math.sin(l * 30) * 0.35 : 0), lerp(0.5, 2.2, spin) + (hit > 0 ? Math.exp(-hit * 7) * 2.2 : 0) - up * 2.6); tag.rotation.set(0, spin * Math.PI * 7 + (hit > 0 ? Math.sin(hit * 14) * 0.2 * Math.exp(-hit * 4) : Math.sin(lt * 3) * 0.22 * (1 - spin)), l > 0 ? Math.sin(l * 7) * 0.16 * Math.exp(-l * 1.6) * (1 - spin) + (hit > 0 ? -0.04 : 0) : 0.3); tag.scale.setScalar(0.68);
+        coins.forEach((g) => { const [u, v, w, e] = g.k, t = hit; g.visible = t > 0 && t < 1.2; if (!g.visible) return; const an = u * 6.283; g.position.set(Math.cos(an) * (1.5 + (5 + v * 8) * t), 1.5 + Math.sin(an) * (1 + (4 + w * 7) * t) + 3 * t - 11 * t * t, 1 + e * 9 * t); g.rotation.set(t * (8 + v * 9), t * 6, t * 9 * (w - 0.5)); }); st.render(lt);
+
+        // ---- lettering
+        if (lt > T.sabse - 0.04 && lt < T.meh) { const n = 1 + Math.floor(K(lt, T.sabse, T.meh) * 3.99); D2.comic(b, '₹'.repeat(Math.min(4, n)), 540, 1500, 230, { fill: '#ffd23f', s: 1 + Math.exp(-((lt - T.sabse) * 12 % 1) * 5) * 0.3, rot: 0.04 }); }
+        if (hit >= 0 && hit < 0.045) { b.fillStyle = '#fff'; b.fillRect(0, 0, 1080, 1920); D2.speed(b, 540, 820, lt, { col: '#16101f', r0: 260, n: 90, w: 0.05 }); } D2.grainInk(b, lt, 0.12);
+      };
+    });
+  </script>
+</template>

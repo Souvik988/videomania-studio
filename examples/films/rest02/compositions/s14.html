@@ -1,0 +1,213 @@
+<template>
+  <!-- s14 · 86.60–95.64 · "Aur aapke haath mein, ek dashboard. Live orders, menu, stock, staff, billing. Aur raat ko,
+       poore din ki report."
+       · 0.28 AAPKE HAATH MEIN — a tablet is LIFTED up into frame from below (rotationX 70 → 0) and two big hands grip it;
+         its screen is dark.
+       · 1.32 EK DASHBOARD — power on: a white CRT line splits open, the Tadka mark flashes, the screen floods in; KPI
+         tiles cascade, sales roll ₹0 → ₹48,250, orders 0 → 132.
+       · 2.60 LIVE ORDERS — the CAMERA DIVES into the tablet: one continuous drone path flies panel to panel on every
+         word — LIVE ORDERS (rows slide in, a new APP order pings) → MENU (Lava Cake switch flips ON itself) → STOCK
+         (Paneer drains to red, "⚠ Paneer low · auto-order sent ✓" toast) → STAFF (avatars light up, Souvik the waiter
+         salutes "Haazir! 🫡") → BILLING (UPI/Card/Cash, a printer spits a GST bill) — each word its own move.
+       · 6.48 AUR RAAT KO — pull back; the restaurant at night appears behind; the lights CLICK OFF one by one; the tablet
+         tips over and falls asleep.
+       · 7.00 KO — the phone rises with the night report, a moon swings up; Souvik lounges, feet up: "Bas, ho gaya 😌".
+       · 7.48 POORE DIN KI REPORT — total counts up, the hourly bars grow in a wave (the 8 PM peak glows gold), tiles pop,
+         gold coins + stars burst. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1a1446; font-family: Inter, sans-serif; color: #fff; }
+    #s14-bg { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 52%, rgba(127,231,255,.18), rgba(0,0,0,0) 70%), linear-gradient(rgba(127,231,255,.06) 2px, transparent 2px) 0 0 / 80px 80px, linear-gradient(90deg, rgba(127,231,255,.06) 2px, transparent 2px) 0 0 / 80px 80px; }
+    #s14-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #s14-night { position: absolute; inset: 0; z-index: 2; overflow: hidden; opacity: 0; }
+    #s14-night img { position: absolute; left: -100px; top: 0; width: 1280px; height: 1920px; }
+    #s14-dark { position: absolute; inset: 0; z-index: 3; background: #05040f; opacity: 0; }
+    #s14-bgfx, #s14-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s14-bgfx { z-index: 4; } #s14-fx { z-index: 88; }
+    #s14-tw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 30; transform-origin: 0 0; }
+    #s14-tab { position: absolute; inset: 0; }
+    .s14-hand { position: absolute; top: 880px; z-index: 40; font-size: 230px; line-height: 1; opacity: 0; filter: drop-shadow(0 20px 20px rgba(0,0,0,.45)); }
+    #s14-boot { position: absolute; inset: 0; z-index: 20; background: #000; display: flex; align-items: center; justify-content: center; }
+    #s14-line { position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; background: #fff; box-shadow: 0 0 30px #7fe7ff; transform: scaleX(0); }
+    #s14-toast { position: absolute; left: 140px; top: 1430px; z-index: 60; opacity: 0; padding: 22px 30px; border-radius: 28px; background: #2a0d12; border: 3px solid #ff3b47; color: #fff; font: 900 38px Inter; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+    #s14-toast b { color: #3ddc84; }
+    #s14-wtr { position: absolute; left: 640px; top: 1360px; height: 560px; z-index: 62; opacity: 0; transform-origin: 50% 100%; }
+    #s14-wtr img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(0,0,0,.5)); }
+    #s14-prn { position: absolute; left: 640px; top: 1400px; width: 380px; z-index: 61; opacity: 0; }
+    #s14-prn img { display: block; width: 100%; position: relative; z-index: 2; filter: drop-shadow(0 24px 24px rgba(0,0,0,.5)); }
+    #s14-gst { position: absolute; left: 90px; top: 60px; width: 200px; height: 260px; z-index: 1; background: #fffdf8; color: #333; border-radius: 4px; padding: 16px; font: 700 15px 'JB Mono', monospace; line-height: 1.7; box-shadow: 0 10px 20px rgba(0,0,0,.3); }
+    #s14-gst b { display: block; font: 900 18px Inter; color: #111; }
+    #s14-p1 { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+    #s14-relax { position: absolute; left: 560px; top: 1440px; height: 470px; z-index: 64; opacity: 0; transform-origin: 50% 100%; }
+    #s14-relax img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(0,0,0,.6)); }
+    .s14-bub { position: absolute; z-index: 76; padding: 18px 28px; border-radius: 30px; background: #fff; color: #1a1446; font: 900 42px Inter; white-space: nowrap; box-shadow: 0 16px 30px rgba(0,0,0,.4); opacity: 0; transform-origin: 70% 100%; }
+    .s14-bub:after { content: ''; position: absolute; right: 70px; bottom: -22px; border: 14px solid transparent; border-top: 16px solid #fff; }
+    #s14-big { position: absolute; left: 0; right: 0; top: 440px; z-index: 70; opacity: 0; text-align: center; font: 900 130px Inter; letter-spacing: -.04em; color: #ffd36b; text-shadow: 0 8px 0 #7a5a00, 0 30px 40px rgba(0,0,0,.6); }
+    #s14-deb { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+    #s14-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 92; pointer-events: none; }
+    #s14-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s14-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+    <div id="s14-bg"></div>
+    <div id="s14-cam">
+      <div id="s14-night"><img src="assets/gen2/plate_night.png" /></div>
+      <div id="s14-dark"></div>
+      <canvas id="s14-bgfx" width="1080" height="1920"></canvas>
+      <div id="s14-tw">
+        <div id="s14-tab"></div>
+        <div class="s14-hand" id="s14-hl" style="left:-60px">🫱</div>
+        <div class="s14-hand" id="s14-hr" style="left:900px">🫲</div>
+      </div>
+      <div id="s14-toast">⚠ Paneer low · <b>auto-order sent ✓</b></div>
+      <div id="s14-wtr"><img src="assets/gen3/m-waiter.png" /></div>
+      <div class="s14-bub" id="s14-b0" style="left:470px;top:1250px">Haazir! 🫡</div>
+      <div id="s14-prn"><div id="s14-gst"><b>TAX INVOICE</b>GSTIN 29ABC…<br>CGST 2.5%<br>SGST 2.5%<br>TOTAL ₹1,292</div><img src="assets/gen3/printer.png" /></div>
+      <div id="s14-p1"></div>
+      <div id="s14-big">₹48,250</div>
+      <div id="s14-relax"><img src="assets/gen3/m-relax.png" /></div>
+      <div class="s14-bub" id="s14-b1" style="left:520px;top:1320px">Bas, ho gaya 😌</div>
+      <div id="s14-deb"></div>
+    </div>
+    <div id="s14-hd"></div>
+    <canvas id="s14-fx" width="1080" height="1920"></canvas>
+    <div id="s14-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q);
+      const DUR = 9.04;
+      const T = { aur: 0.04, aapke: 0.28, haath: 0.64, mein: 0.92, ek: 1.32, dashboard: 1.64, live: 2.60, orders: 2.92, menu: 3.64, stock: 4.36, staff: 5.04, billing: 5.76, aur2: 6.48, raat: 6.68, ko: 7.00, poore: 7.48, din: 7.80, ki: 8.00, report: 8.12 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s14-bgfx').getContext('2d'), fx = $('#s14-fx').getContext('2d');
+      const st = { lights: 0, moon: 0, sw3: 0, stk: 0 };
+
+      // ================================================================== build: the dashboard tablet, the report phone
+      const TL0 = 60, TT0 = 640, TB = 18;
+      const { d: tab, s: db } = RB.deviceWith($('#s14-tab'), RB.dash(), 1180, { left: TL0, top: TT0, w: 960, h: 680, r: 44, b: TB, depth: 26, color: '#20252d', kind: 'tablet' });
+      const KT = tab.sw / 1180, tp = (sx, sy) => [TL0 + TB + sx * KT, TT0 + TB + sy * KT];
+      const DQ = (k) => RB.q(db, k);
+      const boot = document.createElement('div'); boot.id = 's14-boot'; boot.innerHTML = `<div id="s14-bmk" style="opacity:0">${RA.mark(160)}</div><div id="s14-line"></div>`; tab.scr.appendChild(boot);
+      const PB = 14, PL = 290, PT = 640;
+      const { ph: p1, s: rep } = APP.phoneWith($('#s14-p1'), RB.report(), { left: PL, top: PT, w: 500, h: 1040, r: 74, b: PB, depth: 32, color: '#2a2450' });
+      const K = p1.sw / 390, pg = (sx, sy) => [PL + PB + sx * K, PT + PB + sy * K];
+      const RQ = (k) => RB.q(rep, k);
+      gsap.set([tab.el, p1.el], { opacity: 0 });
+      ['k-sales', 'k-ord', 'k-tt', 'k-on'].forEach((k) => gsap.set(DQ(k), { opacity: 0 }));
+      [0, 1, 2, 3].forEach((i) => gsap.set(DQ('lo-' + i), { opacity: 0 }));
+      for (let i = 0; i < 12; i++) gsap.set(RQ('bar-' + i), { scaleY: 0 });
+      [0, 1, 2, 3].forEach((i) => gsap.set(RQ('rp-' + i), { opacity: 0 }));
+      DQ('k-sales-v').textContent = '₹0'; DQ('k-ord-v').textContent = '0';
+
+      // ================================================================== headlines
+      const H = (text, size, color, dark) => { const w = RX.word($('#s14-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const out = (w, t, seed) => RX.blast(tl, w.spans, t, { power: 700, seed, dur: 0.35, up: 140 });
+      const words = (w, groups, seed) => groups.forEach(([a, b, t], k) => RX.slamLetters(tl, w.spans.slice(a, b), t, { stagger: 0.03, seed: seed + k, from: 3, rot: 30, dur: 0.12 }));
+      const H1 = H('AAPKE HAATH MEIN 🤲', 84, '#fff', '#2a1f7a'); words(H1, [[0, 5, T.aapke], [6, 11, T.haath], [12, 30, T.mein]], 3); out(H1, T.ek - 0.06, 6);
+      const H2 = H('EK DASHBOARD 📊', 104, '#7fe7ff', '#0a2a4a'); words(H2, [[0, 2, T.ek], [3, 30, T.dashboard]], 7); out(H2, T.live - 0.06, 9);
+      const LIST = [['LIVE ORDERS 🔴', 104, '#ff5a6e', [[0, 4, T.live], [5, 30, T.orders]], T.menu], ['MENU ✅', 140, '#3ddc84', [[0, 30, T.menu]], T.stock], ['STOCK 📦', 140, '#ffb347', [[0, 30, T.stock]], T.staff], ['STAFF 👥', 140, '#7fe7ff', [[0, 30, T.staff]], T.billing], ['BILLING 🧾', 130, '#ffd36b', [[0, 30, T.billing]], T.aur2]];
+      LIST.forEach(([txt, size, col, g, end], k) => { const w = H(txt, size, col, '#0b0920'); words(w, g, 11 + k * 3); out(w, end - 0.06, 12 + k * 3); });
+      const H4 = H('AUR RAAT KO 🌙', 104, '#ece8ff', '#2a1f7a'); words(H4, [[0, 3, T.aur2], [4, 8, T.raat], [9, 30, T.ko]], 31); out(H4, T.poore - 0.06, 34);
+      const H5 = H('POORE DIN KI REPORT 📈', 74, '#ffd36b', '#3a2600'); words(H5, [[0, 5, T.poore], [6, 9, T.din], [10, 12, T.ki], [13, 30, T.report]], 35);
+
+      // ================================================================== 0.28 AAPKE HAATH MEIN — the tablet is lifted into frame, hands grip it
+      tl.fromTo(tab.el, { opacity: 1, rotationX: 70, y: 900, scale: 0.8 }, { opacity: 1, rotationX: 6, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.1)', immediateRender: false }, T.aur);
+      tl.to(tab.el, { rotationX: 0, duration: 0.5, ease: 'sine.inOut' }, T.aur + 0.6);
+      tl.fromTo('#s14-hl', { opacity: 1, x: -400, rotation: -20 }, { opacity: 1, x: 0, rotation: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, T.haath);
+      tl.fromTo('#s14-hr', { opacity: 1, x: 400, rotation: 20 }, { opacity: 1, x: 0, rotation: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, T.haath + 0.06);
+      MK.shake(tl, '#s14-cam', T.mein, { amp: 10, dur: 0.2, rot: 0.3 });
+      tl.to(['#s14-hl', '#s14-hr'], { opacity: 0, y: 300, duration: 0.25, ease: 'power2.in' }, T.live - 0.2);
+      // ================================================================== 1.32 EK DASHBOARD — power on, KPIs cascade, counters roll
+      tl.fromTo('#s14-line', { scaleX: 0 }, { scaleX: 1, duration: 0.12, ease: 'power3.out', immediateRender: false }, T.ek);
+      tl.fromTo('#s14-bmk', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.15, ease: 'back.out(2)', immediateRender: false }, T.ek + 0.1);
+      tl.to('#s14-line', { scaleY: 200, opacity: 0, duration: 0.2, ease: 'power3.in' }, T.dashboard - 0.12);
+      tl.to(boot, { opacity: 0, duration: 0.14 }, T.dashboard);
+      tl.to('#s14-flash', { opacity: 0.5, duration: 0.04, yoyo: true, repeat: 1 }, T.dashboard);
+      FX.shock(tl, '#s14-deb', 540, 980, T.dashboard + 0.04, { n: 3, color: 'rgba(127,231,255,.85)', size: 1200, dur: 0.5, width: 12 });
+      ['k-sales', 'k-ord', 'k-tt', 'k-on'].forEach((k, i) => tl.fromTo(DQ(k), { opacity: 0, y: 60, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'back.out(2)', immediateRender: false }, T.dashboard + 0.1 + i * 0.07));
+      RB.count(tl, DQ('k-sales-v'), 0, 48250, T.dashboard + 0.15, 0.8, (v) => '₹' + Math.round(v).toLocaleString('en-IN'));
+      RB.count(tl, DQ('k-ord-v'), 0, 132, T.dashboard + 0.2, 0.7);
+      // ================================================================== 2.60 the drone path through the panels (one owner: #s14-tw)
+      const P = { all: [540, 980], live: tp(401, 394), menu: tp(921, 360), stock: tp(921, 470), staff: tp(378, 635), bill: tp(898, 635) };
+      const CAM = [[0, ...P.all, 1], [T.live - 0.08, ...P.all, 1], [T.live + 0.2, ...P.live, 1.85], [T.menu - 0.1, ...P.live, 1.95], [T.menu + 0.14, ...P.menu, 1.9], [T.stock - 0.1, ...P.menu, 1.95], [T.stock + 0.12, ...P.stock, 2.2], [T.staff - 0.1, ...P.stock, 2.25], [T.staff + 0.16, ...P.staff, 1.9], [T.billing - 0.1, ...P.staff, 1.95], [T.billing + 0.16, ...P.bill, 1.9], [T.aur2 - 0.08, ...P.bill, 1.98], [T.aur2 + 0.3, 540, 980, 0.9], [DUR, 540, 980, 0.9]];
+      // live orders: rows slide in, the new APP order pings
+      [0, 1, 2, 3].forEach((i) => tl.fromTo(DQ('lo-' + i), { opacity: 0, x: 300 }, { opacity: 1, x: 0, duration: 0.2, ease: 'back.out(1.6)', immediateRender: false }, T.live + 0.18 + i * 0.08));
+      RB.tap(tl, DQ('lo-3'), T.orders + 0.1, { color: 'rgba(255,126,182,.7)' });
+      tl.fromTo(DQ('lo-3'), { scale: 1 }, { scale: 1.06, duration: 0.1, yoyo: true, repeat: 3, immediateRender: false }, T.orders + 0.1);
+      // menu: Lava Cake switches itself ON
+      stl.fromTo(st, { sw3: 0 }, { sw3: 1, duration: 0.16, ease: 'back.out(2)' }, T.menu + 0.22);
+      tl.fromTo(DQ('mi-3'), { scale: 1 }, { scale: 1.08, duration: 0.1, yoyo: true, repeat: 1, transformOrigin: '0 50%', immediateRender: false }, T.menu + 0.22);
+      // stock: Paneer drains red, alert toast
+      stl.fromTo(st, { stk: 0 }, { stk: 1, duration: 0.35, ease: 'power2.in' }, T.stock + 0.1);
+      tl.fromTo('#s14-toast', { opacity: 0, y: 100, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'back.out(2)', immediateRender: false }, T.stock + 0.35);
+      MK.shake(tl, '#s14-cam', T.stock + 0.35, { amp: 12, dur: 0.24, rot: 0.4 });
+      tl.to('#s14-toast', { opacity: 0, y: 80, duration: 0.15 }, T.staff - 0.05);
+      // staff: avatars light up; Souvik the waiter salutes
+      [0, 1, 2, 3].forEach((i) => tl.fromTo(DQ('sf-' + i), { scale: 0.4, opacity: 0.3 }, { scale: 1, opacity: 1, duration: 0.18, ease: 'back.out(2.6)', immediateRender: false }, T.staff + 0.15 + i * 0.07));
+      tl.fromTo('#s14-wtr', { opacity: 1, y: 700 }, { opacity: 1, y: 0, duration: 0.26, ease: 'back.out(1.5)', immediateRender: false }, T.staff + 0.1);
+      tl.fromTo('#s14-b0', { opacity: 0, scale: 0.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.2, ease: 'back.out(2.6)', immediateRender: false }, T.staff + 0.3);
+      tl.to(['#s14-wtr', '#s14-b0'], { y: 800, opacity: 0, duration: 0.22, ease: 'power3.in' }, T.billing - 0.1);
+      // billing: the printer spits the GST bill
+      tl.fromTo('#s14-prn', { opacity: 1, y: 600 }, { opacity: 1, y: 0, duration: 0.24, ease: 'back.out(1.6)', immediateRender: false }, T.billing + 0.05);
+      tl.fromTo('#s14-gst', { y: 0 }, { y: -230, duration: 0.4, ease: 'steps(6)', immediateRender: false }, T.billing + 0.25);
+      tl.fromTo(DQ('billing'), { scale: 1 }, { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, T.billing + 0.2);
+      tl.to('#s14-prn', { y: 700, opacity: 0, duration: 0.22, ease: 'power3.in' }, T.aur2 - 0.02);
+      // ================================================================== 6.48 AUR RAAT KO — the restaurant at night, lights click off, tablet sleeps
+      tl.fromTo('#s14-night', { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, T.aur2);
+      stl.fromTo(st, { lights: 0 }, { lights: 1, duration: 0.5, ease: 'steps(4)' }, T.raat);
+      tl.to(tab.el, { rotationX: -80, y: 700, opacity: 0, duration: 0.35, ease: 'power3.in' }, T.ko - 0.12);
+      // ================================================================== 7.00 KO — the report phone, the moon, Souvik lounges
+      stl.fromTo(st, { moon: 0 }, { moon: 1, duration: 0.5, ease: 'back.out(1.4)' }, T.ko - 0.05);
+      tl.fromTo(p1.el, { opacity: 1, y: 1300, rotation: 8 }, { opacity: 1, y: 0, rotation: 0, duration: 0.35, ease: 'back.out(1.2)', immediateRender: false }, T.ko);
+      tl.fromTo('#s14-relax', { opacity: 1, x: 700 }, { opacity: 1, x: 0, duration: 0.3, ease: 'back.out(1.4)', immediateRender: false }, T.ko + 0.2);
+      tl.fromTo('#s14-b1', { opacity: 0, scale: 0.2, rotation: 10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.2, ease: 'back.out(2.6)', immediateRender: false }, T.poore + 0.1);
+      // ================================================================== 7.48 POORE DIN KI REPORT — total, bars wave, tiles, gold
+      RB.count(tl, RQ('tot'), 0, 48250, T.poore, 0.7, (v) => '₹' + Math.round(v).toLocaleString('en-IN'));
+      for (let i = 0; i < 12; i++) tl.fromTo(RQ('bar-' + i), { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, T.din + i * 0.03);
+      { const [bx, by] = pg(24 + 16 + 8.5 * 27.5, 380); RF.sparks(tl, '#s14-deb', bx, by, T.din + 0.4, { n: 9, seed: 7, r: 180, size: 30 }); }
+      [0, 1, 2, 3].forEach((i) => tl.fromTo(RQ('rp-' + i), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.18, ease: 'back.out(2.6)', immediateRender: false }, T.report + i * 0.06));
+      tl.fromTo('#s14-big', { opacity: 0, scale: 0.3, y: 200 }, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: 'back.out(2)', immediateRender: false }, T.report + 0.1);
+      RX.burstImgs(tl, '#s14-deb', 540, 520, T.report + 0.14, ['assets/gen3/coin.png'], { n: 12, seed: 11, size: [50, 100], power: 1300, gravity: 2600, dur: 0.8 });
+      FX.shock(tl, '#s14-deb', 540, 520, T.report + 0.14, { n: 3, color: 'rgba(255,211,107,.9)', size: 1000, dur: 0.5, width: 12 });
+      MK.shake(tl, '#s14-cam', T.report + 0.14, { amp: 16, dur: 0.3, rot: 0.6 });
+
+      // ================================================================== draw loop
+      const ease = gsap.parseEase('power3.inOut');
+      const STARS = Array.from({ length: 60 }, (_, i) => ({ x: (i * 173.3) % 1080, y: (i * 97.1) % 620, r: 1 + (i % 3), ph: i * 0.7 }));
+      const BULBS = [[217, 140], [165, 300], [160, 445], [127, 480], [418, 485], [797, 390], [580, 460]];
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        // drone camera through the tablet
+        let k = 1; while (k < CAM.length - 1 && lt > CAM[k][0]) k++;
+        const a = CAM[k - 1], b = CAM[k], p = ease(clamp((lt - a[0]) / Math.max(1e-6, b[0] - a[0])));
+        const fxp = lerp(a[1], b[1], p), fyp = lerp(a[2], b[2], p), S = lerp(a[3], b[3], p);
+        gsap.set('#s14-tw', { x: 540 - fxp * S, y: 1000 - fyp * S, scale: S });
+        p1.setTilt(Math.sin(lt * 1.3) * 3, -4 + Math.sin(lt * 0.9) * 4, 0);
+        // menu switch + stock drain (one owner each)
+        const sw = DQ('sw-3'); sw.style.background = st.sw3 > 0.5 ? '#3ddc84' : '#3a3d48'; gsap.set(sw.firstChild, { x: st.sw3 * 20 });
+        const sk = DQ('stk-2'); sk.style.width = lerp(22, 6, st.stk).toFixed(1) + '%'; sk.style.opacity = st.stk > 0.5 ? 0.6 + 0.4 * Math.abs(Math.sin(lt * 14)) : 1;
+        // the night: darkness steps, bulbs go out one by one
+        gsap.set('#s14-dark', { opacity: 0.62 * st.lights });
+        bgx.clearRect(0, 0, 1080, 1920);
+        if (lt > T.aur2) {
+          bgx.save(); bgx.globalCompositeOperation = 'lighter';
+          BULBS.forEach(([x, y], i) => { const off = st.lights * 4 > i * 0.6 + 0.2; if (off) return; const ix = -100 + x * 1.25, iy = y * 1.25; const g = bgx.createRadialGradient(ix, iy, 4, ix, iy, 170); g.addColorStop(0, 'rgba(255,200,110,.6)'); g.addColorStop(1, 'rgba(255,200,110,0)'); bgx.fillStyle = g; bgx.fillRect(ix - 170, iy - 170, 340, 340); });
+          bgx.restore();
+          // stars + the moon swinging up
+          if (st.moon > 0) {
+            STARS.forEach((s) => { bgx.fillStyle = `rgba(255,255,255,${(0.4 + 0.6 * Math.abs(Math.sin(lt * 2 + s.ph))) * st.moon})`; bgx.beginPath(); bgx.arc(s.x, s.y, s.r, 0, Math.PI * 2); bgx.fill(); });
+            const mx = lerp(1150, 860, st.moon), my = lerp(700, 420, st.moon);
+            bgx.save(); bgx.shadowColor = '#ffe9a8'; bgx.shadowBlur = 60; bgx.fillStyle = '#ffe9a8'; bgx.beginPath(); bgx.arc(mx, my, 90, 0, Math.PI * 2); bgx.fill();
+            bgx.globalCompositeOperation = 'destination-out'; bgx.shadowBlur = 0; bgx.beginPath(); bgx.arc(mx + 40, my - 26, 80, 0, Math.PI * 2); bgx.fill(); bgx.restore();
+          }
+        }
+        fx.clearRect(0, 0, 1080, 1920);
+        // panel-to-panel whoosh streaks while the drone travels
+        const moving = CAM.some((c, i) => i > 1 && lt > CAM[i - 1][0] && lt < c[0] && (c[1] !== CAM[i - 1][1] || c[2] !== CAM[i - 1][2]) && c[0] - CAM[i - 1][0] < 0.4);
+        if (moving) RX.lines(fx, lt, { n: 18, dir: 1, a: 0.3, seed: Math.floor(lt * 3), y0: 300, y1: 1700 });
+        if (lt > T.live && lt < T.menu) RX.rings(fx, ...tp(150, 530), lt, { n: 2, period: 0.6, r0: 30, r1: 160, color: '255,126,182', width: 5, a: 0.5 });
+      });
+      window.__timelines['s14'] = tl;
+    })();
+  </script>
+</template>

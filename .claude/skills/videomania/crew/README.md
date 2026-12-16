@@ -10,7 +10,7 @@ craft in its head. It does one job, with that job's page open, and a script chec
 
 | # | Job | Page | Hands over | Check |
 |---|---|---|---|---|
-| 1 | Producer | `01-producer.md` | `brief/brief.yaml`, `brief/picks.json` | the user picked from the menu and approved the one-screen plan |
+| 1 | Producer | `01-producer.md` | `brief/brief.yaml`, `brief/picks.json` | the automatic treatment is recorded, or the person selected a treatment in director mode |
 | 2 | Director | `02-director.md` | `brief/direction.md` | 3 concepts scored, 1 chosen, reason to stay by 3 s written |
 | 3 | Storyboard artist | `03-storyboard.md` | `storyboard/edit_map.json`, `storyboard/open_loops.json`, `storyboard/shots.json` | `open_loops.py` passes; every phrase has a picture |
 | 4 | Art director | `04-art-director.md` | `brief/motion_brief.md`, assets in `assets/` | every asset has a source; palette and type roles fixed |

@@ -1,0 +1,197 @@
+<template>
+  <!-- s02 · 3.30–7.80 · "Nayi machine. Naya board. Aur hisaab? Wahi purana register."
+       Style: GLOSSY PRODUCT STAGE → FREEZE → SEPIA DUST.
+       · 0.06 "NAYI MACHINE": a chrome front-load washer DROPS onto a glowing turntable (fall + bounce + squash + shock);
+         its drum comes alive (coded drum: tumbling clothes, sloshing water, suds) and the turntable spins it; a "NEW"
+         price tag swings on its string; glints sweep the chrome; per-char 3D type flips in.
+       · 1.10 "NAYA BOARD": a neon LAUNDRY board swings down on two chains above it, flickers, settles with a pendulum.
+       · 2.12 "AUR HISAAB?": the frame FREEZES — colour drains to grey, the drum stops dead, a scratch line, the camera
+         whip-tilts; a giant "?" drops and spins on its dot; "HISAAB?" scrambles in.
+       · 3.10 "WAHI PURANA REGISTER": the stage drops out of frame; an old paper register SLAMS onto a wooden counter in
+         sepia: a dust explosion, pages riffle, a cobweb, and a red rubber stamp "WAHI PURANA" thumps onto it. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #070a12; font-family: Inter, sans-serif; }
+    #b-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #b-studio { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, #10405a 0%, #08182a 45%, #050710 85%); }
+    #b-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; }
+    #b-stage { position: absolute; inset: 0; z-index: 5; }
+    #b-plat { position: absolute; left: 190px; top: 1340px; width: 700px; height: 170px; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #3fe3d9 0%, #0a6f78 45%, #062b36 70%); box-shadow: 0 0 120px 30px rgba(20,200,192,.35), inset 0 -20px 30px rgba(0,0,0,.5); }
+    #b-plat::after { content: ''; position: absolute; left: 6%; right: 6%; top: 10%; bottom: 30%; border-radius: 50%; border: 4px solid rgba(255,255,255,.35); }
+    #b-washer { position: absolute; left: 280px; top: 730px; width: 520px; height: 626px; transform-origin: 50% 100%; z-index: 10; }
+    #b-washer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    #b-dcv { position: absolute; left: 0; top: 0; width: 520px; height: 626px; }
+    #b-tagw { position: absolute; left: 640px; top: 760px; width: 150px; height: 240px; z-index: 12; transform-origin: 50% 0; }
+    #b-tagw .s { position: absolute; left: 74px; top: -40px; width: 3px; height: 60px; background: #d8cba6; }
+    #b-tagw .t { position: absolute; left: 20px; top: 14px; width: 110px; height: 150px; background: #ff5a4e; clip-path: polygon(20% 0,80% 0,100% 14%,100% 100%,0 100%,0 14%); color: #fff; font: 900 40px/1 Inter; display: grid; place-items: center; padding-top: 30px; box-sizing: border-box; }
+    #b-board { position: absolute; left: 190px; top: 330px; width: 700px; height: 200px; z-index: 8; transform-origin: 50% -330px; }
+    #b-board .ch { position: absolute; top: -330px; width: 10px; height: 334px; background: repeating-linear-gradient(180deg, #9aa3ad 0 16px, #4a525c 16px 20px); }
+    #b-sign { position: absolute; inset: 0; border-radius: 30px; background: #0b0f18; border: 10px solid #14c8c0; display: grid; place-items: center; font: 900 120px Inter; letter-spacing: .1em; color: #2a3a40; white-space: nowrap; }
+    #b-type { position: absolute; left: 0; width: 1080px; top: 470px; z-index: 30; text-align: center; }
+    .b-ln { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+    #b-q { position: absolute; left: 380px; top: 360px; width: 320px; height: 520px; z-index: 40; opacity: 0; transform-origin: 50% 85%; text-align: center; font: 900 520px/1 Inter; color: #ffd23f; text-shadow: 0 14px 0 #7a5200, 0 40px 60px rgba(0,0,0,.6); }
+    #b-hq { position: absolute; left: 0; width: 1080px; top: 1580px; z-index: 41; text-align: center; font: 900 120px 'JB Mono', monospace; color: #fff; letter-spacing: -.02em; opacity: 0; white-space: nowrap; }
+    #b-old { position: absolute; inset: 0; z-index: 50; opacity: 0; background: radial-gradient(ellipse at 50% 45%, #e8d3a6 0%, #b9955e 55%, #5e4422 100%); }
+    #b-counter { position: absolute; left: -40px; right: -40px; top: 1260px; height: 700px; background: linear-gradient(180deg, #8a5a2b, #5e3a17 30%, #3c240d); box-shadow: inset 0 18px 0 #a87442, inset 0 26px 0 #6b431c; }
+    #b-counter::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(92deg, rgba(0,0,0,.08) 0 3px, transparent 3px 40px); }
+    #b-reg { position: absolute; left: 160px; top: 860px; width: 760px; height: 558px; z-index: 55; transform-origin: 50% 100%; opacity: 0; }
+    #b-reg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: sepia(.35) contrast(1.05) drop-shadow(0 30px 30px rgba(40,20,0,.55)); }
+    #b-page { position: absolute; left: 380px; top: 70px; width: 320px; height: 400px; background: linear-gradient(90deg, #efe1bd, #f8eed4); transform-origin: 0 50%; border-radius: 2px 8px 8px 2px; opacity: 0; box-shadow: 0 6px 12px rgba(60,40,10,.3); }
+    #b-page::after { content: ''; position: absolute; inset: 30px 26px; background: repeating-linear-gradient(180deg, transparent 0 22px, rgba(140,90,60,.35) 22px 24px); }
+    #b-stamp { position: absolute; left: 150px; top: 640px; width: 780px; z-index: 70; text-align: center; opacity: 0; }
+    #b-stamp span { display: inline-block; padding: 14px 40px; border: 12px solid #c4261d; border-radius: 20px; color: #c4261d; font: 900 118px Inter; letter-spacing: .02em; white-space: nowrap; transform: rotate(-9deg); mix-blend-mode: multiply; background: rgba(196,38,29,.05); }
+    #b-web { position: absolute; right: 0; top: 0; width: 320px; height: 320px; z-index: 60; opacity: 0; }
+    #b-ocv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 80; pointer-events: none; }
+    #b-grey { position: absolute; inset: 0; z-index: 45; pointer-events: none; backdrop-filter: grayscale(1) contrast(1.15); opacity: 0; }
+    #b-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+    <div id="b-cam">
+      <div id="b-studio"></div>
+      <canvas id="b-cv" width="1080" height="1920"></canvas>
+      <div id="b-stage">
+        <div id="b-plat"></div>
+        <div id="b-board"><i class="ch" style="left:120px"></i><i class="ch" style="right:120px"></i><div id="b-sign">LAUNDRY</div></div>
+        <div id="b-washer"><img src="assets/gen/washer.png" /><canvas id="b-dcv" width="520" height="626"></canvas></div>
+        <div id="b-tagw"><i class="s"></i><div class="t">NEW</div></div>
+      </div>
+      <div id="b-type"></div>
+      <div id="b-q">?</div>
+      <div id="b-hq"></div>
+      <div id="b-grey"></div>
+      <div id="b-old">
+        <div id="b-counter"></div>
+        <svg id="b-web" viewBox="0 0 320 320"><g stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"><path d="M320 0 L120 320 M320 0 L0 200 M320 0 L40 40 M320 0 L220 320"/><path d="M270 30 Q250 60 290 70 Q300 40 270 30"/><path d="M230 50 Q200 110 275 125 Q300 70 230 50"/><path d="M180 70 Q140 170 260 185 Q300 100 180 70"/></g></svg>
+        <div id="b-reg"><img src="assets/gen/register.png" /><div id="b-page"></div></div>
+        <div id="b-stamp"><span>WAHI PURANA</span></div>
+      </div>
+    </div>
+    <canvas id="b-ocv" width="1080" height="1920"></canvas>
+    <div id="b-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#b-cam');
+      const DUR = 4.5;
+      const T = { nayi: 0.06, machine: 0.38, naya: 1.1, board: 1.34, aur: 2.12, hisaab: 2.24, wahi: 3.1, purana: 3.28, register: 3.68 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#b-cv').getContext('2d'), dc = $('#b-dcv').getContext('2d'), oc = $('#b-ocv').getContext('2d');
+      const FREEZE = T.aur - 0.02, DROP = T.wahi - 0.25, SLAM = T.wahi + 0.02;
+      const fz = (lt) => (lt > FREEZE ? FREEZE : lt);            // frozen clock for everything colourful
+
+      // ---------------------------------------------------------------- the washer drops onto the turntable
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = lt - (T.nayi - 0.05);
+        if (q < 0) { gsap.set('#b-washer', { opacity: 0 }); return; }
+        let y = lerp(-1300, 0, E('power3.in')(clamp(q / 0.24))), sx = 1, sy = 1;
+        if (q > 0.24) { const k = q - 0.24; y = -Math.abs(Math.sin(k * 11)) * 70 * Math.exp(-k * 6); const sq = Math.exp(-k * 10) * Math.cos(k * 32); sx = 1 + sq * 0.1; sy = 1 - sq * 0.12; }
+        const t = fz(lt), spinY = Math.sin(t * 1.4) * 10;
+        const drop = E('power3.in')(clamp((lt - DROP) / 0.35));
+        gsap.set('#b-washer', { opacity: 1, y: y + drop * 1400, scaleX: sx, scaleY: sy, rotationY: spinY, transformPerspective: 1600, rotation: drop * 14 });
+        gsap.set('#b-plat', { y: drop * 1400, scaleX: 1 + Math.sin(t * 2) * 0.01 });
+        // the drum: clip to the porthole and draw the coded drum on top of the photo's glass
+        dc.clearRect(0, 0, 520, 626);
+        const spin = lt > FREEZE ? 0 : clamp(q / 0.6) * 2.2;
+        L.drum(dc, 340, 358, 84, t, { spin: 1 + spin, level: 0.42, seed: 9 });
+      });
+      FX.shock(tl, root, 540, 1420, T.nayi + 0.2, { n: 3, color: 'rgba(63,227,217,.9)', size: 1100, dur: 0.6, width: 10 });
+      FX.kick(tl, cam, T.nayi + 0.2, { s: 1.05, r: 1.2, dur: 0.45 });
+      tl.fromTo('#b-flash', { opacity: 0.6 }, { opacity: 0, duration: 0.16, immediateRender: false }, T.nayi + 0.19);
+
+      // the NEW tag swings on its string (pendulum), freezes on the freeze
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = lt - T.machine;
+        if (q < 0) { gsap.set('#b-tagw', { opacity: 0 }); return; }
+        const t = fz(lt) - T.machine, sw = Math.sin(t * 6) * 26 * Math.exp(-t * 1.3) + Math.sin(t * 2) * 4;
+        const drop = E('power3.in')(clamp((lt - DROP) / 0.35));
+        gsap.set('#b-tagw', { opacity: 1, rotation: sw, y: lerp(-120, 0, E('back.out(2)')(clamp(q / 0.25))) + drop * 1400, scale: lerp(0.4, 1, E('back.out(2)')(clamp(q / 0.25))) });
+      });
+
+      // ---------------------------------------------------------------- the neon board swings in on chains
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = lt - (T.naya - 0.1);
+        if (q < 0) { gsap.set('#b-board', { opacity: 0 }); return; }
+        const t = fz(lt) - (T.naya - 0.1);
+        const inn = E('power2.out')(clamp(q / 0.3));
+        const sw = Math.sin(t * 5.2) * 22 * Math.exp(-t * 1.6);
+        const drop = E('power3.in')(clamp((lt - DROP) / 0.35));
+        gsap.set('#b-board', { opacity: 1, y: lerp(-800, 0, inn) + drop * 1600, rotation: sw });
+        const on = q < T.board - T.naya + 0.05 ? 0 : (q > T.board - T.naya + 0.45 ? 1 : (R(Math.floor(q * 30) + 3)() > 0.45 ? 1 : 0));
+        const s = $('#b-sign');
+        s.style.color = on ? '#ffffff' : '#2a3a40';
+        s.style.textShadow = on ? '0 0 14px #14c8c0, 0 0 40px #14c8c0, 0 0 90px #14c8c0' : 'none';
+        s.style.boxShadow = on ? '0 0 40px #14c8c0, inset 0 0 30px #14c8c0, 0 0 140px rgba(20,200,192,.6)' : 'none';
+      });
+
+      // ---------------------------------------------------------------- per-char 3D type: NAYI MACHINE → NAYA BOARD
+      const ty = $('#b-type');
+      const mk = (txt, top, size, col, dark) => { const w = L.word(ty, txt, { left: 0, top, size, color: col, dark, n: 12, step: 1.5 }); return w; };
+      const w1 = mk('NAYI MACHINE', -330, 118, '#ffffff', '#0a6f78');
+      const w2 = mk('NAYA BOARD', -330, 118, '#ffd23f', '#7a5200');
+      w1.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, rotationY: -100, x: -60, transformPerspective: 700 }, { opacity: 1, rotationY: 0, x: 0, duration: 0.36, ease: 'back.out(2)', immediateRender: false }, T.nayi + 0.1 + i * 0.03));
+      w1.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, rotationX: 90, y: -50, duration: 0.18, ease: 'power2.in' }, T.naya - 0.12 + i * 0.012));
+      w2.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, rotationX: -100, y: 60, transformPerspective: 700 }, { opacity: 1, rotationX: 0, y: 0, duration: 0.36, ease: 'back.out(2.2)', immediateRender: false }, T.naya + 0.04 + i * 0.03));
+      w2.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: 260, rotation: (i % 2 ? 30 : -30), duration: 0.35, ease: 'power2.in' }, FREEZE + 0.05 + i * 0.015));
+
+      // ---------------------------------------------------------------- FREEZE: grey, "?" drops and spins, HISAAB? scrambles
+      MK.drive(tl, 0, DUR, (lt) => {
+        const g = lt > FREEZE && lt < SLAM ? 1 : 0;
+        gsap.set('#b-grey', { opacity: g });
+        gsap.set('#b-studio', { filter: lt > FREEZE ? 'grayscale(1) brightness(.7)' : 'none' });
+        const q = lt - T.hisaab;
+        if (q < 0 || lt > SLAM + 0.1) { gsap.set(['#b-q', '#b-hq'], { opacity: 0 }); return; }
+        const f = clamp(q / 0.2), y = lerp(-900, 0, E('power3.in')(f));
+        const bob = q > 0.2 ? Math.sin((q - 0.2) * 9) * 0.1 * Math.exp(-(q - 0.2) * 2.5) : 0;
+        gsap.set('#b-q', { opacity: 1, y, rotation: q > 0.2 ? Math.sin((q - 0.2) * 7) * 18 * Math.exp(-(q - 0.2) * 2) : 0, scaleY: 1 - bob, scaleX: 1 + bob, rotationY: q * 260 });
+        gsap.set('#b-hq', { opacity: clamp(q / 0.08) });
+      });
+      MK.scramble(tl, $('#b-hq'), 'HISAAB?', T.hisaab + 0.02, 0.5);
+      FX.kick(tl, cam, FREEZE, { s: 1.08, r: -3, dur: 0.6 });
+      tl.fromTo('#b-flash', { opacity: 0.7 }, { opacity: 0, duration: 0.12, immediateRender: false }, FREEZE);
+
+      // ---------------------------------------------------------------- SEPIA: the old register slams on the counter
+      MK.drive(tl, 0, DUR, (lt) => {
+        const on = clamp((lt - DROP) / 0.3);
+        gsap.set('#b-old', { opacity: on, y: lerp(-1920, 0, E('power3.out')(on)) });
+        const q = lt - SLAM + 0.16;
+        if (q < 0) { gsap.set('#b-reg', { opacity: 0 }); return; }
+        let y = lerp(-1100, 0, E('power4.in')(clamp(q / 0.16))), sx = 1, sy = 1, r = -10 * (1 - clamp(q / 0.16));
+        if (q > 0.16) { const k = q - 0.16, sq = Math.exp(-k * 9) * Math.cos(k * 30); sx = 1 + sq * 0.08; sy = 1 - sq * 0.1; y = -Math.abs(Math.sin(k * 12)) * 30 * Math.exp(-k * 8); }
+        gsap.set('#b-reg', { opacity: 1, y, scaleX: sx, scaleY: sy, rotation: r });
+        // pages riffle: one page flips again and again, slowing down
+        const pr = lt - (SLAM + 0.25);
+        if (pr > 0) { const n = Math.min(5, pr * 9), fr = n % 1; gsap.set('#b-page', { opacity: n < 4.9 ? 1 : 0, rotationY: -fr * 180, transformPerspective: 1200 }); } else gsap.set('#b-page', { opacity: 0 });
+        gsap.set('#b-web', { opacity: clamp((lt - SLAM - 0.2) / 0.4) * 0.9, scale: lerp(0.6, 1, clamp((lt - SLAM - 0.2) / 0.4)) });
+        // stamp
+        const s = clamp((lt - T.register - 0.02) / 0.12);
+        gsap.set('#b-stamp', { opacity: s > 0 ? 1 : 0, scale: lerp(2.8, 1, E('power4.in')(s)), filter: `blur(${(1 - s) * 8}px)` });
+      });
+      FX.kick(tl, cam, SLAM, { s: 1.07, r: 1.8, dur: 0.5 });
+      FX.shock(tl, root, 540, 1380, SLAM, { n: 2, color: 'rgba(120,80,30,.7)', size: 1200, dur: 0.6, width: 14 });
+      FX.kick(tl, cam, T.register + 0.12, { s: 1.04, r: -1.2, dur: 0.35 });
+
+      // ---------------------------------------------------------------- canvas: studio light beams, glints / dust burst, grain
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        const t = fz(lt);
+        if (lt < DROP + 0.4) {
+          // studio light cones
+          for (let i = 0; i < 3; i++) { const x = 240 + i * 300 + Math.sin(t * 0.9 + i) * 40; const g = c.createLinearGradient(x, 0, 540, 1400); g.addColorStop(0, 'rgba(63,227,217,.18)'); g.addColorStop(1, 'rgba(63,227,217,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(x - 30, 0); c.lineTo(x + 30, 0); c.lineTo(760, 1420); c.lineTo(320, 1420); c.fill(); }
+          L.bubbles(c, t, { n: 30, seed: 21, x0: 200, x1: 880, y0: 1400, y1: 500, speed: 0.4, r: [5, 22], a: clamp((lt - T.machine) / 0.4) * (lt > FREEZE ? 0.4 : 1) });
+          // chrome glints (stars) on the machine
+          [[370, 820], [700, 900], [560, 1250]].forEach(([x, y], i) => { const k = (t * 0.8 + i * 0.33) % 1; const a = Math.sin(k * Math.PI) ** 6; if (a < 0.05) return; c.save(); c.translate(x, y); c.rotate(k * 2); c.fillStyle = `rgba(255,255,255,${a})`; c.beginPath(); for (let j = 0; j < 4; j++) { const ang = (j / 4) * 6.283; c.lineTo(Math.cos(ang) * 46, Math.sin(ang) * 46); c.lineTo(Math.cos(ang + 0.785) * 8, Math.sin(ang + 0.785) * 8); } c.fill(); c.restore(); });
+        }
+        oc.clearRect(0, 0, 1080, 1920);
+        // freeze scratch line
+        if (lt > FREEZE && lt < FREEZE + 0.5) { const k = (lt - FREEZE) / 0.5; oc.strokeStyle = `rgba(255,255,255,${0.8 * (1 - k)})`; oc.lineWidth = 6; oc.beginPath(); oc.moveTo(0, 1100 + k * 40); oc.lineTo(1080, 1060 - k * 40); oc.stroke(); oc.font = "900 46px 'JB Mono', monospace"; oc.fillStyle = `rgba(255,255,255,${1 - k})`; oc.fillText('❚❚ PAUSE', 60, 200); }
+        // dust explosion off the register
+        const d = lt - SLAM;
+        if (d > 0 && d < 1.4) {
+          for (let i = 0; i < 70; i++) { const q = R(300 + i), a = -Math.PI * q(), sp = 300 + q() * 900, x = 540 + Math.cos(a) * sp * d * (1 - d * 0.3), y = 1350 + Math.sin(a) * sp * d * 0.55 + d * d * 120, rr = 14 + q() * 50 + d * 60; const g = oc.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, `rgba(200,170,120,${0.5 * (1 - d / 1.4)})`); g.addColorStop(1, 'rgba(200,170,120,0)'); oc.fillStyle = g; oc.beginPath(); oc.arc(x, y, rr, 0, 6.283); oc.fill(); }
+        }
+        if (lt > DROP) FX.grain(oc, 1080, 1920, Math.floor(lt * 24) + 7, 0.14, 900);
+      });
+      window.__timelines['s02'] = tl;
+    })();
+  </script>
+</template>

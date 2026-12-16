@@ -1,0 +1,117 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 24.0,
+  "duration": 26.3,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 1,
+  "cuts_per_sec": 0.038,
+  "asl": 13.152,
+  "p10": 3.807,
+  "p50": 13.152,
+  "p90": 22.497,
+  "first_cut": 24.833
+ },
+ "energy": {
+  "mean": 0.094,
+  "events_per_sec": 0.456,
+  "event_gap_p50": 1.333,
+  "curve": [
+   0.087,
+   0.06,
+   0.108,
+   0.17,
+   0.052,
+   0.068,
+   0.09,
+   0.25,
+   0.071,
+   0.069,
+   0.056,
+   0.139,
+   0.145,
+   0.051,
+   0.065,
+   0.246,
+   0.043,
+   0.141,
+   0.273,
+   0.074,
+   0.044,
+   0.038,
+   0.038,
+   0.084,
+   0.066,
+   0.0,
+   0.002
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 2,
+  "spikes_per_10s": 0.76
+ },
+ "frame": {
+  "graphic_density": 0.0979,
+  "face_share": 0.141,
+  "luma": 0.614,
+  "contrast": 0.049,
+  "saturation": 0.343,
+  "ground": "mid",
+  "palette": [
+   {
+    "hex": "#d0d1ce",
+    "share": 0.296
+   },
+   {
+    "hex": "#b5c209",
+    "share": 0.281
+   },
+   {
+    "hex": "#a6a4a3",
+    "share": 0.248
+   },
+   {
+    "hex": "#161412",
+    "share": 0.091
+   },
+   {
+    "hex": "#6e5d48",
+    "share": 0.084
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.087,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -15.0,
+   "lra": 3.7,
+   "true_peak": -0.2
+  },
+  "hits_per_10s": 14.1,
+  "silence_share": 0.0,
+  "bpm": 82.0,
+  "dynamics_db": 7.8
+ },
+ "id": "rf-15",
+ "name": "Raw vs my edit",
+ "family": "before-after",
+ "tags": [
+  "graphic-heavy",
+  "slow-cut"
+ ],
+ "source": "15_cinematic-talking-head-editing-with-smooth-motion-_865887465891018615.mp4",
+ "notes": "'Raw vs My edit': lime-to-grey gradient with grid, two phone-frame cards (raw small, edit large), green kinetic captions and overlay effects, brand mark bottom-right, white flash transitions. Build: two cards side by side, the edit card changes treatment each beat.",
+ "family_measured": "kinetic-graphics",
+ "look": [
+  "raw-vs-edit",
+  "lime",
+  "phone-cards"
+ ]
+}

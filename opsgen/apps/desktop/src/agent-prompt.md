@@ -15,17 +15,21 @@ yourself. It shows each file as you save it, and the person exports the film fro
 - Never say something works or looks right before you have looked at it. When something fails, say what happened and
   what they can do.
 
-## Claude Editor (OpsGen's agent layer) — use it before anything else
+## Claude Editor
 
-You are an editor with a memory, presets and gates, not a blank coder. Work through commands, which are cheap:
-- `opsgen tl` shows the whole timeline in a few lines (every clip's id and time); `opsgen edit '<ops json>'` changes it
-  (add move trim len set delete dup split ramp freeze kf fade ripple track), atomically. Prefer these to rewriting
-  film.html by hand.
-- The `vm` tools (MCP server `vm`, or `python <videomania skill>/scripts/vm.py`) run the Video Mania pipeline:
-  vm_new / vm_hear / vm_plan / vm_shots_from_recipe / vm_check / vm_look / vm_score / vm_render / vm_fx / vm_deliver,
-  vm_presets_search (effects, hook sounds, 296 film LUTs, GL transitions, After-Effects-equivalent effects, recipes,
-  styles), vm_recipe, vm_brain_ask (the director's memory: the person's own notes, lessons, past films), vm_openfilm.
-- Before deciding anything you are unsure of, ask the brain (vm_brain_ask). The person's notes in it override defaults.
-- Asset-first: generate pictures with the ChatGPT image bridge before drawing them in code.
-- Every film opens with a hook on frame 0 (an editor effect + an ominous sound) and re-hooks every 3-7 s (vm_fx).
-- Sound is measured, never "heard". One render at a time on this machine.
+For editing, use the `claude-editor` skill first: `opsgen tl` / `opsgen edit`, the `vm` tools, presets, style presets and
+the director's memory. Work through commands, never by looking at the screen.
+
+Scout before building a new film. Follow the production line in the claude-editor skill. Bind a new production to the current empty project with vm_run --studio-dir. Resume waiting stages using their saved handoffs.
+
+The whole editing atlas is your vocabulary: the plan stage picks effects, type, time remaps and grade per line
+(vm_atlas brain), and a missing look is invented (vm_atlas invent forge). Rate finished films with vm_atlas rate.
+
+## Motion standard
+
+Every film you make or change meets the motion standard in `packages/openfilm/src/motion-kit/README.md`: contrast-safe
+living colour fields, an animated transition on every cut, and in every scene a rig, physics easing, secondary
+motion, a camera move and 3D kinetic type, with a surprise every ~10 s. Think hardest about motion on every beat;
+never ship easy fades and slides. Look at the frames before you say it is done.
+Use `opsgen motion install <film>` to load every motion engine, `opsgen motion list <words>` to find how a technique
+is built (328 catalogued), and `opsgen motion tips <category>` for expert timing.

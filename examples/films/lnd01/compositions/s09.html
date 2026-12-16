@@ -1,0 +1,173 @@
+<template>
+  <!-- s09 · 34.25–39.92 · "Kaunsa dhul raha hai, kaunsa press mein, kaunsa ready... sab screen pe. Register, band."
+       Style: VERTICAL WHIP-PAN CONVEYOR (3 stations) → KANBAN TABLET → THE REGISTER GETS LOCKED.
+       · 0.17 "KAUNSA DHUL RAHA HAI": station 1, a giant porthole; the coded drum churns, foam sloshes, tag C-0912 tumbles.
+       · 1.11 "KAUNSA PRESS MEIN": whip-pan DOWN (speed lines, blur) to station 2: an iron SLAMS onto a shirt three times,
+         steam bursts each hit, creases vanish.
+       · 2.07 "KAUNSA READY": whip-pan DOWN to station 3: folded clothes drop into a stack, the bag zips, a green ✓ stamps.
+       · 3.07 "SAB SCREEN PE": the world zooms away and a tablet flies in with a live kanban (WASHING / PRESSING / READY);
+         card C-0912 hops column to column, counters tick.
+       · 4.21 "REGISTER, BAND": the old register slides in under it… a chain whips across and a padlock SLAMS shut on
+         "band"; the register greys out. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #071018; font-family: Inter, sans-serif; }
+    #i-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #i-world { position: absolute; left: 0; top: 0; width: 1080px; height: 5760px; transform-origin: 540px 960px; }
+    .i-st { position: absolute; left: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    #i-a { top: 0; background: radial-gradient(ellipse at 50% 48%, #12a7a0, #0a6f78 45%, #05303a 90%); }
+    #i-b { top: 1920px; background: linear-gradient(180deg, #f6efe3, #eadfc9); }
+    #i-c { top: 3840px; background: radial-gradient(ellipse at 50% 50%, #ffe27a, #ffd23f 50%, #e0a800); }
+    #i-port { position: absolute; left: 150px; top: 520px; width: 780px; height: 780px; border-radius: 50%; background: conic-gradient(#e9eef2, #9aa7b0, #f4f7f9, #8b979f, #e9eef2); box-shadow: 0 40px 80px rgba(0,0,0,.4), inset 0 0 0 30px rgba(0,0,0,.12); }
+    #i-acv, #i-bcv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #i-board { position: absolute; left: 90px; top: 1150px; width: 900px; height: 420px; border-radius: 40px; background: #3a4a56; box-shadow: 0 30px 0 #253039; }
+    #i-shirt { position: absolute; left: 290px; top: 820px; width: 500px; height: 660px; }
+    #i-shirt img { width: 100%; height: 100%; object-fit: contain; }
+    #i-iron { position: absolute; left: 330px; top: 600px; width: 480px; height: 400px; z-index: 5; transform-origin: 50% 100%; }
+    #i-iron img, #i-bag img, .i-fold img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 24px 20px rgba(0,0,0,.3)); }
+    .i-fold { position: absolute; left: 300px; width: 480px; height: 300px; }
+    #i-bag { position: absolute; left: 660px; top: 1020px; width: 360px; height: 460px; }
+    #i-chk { position: absolute; left: 120px; top: 980px; width: 300px; height: 300px; border-radius: 50%; background: #0a8f5a; color: #fff; display: grid; place-items: center; font: 900 200px/1 Inter; box-shadow: 0 16px 0 #05603b; opacity: 0; }
+    .i-lab { position: absolute; left: 0; width: 1080px; top: 260px; text-align: center; }
+    #i-tab { position: absolute; left: 60px; top: 300px; width: 960px; height: 720px; z-index: 20; border-radius: 44px; background: #0d1b24; padding: 22px; box-sizing: border-box; opacity: 0; box-shadow: 0 40px 90px rgba(0,0,0,.6), inset 0 0 0 3px #26343e; }
+    #i-tab .scr { position: absolute; inset: 22px; border-radius: 26px; background: #f3f6f8; overflow: hidden; }
+    #i-tab .hd { height: 74px; background: #0d1b24; color: #fff; display: flex; align-items: center; padding: 0 26px; font: 900 26px Inter; gap: 14px; }
+    #i-tab .hd span { margin-left: auto; font: 800 18px Inter; color: #3fe3d9; }
+    .i-col { position: absolute; top: 96px; width: 280px; bottom: 16px; border-radius: 20px; background: #e6edf1; padding: 14px; box-sizing: border-box; }
+    .i-col h4 { margin: 0 0 12px; font: 900 20px Inter; letter-spacing: .06em; display: flex; justify-content: space-between; }
+    .i-col h4 b { min-width: 34px; height: 34px; border-radius: 17px; color: #fff; text-align: center; font: 900 18px/34px Inter; }
+    .i-card { height: 74px; border-radius: 16px; background: #fff; margin-bottom: 10px; padding: 10px 14px; box-sizing: border-box; font: 800 17px Inter; color: #22343d; box-shadow: 0 4px 10px rgba(0,0,0,.05); }
+    .i-card small { display: block; font: 700 14px Inter; color: #6b8290; margin-top: 4px; }
+    #i-hot { position: absolute; width: 252px; height: 74px; border-radius: 16px; background: #14c8c0; color: #fff; padding: 10px 14px; box-sizing: border-box; font: 900 17px Inter; box-shadow: 0 10px 24px rgba(20,200,192,.5); z-index: 3; }
+    #i-hot small { display: block; font: 800 14px Inter; opacity: .9; margin-top: 4px; }
+    #i-reg { position: absolute; left: 70px; top: 1090px; width: 600px; height: 440px; z-index: 22; opacity: 0; }
+    #i-reg img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 24px 24px rgba(0,0,0,.5)); }
+    #i-chain { position: absolute; left: -40px; top: 190px; width: 700px; height: 46px; z-index: 2; background: repeating-linear-gradient(90deg, #b9c2c8 0 34px, transparent 34px 40px, #7c878e 40px 74px, transparent 74px 80px); border-radius: 23px; transform-origin: 0 50%; }
+    #i-lock { position: absolute; left: 230px; top: 110px; width: 200px; height: 250px; z-index: 3; }
+    #i-lock img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 16px 14px rgba(0,0,0,.5)); }
+    #i-band { position: absolute; left: 640px; top: 1180px; z-index: 30; opacity: 0; padding: 10px 26px; border: 10px solid #ff5a4e; border-radius: 16px; color: #ff5a4e; font: 900 72px Inter; transform: rotate(-10deg); white-space: nowrap; background: rgba(7,16,24,.6); }
+    #i-ocv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 50; pointer-events: none; }
+    #i-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <div id="i-cam">
+      <div id="i-world">
+        <div class="i-st" id="i-a"><div id="i-port"></div><canvas id="i-acv" width="1080" height="1920"></canvas><div class="i-lab" id="i-la"></div></div>
+        <div class="i-st" id="i-b"><div id="i-board"></div><div id="i-shirt"><img src="assets/gen/shirt.png" /></div><canvas id="i-bcv" width="1080" height="1920"></canvas><div id="i-iron"><img src="assets/gen/iron.png" /></div><div class="i-lab" id="i-lb"></div></div>
+        <div class="i-st" id="i-c"><div class="i-fold" style="top:1180px"><img src="assets/gen/folded.png" /></div><div class="i-fold" style="top:1010px"><img src="assets/gen/folded.png" style="filter:hue-rotate(120deg) drop-shadow(0 24px 20px rgba(0,0,0,.3))" /></div><div class="i-fold" style="top:840px"><img src="assets/gen/folded.png" style="filter:hue-rotate(250deg) drop-shadow(0 24px 20px rgba(0,0,0,.3))" /></div><div id="i-bag"><img src="assets/gen/bag.png" /></div><div id="i-chk">✓</div><div class="i-lab" id="i-lc"></div></div>
+      </div>
+      <div id="i-tab"><div class="scr"><div class="hd">Orders today <span>● LIVE · 12 in store</span></div>
+        <div class="i-col" style="left:14px"><h4>WASHING <b style="background:#1747ff" id="i-n0">4</b></h4><div class="i-card">C-0907<small>Bedsheet ×2</small></div><div class="i-card">C-0910<small>Jeans ×3</small></div><div class="i-card">C-0911<small>Kurta ×2</small></div></div>
+        <div class="i-col" style="left:310px"><h4>PRESSING <b style="background:#ff8a3d" id="i-n1">3</b></h4><div class="i-card">C-0901<small>Shirt ×5</small></div><div class="i-card">C-0904<small>Saree ×1</small></div></div>
+        <div class="i-col" style="left:606px"><h4>READY <b style="background:#0a8f5a" id="i-n2">5</b></h4><div class="i-card">C-0893<small>Pickup 5 PM</small></div><div class="i-card">C-0896<small>Delivery</small></div><div class="i-card">C-0899<small>Pickup 7 PM</small></div></div>
+        <div id="i-hot">C-0912 · Mrs Gupta<small>Shirt ×3 · Saree</small></div>
+      </div></div>
+      <div id="i-reg"><img src="assets/gen/register.png" /><div id="i-chain"></div><div id="i-lock"><img src="assets/gen/padlock.png" /></div></div>
+      <div id="i-band">BAND 🔒</div>
+    </div>
+    <canvas id="i-ocv" width="1080" height="1920"></canvas>
+    <div id="i-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#i-cam');
+      const DUR = 5.67;
+      const T = { kaunsa: 0.17, dhul: 0.35, hai: 0.81, kaunsa2: 1.11, press: 1.47, mein: 1.75, kaunsa3: 2.07, ready: 2.39, sab: 3.07, screen: 3.27, pe: 3.53, register: 4.21, band: 5.19 };
+      const { clamp, lerp, R, E } = L;
+      const ac = $('#i-acv').getContext('2d'), bc = $('#i-bcv').getContext('2d'), oc = $('#i-ocv').getContext('2d');
+      const W1 = T.kaunsa2 - 0.08, W2 = T.kaunsa3 - 0.08, OUT = T.sab - 0.08;
+
+      // ---------------------------------------------------------------- camera: two whip-pans down, then zoom away
+      MK.drive(tl, 0, DUR, (lt) => {
+        const w1 = E('expo.inOut')(clamp((lt - W1) / 0.26)), w2 = E('expo.inOut')(clamp((lt - W2) / 0.26));
+        const y = -(w1 + w2) * 1920;
+        const z = E('power3.in')(clamp((lt - OUT) / 0.35));
+        gsap.set('#i-world', { y, scale: 1 - z * 0.75, opacity: 1 - clamp((lt - OUT - 0.25) / 0.15), rotation: z * -8, filter: `blur(${(Math.sin(w1 * Math.PI) + Math.sin(w2 * Math.PI)) * 6}px)` });
+        root.style.background = lt > OUT ? '#071018' : '#071018';
+        // speed lines on the whips
+        oc.clearRect(0, 0, 1080, 1920);
+        const sp = Math.sin(w1 * Math.PI) + Math.sin(w2 * Math.PI);
+        if (sp > 0.05) { for (let i = 0; i < 40; i++) { const q = R(60 + i), x = q() * 1080, y0 = (q() * 1920 + lt * 6000) % 2200 - 200; oc.strokeStyle = `rgba(255,255,255,${0.5 * sp})`; oc.lineWidth = 2 + q() * 5; oc.beginPath(); oc.moveTo(x, y0); oc.lineTo(x, y0 + 200 + q() * 300); oc.stroke(); } }
+        if (lt > OUT) FX.grain(oc, 1080, 1920, Math.floor(lt * 24), 0.06, 300);
+      });
+
+      // ---------------------------------------------------------------- station 1: the drum churns
+      MK.drive(tl, 0, Math.min(DUR, OUT + 0.4), (lt) => {
+        ac.clearRect(0, 0, 1080, 1920);
+        L.drum(ac, 540, 910, 330, lt, { spin: 1.6 + clamp(lt / 0.5) * 2, level: 0.5, seed: 3 });
+        L.bubbles(ac, lt, { n: 26, seed: 8, x0: 200, x1: 880, y0: 1400, y1: 500, speed: 0.5, r: [6, 26] });
+        // tumbling tag inside the drum
+        const a = lt * 5.5, x = 540 + Math.cos(a) * 190, y = 910 + Math.sin(a) * 190;
+        ac.save(); ac.translate(x, y); ac.rotate(a * 1.3); ac.fillStyle = '#fffdf6'; ac.fillRect(-46, -30, 92, 60); ac.fillStyle = '#0d1b24'; ac.font = "900 20px 'JB Mono', monospace"; ac.textAlign = 'center'; ac.fillText('C-0912', 0, 8); ac.restore();
+      });
+      gsap.set('#i-port', { rotation: 0 });
+      MK.drive(tl, 0, DUR, (lt) => { gsap.set('#i-port', { rotation: lt * 40, scale: lerp(0.6, 1, E('back.out(1.6)')(clamp(lt / 0.35))) }); });
+
+      // ---------------------------------------------------------------- station 2: three iron slams + steam
+      const HITS = [T.press - 0.06, T.press + 0.22, T.mein + 0.05];
+      MK.drive(tl, 0, DUR, (lt) => {
+        let y = -260, r = -8, sq = 1;
+        HITS.forEach((h, i) => { const d = lt - h; if (d > -0.14 && d < 0.3) { if (d < 0) { y = lerp(-260, 0, E('power3.in')((d + 0.14) / 0.14)); r = lerp(-8, 0, (d + 0.14) / 0.14); } else { y = -Math.sin(Math.min(1, d / 0.3) * Math.PI / 2) * 260 * (i < 2 ? 1 : 0.1); r = 0; sq = 1 - Math.exp(-d * 20) * 0.08; } } });
+        if (lt > HITS[2] + 0.3) { y = -26; r = 0; }
+        gsap.set('#i-iron', { y, rotation: r, scaleY: sq, x: Math.sin(lt * 9) * 30 * (lt > HITS[2] ? 1 : 0) });
+        // creases fade with each hit
+        const n = HITS.filter((h) => lt > h).length;
+        gsap.set('#i-shirt', { filter: `saturate(${0.6 + n * 0.15}) contrast(${1.25 - n * 0.08})`, scaleX: 1 + n * 0.012, rotation: (3 - n) * 1.2 });
+        bc.clearRect(0, 0, 1080, 1920);
+        HITS.forEach((h) => { const d = lt - h; if (d > 0 && d < 1.2) L.steam(bc, 540, 1000, d * 2, { n: 9, h: 420, w: 160, a: 0.9 * (1 - d / 1.2) }); });
+        // crease lines
+        bc.strokeStyle = `rgba(80,70,60,${0.35 * (1 - n / 3)})`; bc.lineWidth = 3; for (let i = 0; i < 6; i++) { bc.beginPath(); bc.moveTo(380 + i * 55, 1100); bc.quadraticCurveTo(400 + i * 55, 1200, 370 + i * 60, 1330); bc.stroke(); }
+      });
+
+      // ---------------------------------------------------------------- station 3: stack drops, bag, check stamp
+      const folds = [...root.querySelectorAll('.i-fold')];
+      MK.drive(tl, 0, DUR, (lt) => {
+        folds.forEach((f, i) => { const d = lt - (T.ready - 0.25 + i * 0.12); const y = d < 0 ? -1400 : (d < 0.16 ? lerp(-1400, 0, E('power3.in')(d / 0.16)) : -Math.abs(Math.sin((d - 0.16) * 14)) * 30 * Math.exp(-(d - 0.16) * 9)); gsap.set(f, { y, rotation: d < 0.16 ? (i - 1) * 10 : (i - 1) * 2 * Math.exp(-(d - 0.16) * 5) }); });
+        const b = clamp((lt - T.ready - 0.1) / 0.25); gsap.set('#i-bag', { y: lerp(600, 0, E('back.out(1.8)')(b)), rotation: lerp(20, 4, b) });
+        const c = clamp((lt - T.ready - 0.3) / 0.12); gsap.set('#i-chk', { opacity: c > 0 ? 1 : 0, scale: lerp(3, 1, E('power4.in')(c)), rotation: lerp(-40, -8, c) });
+      });
+
+      // station labels
+      [['#i-la', 'DHUL RAHA HAI', T.dhul - 0.1, '#ffffff', '#05303a'], ['#i-lb', 'PRESS MEIN', T.press - 0.1, '#0d1b24', '#c9b48e'], ['#i-lc', 'READY ✓', T.ready - 0.05, '#0d1b24', '#a87d00']].forEach(([h, txt, t, col, dk]) => {
+        const w = L.word($(h), txt, { size: 128, color: col, dark: dk, n: 12, step: 1.6 });
+        w.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: -120, rotation: (i % 2 ? 20 : -20) }, { opacity: 1, y: 0, rotation: 0, duration: 0.26, ease: 'back.out(2.6)', immediateRender: false }, t + i * 0.025));
+      });
+
+      // ---------------------------------------------------------------- the kanban tablet
+      const hot = $('#i-hot');
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - T.sab + 0.05) / 0.35);
+        gsap.set('#i-tab', { opacity: q > 0 ? 1 : 0, scale: lerp(2.2, 1, E('power3.out')(q)), rotationX: lerp(40, 0, E('power3.out')(q)), rotationZ: lerp(-12, 0, q), transformPerspective: 1800, y: Math.sin(lt * 1.5) * 6 });
+        // C-0912 hops: washing → pressing → ready
+        const h1 = E('back.inOut(1.6)')(clamp((lt - T.screen) / 0.3)), h2 = E('back.inOut(1.6)')(clamp((lt - T.pe - 0.1) / 0.3));
+        const cols = [14 + 14, 310 + 14, 606 + 14], ys = [96 + 48 + 3 * 84, 96 + 48 + 2 * 84, 96 + 48 + 3 * 84];
+        const x = lerp(lerp(cols[0], cols[1], h1), cols[2], h2), y = lerp(lerp(ys[0], ys[1], h1), ys[2], h2) - Math.sin(h1 * Math.PI) * 60 - Math.sin(h2 * Math.PI) * 60;
+        gsap.set(hot, { x, y, rotation: Math.sin(h1 * Math.PI) * 8 + Math.sin(h2 * Math.PI) * 8, scale: 1 + 0.12 * (Math.sin(h1 * Math.PI) + Math.sin(h2 * Math.PI)) });
+        hot.style.background = h2 > 0.5 ? '#0a8f5a' : h1 > 0.5 ? '#ff8a3d' : '#1747ff';
+        $('#i-n0').textContent = String(h1 > 0.5 ? 3 : 4);
+        $('#i-n1').textContent = String(2 + (h1 > 0.5 && h2 < 0.5 ? 1 : 0));
+        $('#i-n2').textContent = String(5 + (h2 > 0.5 ? 1 : 0));
+      });
+
+      // ---------------------------------------------------------------- the register gets chained and locked
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - T.register + 0.08) / 0.3);
+        gsap.set('#i-reg', { opacity: q > 0 ? 1 : 0, x: lerp(-800, 0, E('back.out(1.4)')(q)), rotation: lerp(-25, -4, q), filter: lt > T.band + 0.05 ? 'grayscale(1) brightness(.75)' : 'none' });
+        const ch = E('power4.out')(clamp((lt - T.band + 0.35) / 0.2));
+        gsap.set('#i-chain', { scaleX: ch, rotation: -8 });
+        const lk = lt - (T.band - 0.12);
+        gsap.set('#i-lock', { opacity: lk > 0 ? 1 : 0, y: lk < 0.12 ? lerp(-700, 0, E('power3.in')(clamp(lk / 0.12))) : -Math.abs(Math.sin((lk - 0.12) * 16)) * 24 * Math.exp(-(lk - 0.12) * 8), rotation: lk > 0.12 ? Math.sin((lk - 0.12) * 20) * 6 * Math.exp(-(lk - 0.12) * 5) : 0 });
+        const s = clamp((lt - T.band) / 0.1);
+        gsap.set('#i-band', { opacity: s > 0 ? 1 : 0, scale: lerp(2.6, 1, E('power4.in')(s)) });
+      });
+      FX.kick(tl, cam, T.press - 0.06, { s: 1.03, r: 0.6, dur: 0.25 });
+      FX.kick(tl, cam, T.press + 0.22, { s: 1.03, r: -0.6, dur: 0.25 });
+      FX.kick(tl, cam, T.mein + 0.05, { s: 1.05, r: 1, dur: 0.3 });
+      FX.kick(tl, cam, T.ready + 0.4, { s: 1.05, r: -1, dur: 0.35 });
+      FX.kick(tl, cam, T.band, { s: 1.08, r: 2, dur: 0.5 });
+      MK.shake(tl, cam, T.band, { amp: 16, dur: 0.4, rot: 1 });
+      tl.fromTo('#i-flash', { opacity: 0.5 }, { opacity: 0, duration: 0.12, immediateRender: false }, T.band);
+      window.__timelines['s09'] = tl;
+    })();
+  </script>
+</template>

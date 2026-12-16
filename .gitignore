@@ -38,3 +38,4 @@ output/
 opsgen/**/*.mp4
 opsgen/**/*.mov
 opsgen/**/*.webm
+.claude/skills/videomania/atlas/*.zip

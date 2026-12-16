@@ -1,0 +1,147 @@
+<template>
+  <!-- s12 · 53.45–57.50 · "Follow karo, aur comment mein likho... DUKAAN."
+       Style: SAFFRON CTA (bold flat saffron, halftone, real phone).
+       · 0.00 the phone swings up into frame with the real profile; Souvik on the left points at it (ms-point).
+       · 0.15 "FOLLOW": the finger taps Follow → it turns "Following", ripple, followers tick up, hearts burst.
+       · 1.02 "COMMENT MEIN": the phone FLIPS (Y-axis) to the comment sheet.
+       · 1.46 "LIKHO…": "DUKAAN" types into the field letter by letter, caret blinking.
+       · 2.19 "DUKAAN": send tap → the comment lands at the top of the list; a giant extruded "DUKAAN" SLAMS from the
+         camera with shockwave + confetti + shake.
+       · 2.90 end card: the phone drops away; the gold throne falls into the centre with a ribbon "RESERVED · AAPKE LIYE";
+         the "DUKAAN" title stays on top; a soft gold pulse loops to the end. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ff8a1f; font-family: Inter, sans-serif; }
+    #l-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #l-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #ffb14a 0%, #ff8a1f 50%, #e0590a 100%); }
+    #l-bg::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.2) 3px, transparent 3.5px); background-size: 46px 46px; }
+    #l-rays { position: absolute; left: 540px; top: 900px; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px; background: repeating-conic-gradient(rgba(255,255,255,.12) 0deg 8deg, rgba(255,255,255,0) 8deg 20deg); border-radius: 50%; }
+    .l-phw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; transform-origin: 540px 1000px; }
+    #l-title { position: absolute; left: 0; width: 1080px; top: 110px; text-align: center; z-index: 40; opacity: 0; white-space: nowrap; }
+    #l-seathost { position: absolute; inset: 0; z-index: 25; }
+    #l-rib { position: absolute; left: 190px; top: 1530px; z-index: 30; padding: 16px 44px; background: #e3261d; color: #fff; font: 900 64px Inter; white-space: nowrap; border-radius: 10px; box-shadow: 0 10px 0 #7a0b0b, 0 26px 40px rgba(0,0,0,.35); opacity: 0; letter-spacing: .02em; }
+    #l-rib::before, #l-rib::after { content: ''; position: absolute; top: 18px; width: 50px; height: 100%; background: #b31810; z-index: -1; }
+    #l-rib::before { left: -36px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 30% 50%); }
+    #l-rib::after { right: -36px; clip-path: polygon(0 0, 100% 0, 70% 50%, 100% 100%, 0 100%); }
+    #l-hand { position: absolute; left: 0; width: 1080px; top: 1690px; z-index: 30; text-align: center; font: 900 46px Inter; color: #1a0a00; opacity: 0; white-space: nowrap; }
+    #l-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 35; pointer-events: none; }
+    #l-fx { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+    #l-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+    <div id="l-cam">
+      <div id="l-bg"></div><div id="l-rays"></div>
+      <div class="l-phw" id="l-p1"></div>
+      <div class="l-phw" id="l-p2"></div>
+      <div id="l-seathost"></div>
+      <div id="l-rib">RESERVED · AAPKE LIYE</div>
+      <div id="l-hand">@shotlin_official</div>
+      <canvas id="l-cv" width="1080" height="1920"></canvas>
+      <div id="l-title"></div>
+      <div id="l-fx"></div>
+    </div>
+    <div id="l-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#l-cam'), fxl = $('#l-fx');
+      const DUR = 4.05;
+      const T = { follow: 0.15, karo: 0.441, comment: 1.023, likho: 1.459, dukaan: 2.186, end: 2.9 };
+      const { clamp, lerp, R } = U5, E = (n) => gsap.parseEase(n);
+      const c = $('#l-cv').getContext('2d');
+      const G = { left: 330, top: 520, w: 470, h: 1017, r: 66, b: 14, depth: 22 }; // 390x844 scaled 1.205
+      const SC = G.w / 390;
+
+      const A = APP.phoneWith($('#l-p1'), APP.sProfile(), G).ph;
+      const B = APP.phoneWith($('#l-p2'), APP.sComments(), G).ph;
+      const q = (ph, k) => ph.scr.querySelector(`[data-k="${k}"]`);
+      const fbtn = q(A, 'follow'), flbl = q(A, 'flbl'), fol = q(A, 'fol');
+      const typed = q(B, 'typed'), caret = q(B, 'caret'), mine = q(B, 'mine'), send = q(B, 'send'), list = q(B, 'list');
+      // screen-space points (screen px → frame px)
+      const FOLLOW = [G.left + 105 * SC, G.top + 345 * SC], SEND = [G.left + 350 * SC, G.top + 800 * SC];
+
+      // ---------------------------------------------------------------- phone 1 (profile) → flip → phone 2 (comments)
+      const FLIP = T.comment - 0.05;
+      MK.drive(tl, 0, DUR, (lt) => {
+        const up = E('back.out(1.4)')(clamp(lt / 0.35));
+        const fp = clamp((lt - FLIP) / 0.3), half = fp < 0.5;
+        const away = E('power3.in')(clamp((lt - T.end) / 0.35));
+        const base = { y: lerp(900, 0, up) + away * 1900 + Math.sin(lt * 2) * 8, rotation: lerp(16, -3, up) + away * 14 + Math.sin(lt * 1.4) * 1 };
+        gsap.set('#l-p1', { ...base, opacity: half ? 1 : 0, scaleX: half ? Math.cos(fp * Math.PI) : 0 });
+        gsap.set('#l-p2', { ...base, opacity: half ? 0 : 1, scaleX: half ? 0 : -Math.cos(fp * Math.PI) });
+        A.setTilt(Math.sin(lt * 1.1) * 5, -6 + Math.sin(lt * 0.8) * 4); B.setTilt(Math.sin(lt * 1.1) * 5, -6 + Math.sin(lt * 0.8) * 4);
+      });
+
+      // ---------------------------------------------------------------- follow tap
+      const fin = FX.finger(fxl, { size: 190, z: 90 });
+      FX.press(tl, fin, FOLLOW[0], FOLLOW[1], T.follow + 0.05, { from: [FOLLOW[0] + 300, FOLLOW[1] + 500], dur: 0.2, hold: 0.07, out: [FOLLOW[0] + 340, FOLLOW[1] + 600], size: 190 });
+      APP.tap2(tl, fbtn, T.follow + 0.25);
+      MK.drive(tl, 0, DUR, (lt) => {
+        const on = lt > T.follow + 0.3;
+        flbl.textContent = on ? 'Following ✓' : 'Follow';
+        fbtn.style.background = on ? '#26262e' : '#3b5bff';
+        const n = on ? 31.2 + clamp((lt - T.follow - 0.3) / 0.6) * 0.1 : 31.2;
+        fol.textContent = n.toFixed(1) + 'K';
+      });
+      FX.burst && 0;
+
+      // ---------------------------------------------------------------- type DUKAAN + send
+      FX.press(tl, fin, SEND[0], SEND[1], T.dukaan - 0.12, { from: [SEND[0] + 260, SEND[1] + 500], dur: 0.16, hold: 0.06, out: [SEND[0] + 300, SEND[1] + 600], size: 190 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const word = 'DUKAAN', k = clamp((lt - T.likho) / 0.55);
+        const sent = lt > T.dukaan + 0.05;
+        typed.textContent = sent ? '' : word.slice(0, Math.round(word.length * k));
+        caret.style.opacity = Math.floor(lt * 4) % 2 ? 1 : 0.15;
+        const m = clamp((lt - T.dukaan - 0.05) / 0.3);
+        mine.style.opacity = m; mine.style.transform = `translateY(${(1 - E('back.out(2)')(m)) * 120}px)`;
+        list.style.transform = `translateY(${m * 6}px)`;
+        send.style.transform = `scale(${lt > T.dukaan - 0.02 && lt < T.dukaan + 0.12 ? 0.85 : 1})`;
+      });
+
+      // ---------------------------------------------------------------- the DUKAAN slam
+      FX.block($('#l-title'), 'DUKAAN', { size: 230, color: '#ffffff', dark: '#7a2a00', n: 18, step: 2 });
+      FX.slam(tl, $('#l-title'), T.dukaan, { from: 3.6, dur: 0.22, shakeHost: cam, amp: 26 });
+      tl.fromTo('#l-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.25, immediateRender: false }, T.dukaan + 0.22);
+      FX.shock(tl, root, 540, 230, T.dukaan + 0.22, { n: 3, color: 'rgba(255,255,255,.95)', size: 1600, dur: 0.7, width: 14 });
+      FX.confetti(tl, fxl, 540, 300, T.dukaan + 0.22, { n: 110, seed: 12, power: 1700, gravity: 1600, dur: 2.2, spread: 2.6 });
+      MK.drive(tl, 0, DUR, (lt) => { if (lt < T.dukaan + 0.23) return; gsap.set('#l-title', { rotation: Math.sin(lt * 4) * 1.5, scale: 1 + Math.sin(lt * 5) * 0.015 }); });
+
+      // ---------------------------------------------------------------- end card: reserved throne
+      const seat = U5.seat($('#l-seathost'), { left: 540 - 250, top: 1500 - 840, w: 500, h: 840, z: 26 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const t0 = T.end + 0.1;
+        if (lt < t0) { gsap.set(seat.el, { opacity: 0 }); gsap.set('#l-rib', { opacity: 0 }); gsap.set('#l-hand', { opacity: 0 }); return; }
+        const qq = lt - t0, f = clamp(qq / 0.25);
+        let y = lerp(-1500, 0, f * f), sy = 1;
+        if (qq > 0.25) { const g = qq - 0.25; y = -Math.abs(Math.sin(g * 12)) * 40 * Math.exp(-g * 8); sy = 1 - 0.1 * Math.exp(-g * 12); }
+        gsap.set(seat.el, { opacity: 1, y, scaleY: sy, scaleX: 2 - sy, transformOrigin: '50% 100%' });
+        const rb = clamp((qq - 0.3) / 0.18);
+        gsap.set('#l-rib', { opacity: rb, scale: lerp(2.6, 1, E('power4.in')(rb)), rotation: -6 + Math.sin(lt * 2) * 1 });
+        const hd = clamp((qq - 0.45) / 0.25);
+        gsap.set('#l-hand', { opacity: hd, y: lerp(30, 0, hd) });
+      });
+      FX.kick(tl, cam, T.end + 0.35, { s: 1.05, r: 1, dur: 0.4 });
+      FX.shock(tl, root, 540, 1500, T.end + 0.35, { n: 2, color: 'rgba(255,215,106,.9)', size: 1200, dur: 0.6 });
+
+      // ---------------------------------------------------------------- mascot points at the phone, then at you
+      const me = U5.mascot(root, ['ms-point', 'm-thumbs'], { left: -20, top: 1200, w: 380, h: 640, z: 45 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < 0.1) { me.hide(); return; }
+        const u = E('back.out(1.8)')(clamp((lt - 0.1) / 0.3)), away = E('power2.in')(clamp((lt - T.end) / 0.3));
+        gsap.set(me.el, { x: lerp(-450, 0, u) - away * 500, rotation: Math.sin(lt * 5) * 2, y: Math.abs(Math.sin(lt * 6)) * -10 });
+        me.show(lt < T.dukaan ? 'ms-point' : 'm-thumbs', lt < T.dukaan ? clamp((lt - 0.1) / 0.3) : clamp((lt - T.dukaan) / 0.2));
+      });
+
+      // ---------------------------------------------------------------- canvas: hearts on follow, rays spin, gold pulse, grain
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        gsap.set('#l-rays', { rotation: lt * 12 });
+        const hf = lt - T.follow - 0.3;
+        if (hf > 0 && hf < 1.2) for (let i = 0; i < 14; i++) { const r = R(i + 77), qq = clamp(hf / (0.8 + r() * 0.4)); if (qq >= 1) continue; const x = FOLLOW[0] + (r() - 0.5) * 300 + Math.sin(qq * 6 + i) * 30, y = FOLLOW[1] - qq * (400 + r() * 300); c.save(); c.globalAlpha = 1 - qq; c.fillStyle = ['#ff3d5a', '#ffffff', '#ffcf33'][i % 3]; c.translate(x, y); c.scale(1.4 + r(), 1.4 + r()); c.beginPath(); c.moveTo(0, 6); c.bezierCurveTo(-14, -4, -8, -14, 0, -7); c.bezierCurveTo(8, -14, 14, -4, 0, 6); c.fill(); c.restore(); }
+        if (lt > T.end + 0.35) { const p = ((lt - T.end - 0.35) % 0.9) / 0.9; c.strokeStyle = `rgba(255,240,180,${(0.6 * (1 - p)).toFixed(2)})`; c.lineWidth = 10; c.beginPath(); c.ellipse(540, 1500, 200 + p * 400, 50 + p * 100, 0, 0, 6.283); c.stroke(); }
+        FX.grain(c, 1080, 1920, Math.floor(lt * 24) + 7, 0.04, 400);
+      });
+      window.__timelines['s12'] = tl;
+    })();
+  </script>
+</template>

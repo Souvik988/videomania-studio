@@ -1,8 +1,17 @@
 {
   "mcpServers": {
     "vm": {
-      "command": "${USERPROFILE}/video-production-workbench/OpenMontage/.venv/Scripts/python.exe",
-      "args": [".claude/skills/videomania/scripts/vm.py", "mcp"]
+      "command": "${USERPROFILE:-}/video-production-workbench/OpenMontage/.venv/Scripts/python.exe",
+      "args": [
+        ".claude/skills/videomania/scripts/vm.py",
+        "mcp"
+      ]
+    },
+    "gpt-image": {
+      "command": "node",
+      "args": [
+        ".claude/skills/gpt-image-bridge/mcp/server.mjs"
+      ]
     }
   }
 }

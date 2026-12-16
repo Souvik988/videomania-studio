@@ -1,0 +1,106 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 15.38,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 8,
+  "cuts_per_sec": 0.52,
+  "asl": 2.183,
+  "p10": 0.806,
+  "p50": 2.514,
+  "p90": 3.193,
+  "first_cut": 3.167
+ },
+ "energy": {
+  "mean": 0.559,
+  "events_per_sec": 0.455,
+  "event_gap_p50": 1.75,
+  "curve": [
+   1.0,
+   0.663,
+   0.864,
+   0.102,
+   0.641,
+   1.0,
+   0.217,
+   0.434,
+   1.0,
+   0.602,
+   0.282,
+   0.21,
+   0.509,
+   0.608,
+   0.557,
+   0.259
+  ],
+  "flashes": 8,
+  "flashes_per_10s": 5.2,
+  "spikes": 8,
+  "spikes_per_10s": 5.2
+ },
+ "frame": {
+  "graphic_density": 0.0644,
+  "face_share": 0.097,
+  "luma": 0.474,
+  "contrast": 0.318,
+  "saturation": 0.359,
+  "ground": "mid",
+  "palette": [
+   {
+    "hex": "#f9fafa",
+    "share": 0.34
+   },
+   {
+    "hex": "#0f0a0d",
+    "share": 0.334
+   },
+   {
+    "hex": "#5d463f",
+    "share": 0.115
+   },
+   {
+    "hex": "#149485",
+    "share": 0.11
+   },
+   {
+    "hex": "#baaf80",
+    "share": 0.101
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 1.0,
+  "flash_in_first_s": true,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -18.4,
+   "lra": 8.4,
+   "true_peak": -3.4
+  },
+  "hits_per_10s": 10.4,
+  "silence_share": 0.0,
+  "bpm": 188.0,
+  "dynamics_db": 16.0
+ },
+ "id": "rf-12",
+ "name": "Teal quote cut-outs",
+ "family": "kinetic-collage",
+ "tags": [
+  "graphic-heavy",
+  "effect-driven"
+ ],
+ "source": "12_pinterest-video_628744798022386975.mp4",
+ "notes": "Motivational quote edit: bold sans with a teal highlight, cut-out people on white with teal circles, type masked behind the subject; then cosmic dark scenes with glowing type and a silhouette. Alternates white and black scenes. Build: teal accent on white scenes, type behind subject, dark glow scenes for the turn.",
+ "family_measured": "kinetic-graphics",
+ "look": [
+  "quote",
+  "teal",
+  "cutout"
+ ]
+}

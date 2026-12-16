@@ -58,7 +58,7 @@ def rebrand(text: str) -> str:
         text = text.replace(a, b)
     text = CLI_WORD.sub("opsgen", text)
     # the data folder (~/.openfilm, '.openfilm'), never a property (x.openfilmNative)
-    text = re.sub(r"(?<![A-Za-z0-9_)\]])\.openfilm\b", ".opsgen", text)
+    text = re.sub(r"(?<![A-Za-z0-9_)\]?])\.openfilm\b", ".opsgen", text)      # `x?.openfilm` is a property too
     # module specifiers in require / resolve / import calls (library ids like 'openfilm/transitions/x' stay)
     text = re.sub(r"((?:require|resolve|import)\(\s*['\"])openfilm(?=['\"/])", lambda m: m.group(1) + "opsgen", text)
     text = text.replace("'openfilm/package.json'", "'opsgen/package.json'").replace("'openfilm/skills-cli'", "'opsgen/skills-cli'")

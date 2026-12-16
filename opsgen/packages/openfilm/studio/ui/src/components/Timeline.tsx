@@ -783,6 +783,8 @@ export interface TimelineCommands {
   zoomFit: () => void;
   /** The targeted track (film.html index): the one last pressed; null when none is. */
   target: () => number | null;
+  /** The pointer's tool: select or blade (split), as V and C pick it; the tool column uses it. */
+  setMode: (mode: TimelineMode) => void;
 }
 
 /** The selection frame: thin top and bottom, wide sides, drawn outside the clip. The hit area is wider still. */
@@ -3711,6 +3713,7 @@ export const Timeline = React.memo(function Timeline({
     const all = () => tracks.flatMap((tr) => tr.blocks);
     const picked = () => all().filter((b) => selectedRef.current.includes(b.id));
     commandsRef.current = {
+      setMode,
       rippleTrimStart: () => rippleTrimToPlayhead('start'),
       rippleTrimEnd: () => rippleTrimToPlayhead('end'),
       closeGap,

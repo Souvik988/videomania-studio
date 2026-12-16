@@ -10,3 +10,8 @@ The rename is scripted (`scripts/rebrand.py`) so upstream changes can be merged 
 
 What OpsGen adds: the Claude Editor (Video Mania) command layer as the agent's interface, an agent chat wired to
 Claude Code, the image-bridge provider, and the editing upgrades listed in OPSGEN.md.
+
+
+## Fonts added by OpsGen
+
+- Silkscreen (Copyright 2001 The Silkscreen Project Authors) and JetBrains Mono (Copyright 2020 The JetBrains Mono Project Authors): SIL Open Font License 1.1, files in `apps/desktop/shell/pixel/fonts/` (from the @fontsource packages).

@@ -8,7 +8,7 @@ them literally); **references** say why and how (open one when a step names it).
 
 | file | open it when |
 |---|---|
-| `opsgen.md` | **the editor**: launch it first, `vm tl` / `vm edit` timeline operations, `vm media` footage edits, the Claude Code chat |
+| `opsgen.md` | **the editor**: launch it first, `vm tl` / `vm edit` timeline operations, `vm media` footage edits, the Claude Code chat; movable effects (`vm openfilm sync`), live kit page (`--live`), multicam sync, `vm world` |
 | `claude-editor.md` | **the command layer**: every step as a `vm` command / MCP tool, one preset search, recipes, the director's brain |
 | `house-rules.md` | before every edit — the user's notes as rules, newest first |
 | `director-film-runbook.md` | **RUNBOOK** for a narrated film from a voiceover (the approved director film, every command) |
@@ -88,3 +88,5 @@ them literally); **references** say why and how (open one when a step names it).
 - `../templates/voxel-diorama/` — the voxel kit; `examples/director-film-v5.*` is the approved worked film,
   `examples/history/` older versions.
 - `../scripts/` — every tool; each prints its own usage with `--help`.
+
+- `atlas-engine.md`: every atlas technique built locally, the atlas brain, inventing effects, learning from ratings.

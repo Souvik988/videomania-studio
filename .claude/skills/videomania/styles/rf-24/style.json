@@ -1,0 +1,109 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 17.1,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 0,
+  "cuts_per_sec": 0.0,
+  "asl": 17.1,
+  "p10": 17.1,
+  "p50": 17.1,
+  "p90": 17.1,
+  "first_cut": null
+ },
+ "energy": {
+  "mean": 0.074,
+  "events_per_sec": 0.292,
+  "event_gap_p50": 2.25,
+  "curve": [
+   0.057,
+   0.04,
+   0.041,
+   0.185,
+   0.079,
+   0.089,
+   0.052,
+   0.041,
+   0.151,
+   0.148,
+   0.136,
+   0.033,
+   0.014,
+   0.058,
+   0.025,
+   0.033,
+   0.021,
+   0.128
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 1,
+  "spikes_per_10s": 0.58
+ },
+ "frame": {
+  "graphic_density": 0.0831,
+  "face_share": 0.657,
+  "luma": 0.669,
+  "contrast": 0.041,
+  "saturation": 0.188,
+  "ground": "light",
+  "palette": [
+   {
+    "hex": "#f3f3f3",
+    "share": 0.329
+   },
+   {
+    "hex": "#d9d8d6",
+    "share": 0.284
+   },
+   {
+    "hex": "#1a1613",
+    "share": 0.196
+   },
+   {
+    "hex": "#765f4f",
+    "share": 0.113
+   },
+   {
+    "hex": "#f1a412",
+    "share": 0.078
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.057,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -14.2,
+   "lra": 3.0,
+   "true_peak": -0.2
+  },
+  "hits_per_10s": 11.7,
+  "silence_share": 0.002,
+  "bpm": 170.0,
+  "dynamics_db": 8.7
+ },
+ "id": "rf-24",
+ "name": "Before and after, architecture",
+ "family": "before-after",
+ "tags": [
+  "talking-head",
+  "light-ground",
+  "slow-cut"
+ ],
+ "source": "24_real-estate-video-editing-inspiration-talking-head_671599363236225503.mp4",
+ "notes": "Same template as rf-21 with an older presenter; the After card swaps between an architectural sketch and render, staircases and a London clock tower with a serif caption. Build: as rf-21 with a themed After scene per phrase.",
+ "family_measured": "talking-head",
+ "look": [
+  "template",
+  "orange-blobs",
+  "architecture"
+ ]
+}

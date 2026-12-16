@@ -1,0 +1,131 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 24.0,
+  "duration": 40.75,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 25,
+  "cuts_per_sec": 0.613,
+  "asl": 1.839,
+  "p10": 0.246,
+  "p50": 1.687,
+  "p90": 3.425,
+  "first_cut": 1.625
+ },
+ "energy": {
+  "mean": 0.15,
+  "events_per_sec": 0.417,
+  "event_gap_p50": 1.25,
+  "curve": [
+   0.072,
+   0.085,
+   0.073,
+   0.142,
+   0.222,
+   0.495,
+   0.186,
+   0.257,
+   0.298,
+   0.409,
+   0.292,
+   0.058,
+   0.091,
+   0.067,
+   0.09,
+   0.206,
+   0.179,
+   0.207,
+   0.068,
+   0.044,
+   0.346,
+   0.076,
+   0.129,
+   0.064,
+   0.057,
+   0.062,
+   0.099,
+   0.236,
+   0.037,
+   0.045,
+   0.035,
+   0.075,
+   0.072,
+   0.105,
+   0.089,
+   0.136,
+   0.19,
+   0.199,
+   0.398,
+   0.109,
+   0.06
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 2,
+  "spikes_per_10s": 0.49
+ },
+ "frame": {
+  "graphic_density": 0.1041,
+  "face_share": 0.857,
+  "luma": 0.335,
+  "contrast": 0.158,
+  "saturation": 0.335,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#13100e",
+    "share": 0.3
+   },
+   {
+    "hex": "#7f5f4b",
+    "share": 0.243
+   },
+   {
+    "hex": "#4d362b",
+    "share": 0.225
+   },
+   {
+    "hex": "#ae9179",
+    "share": 0.156
+   },
+   {
+    "hex": "#dbcfc4",
+    "share": 0.076
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.072,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": true
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -13.6,
+   "lra": 2.5,
+   "true_peak": 0.6
+  },
+  "hits_per_10s": 12.8,
+  "silence_share": 0.0,
+  "bpm": 188.0,
+  "dynamics_db": 9.5
+ },
+ "id": "rf-25",
+ "name": "Highlight-word tutorial",
+ "family": "talking-head",
+ "tags": [
+  "talking-head",
+  "dark-ground"
+ ],
+ "source": "25_elevencreative-s-mcp-integration-with-claude-can-b_1107111520937611705.mp4",
+ "notes": "Warm-room talking head with white word captions and ONE highlighted colour word, full-bleed screen recordings (Google, Claude), an overhead desk shot, chrome 'LINK IN BIO' end type; bottom-centre captions; jump cuts. Build: caption words with one highlight, screen recording inserts, chrome end card.",
+ "family_measured": "talking-head",
+ "look": [
+  "caption-highlight",
+  "screen-recording",
+  "chrome-type"
+ ]
+}

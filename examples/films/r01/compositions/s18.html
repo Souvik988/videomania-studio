@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #fff; background: #0b1533; }
+    #s18-floor { position: absolute; left: 0; top: 0; }
+    #s18-view { position: absolute; inset: 0; perspective: 1500px; z-index: 100; }
+    #s18-world { position: absolute; left: 0; top: 0; width: 3400px; height: 1920px; transform-style: preserve-3d; }
+    .s18-cap { position: absolute; top: 300px; width: 520px; text-align: center; font: 900 66px Inter, sans-serif; letter-spacing: -.04em; }
+    .s18-cap small { display: block; font: 800 28px 'JetBrains Mono', monospace; color: #8fa3ff; letter-spacing: .1em; }
+    .s18-st { position: absolute; top: 1520px; width: 520px; text-align: center; z-index: 150; opacity: 0; }
+    .s18-st span { display: inline-block; padding: 12px 26px; border: 6px solid #1fbf5b; border-radius: 16px; color: #1fbf5b; font: 900 44px Inter, sans-serif; transform: rotate(-6deg); }
+    #s18-rt { position: absolute; left: 0; top: 0; z-index: 140; pointer-events: none; }
+    #s18-x { position: absolute; left: 0; top: 0; z-index: 160; pointer-events: none; }
+    #s18-hud { position: absolute; left: 60px; top: 130px; font: 800 34px 'JetBrains Mono', monospace; color: #ffd21f; z-index: 200; letter-spacing: .08em; }
+  </style>
+  <div id="root" data-composition-id="s18" data-width="1080" data-height="1920">
+    <canvas id="s18-floor" width="1080" height="1920"></canvas>
+    <div id="s18-hud">▶ TEST RUN · <span id="s18-hn">HOMEPAGE</span></div>
+    <div id="s18-view"><div id="s18-world"><svg id="s18-rt" width="3400" height="1920"><path id="s18-rp" d="M540 1460 C760 1640 960 1640 1240 1460 S1740 1280 1940 1460 S2440 1640 2640 1460" stroke="#ffd21f" stroke-width="10" fill="none" stroke-dasharray="2 22" stroke-linecap="round" /><circle id="s18-dot" r="22" fill="#ffd21f" /></svg>
+      <svg id="s18-x" width="3400" height="1920"><path id="s18-x1" d="M330 520 L760 1380" stroke="#e3261d" stroke-width="34" stroke-linecap="round" fill="none" /><path id="s18-x2" d="M760 520 L330 1380" stroke="#e3261d" stroke-width="34" stroke-linecap="round" fill="none" /></svg></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const world = document.querySelector('#s18-world');
+      // ---------- four real phones on a 3D shelf, 700 px apart: Home · Cart · Address · Payment
+      const SCR = [APP.home({ cart: 2 }), APP.cart(), APP.address(), APP.payment({ itemTotal: 110 })];
+      const NM = ['HOMEPAGE', 'CART', 'ADDRESS', 'PAYMENT'], X = [280, 980, 1680, 2380];
+      const P = SCR.map((s, i) => {
+        const cap = document.createElement('div'); cap.className = 's18-cap'; cap.style.left = X[i] + 'px'; cap.innerHTML = `<small>STEP ${i + 1}</small>${NM[i]}`; world.appendChild(cap);
+        const st = document.createElement('div'); st.className = 's18-st'; st.style.left = X[i] + 'px'; st.innerHTML = `<span>${i ? '✓ TESTED' : '✗ SIRF YEH NAHI'}</span>`; world.appendChild(st);
+        if (!i) { st.querySelector('span').style.borderColor = '#e3261d'; st.querySelector('span').style.color = '#e3261d'; }
+        const { ph } = APP.phoneWith(world, s, { left: X[i], top: 420, w: 520, h: 1060, r: 76, b: 14, depth: 30 });
+        return { ph, cap, st };
+      });
+      const cam = { x: 0, rot: 0, prog: 0 };
+      // ---------- "test karte waqt sirf homepage mat dekho": the homepage is crossed out by hand
+      tl.fromTo(P[0].cap, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.3, ease: 'expo.out' }, 0.2);
+      MK.trimPath(tl, '#s18-x1', 2.3, 0.18, { end: [0, 1] });
+      MK.trimPath(tl, '#s18-x2', 2.45, 0.18, { end: [0, 1] });
+      tl.fromTo(P[0].st, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'power4.in' }, 2.55);
+      MK.shake(tl, SCR[0], 2.6, { amp: 12, dur: 0.3 });
+      // ---------- "cart kholo · address bharo · payment tak jao": the camera trucks along; the dot runs the route
+      const hops = [[2.95, 1], [4.2, 2], [5.3, 3]];
+      hops.forEach(([t, k]) => { stl.to(cam, { x: -X[k] + 280, duration: 0.55, ease: 'power3.inOut' }, t); stl.to(cam, { prog: k / 3, duration: 0.55, ease: 'power2.inOut' }, t); stl.fromTo(cam, { rot: 0 }, { rot: 1, duration: 0.55, ease: 'sine.inOut' }, t); });
+      hops.forEach(([t, k]) => {
+        tl.fromTo(P[k].cap, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.3, ease: 'expo.out' }, t + 0.25);
+        tl.fromTo(P[k].st, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'power4.in' }, t + 0.62);
+      });
+      // each screen DOES its job while we look at it
+      APP.tap(tl, APP.q(SCR[1], 'cta'), 3.7);
+      APP.type(tl, SCR[2], 'flat', 'B-12, 3rd floor', 4.75, 0.45);
+      tl.fromTo(APP.q(SCR[2], 'pin'), { y: -120 }, { y: 0, duration: 0.4, ease: 'bounce.out' }, 4.5);
+      ['f0', 'f1', 'f2'].forEach((f, i) => tl.fromTo(APP.q(SCR[3], f), { opacity: 0 }, { opacity: 1, duration: 0.12 }, 5.95 + i * 0.12));
+      ['total', 'grand'].forEach((k) => FX.counter(tl, APP.q(SCR[3], k), 110, 185, 5.95, 0.6, (v) => '₹' + Math.round(v)));
+      FX.counter(tl, APP.q(SCR[3], 'paytot'), 110, 185, 5.95, 0.6, (v) => Math.round(v));
+      APP.tap(tl, APP.q(SCR[3], 'cta'), 6.5);
+      // HUD names the current step
+      const hn = document.querySelector('#s18-hn'), rp = document.querySelector('#s18-rp'), dot = document.querySelector('#s18-dot'), L = rp.getTotalLength();
+      // ---------- floor: perspective lines that slide with the camera
+      const fv = document.querySelector('#s18-floor'), fx = fv.getContext('2d');
+      MK.drive(tl, 0, 7.2, (lt) => {
+        stl.seek(lt, true);
+        gsap.set(world, { x: cam.x, rotationY: -6 - Math.sin(cam.rot * Math.PI) * 8 });
+        P.forEach(({ ph }, i) => { const off = (X[i] + cam.x - 280) / 700; ph.setTilt(4 + Math.sin(lt + i) * 1, -off * 22, 0); gsap.set(ph.el, { y: Math.sin(lt * 1.5 + i) * 8, scale: 1 - Math.min(0.15, Math.abs(off) * 0.12) }); });
+        const pt = rp.getPointAtLength(L * cam.prog); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+        const n = NM[Math.round(cam.prog * 3)]; if (hn.textContent !== n) hn.textContent = n;
+        fx.clearRect(0, 0, 1080, 1920); fx.strokeStyle = 'rgba(143,163,255,.22)'; fx.lineWidth = 2;
+        for (let i = -20; i <= 20; i++) { const x = 540 + i * 120 + ((cam.x * 0.6) % 120); fx.beginPath(); fx.moveTo(x, 1500); fx.lineTo(540 + (x - 540) * 3.2, 1920); fx.stroke(); }
+        for (let j = 0; j < 6; j++) { const y = 1500 + j * j * 14; fx.beginPath(); fx.moveTo(0, y); fx.lineTo(1080, y); fx.stroke(); }
+      });
+      window.__timelines['s18'] = tl;
+    })();
+  </script>
+</template>

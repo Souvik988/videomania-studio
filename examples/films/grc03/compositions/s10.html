@@ -1,0 +1,66 @@
+<template>
+  <!-- s10 · 40.86–43.55 · "Customer ne order kiya, dukaan pe stock hi nahi."
+       STYLE: PHOTOREAL PRODUCT FILM (real fridge plate, cold volumetric light, PBR phone with reflections, macro camera).
+       · 0.20 "CUSTOMER": a glossy phone swings into the cold light: product page, "In stock" in green
+       · 0.75 "ORDER KIYA": thumb-press ripple on the button, the page flips to ORDER PLACED, a tick draws, confetti of receipts
+       · 1.36 "DUKAAN PE": the phone whips away past the lens; camera dives between the shelves, fog parts
+       · 1.82 "STOCK HI": a price label on an empty rack swings · 2.23 "NAHI": the tube light dies with a buzz and comes back on a frosted 0 -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #04080c; }
+    #s10-a, #s10-gl, #s10-b { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <canvas id="s10-a" width="1080" height="1920"></canvas>
+    <canvas id="s10-gl" width="1080" height="1920"></canvas>
+    <canvas id="s10-b" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s10', 2.69, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K; const a = c('#s10-a'), b = c('#s10-b');
+      const T = { cust: 0.20, order: 0.75, kiya: 1.02, duk: 1.36, pe: 1.68, stock: 1.82, hi: 2.09, nahi: 2.23 };
+      const st = T3.stage(q('#s10-gl'), { fov: 32, exposure: 1.1, bloom: 0.35, th: 0.95, vig: 0, grain: 0 }); const S = st.scene; S.environment = T3.env(); S.environmentIntensity = 0.75; st.cam.position.set(0, 0, 14); st.cam.lookAt(0, 0, 0);
+      const key = new THREE.DirectionalLight(0xdff2ff, 2.6); T3.at(key, -4, 6, 7); S.add(key); const cold = new THREE.PointLight(0x9fdcff, 90, 30); T3.at(cold, 0, 1, -4); S.add(cold);
+
+      // ------------------------------------------------------------ the order page (two states) painted at 390×844
+      const pg = T3.ctex(780, 1688, (x, w, h, o = { press: 0, flip: 0, tick: 0, t: 0 }) => {
+        x.scale(2, 2); x.save(); const col = '#1f9d55', off = o.flip;
+        // product page
+        x.save(); x.translate(-off * 390, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, 390, 844); x.fillStyle = '#eaf7ef'; x.fillRect(0, 0, 390, 430); x.fillStyle = '#16181d'; x.font = '700 15px Inter,Arial'; x.fillText('9:41', 28, 30); x.font = '900 22px Inter,Arial'; x.fillText('Sasta Bazaar', 28, 74); const im = T3.img('milk'); if (im.ready) { const k = 290 / im.height; x.drawImage(im, 195 - (im.width * k) / 2, 110, im.width * k, 290); }
+        x.fillStyle = '#16181d'; x.font = '900 34px Inter,Arial'; x.fillText('Doodh 500ml', 28, 486); x.font = '900 40px Inter,Arial'; x.fillText('₹32', 28, 540); x.fillStyle = '#d9f5e4'; x.beginPath(); x.roundRect(210, 506, 152, 44, 22); x.fill(); x.fillStyle = col; x.beginPath(); x.arc(234, 528, 8, 0, 7); x.fill(); x.font = '800 20px Inter,Arial'; x.fillText('In stock: 24', 250, 535);
+        x.fillStyle = '#eef0f3'; [590, 616, 642].forEach((y, i) => { x.beginPath(); x.roundRect(28, y, [330, 300, 210][i], 14, 7); x.fill(); }); const s = 1 - o.press * 0.06; x.translate(195, 742); x.scale(s, s); x.fillStyle = o.press > 0.5 ? '#157a40' : col; x.beginPath(); x.roundRect(-167, -38, 334, 76, 22); x.fill(); x.fillStyle = '#fff'; x.font = '900 28px Inter,Arial'; x.textAlign = 'center'; x.fillText('Order karo', 0, 10); if (o.press > 0) { x.globalAlpha = 0.4 * (1 - o.press); x.beginPath(); x.arc(40, 0, 170 * o.press, 0, 7); x.fill(); } x.restore();
+        // success page
+        x.save(); x.translate((1 - off) * 390, 0); x.fillStyle = col; x.fillRect(0, 0, 390, 844); x.fillStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.arc(195, 310, 150 * E('back.out(1.6)')(o.tick), 0, 7); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(195, 310, 104 * E('back.out(2)')(o.tick), 0, 7); x.fill(); D2.wob(x, [[146, 312], [182, 348], [248, 270]], clamp(o.tick * 1.6 - 0.5), { col, w: 22, amp: 0, boil: 0, taper: false });
+        x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '900 42px Inter,Arial'; x.fillText('Order placed', 195, 506); x.font = '700 22px Inter,Arial'; x.fillText('Doodh 500ml  x 2', 195, 548); x.fillStyle = 'rgba(255,255,255,.2)'; x.beginPath(); x.roundRect(40, 610, 310, 92, 22); x.fill(); x.fillStyle = '#fff'; x.font = '800 24px Inter,Arial'; x.fillText('20 min mein delivery', 195, 664); x.restore(); x.restore();
+      });
+      const ph = CLONE.phone({ i: 0, body: 0x1b1d24 }); ph.scr.material = new THREE.MeshBasicMaterial({ map: pg.tex, toneMapped: false }); const glass = T3.card(0.92, 1.97, 0.12, new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.16, envMapIntensity: 2.4 })); glass.position.z = 0.058; ph.g.add(glass); ph.g.scale.setScalar(2.9); S.add(ph.g);
+      const slip = []; { const t = T3.ctex(200, 280, (x) => { x.fillStyle = '#fffef6'; x.fillRect(0, 0, 200, 280); x.fillStyle = '#1b1d24'; x.font = "700 26px 'JB Mono'"; x.fillText('ORDER', 24, 48); x.fillStyle = '#9aa0ab'; for (let i = 0; i < 5; i++) x.fillRect(24, 80 + i * 30, [140, 110, 150, 90, 120][i], 10); x.fillStyle = '#1f9d55'; x.fillText('₹64', 24, 256); }); const r = R(5); for (let i = 0; i < 20; i++) { const m = T3.plane(0.5, 0.7, T3.pbr(0xffffff, { map: t.tex, r: 0.8, ds: true })); m.k = [r(), r(), r(), r()]; S.add(m); slip.push(m); } }
+      // label that hangs on the empty rack
+      const lt3 = T3.ctex(620, 300, (x, w, h) => { x.fillStyle = '#ffd23f'; x.beginPath(); x.roundRect(4, 4, w - 8, h - 8, 26); x.fill(); x.fillStyle = '#16181d'; x.font = "900 84px 'Poppins ExtraBold'"; x.textAlign = 'center'; x.fillText('DOODH', w / 2, 118); x.font = "900 110px 'Poppins ExtraBold'"; x.fillText('₹32', w / 2, 242); }); const lab = new THREE.Group(); const lp = T3.plane(2.7, 1.3, T3.pbr(0xb9b9b9, { map: lt3.tex, r: 0.95, env: 0.3, ds: true, tr: true })); lp.position.y = -0.9; lab.add(lp); [-0.9, 0.9].forEach((x) => lab.add(T3.at(T3.cyl(0.025, 0.025, 0.5, T3.pbr(0xcfd6dc, { m: 1, r: 0.2 }), 8), x, -0.05, 0))); S.add(lab);
+
+      const fog = (g, lt, al, push) => { const r = R(19); g.save(); g.globalCompositeOperation = 'screen'; for (let i = 0; i < 13; i++) { const s = i % 2 ? 1 : -1, x = 540 + (r() - 0.5) * 900 + s * push * 900 + Math.sin(lt * 0.8 + i) * 60, y = 300 + r() * 1500 + lt * 40, q = 260 + r() * 300; const gr = g.createRadialGradient(x, y, 0, x, y, q); gr.addColorStop(0, `rgba(190,228,245,${0.17 * al})`); gr.addColorStop(1, 'rgba(190,228,245,0)'); g.fillStyle = gr; g.fillRect(x - q, y - q, q * 2, q * 2); } g.restore(); };
+
+      return (lt) => {
+        a.setTransform(1, 0, 0, 1, 0, 0); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, 1080, 1920);
+        const dive = K(lt, T.duk - 0.06, T.pe + 0.14, 'power3.inOut'), settle = K(lt, T.pe, 2.69); const sh = [[T.order + 0.02, 10], [T.duk, 22], [T.stock + 0.1, 12], [T.nahi, 26]].reduce((p, [t, k]) => { const s = T3.shake(lt, t, k, 0.3); return [p[0] + s[0], p[1] + s[1]]; }, [Math.sin(lt * 1.6) * 5, Math.cos(lt * 1.2) * 5]);
+        // ---- light: steady → buzz → dead → back
+        const n = lt - T.nahi, dim = n < 0 ? 1 - (lt > T.hi ? 0.25 * Math.abs(Math.sin(lt * 90)) : 0) : n < 0.05 ? 0.1 : n < 0.08 ? 0.8 : n < 0.15 ? 0.05 : 0.62 + 0.06 * Math.sin(lt * 50);
+        a.fillStyle = '#000'; a.fillRect(0, 0, 1080, 1920); a.save(); a.globalAlpha = dim; D2.cover(a, 'fridge', { z: 1.06 + lt * 0.03 + dive * 1.02 + settle * 0.1, x: lerp(-10, 10, dive) + sh[0], y: lerp(30, 150, dive) + sh[1], blur: lerp(7, 0, K(lt, T.duk - 0.04, T.pe)) }); a.restore();
+        a.save(); a.globalCompositeOperation = 'lighter'; const g = a.createRadialGradient(540, 860, 20, 540, 860, 900); g.addColorStop(0, `rgba(150,215,245,${0.26 * dim})`); g.addColorStop(1, 'rgba(150,215,245,0)'); a.fillStyle = g; a.fillRect(0, 0, 1080, 1920); a.restore(); fog(a, lt, 1 * dim, dive * 0.5);
+
+        // ---- phone
+        const inn = E('power3.out')(K(lt, 0.02, 0.5)), press = lt < T.order - 0.02 ? 0 : clamp((lt - T.order + 0.02) / 0.24), flip = K(lt, T.order + 0.08, T.order + 0.26, 'power3.inOut'), tick = K(lt, T.kiya - 0.1, T.kiya + 0.18), out = K(lt, T.duk - 0.08, T.duk + 0.16, 'power3.in'); ph.g.visible = out < 1; pg.redraw({ press: press < 1 ? press : 0, flip, tick, t: lt });
+        const dip = lt > T.order ? Math.exp(-(lt - T.order) * 9) * Math.sin((lt - T.order) * 30) * 0.12 : 0; ph.g.position.set(lerp(6, 0, inn) - out * 7, lerp(-3, 0.35, inn) + Math.sin(lt * 2) * 0.06 + out * 2.5, lerp(5, 0.4, inn) + out * 9 - dip * 2); ph.g.rotation.set(0.05 - dip * 0.5, lerp(-2.2, -0.2, inn) + Math.sin(lt * 1.6) * 0.1 - out * 2.4, lerp(0.6, 0.05, inn) + out * 0.8);
+        slip.forEach((m) => { const [u, v, w, e] = m.k, t = lt - T.kiya; m.visible = t > 0 && t < 0.7; if (!m.visible) return; const an = u * 6.283; m.position.set(Math.cos(an) * (1 + (4 + v * 6) * t), 1 + Math.sin(an) * (1 + (4 + w * 6) * t) - 6 * t * t, 0.5 + e * 8 * t); m.rotation.set(t * 9 * v, t * 8, t * 10 * (w - 0.5)); });
+        // ---- price label drops on its hooks and swings
+        const ld = lt - T.stock + 0.1; lab.visible = ld > 0; if (ld > 0) { const p = clamp(ld / 0.12); lab.position.set(0, lerp(7, 1.5, E('power3.in')(p)), 3); lab.rotation.x = ld > 0.12 ? Math.sin((ld - 0.12) * 13) * 0.7 * Math.exp(-(ld - 0.12) * 3) : 0.4; lab.rotation.z = Math.sin(ld * 6) * 0.04; }
+        key.intensity = 2.6 * dim; cold.intensity = 90 * dim; S.environmentIntensity = 0.75 * (0.3 + dim * 0.7); st.render(lt);
+
+        // ================================================================ lettering: frosted on the glass
+        fog(b, lt + 4, 0.55 * dim, dive * 1.2); b.textAlign = 'center';
+        if (lt > T.stock && n < 0) { const k = clamp((lt - T.stock) / 0.16); b.save(); b.globalAlpha = k * 0.95; b.font = '900 200px Inter'; b.letterSpacing = '-6px'; b.fillStyle = '#fff'; b.shadowColor = 'rgba(0,0,0,.6)'; b.shadowBlur = 30; b.translate(540, 1240); const s = lerp(1.5, 1, E('power3.out')(k)); b.scale(s, s); b.fillText('STOCK?', 0, 0); b.restore(); }
+        if (n >= 0) { const on = dim > 0.3 ? 1 : 0.16; b.save(); b.globalAlpha = on; b.font = '900 560px Inter'; b.fillStyle = 'rgba(226,245,255,.95)'; b.shadowColor = '#8fdcff'; b.shadowBlur = 70; const s = lerp(1.25, 1, E('power3.out')(clamp(n / 0.16))); b.translate(540, 1420); b.scale(s, s); b.fillText('0', 0, 0); b.shadowBlur = 0; b.globalCompositeOperation = 'source-atop'; b.restore(); b.save(); b.globalAlpha = on; b.font = '900 92px Inter'; b.fillStyle = '#ff5a5f'; b.shadowColor = 'rgba(0,0,0,.8)'; b.shadowBlur = 20; b.fillText('STOCK HI NAHI', 540, 250); b.restore(); }
+        const vg = b.createRadialGradient(540, 960, 500, 540, 960, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.75)'); b.fillStyle = vg; b.fillRect(0, 0, 1080, 1920); D2.grainInk(b, lt, 0.06);
+      };
+    });
+  </script>
+</template>

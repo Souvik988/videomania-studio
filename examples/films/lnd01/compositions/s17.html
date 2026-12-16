@@ -1,0 +1,123 @@
+<template>
+  <!-- s17 · 82.35–90.58 · "Aur aapke haath mein... ek dashboard. Dukaan, online, poora network. Kaun late, kaunsa area
+                            hit, kiska commission kitna... ek screen pe."
+       Style: TABLET IN HAND · RACK-FOCUS CAMERA — the camera flies around one live dashboard and punches into each
+       panel on its word; everything ticks live.
+       · 0.11 "AAPKE HAATH MEIN": the mascot raises a tablet up into frame (it rises, orbits a little in 3D).
+       · 1.35 "EK DASHBOARD": the screen powers on (scanline wipe), KPIs count up from zero.
+       · 2.35 / 3.03 / 3.79 "DUKAAN · ONLINE · POORA NETWORK": the camera punches into each KPI tile in turn (zoom 2.3×),
+         the tile pulses, its number re-counts.
+       · 4.21 "KAUN LATE": swing to the late panel; late rows flash red, a clock icon shakes.
+       · 5.27 "KAUNSA AREA HIT": swing to the area panel; the heat bars race out, the top one catches fire (glow).
+       · 6.15 "KISKA COMMISSION KITNA": swing to commission; rupee counters run; coins pop.
+       · 7.49 "EK SCREEN PE": pull out to the whole screen; the tablet spins once and lands; "EK SCREEN" stamps. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050913; font-family: Inter, sans-serif; }
+    #r-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #r-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #r-zoom { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    #r-tab { position: absolute; left: 30px; top: 640px; width: 1020px; height: 660px; border-radius: 40px; background: #1b1e25; box-shadow: 0 40px 90px rgba(0,0,0,.7), inset 0 0 0 4px #2c313b; transform-style: preserve-3d; }
+    #r-scr { position: absolute; left: 20px; top: 22px; width: 980px; height: 616px; border-radius: 22px; overflow: hidden; background: #000; }
+    #r-scan { position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(63,227,217,.6) 48%, #fff 50%, rgba(63,227,217,.6) 52%, transparent); z-index: 5; pointer-events: none; }
+    #r-off { position: absolute; inset: 0; background: #000; z-index: 4; }
+    #r-head { position: absolute; left: 0; width: 1080px; top: 170px; z-index: 30; text-align: center; }
+    #r-num { position: absolute; left: 0; width: 1080px; top: 1500px; z-index: 30; text-align: center; opacity: 0; }
+    #r-num span { display: inline-block; padding: 12px 34px; border-radius: 24px; background: rgba(13,27,36,.9); border: 4px solid #14c8c0; color: #fff; font: 900 64px 'JB Mono', monospace; white-space: nowrap; }
+    #r-stamp { position: absolute; left: 0; width: 1080px; top: 1330px; z-index: 31; text-align: center; opacity: 0; }
+    #r-stamp span { display: inline-block; padding: 14px 40px; border: 12px solid #ffd23f; border-radius: 22px; color: #ffd23f; font: 900 92px Inter; transform: rotate(-7deg); white-space: nowrap; background: rgba(5,9,19,.7); }
+    #r-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1080" data-height="1920">
+    <div id="r-cam">
+      <canvas id="r-cv" width="1080" height="1920"></canvas>
+      <div id="r-zoom"><div id="r-tab"><div id="r-scr"><div id="r-off"></div><div id="r-scan"></div></div></div></div>
+      <div id="r-head"></div>
+      <div id="r-num"><span id="r-nv"></span></div>
+      <div id="r-stamp"><span>EK SCREEN ✓</span></div>
+    </div>
+    <div id="r-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#r-cam');
+      const DUR = 8.23;
+      const T = { aur: 0.11, aapke: 0.31, haath: 0.67, mein: 0.93, ek: 1.35, dashboard: 1.49, dukaan: 2.35, online: 3.03, poora: 3.63, network: 3.79, kaun: 4.21, late: 4.77, kaunsa: 5.27, area: 5.51, hit: 5.75, kiska: 6.15, commission: 6.37, kitna: 6.73, ek2: 7.49, screen: 7.65, pe: 7.93 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#r-cv').getContext('2d');
+      const ON = T.ek - 0.05;
+
+      const d = LA.dash(); const DK = 980 / 1400; d.style.transformOrigin = '0 0'; d.style.transform = `scale(${DK})`; $('#r-scr').insertBefore(d, $('#r-off'));
+      const q = (k) => LA.q(d, k);
+      const TX = 30 + 20, TY = 640 + 22;
+      const W = (e) => { const p = LA.at(e, d); return { x: TX + p.cx * DK, y: TY + p.cy * DK, w: p.w * DK, h: p.h * DK }; };
+      const tile = (k) => q(k).parentElement;
+      const SHOTS = [
+        [0, null, 1], [T.dukaan - 0.15, tile('k0'), 2.5], [T.online - 0.12, tile('k1'), 2.5], [T.network - 0.12, tile('k2'), 2.5],
+        [T.kaun - 0.12, q('lt2').parentElement, 1.85], [T.kaunsa - 0.1, q('ab2').parentElement.parentElement.parentElement, 1.9],
+        [T.kiska - 0.12, q('cm2').parentElement, 1.95], [T.ek2 - 0.1, null, 1],
+      ].map(([t, e, z]) => ({ t, z, p: e ? W(e) : { x: 540, y: 970 } }));
+      const camAt = (lt) => {
+        let i = 0; while (i < SHOTS.length - 1 && lt >= SHOTS[i + 1].t) i++;
+        const a = SHOTS[Math.max(0, i - 1)], b = SHOTS[i], k = E('expo.inOut')(clamp((lt - b.t) / 0.45));
+        const from = i === 0 ? b : a;
+        return { x: lerp(from.p.x, b.p.x, k), y: lerp(from.p.y, b.p.y, k), z: lerp(from.z, b.z, k), k };
+      };
+
+      // ---------------------------------------------------------------- the rack-focus camera + tablet entrance
+      MK.drive(tl, 0, DUR, (lt) => {
+        const cmv = camAt(lt);
+        gsap.set('#r-zoom', { x: 540 - cmv.x * cmv.z, y: 960 - cmv.y * cmv.z, scale: cmv.z });
+        const rise = E('back.out(1.2)')(clamp((lt - T.aapke + 0.1) / 0.6));
+        const spin = E('power3.inOut')(clamp((lt - T.ek2 + 0.05) / 0.6));
+        gsap.set('#r-tab', { y: lerp(1300, 0, rise), rotationX: lerp(40, 6, rise) + Math.sin(lt * 1.1) * 2 * (1 - spin), rotationY: lerp(-30, 0, rise) + Math.sin(lt * 0.8) * 3 + spin * 360, transformPerspective: 2400 });
+        // power on: scanline sweep
+        const on = clamp((lt - ON) / 0.35);
+        $('#r-off').style.opacity = String(1 - on);
+        gsap.set('#r-scan', { y: lerp(-616, 616, on), opacity: on > 0 && on < 1 ? 1 : 0 });
+      });
+
+      // ---------------------------------------------------------------- live numbers
+      const KP = [['k0', 142, ''], ['k1', 386, ''], ['k2', 1204, ''], ['k3', 3.8, '₹', 'L']];
+      MK.drive(tl, 0, DUR, (lt) => {
+        KP.forEach(([k, v, pre, suf], i) => { const e = q(k); if (!e) return; const t0 = ON + 0.2 + i * 0.08, re = [T.dukaan, T.online, T.network, 99][i];
+          let p = clamp((lt - t0) / 0.7); if (lt > re) p = clamp((lt - re) / 0.5); const val = v * E('power2.out')(p);
+          e.textContent = pre + (suf ? val.toFixed(1) + suf : Math.round(val).toLocaleString('en-IN'));
+          const pulse = lt > re ? Math.exp(-(lt - re) * 5) : 0; gsap.set(e.parentElement, { scale: 1 + pulse * 0.08, boxShadow: pulse > 0.05 ? `0 0 ${40 * pulse}px rgba(63,227,217,${pulse})` : 'none' }); });
+        // late rows flash red
+        [0, 1, 3].forEach((i) => { const e = q('lt' + i); if (!e) return; const on = lt > T.late - 0.1 + i * 0.06; e.style.background = on && Math.floor(lt * 6) % 2 ? 'rgba(255,90,78,.28)' : on ? 'rgba(255,90,78,.12)' : 'transparent'; gsap.set(e, { x: on && lt < T.late + 0.4 ? Math.sin(lt * 80) * 4 : 0 }); });
+        const lc = q('latec'); if (lc) gsap.set(lc, { scale: lt > T.late ? 1 + 0.3 * Math.exp(-(lt - T.late) * 6) : 1 });
+        // area bars race
+        [0, 1, 2, 3, 4, 5].forEach((i) => { const e = q('ab' + i), v = [0.95, 0.7, 0.82, 0.45, 0.62, 0.3][i]; if (!e) return; const p = lt < T.area - 0.1 ? 1 : E('power3.out')(clamp((lt - T.area + 0.1 - i * 0.05) / 0.5)); e.style.width = (v * 100 * p) + '%'; e.style.boxShadow = i === 0 && lt > T.hit ? `0 0 ${18 + 10 * Math.sin(lt * 20)}px #ff5a4e` : 'none'; const av = q('av' + i); if (av) av.textContent = String(Math.round(v * 100 * p)); });
+        // commission counters
+        [4210, 3880, 2950, 2410, 1990].forEach((v, i) => { const e = q('cv' + i); if (!e) return; const p = lt < T.commission - 0.1 ? 1 : E('power2.out')(clamp((lt - T.commission + 0.1 - i * 0.06) / 0.6)); e.textContent = '₹' + Math.round(v * p).toLocaleString('en-IN'); });
+      });
+
+      // ---------------------------------------------------------------- big callouts (outside the zoom)
+      const WORDS = [['AAPKE HAATH MEIN', T.aapke, T.ek - 0.05, '#ffffff', 92], ['EK DASHBOARD', T.ek, T.dukaan - 0.15, '#3fe3d9', 120], ['DUKAAN', T.dukaan - 0.05, T.online - 0.12, '#14c8c0', 140], ['ONLINE', T.online - 0.05, T.network - 0.12, '#ffd23f', 140], ['POORA NETWORK', T.poora, T.kaun - 0.12, '#a78bff', 110], ['KAUN LATE? ⏰', T.kaun - 0.05, T.kaunsa - 0.1, '#ff7a6e', 116], ['AREA HIT? 🔥', T.kaunsa - 0.05, T.kiska - 0.12, '#ffd23f', 120], ['COMMISSION 💸', T.kiska - 0.05, T.ek2 - 0.1, '#7fe0a8', 106], ['EK SCREEN PE', T.ek2, 99, '#ffffff', 124]];
+      WORDS.forEach(([txt, a, z, col, size]) => { const w = L.word($('#r-head'), txt, { size, color: col, dark: '#0b1a2a', n: 12, step: 1.6 });
+        w.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: 80, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'back.out(2.6)', immediateRender: false }, a + i * 0.014));
+        if (z < 99) w.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: -50, duration: 0.1 }, z - 0.05 + i * 0.004)); });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const s = clamp((lt - T.pe + 0.05) / 0.12);
+        gsap.set('#r-stamp', { opacity: s > 0 ? 1 : 0, scale: lerp(2.6, 1, E('power4.in')(s)) });
+      });
+      // hands: the mascot holding up (bottom, only during the entrance)
+      const me = U5.mascot(root, ['m-showphone'], { left: 300, top: 1100, w: 480, h: 820, z: 25 });
+      MK.drive(tl, 0, DUR, (lt) => { const qq = clamp((lt - T.aapke) / 0.3), out = clamp((lt - T.dukaan + 0.3) / 0.3); me.show('m-showphone', qq * (1 - out)); gsap.set(me.el, { y: lerp(800, 0, E('back.out(1.4)')(qq)) + out * 800 }); });
+
+      // ---------------------------------------------------------------- background: data grid, rising numbers, light
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.fillStyle = '#050913'; c.fillRect(0, 0, 1080, 1920);
+        L.grid(c, lt, { hor: 1320, col: 'rgba(63,227,217,.18)', speed: 160 });
+        c.font = "700 26px 'JB Mono', monospace"; c.textAlign = 'center';
+        for (let i = 0; i < 24; i++) { const qq = R(80 + i), x = qq() * 1080, y = 1900 - ((lt * (60 + qq() * 90) + qq() * 1900) % 1900); c.fillStyle = `rgba(63,227,217,${0.12 + qq() * 0.15})`; c.fillText(['₹486', '142', '+1', '386', '⏰', '₹3.8L', '31'][i % 7], x, y); }
+        const g = c.createRadialGradient(540, 970, 0, 540, 970, 800); g.addColorStop(0, 'rgba(20,200,192,.22)'); g.addColorStop(1, 'rgba(20,200,192,0)'); c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
+      });
+      SHOTS.slice(1).forEach((s, i) => FX.kick(tl, cam, s.t + 0.35, { s: 1.03, r: i % 2 ? 0.8 : -0.8, dur: 0.3 }));
+      FX.kick(tl, cam, T.pe, { s: 1.07, r: -1.6, dur: 0.45 });
+      tl.fromTo('#r-flash', { opacity: 0.45 }, { opacity: 0, duration: 0.12, immediateRender: false }, ON + 0.3);
+      window.__timelines['s17'] = tl;
+    })();
+  </script>
+</template>

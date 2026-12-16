@@ -1,0 +1,103 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 29.97,
+  "duration": 11.93,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 4,
+  "cuts_per_sec": 0.335,
+  "asl": 2.385,
+  "p10": 1.282,
+  "p50": 2.202,
+  "p90": 3.791,
+  "first_cut": 2.202
+ },
+ "energy": {
+  "mean": 0.274,
+  "events_per_sec": 0.587,
+  "event_gap_p50": 1.401,
+  "curve": [
+   0.57,
+   0.274,
+   0.387,
+   0.238,
+   0.229,
+   0.21,
+   0.049,
+   0.559,
+   0.502,
+   0.208,
+   0.045,
+   0.014
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 4,
+  "spikes_per_10s": 3.35
+ },
+ "frame": {
+  "graphic_density": 0.0797,
+  "face_share": 0.0,
+  "luma": 0.658,
+  "contrast": 0.08,
+  "saturation": 0.128,
+  "ground": "light",
+  "palette": [
+   {
+    "hex": "#a6a6a5",
+    "share": 0.438
+   },
+   {
+    "hex": "#d8d7d7",
+    "share": 0.297
+   },
+   {
+    "hex": "#656556",
+    "share": 0.114
+   },
+   {
+    "hex": "#2b2e18",
+    "share": 0.086
+   },
+   {
+    "hex": "#c4d30f",
+    "share": 0.065
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.57,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -22.5,
+   "lra": 2.3,
+   "true_peak": -4.4
+  },
+  "hits_per_10s": 12.6,
+  "silence_share": 0.01,
+  "bpm": 144.0,
+  "dynamics_db": 12.5
+ },
+ "id": "rf-05",
+ "name": "Acid-yellow cut-out type",
+ "family": "kinetic-collage",
+ "tags": [
+  "graphic-heavy",
+  "light-ground",
+  "muted"
+ ],
+ "source": "05_turn-simple-visuals-into-powerful-stories-with-smo_1151866042209297871.mp4",
+ "notes": "Grey ground with an acid-yellow block. Black-and-white cut-out people with TV heads, a halftone vintage computer, an anatomical heart. Huge overlapping condensed type that blurs in; scale-through transitions; a script signature end card. Build: yellow block + B/W cut-outs, oversized overlapping type, blur-scale transitions.",
+ "family_measured": "kinetic-graphics",
+ "look": [
+  "acid-yellow",
+  "cutout",
+  "collage"
+ ]
+}

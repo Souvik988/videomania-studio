@@ -1,0 +1,208 @@
+<template>
+  <!-- s08 · 32.15–40.35 · "Kamaai? Har order pe bees rupaye delivery. Dukaanon se monthly listing fee. Top dukaan ka
+       banner. Raat ke order pe late night fee."
+       Style: ARCADE "KAMAAI MACHINE" (ink-black arcade, neon tubes, chasing marquee bulbs, chrome lever).
+       · 0.14 "KAMAAI?": the cabinet SLAMS down from the ceiling (bounce, squash, sparks); the marquee bulbs chase;
+         Souvik pops in with a fan of notes.
+       · 0.87 "HAR ORDER PE": the lever is yanked (Souvik's arm swing), the reel blurs into a spin …
+       · 1.60 "BEES RUPAYE DELIVERY": … it SNAPS onto the 🛵 "₹20 / ORDER" card: jackpot lights, coins blast out of the tray,
+         ticket #1 shoots out and docks in the ledger below.
+       · 2.80 / 3.78 "DUKAANON SE MONTHLY LISTING FEE": spin → SNAP on the shop "LISTING FEE / har mahina" card, ticket #2.
+       · 4.76 / 5.45 "TOP DUKAAN KA BANNER": spin → SNAP on "TOP BANNER"; a real ad banner unrolls across the cabinet top,
+         ticket #3.
+       · 6.25 / 7.52 "RAAT KE ORDER PE LATE NIGHT FEE": the arcade goes NIGHT (blue, moon rises behind the cabinet) → spin →
+         SNAP on 🌙 "LATE NIGHT FEE", ticket #4; all four tickets glow together: "1 APP · 4 KAMAAI". -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070d; font-family: Inter, sans-serif; }
+    #h-cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+    #h-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, #2a1450 0%, #0d0820 55%, #05040a 100%); }
+    #h-night { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 25%, #1a3a8a 0%, #0a1438 55%, #030616 100%); opacity: 0; }
+    #h-moon { position: absolute; left: 700px; top: 150px; width: 280px; height: 280px; opacity: 0; z-index: 2; }
+    #h-moon img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 40px rgba(255,240,190,.7)); }
+    #h-cab { position: absolute; left: 150px; top: 250px; width: 780px; height: 960px; z-index: 10; transform-origin: 50% 100%; opacity: 0; }
+    #h-cab .body { position: absolute; inset: 0; border-radius: 60px 60px 30px 30px; background: linear-gradient(180deg, #ff3d7f 0%, #c21d5c 45%, #6a0f35 100%); box-shadow: inset 0 0 0 10px #ffd76a, inset 0 0 0 18px #7a0b30, 0 30px 0 #3a0619, 0 60px 80px rgba(0,0,0,.6); }
+    #h-cab .mq { position: absolute; left: 50px; right: 50px; top: 36px; height: 130px; border-radius: 30px; background: #12061a; display: grid; place-items: center; font: 900 72px Inter; color: #fff; letter-spacing: .04em; white-space: nowrap; text-shadow: 0 0 14px #ffd76a, 0 0 40px #ff7a1a; box-shadow: inset 0 0 0 6px #ffd76a; }
+    #h-cab .bulbs { position: absolute; inset: 14px; pointer-events: none; }
+    #h-cab .bulbs i { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #5a3a10; }
+    #h-cab .win { position: absolute; left: 70px; right: 70px; top: 200px; height: 440px; border-radius: 34px; background: #fff7e8; overflow: hidden; box-shadow: inset 0 0 0 10px #12061a, inset 0 20px 40px rgba(0,0,0,.35); }
+    #h-reel { position: absolute; left: 0; right: 0; top: 0; }
+    .h-card { height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .h-card img { height: 210px; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0,0,0,.25)); }
+    .h-card b { font: 900 70px/1 Inter; color: #1a0a20; letter-spacing: -.02em; white-space: nowrap; }
+    .h-card small { font: 800 34px Inter; color: #c21d5c; white-space: nowrap; }
+    #h-cab .glass { position: absolute; left: 70px; right: 70px; top: 200px; height: 440px; border-radius: 34px; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 22%, rgba(0,0,0,0) 78%, rgba(0,0,0,.35)); pointer-events: none; }
+    #h-cab .line { position: absolute; left: 50px; right: 50px; top: 412px; height: 6px; background: rgba(255,45,61,.55); }
+    #h-cab .tray { position: absolute; left: 160px; right: 160px; top: 760px; height: 120px; border-radius: 20px 20px 50px 50px; background: #12061a; box-shadow: inset 0 0 0 6px #ffd76a; }
+    #h-cab .slot { position: absolute; left: 290px; right: 290px; top: 680px; height: 28px; border-radius: 14px; background: #12061a; box-shadow: inset 0 0 0 4px #ffd76a; }
+    #h-lev { position: absolute; left: 900px; top: 560px; width: 60px; height: 320px; z-index: 9; transform-origin: 30px 300px; opacity: 0; }
+    #h-lev .st { position: absolute; left: 22px; top: 40px; width: 16px; height: 270px; border-radius: 8px; background: linear-gradient(90deg, #8a8f9e, #f2f4f8, #8a8f9e); }
+    #h-lev .kn { position: absolute; left: 0; top: 0; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a8a, #e3261d 60%, #7a0b0b); }
+    #h-ban { position: absolute; left: 110px; top: 140px; width: 860px; height: 0; z-index: 15; overflow: hidden; border-radius: 16px; box-shadow: 0 16px 30px rgba(0,0,0,.5); }
+    #h-ban img { width: 860px; height: 300px; object-fit: cover; }
+    #h-ban b { position: absolute; left: 30px; top: 40px; font: 900 64px/1.05 Inter; color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.5); white-space: nowrap; }
+    #h-ban small { position: absolute; left: 30px; top: 190px; padding: 6px 16px; background: #ffd23f; color: #141414; font: 900 28px Inter; border-radius: 8px; }
+    #h-led { position: absolute; left: 40px; top: 1260px; width: 1000px; height: 420px; z-index: 20; }
+    .h-tk { position: absolute; width: 480px; height: 150px; border-radius: 24px; display: flex; align-items: center; gap: 18px; padding: 0 22px; opacity: 0; white-space: nowrap; box-shadow: 0 12px 0 rgba(0,0,0,.35), 0 24px 30px rgba(0,0,0,.4); }
+    .h-tk i { width: 104px; height: 104px; border-radius: 52px; background: rgba(255,255,255,.95); display: grid; place-items: center; overflow: hidden; flex: none; }
+    .h-tk i img { width: 92px; height: 92px; object-fit: contain; }
+    .h-tk div b { display: block; font: 900 44px/1.05 Inter; color: #fff; }
+    .h-tk div small { display: block; font: 800 26px Inter; color: rgba(255,255,255,.85); }
+    .h-tk .n { position: absolute; right: 16px; top: 12px; font: 900 26px Inter; color: rgba(255,255,255,.7); }
+    #h-sum { position: absolute; left: 0; right: 0; top: 1640px; z-index: 25; text-align: center; font: 900 52px Inter; color: #ffd76a; letter-spacing: .06em; white-space: nowrap; opacity: 0; text-shadow: 0 0 24px rgba(255,201,74,.7); }
+    #h-q { position: absolute; left: 0; width: 1080px; top: 90px; text-align: center; z-index: 30; opacity: 0; white-space: nowrap; }
+    #h-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 40; pointer-events: none; }
+    #h-fx { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+    #h-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+    <div id="h-cam">
+      <div id="h-bg"></div><div id="h-night"></div>
+      <div id="h-moon"><img src="assets/gen/moon.png" /></div>
+      <div id="h-lev"><div class="st"></div><div class="kn"></div></div>
+      <div id="h-cab">
+        <div class="body"></div>
+        <div class="bulbs" id="h-bulbs"></div>
+        <div class="mq">KAMAAI MACHINE</div>
+        <div class="win"><div id="h-reel"></div></div>
+        <div class="glass"></div><div class="line"></div>
+        <div class="slot"></div><div class="tray"></div>
+      </div>
+      <div id="h-ban"><img src="assets/gen/gymad.jpg" /><b>FIT ZONE GYM</b><small>★ TOP DUKAAN</small></div>
+      <div id="h-q"></div>
+      <div id="h-led"></div>
+      <div id="h-sum">1 APP · 4 KAMAAI</div>
+      <canvas id="h-cv" width="1080" height="1920"></canvas>
+      <div id="h-fx"></div>
+    </div>
+    <div id="h-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#h-cam'), fxl = $('#h-fx');
+      const DUR = 8.2;
+      const T = { kamaai: 0.141, har: 0.868, order: 1.123, bees: 1.595, rupaye: 1.886, delivery: 2.105, dukaanon: 2.795, monthly: 3.414, listing: 3.777, fee: 4.141, top: 4.759, dukaan: 4.941, banner: 5.45, raat: 6.25, order2: 6.614, late: 7.195, night: 7.523, fee2: 7.741 };
+      const { clamp, lerp, R } = U5, E = (n) => gsap.parseEase(n);
+      const c = $('#h-cv').getContext('2d');
+      const DROP = T.kamaai - 0.05;
+
+      // ---------------------------------------------------------------- reel cards (filler cards between the 4 winners)
+      const W = [
+        ['assets/gen/dd-scooter.png', '₹20 / ORDER', 'har delivery pe', '#ff7a1a'],
+        ['assets/gen/sh-kirana.png', 'LISTING FEE', 'har dukaan · har mahina', '#3b5bff'],
+        ['assets/gen/gymad.jpg', 'TOP BANNER', 'ads se kamaai', '#ff3d7f'],
+        ['assets/gen/moon.png', 'LATE NIGHT FEE', 'raat ke order pe', '#5b6bff'],
+      ];
+      const FILL = [['assets/gen/coin.png', '₹ ₹ ₹', 'spin…'], ['assets/gen/gullak.png', 'KAMAAI', 'spin…'], ['assets/gen/bag.png', 'ORDERS', 'spin…']];
+      const cards = []; // order on the strip: filler, filler, W0, filler, filler, W1, …
+      W.forEach((w, i) => { cards.push(FILL[i % 3], FILL[(i + 1) % 3], w); });
+      cards.push(FILL[0]);
+      $('#h-reel').innerHTML = cards.map(([img, b, s]) => `<div class="h-card"><img src="${img}" style="${img.endsWith('.jpg') ? 'width:420px;height:200px;object-fit:cover;border-radius:18px' : ''}"/><b>${b}</b><small>${s}</small></div>`).join('');
+      const CH = 440, winIdx = W.map((_, i) => i * 3 + 2);
+      // spin windows: [pull, stop] per winner
+      const SP = [[T.har, T.bees], [T.dukaanon, T.listing], [T.top, T.banner], [T.raat + 0.3, T.night]];
+
+      // ---------------------------------------------------------------- marquee bulbs
+      const bulbs = $('#h-bulbs'), B = [];
+      for (let i = 0; i < 34; i++) { const b = document.createElement('i'); const p = i / 34; let x, y; if (p < 0.5) { x = p * 2 * 730; y = 0; } else { x = 730; y = (p - 0.5) * 2 * 900; } if (i >= 17) { x = 730 - ((i - 17) / 17) * 730; y = i % 2 ? 900 : 905; } b.style.left = (i < 17 ? (i / 16) * 730 : x) + 'px'; b.style.top = (i < 17 ? 0 : 900) + 'px'; bulbs.appendChild(b); B.push(b); }
+      for (let i = 0; i < 12; i++) { const L = document.createElement('i'), Rr = document.createElement('i'); L.style.left = '0px'; L.style.top = (60 + i * 70) + 'px'; Rr.style.left = '730px'; Rr.style.top = (60 + i * 70) + 'px'; bulbs.appendChild(L); bulbs.appendChild(Rr); B.push(L, Rr); }
+
+      // ---------------------------------------------------------------- cabinet drop + jackpots
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < DROP) { gsap.set('#h-cab', { opacity: 0 }); return; }
+        const q = lt - DROP, f = clamp(q / 0.25);
+        let y = lerp(-1400, 0, f * f), sy = 1, sx = 1;
+        if (q > 0.25) { const k = q - 0.25; y = -Math.abs(Math.sin(k * 10)) * 50 * Math.exp(-k * 7); sy = 1 - 0.1 * Math.exp(-k * 12) * Math.cos(k * 24); sx = 2 - sy; }
+        // shudder on each stop
+        let jit = 0; SP.forEach(([, s]) => { if (lt > s && lt < s + 0.3) jit += Math.sin((lt - s) * 60) * 6 * (1 - (lt - s) / 0.3); });
+        gsap.set('#h-cab', { opacity: 1, y, scaleX: sx, scaleY: sy, x: jit });
+        // bulbs: chase normally, all flash on a jackpot
+        let jack = false; SP.forEach(([, s]) => { if (lt > s && lt < s + 0.6) jack = true; });
+        const ph = Math.floor(lt * 14);
+        B.forEach((b, i) => { const on = jack ? (ph % 2 === 0) : ((i + ph) % 4 === 0); b.style.background = on ? '#fff3b0' : '#5a3a10'; b.style.boxShadow = on ? '0 0 16px #ffd76a, 0 0 30px #ff7a1a' : 'none'; });
+      });
+      FX.shock(tl, root, 540, 1210, DROP + 0.25, { n: 2, color: 'rgba(255,61,127,.8)', size: 1300, dur: 0.6, width: 12 });
+      FX.kick(tl, cam, DROP + 0.25, { s: 1.05, r: 1.2, dur: 0.45 });
+      FX.block($('#h-q'), 'KAMAAI?', { size: 140, color: '#ffd76a', dark: '#7a3b00', n: 12, step: 1.6 });
+      MK.drive(tl, 0, DUR, (lt) => { const k = clamp((lt - T.kamaai) / 0.2), out = clamp((lt - T.top + 0.4) / 0.3); gsap.set('#h-q', { opacity: lt < T.kamaai ? 0 : k * (1 - out), scale: lerp(2.2, 1, E('power4.in')(k)), y: -out * 80 }); });
+
+      // ---------------------------------------------------------------- lever pulls
+      MK.drive(tl, 0, DUR, (lt) => {
+        gsap.set('#h-lev', { opacity: lt > DROP + 0.25 ? 1 : 0 });
+        let r = 0; SP.forEach(([p]) => { if (lt > p - 0.05 && lt < p + 0.5) { const q = (lt - p + 0.05) / 0.55; r = q < 0.3 ? lerp(0, 55, q / 0.3) : 55 * Math.exp(-(q - 0.3) * 8) * Math.cos((q - 0.3) * 20); } });
+        gsap.set('#h-lev', { rotation: r });
+      });
+
+      // ---------------------------------------------------------------- the reel: spin + snap with overshoot
+      MK.drive(tl, 0, DUR, (lt) => {
+        let pos = 0; // in card units
+        let stopped = -1; SP.forEach(([p, s], i) => { if (lt >= s) stopped = i; });
+        let k = 0; SP.forEach(([p, s], i) => { if (lt >= p && lt < s) k = i + 1; });
+        if (k > 0) {
+          const [p, s] = SP[k - 1], from = k > 1 ? winIdx[k - 2] : 0, to = winIdx[k - 1];
+          const u = (lt - p) / (s - p);
+          pos = lerp(from, to, E('power2.inOut')(u));
+          gsap.set('#h-reel', { y: -pos * CH, filter: `blur(${Math.sin(u * Math.PI) * 10}px)` });
+        } else {
+          const base = stopped >= 0 ? winIdx[stopped] : 0, s = stopped >= 0 ? SP[stopped][1] : 0;
+          const q = lt - s, ov = stopped >= 0 ? Math.sin(q * 26) * 0.12 * Math.exp(-q * 9) : 0;
+          gsap.set('#h-reel', { y: -(base - ov) * CH, filter: 'none' });
+        }
+      });
+
+      // ---------------------------------------------------------------- jackpots: flash, coins, ticket into the ledger
+      const TP = [[20, 0], [520, 0], [20, 175], [520, 175]];
+      W.forEach(([img, b, s, col], i) => {
+        const tk = document.createElement('div'); tk.className = 'h-tk'; tk.style.background = `linear-gradient(160deg, ${col}, ${col}aa)`;
+        tk.innerHTML = `<i><img src="${img}" style="${img.endsWith('.jpg') ? 'width:104px;height:104px;object-fit:cover' : ''}"/></i><div><b>${b}</b><small>${s}</small></div><span class="n">#${i + 1}</span>`;
+        $('#h-led').appendChild(tk);
+        const st = SP[i][1];
+        tl.fromTo('#h-flash', { opacity: 0.55 }, { opacity: 0, duration: 0.22, immediateRender: false }, st);
+        FX.coinRain(tl, fxl, st + 0.05, { n: 18, seed: 20 + i, x: [380, 700], y0: 1050, floor: 1700, size: [50, 90], dur: 1.2, spread: 0.9 });
+        FX.shock(tl, root, 540, 680, st, { n: 2, color: col, size: 1000, dur: 0.5, width: 10 });
+        MK.drive(tl, 0, DUR, (lt) => {
+          const t0 = st + 0.12;
+          if (lt < t0) { gsap.set(tk, { opacity: 0 }); return; }
+          const u = clamp((lt - t0) / 0.4), [x, y] = FX.arcPt(300, -250, TP[i][0], TP[i][1], 120, E('power2.out')(u));
+          let s2 = lerp(0.3, 1, E('back.out(2)')(u)), glow = 0;
+          if (lt > T.fee2 + 0.1) { const g = lt - T.fee2 - 0.1 - i * 0.08; if (g > 0) { glow = Math.exp(-g * 3); s2 += Math.sin(clamp(g / 0.3) * Math.PI) * 0.06; } }
+          gsap.set(tk, { opacity: 1, x, y, scale: s2, rotation: (1 - u) * (i % 2 ? 20 : -20), boxShadow: `0 12px 0 rgba(0,0,0,.35), 0 0 ${40 * glow}px ${col}` });
+        });
+      });
+      MK.drive(tl, 0, DUR, (lt) => { const k = clamp((lt - T.fee2 - 0.2) / 0.3); gsap.set('#h-sum', { opacity: 0 * k, scale: lerp(1.6, 1, E('back.out(2)')(k)) }); });
+
+      // ---------------------------------------------------------------- banner unrolls (top dukaan ka banner)
+      MK.drive(tl, 0, DUR, (lt) => { const u = clamp((lt - T.banner + 0.05) / 0.35), out = clamp((lt - T.raat) / 0.3); gsap.set('#h-ban', { height: E('bounce.out')(u) * 300 * (1 - out), rotation: Math.sin(lt * 2.5) * 1 }); });
+
+      // ---------------------------------------------------------------- night falls for "raat ke order pe"
+      MK.drive(tl, 0, DUR, (lt) => {
+        const n = E('power2.inOut')(clamp((lt - T.raat + 0.05) / 0.5));
+        gsap.set('#h-night', { opacity: n }); gsap.set('#h-bg', { opacity: 1 - n * 0.8 });
+        gsap.set('#h-moon', { opacity: n, y: lerp(300, 0, n), rotation: Math.sin(lt) * 4 });
+      });
+
+      // ---------------------------------------------------------------- mascot with cash, cheering on every jackpot
+      const me = U5.mascot(root, ['m-cash', 'm-thumbs'], { left: 760, top: 1250, w: 320, h: 480, z: 35 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < T.kamaai + 0.2) { me.hide(); return; }
+        const u = E('back.out(2)')(clamp((lt - T.kamaai - 0.2) / 0.3));
+        let hop = 0; SP.forEach(([, s]) => { if (lt > s && lt < s + 0.4) hop = Math.sin((lt - s) / 0.4 * Math.PI) * 60; });
+        const away = E('power2.in')(clamp((lt - T.bees - 0.3) / 0.3)); // slides off so the ledger has room
+        gsap.set(me.el, { y: lerp(500, 0, u) - hop + away * 900, rotation: Math.sin(lt * 5) * 2 });
+        me.show(lt < T.bees ? 'm-cash' : 'm-thumbs', lt < T.bees ? clamp((lt - T.kamaai - 0.2) / 0.3) : clamp((lt - T.bees) / 0.25));
+      });
+
+      // ---------------------------------------------------------------- canvas: neon floor, sparks on drop, stars at night, grain
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        const land = DROP + 0.25;
+        if (lt > land && lt < land + 0.6) { const q = (lt - land) / 0.6; for (let i = 0; i < 40; i++) { const r = R(60 + i), a = -Math.PI * (0.05 + r() * 0.9), d = q * (200 + r() * 500); c.fillStyle = `rgba(255,${(180 + r() * 70) | 0},90,${(1 - q).toFixed(2)})`; c.beginPath(); c.arc(540 + Math.cos(a) * d * (r() > 0.5 ? 1 : -1), 1210 + Math.sin(a) * d * 0.4 + q * q * 200, 3 + r() * 4, 0, 6.283); c.fill(); } }
+        const n = clamp((lt - T.raat) / 0.5);
+        if (n > 0) for (let i = 0; i < 50; i++) { const r = R(300 + i), tw = 0.3 + 0.7 * Math.abs(Math.sin(lt * 2 + i)); c.fillStyle = `rgba(255,255,255,${(n * tw * 0.8).toFixed(2)})`; c.fillRect(r() * 1080, r() * 700, 2 + r() * 2, 2 + r() * 2); }
+        SP.forEach(([, s], i) => { if (lt > s && lt < s + 0.6) U5.burst(c, 540, 470, (lt - s) / 0.6, { n: 18, r: 900, col: 'rgba(255,215,106,.35)', rot: lt + i }); });
+        FX.grain(c, 1080, 1920, Math.floor(lt * 24) + 81, 0.05, 500);
+      });
+      window.__timelines['s08'] = tl;
+    })();
+  </script>
+</template>

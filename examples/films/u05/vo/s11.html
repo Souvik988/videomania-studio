@@ -1,0 +1,130 @@
+<template>
+  <!-- s11 · 50.70–53.45 · "Aapke shehar ki seat... kab tak khaali rahegi?"
+       Style: LONELY STAGE / TIME-LAPSE (night stage, one hard spotlight, giant clock).
+       · 0.00 the empty throne sits in a hard spotlight; a huge clock face fades up behind it, its second hand TICKS.
+       · 0.17 "AAPKE SHEHAR KI SEAT": "AAPKE SHEHAR KI SEAT · " orbits the throne in 3D; Souvik leans in from the right,
+         tapping his wristwatch (ms-watch).
+       · 1.54 "KAB TAK?": "KAB TAK?" slams above; the clock hands start to WHIRL (time-lapse): sun and moon arc across
+         the sky over and over, dust piles on the seat, a cobweb draws itself on the armrest.
+       · 2.06 "KHAALI RAHEGI?": the spotlight flickers, the camera pushes onto the throne, Souvik wags his finger (ms-wag),
+         a red "?" pulses on the seat. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #070612; font-family: Inter, sans-serif; }
+    #k-cam { position: absolute; inset: 0; transform-origin: 540px 1150px; }
+    #k-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0a0a24 0%, #1a1035 55%, #07060f 100%); }
+    #k-day { position: absolute; inset: 0; background: linear-gradient(180deg, #5fa8ff 0%, #ffd9a0 60%, #2a1a10 100%); opacity: 0; }
+    #k-clock { position: absolute; left: 140px; top: 260px; width: 800px; height: 800px; border-radius: 50%; z-index: 2; opacity: 0; background: radial-gradient(circle, rgba(255,255,255,.06) 0%, rgba(255,255,255,.02) 70%, rgba(255,255,255,0) 71%); box-shadow: inset 0 0 0 10px rgba(255,215,106,.35); }
+    #k-clock svg { position: absolute; inset: 0; width: 800px; height: 800px; }
+    #k-floor { position: absolute; left: -200px; right: -200px; top: 1380px; height: 700px; background: radial-gradient(ellipse at 50% 10%, #3a2a50 0%, #120c1e 50%, #06050a 100%); z-index: 3; }
+    #k-spot { position: absolute; left: 540px; top: -200px; width: 1100px; height: 1700px; margin-left: -550px; z-index: 4; background: conic-gradient(from 180deg at 50% 0%, rgba(255,240,200,0) 0deg, rgba(255,240,200,0) 166deg, rgba(255,240,200,.16) 174deg, rgba(255,240,200,.24) 180deg, rgba(255,240,200,.16) 186deg, rgba(255,240,200,0) 194deg); mix-blend-mode: screen; }
+    #k-pool { position: absolute; left: 240px; top: 1330px; width: 600px; height: 150px; border-radius: 50%; z-index: 4; background: radial-gradient(ellipse, rgba(255,240,200,.45), rgba(255,240,200,0) 70%); }
+    #k-seathost { position: absolute; inset: 0; z-index: 10; }
+    #k-q { position: absolute; left: 0; width: 1080px; top: 120px; text-align: center; z-index: 30; opacity: 0; white-space: nowrap; }
+    #k-qm { position: absolute; left: 480px; top: 960px; z-index: 25; font: 900 200px/1 Inter; color: #ff3d4f; opacity: 0; text-shadow: 0 0 40px rgba(255,61,79,.8), 0 8px 0 #7a0a14; }
+    #k-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+    #k-fx { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+    <div id="k-cam">
+      <div id="k-sky"></div><div id="k-day"></div>
+      <div id="k-clock"><svg viewBox="0 0 800 800" id="k-csvg"></svg></div>
+      <div id="k-floor"></div><div id="k-spot"></div><div id="k-pool"></div>
+      <div id="k-seathost"></div>
+      <canvas id="k-cv" width="1080" height="1920"></canvas>
+      <div id="k-qm">?</div>
+      <div id="k-q"></div>
+      <div id="k-fx"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#k-cam'), fxl = $('#k-fx');
+      const DUR = 2.75;
+      const T = { aapke: 0.173, shehar: 0.5, seat: 0.936, kab: 1.543, tak: 1.664, khaali: 1.834, rahegi: 2.064 };
+      const { clamp, lerp, R } = U5, E = (n) => gsap.parseEase(n);
+      const c = $('#k-cv').getContext('2d');
+      const PX = 540, PY = 1400;
+
+      // ---------------------------------------------------------------- clock face (ticks + numerals + hands)
+      let svg = '';
+      for (let i = 0; i < 60; i++) { const a = i / 60 * 6.283, big = i % 5 === 0, r1 = big ? 330 : 350; svg += `<line x1="${400 + Math.sin(a) * r1}" y1="${400 - Math.cos(a) * r1}" x2="${400 + Math.sin(a) * 372}" y2="${400 - Math.cos(a) * 372}" stroke="rgba(255,215,106,${big ? 0.8 : 0.35})" stroke-width="${big ? 8 : 3}" stroke-linecap="round"/>`; }
+      for (let h = 1; h <= 12; h++) { const a = h / 12 * 6.283; svg += `<text x="${400 + Math.sin(a) * 285}" y="${400 - Math.cos(a) * 285 + 20}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="56" fill="rgba(255,215,106,.55)">${h}</text>`; }
+      svg += `<g id="k-hh"><line x1="400" y1="400" x2="400" y2="210" stroke="rgba(255,215,106,.85)" stroke-width="18" stroke-linecap="round"/></g>`;
+      svg += `<g id="k-mh"><line x1="400" y1="400" x2="400" y2="120" stroke="rgba(255,215,106,.85)" stroke-width="11" stroke-linecap="round"/></g>`;
+      svg += `<g id="k-sh"><line x1="400" y1="450" x2="400" y2="80" stroke="#ff3d4f" stroke-width="5" stroke-linecap="round"/></g><circle cx="400" cy="400" r="18" fill="#ff3d4f"/>`;
+      $('#k-csvg').innerHTML = svg;
+      const LAPSE = T.kab;
+      MK.drive(tl, 0, DUR, (lt) => {
+        gsap.set('#k-clock', { opacity: clamp(lt / 0.4) * 0.9, scale: lerp(1.15, 1, E('power2.out')(clamp(lt / 0.6))) });
+        // ticking second hand: snaps every 0.25 s with an overshoot; after "kab" everything whirls
+        const tick = Math.floor(lt / 0.25), tq = (lt % 0.25) / 0.25, snap = 1 + Math.sin(clamp(tq / 0.4) * Math.PI) * 0.15 * (1 - clamp(tq / 0.4));
+        let sec = (tick + Math.min(1, tq / 0.12)) * 6 * snap, min = 40 + lt * 0.5, hr = 300 + lt * 0.05;
+        if (lt > LAPSE) { const L = E('power2.in')(clamp((lt - LAPSE) / 0.4)) * (lt - LAPSE); sec += L * 3600; min += L * 1400; hr += L * 120; }
+        $('#k-sh').setAttribute('transform', `rotate(${sec % 360} 400 400)`);
+        $('#k-mh').setAttribute('transform', `rotate(${min % 360} 400 400)`);
+        $('#k-hh').setAttribute('transform', `rotate(${hr % 360} 400 400)`);
+      });
+
+      // ---------------------------------------------------------------- the throne + orbit text
+      const seat = U5.seat($('#k-seathost'), { left: PX - 230, top: PY - 780, w: 460, h: 780, z: 12 });
+      const orb = FX.orbit($('#k-seathost'), 'AAPKE SHEHAR KI SEAT · KAB TAK KHAALI? · ', { cx: PX, cy: PY - 360, r: 400, size: 54, color: '#ffd76a', tilt: 74, ry: 0.32 });
+      MK.drive(tl, 0, DUR, (lt) => { const k = clamp(lt / 0.3); gsap.set(seat.el, { opacity: 1, y: lerp(40, 0, E('power2.out')(k)), filter: `brightness(${0.75 + 0.25 * k})` }); });
+      MK.drive(tl, 0, DUR, (lt) => orb.draw(lt * 1.5 + 1, 74, clamp((lt - T.aapke) / 0.3)));
+
+      // ---------------------------------------------------------------- KAB TAK? slam
+      FX.block($('#k-q'), 'KAB TAK?', { size: 190, color: '#ffffff', dark: '#6a1020', n: 14, step: 1.8 });
+      FX.slam(tl, $('#k-q'), T.kab - 0.03, { from: 3.4, dur: 0.2, shakeHost: cam, amp: 20 });
+      FX.shock(tl, root, 540, 220, T.kab + 0.17, { n: 2, color: 'rgba(255,61,79,.85)', size: 1200, dur: 0.6, width: 12 });
+      MK.drive(tl, 0, DUR, (lt) => { if (lt < T.kab + 0.2) return; gsap.set('#k-q', { rotation: Math.sin(lt * 9) * 2, scale: 1 + Math.sin(lt * 7) * 0.02 }); });
+
+      // ---------------------------------------------------------------- time-lapse: day/night strobe, camera push, flicker
+      MK.drive(tl, 0, DUR, (lt) => {
+        const L = lt > LAPSE ? lt - LAPSE : 0;
+        const day = L > 0 ? Math.max(0, Math.sin(L * 9)) * 0.7 * clamp(L / 0.2) * (1 - clamp((lt - (DUR - 0.25)) / 0.25)) : 0;
+        gsap.set('#k-day', { opacity: day });
+        const push = E('power2.inOut')(clamp((lt - T.khaali) / 0.8));
+        gsap.set(cam, { scale: 1 + lt * 0.02 + push * 0.12, y: push * 60 });
+        const fl = lt > T.rahegi && lt < T.rahegi + 0.35 ? (Math.floor(lt * 30) % 3 === 0 ? 0.25 : 1) : 1;
+        gsap.set(['#k-spot', '#k-pool'], { opacity: fl });
+        const q = clamp((lt - T.rahegi - 0.1) / 0.2);
+        gsap.set('#k-qm', { opacity: q * (0.75 + 0.25 * Math.sin(lt * 16)), scale: lerp(2.5, 1, E('back.out(2)')(q)) + Math.sin(lt * 8) * 0.04, rotation: Math.sin(lt * 5) * 6 });
+      });
+
+      // ---------------------------------------------------------------- mascot: taps his watch, then wags the finger
+      const me = U5.mascot(root, ['ms-watch', 'ms-wag'], { left: 700, top: 1180, w: 360, h: 640, z: 40 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const t0 = T.shehar - 0.1;
+        if (lt < t0) { me.hide(); return; }
+        const u = E('back.out(1.8)')(clamp((lt - t0) / 0.3));
+        gsap.set(me.el, { x: lerp(500, 0, u), rotation: lerp(18, -4, u) + Math.sin(lt * 6) * 1.5, y: Math.abs(Math.sin(lt * 7)) * -8 });
+        if (lt < T.rahegi - 0.05) me.show('ms-watch', clamp((lt - t0) / 0.3)); else me.show('ms-wag', clamp((lt - T.rahegi + 0.05) / 0.2));
+      });
+
+      // ---------------------------------------------------------------- canvas: sun/moon arcs, dust on the seat, cobweb, grain
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        const L = lt > LAPSE ? lt - LAPSE : 0;
+        if (L > 0) {
+          for (let k = 0; k < 2; k++) {
+            const ph = (L * 1.43 + k * 0.5) % 1, a = Math.PI * (1 - ph), x = 540 + Math.cos(a) * 640, y = 1150 - Math.sin(a) * 900;
+            c.save(); c.shadowBlur = 50;
+            if (k === 0) { c.shadowColor = '#ffd27a'; c.fillStyle = '#ffd27a'; c.beginPath(); c.arc(x, y, 60, 0, 6.283); c.fill(); }
+            else { c.shadowColor = '#cfe0ff'; c.fillStyle = '#eef3ff'; c.beginPath(); c.arc(x, y, 46, 0, 6.283); c.fill(); c.fillStyle = '#1a1035'; c.beginPath(); c.arc(x + 18, y - 10, 40, 0, 6.283); c.fill(); }
+            c.restore();
+          }
+          // dust settling onto the seat: falling motes + a growing grey veil on the cushion
+          for (let i = 0; i < 70; i++) { const r = R(i + 5), sp = 0.4 + r() * 0.6, ph = (L * sp + r()) % 1; c.fillStyle = `rgba(220,210,200,${(0.6 * (1 - ph)).toFixed(2)})`; c.fillRect(PX - 230 + r() * 460, PY - 900 + ph * 700, 3, 3); }
+          const veil = clamp(L / 1.1);
+          c.fillStyle = `rgba(190,180,170,${(0.28 * veil).toFixed(2)})`; c.beginPath(); c.ellipse(PX, PY - 300, 170, 60, 0, 0, 6.283); c.fill();
+          // cobweb on the left armrest
+          const w = clamp((L - 0.15) / 0.6); if (w > 0) { c.save(); c.strokeStyle = 'rgba(235,235,245,.7)'; c.lineWidth = 2; const cx = PX - 210, cy = PY - 520; for (let s = 0; s < 7; s++) { const a = -Math.PI / 2 - s * 0.26; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * 170 * w, cy + Math.sin(a) * 170 * w); c.stroke(); } for (let ring = 1; ring <= 4; ring++) { const rr = ring * 40 * w; c.beginPath(); for (let s = 0; s < 7; s++) { const a = -Math.PI / 2 - s * 0.26; const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr; s ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); } c.restore(); }
+        }
+        // stars
+        for (let i = 0; i < 60; i++) { const r = R(300 + i); c.fillStyle = `rgba(255,255,255,${(0.25 + 0.5 * Math.abs(Math.sin(lt * 3 + i))).toFixed(2)})`; c.fillRect(r() * 1080, r() * 900, 2, 2); }
+        FX.grain(c, 1080, 1920, Math.floor(lt * 24) + 61, 0.06, 600);
+      });
+      window.__timelines['s11'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; background: #0a0a0b; }
+    #s01-cam { position: absolute; inset: 0; transform-origin: 540px 1200px; }
+    #s01-glow { position: absolute; left: 140px; top: 360px; width: 800px; height: 1300px; border-radius: 50%; background: radial-gradient(closest-side, rgba(31,191,91,.30), rgba(31,191,91,0)); }
+    #s01-stage { position: absolute; inset: 0; perspective: 1600px; }
+    #s01-floor { position: absolute; left: 0; right: 0; top: 1540px; height: 400px; background: linear-gradient(#1a1a1d, #0a0a0b); }
+    #s01-wall { position: absolute; left: 90px; top: 520px; width: 900px; height: 1030px; transform-origin: 50% 100%; overflow: hidden; box-shadow: 0 60px 120px rgba(0,0,0,.85), inset 0 0 0 8px rgba(0,0,0,.35); opacity: 0; z-index: 30; }
+    #s01-wall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.15) brightness(.9); }
+    #s01-sten { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font: 900 150px Inter, sans-serif; letter-spacing: -.02em; line-height: .9; color: #e3261d; mix-blend-mode: multiply; opacity: .92; }
+    #s01-cart { position: absolute; left: 0; top: 0; width: 240px; height: 240px; object-fit: contain; filter: drop-shadow(0 20px 20px rgba(0,0,0,.6)); z-index: 40; }
+    #s01-dust { position: absolute; left: 0; top: 0; z-index: 35; }
+    #s01-deb { position: absolute; inset: 0; z-index: 36; pointer-events: none; }
+    #s01-web { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font: 900 160px Inter, sans-serif; color: #fff; letter-spacing: -.05em; z-index: 50; }
+    #s01-run { position: absolute; left: 0; right: 0; top: 1560px; text-align: center; font: 900 112px Inter, sans-serif; color: #e3261d; letter-spacing: -.05em; line-height: .95; z-index: 50; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+    <div id="s01-cam">
+      <div id="s01-floor"></div>
+      <div id="s01-glow"></div>
+      <div id="s01-stage"></div>
+      <div id="s01-wall"><img src="assets/gen2/concrete.jpg" /><div id="s01-sten">LOGIN<br>FIRST</div></div>
+      <canvas id="s01-dust" width="1080" height="1920"></canvas>
+      <div id="s01-deb"></div>
+      <img id="s01-cart" src="assets/obj/cart.png" />
+    </div>
+    <div id="s01-web">WEBSITE</div>
+    <div id="s01-run">CUSTOMER<br>BHAGA RAHI HAI</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      document.querySelector('#s01-web').style.textShadow = MK.extrude('#d9d9de', '#55555c', 7, 2);
+      document.querySelector('#s01-run').style.textShadow = MK.extrude('#c42318', '#5e0d08', 7, 2);
+      const stage = document.querySelector('#s01-stage');
+      // ---------- frame 0: a real cart screen, the checkout button pulsing green — the customer is ONE tap away
+      const cart = APP.cart();
+      const { ph } = APP.phoneWith(stage, cart, { left: 270, top: 430, w: 540, h: 1100, r: 80, b: 15, depth: 34 });
+      const cta = APP.q(cart, 'cta');
+      const pose = { rx: 6, ry: -12, glow: 1 };
+      MK.drive(tl, 0, 1.05, (lt) => gsap.set(cta, { scale: 1 + Math.abs(Math.sin(lt * 9)) * 0.05, boxShadow: `0 0 0 ${(Math.abs(Math.sin(lt * 9)) * 14).toFixed(1)}px rgba(31,191,91,.35)` }));
+      // the cart rolls in toward the phone
+      tl.fromTo('#s01-cart', { x: -260, y: 1330 }, { x: 140, y: 1330, duration: 1.0, ease: 'power1.out' }, 0);
+      MK.drive(tl, 0, 1.0, (lt) => gsap.set('#s01-cart', { rotation: Math.sin(lt * 18) * 2 }));
+      // "website": the word flips up in 3D
+      MK.type3D(tl, '#s01-web', 0.05, { from: 'below', stagger: 0.03 });
+      // ---------- "customer": the CONCRETE WALL slams down in front of the checkout
+      tl.fromTo('#s01-wall', { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.0);
+      MK.fall(tl, '#s01-wall', 1.0, { from: -1700, floor: 0, bounces: 1, dur: 0.55, restitution: 0.16 });
+      MK.squash(tl, '#s01-wall', 1.24, { amt: 0.06, dur: 0.35 });
+      MK.shake(tl, '#s01-cam', 1.24, { amp: 44, dur: 0.5, rot: 2.5 });
+      MK.flash(tl, '#root', 1.24, { color: '#e3261d', peak: 0.35, dur: 0.2 });
+      stl.to(pose, { glow: 0, duration: 0.1 }, 1.24);
+      FX.shock(tl, '#s01-cam', 540, 1540, 1.25, { n: 3, color: 'rgba(220,220,225,.7)', size: 1800, width: 10, dur: 0.6 });
+      FX.debris(tl, '#s01-deb', 540, 1520, 1.25, { n: 26, seed: 7, power: 1300, gravity: 3200, dur: 1.5, size: [16, 54] });
+      MK.smoke(tl, '#s01-dust', 1.25, 2.0, { origin: [540, 1540], rise: 140, spread: 1100, size: [90, 220], color: '190,190,196', alpha: 0.35, rate: 70, count: 70 });
+      // the stencil sprays on a beat late
+      tl.fromTo('#s01-sten', { opacity: 0, scale: 1.3 }, { opacity: 0.92, scale: 1, duration: 0.12, ease: 'power4.in' }, 1.38);
+      // ---------- "bhaga rahi hai": the cart slams into the wall and is thrown back out of frame
+      MK.drive(tl, 1.3, 1.0, (lt, p) => gsap.set('#s01-cart', { x: 140 - 900 * gsap.parseEase('power2.out')(p), y: 1330 - 700 * Math.sin(p * Math.PI * 0.8) + 300 * p * p, rotation: -720 * p, scale: 1 - p * 0.3 }));
+      MK.type3D(tl, '#s01-run', 1.7, { from: 'below', stagger: 0.03, swing: 8 });
+      MK.drive(tl, 2.4, 0.6, (lt, p) => { const k = 1 - p, j = (n) => MK.noise(Math.floor(lt * 24) * 1.7, n) * 22 * k; document.querySelector('#s01-run').style.filter = `drop-shadow(${j(1)}px 0 0 rgba(0,229,255,.85)) drop-shadow(${-j(2)}px 0 0 rgba(255,45,85,.85))`; });
+      tl.set('#s01-run', { filter: 'none' }, 3.0);
+      // ---------- draw loop last: phone pose + glow + slow push
+      MK.drive(tl, 0, 3.3, (lt) => { stl.seek(lt, true); ph.setTilt(pose.rx + Math.sin(lt * 1.2), pose.ry + Math.sin(lt * 0.9) * 3, 0); gsap.set('#s01-glow', { opacity: pose.glow * (0.7 + 0.3 * Math.sin(lt * 9)) }); gsap.set('#s01-stage', { scale: 1 + lt * 0.015 }); });
+      window.__timelines['s01'] = tl;
+    })();
+  </script>
+</template>

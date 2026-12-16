@@ -1,0 +1,96 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 60.0,
+  "duration": 15.0,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 0,
+  "cuts_per_sec": 0.0,
+  "asl": 15.0,
+  "p10": 15.0,
+  "p50": 15.0,
+  "p90": 15.0,
+  "first_cut": null
+ },
+ "energy": {
+  "mean": 0.146,
+  "events_per_sec": 0.267,
+  "event_gap_p50": 2.5,
+  "curve": [
+   0.243,
+   0.188,
+   0.032,
+   0.023,
+   0.136,
+   0.634,
+   0.096,
+   0.254,
+   0.323,
+   0.084,
+   0.034,
+   0.042,
+   0.043,
+   0.029,
+   0.035
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 3,
+  "spikes_per_10s": 2.0
+ },
+ "frame": {
+  "graphic_density": 0.0597,
+  "face_share": 0.0,
+  "luma": 0.887,
+  "contrast": 0.023,
+  "saturation": 0.07,
+  "ground": "light",
+  "palette": [
+   {
+    "hex": "#f6f6f0",
+    "share": 0.822
+   },
+   {
+    "hex": "#424247",
+    "share": 0.055
+   },
+   {
+    "hex": "#bab1d5",
+    "share": 0.048
+   },
+   {
+    "hex": "#8a7d8b",
+    "share": 0.044
+   },
+   {
+    "hex": "#f3d170",
+    "share": 0.03
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.243,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "id": "rf-10",
+ "name": "Paper cut-outs and doodles",
+ "family": "kinetic-collage",
+ "tags": [
+  "light-ground",
+  "slow-cut",
+  "muted",
+  "graphic-heavy"
+ ],
+ "source": "10_motion-graphic-promo-reel-short_611645193179987238.mp4",
+ "notes": "Paper-texture ground. Engraved cut-out collage (building, car, books) over pastel blobs (yellow, purple, pink), then flat line-icon doodles orbiting a phone. Hand-made sticker feel, no hard cuts, elements pop in with squash. Build: paper texture, cut-out layers on pastel blobs, doodle icons.",
+ "family_measured": "kinetic-graphics",
+ "look": [
+  "paper",
+  "doodle",
+  "sticker"
+ ]
+}

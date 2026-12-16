@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #fff; background: #2c2c30; }
+    #s21-cam { position: absolute; inset: 0; transform-origin: 540px 1200px; }
+    #s21-back { position: absolute; left: 0; top: 330px; width: 1080px; height: 900px; background: linear-gradient(#f4e9d2, #e6d6b4); }
+    .s21-sh { position: absolute; left: 60px; width: 960px; height: 22px; background: #8a5a1e; box-shadow: 0 10px 0 rgba(0,0,0,.15); }
+    .s21-pr { position: absolute; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(0,0,0,.25)); }
+    #s21-sign { position: absolute; left: 0; top: 230px; width: 1080px; height: 140px; background: repeating-linear-gradient(90deg, #e3261d 0 90px, #fff 90px 180px); }
+    #s21-sname { position: absolute; left: 290px; top: 200px; width: 500px; height: 120px; background: #111; color: #ffd21f; display: grid; place-items: center; font: 900 60px Inter, sans-serif; letter-spacing: .08em; border-radius: 12px; z-index: 5; }
+    #s21-kp { position: absolute; left: 400px; top: 860px; width: 280px; height: 330px; object-fit: contain; z-index: 8; }
+    #s21-ctr { position: absolute; left: 60px; top: 1150px; width: 960px; height: 300px; background: linear-gradient(#a8743a, #7a5226); box-shadow: inset 0 22px 0 #c48a48, 0 40px 60px rgba(0,0,0,.5); z-index: 10; }
+    #s21-ctl { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; font: 900 76px Inter, sans-serif; letter-spacing: .02em; color: #fff3dc; z-index: 12; }
+    #s21-cu { position: absolute; left: 0; top: 0; width: 200px; height: 380px; z-index: 30; }
+    #s21-wall { position: absolute; left: 90px; top: 520px; width: 900px; height: 940px; overflow: hidden; z-index: 20; opacity: 0; box-shadow: 0 60px 120px rgba(0,0,0,.8); transform-origin: 50% 100%; }
+    #s21-wall img { width: 100%; height: 100%; object-fit: cover; }
+    #s21-wall b { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font: 900 120px Inter, sans-serif; color: #e3261d; mix-blend-mode: multiply; line-height: .9; }
+    #s21-dust { position: absolute; left: 0; top: 0; z-index: 25; }
+    #s21-deb { position: absolute; inset: 0; z-index: 26; pointer-events: none; }
+    #s21-hd { position: absolute; left: 0; right: 0; top: 1560px; text-align: center; font: 900 96px Inter, sans-serif; letter-spacing: -.05em; z-index: 40; opacity: 0; }
+    #s21-hd b { color: #e3261d; }
+    #s21-ph { position: absolute; left: 0; top: 0; z-index: 50; }
+  </style>
+  <div id="root" data-composition-id="s21" data-width="1080" data-height="1920">
+    <div id="s21-cam">
+      <div id="s21-back"></div>
+      <div id="s21-sign"></div><div id="s21-sname">DUKAAN</div>
+      <div id="s21-shelves"></div>
+      <img id="s21-kp" src="assets/gen/avatar.png" />
+      <div id="s21-ctr"></div><div id="s21-ctl">CHECKOUT = COUNTER</div>
+      <div id="s21-wall"><img src="assets/gen2/concrete.jpg" /><b>LOGIN<br>FIRST</b></div>
+      <canvas id="s21-dust" width="1080" height="1920"></canvas>
+      <div id="s21-deb"></div>
+      <svg id="s21-cu" viewBox="0 0 200 380"><circle cx="100" cy="60" r="52" fill="#2a4bff" /><rect x="30" y="128" width="140" height="250" rx="48" fill="#2a4bff" /><rect x="150" y="200" width="60" height="36" rx="6" fill="#1fbf5b" /><text x="180" y="226" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#fff">₹</text></svg>
+    </div>
+    <div id="s21-ph"></div>
+    <div id="s21-hd">Customer <b>kaise</b> khareedega?</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      // ---------- the shop: shelves stocked with real packshots
+      const sh = document.querySelector('#s21-shelves'), SH = [560, 800, 1040];
+      SH.forEach((y) => { const b = document.createElement('div'); b.className = 's21-sh'; b.style.top = y + 'px'; sh.appendChild(b); });
+      const STOCK = [['atta', 80, 420, 130], ['rice', 220, 420, 130], ['biscuit', 360, 470, 140], ['can', 690, 440, 80], ['juice', 790, 430, 80], ['milk', 890, 430, 80], ['eggs', 90, 700, 150], ['butter', 260, 720, 130], ['banana', 700, 680, 150], ['onion', 860, 670, 120], ['tomato', 80, 940, 130], ['bread', 830, 920, 160]];
+      const PR = STOCK.map(([k, x, y, w]) => { const i = document.createElement('img'); i.className = 's21-pr'; i.src = APP.img(k); Object.assign(i.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: w * 1.1 + 'px' }); sh.appendChild(i); return i; });
+      // ---------- "checkout": a real checkout screen in a phone FLIPS and becomes the shop counter
+      const { ph } = APP.phoneWith(document.querySelector('#s21-ph'), APP.cart(), { left: 300, top: 420, w: 480, h: 980, r: 72, b: 13, depth: 30 });
+      const flip = { ry: 0, op: 1 };
+      stl.to(flip, { ry: 90, duration: 0.4, ease: 'power3.in' }, 1.25); stl.set(flip, { op: 0 }, 1.65);
+      tl.fromTo('#s21-cam', { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' }, 1.55);
+      PR.forEach((p, i) => tl.fromTo(p, { y: -200, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'bounce.out' }, 1.65 + i * 0.03));
+      tl.fromTo('#s21-kp', { y: 300 }, { y: 0, duration: 0.4, ease: 'back.out(1.8)' }, 1.8);
+      tl.fromTo('#s21-ctl', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2.4)' }, 1.9);
+      // the customer walks up with cash
+      tl.fromTo('#s21-cu', { x: 1150, y: 1180 }, { x: 760, y: 1180, duration: 0.8, ease: 'power2.out' }, 2.0);
+      MK.drive(tl, 2.0, 0.8, (lt) => gsap.set('#s21-cu', { rotation: Math.sin(lt * 14) * 4 }));
+      // ---------- "counter pe deewar lagaoge": the wall CRASHES onto the counter — debris, dust, shake
+      tl.fromTo('#s21-wall', { opacity: 0 }, { opacity: 1, duration: 0.01 }, 3.3);
+      MK.fall(tl, '#s21-wall', 3.3, { from: -1600, floor: 0, bounces: 1, dur: 0.55, restitution: 0.15 });
+      MK.squash(tl, '#s21-wall', 3.55, { amt: 0.05, dur: 0.3 });
+      MK.shake(tl, '#s21-cam', 3.55, { amp: 42, dur: 0.5, rot: 2.5 });
+      MK.flash(tl, '#root', 3.55, { color: '#fff', peak: 0.3, dur: 0.18 });
+      FX.debris(tl, '#s21-deb', 540, 1460, 3.56, { n: 26, seed: 21, power: 1300, gravity: 3000, dur: 1.4, size: [16, 50] });
+      MK.smoke(tl, '#s21-dust', 3.56, 2.0, { origin: [540, 1460], rise: 140, spread: 1100, size: [90, 220], color: '190,190,196', alpha: 0.33, rate: 60, count: 60 });
+      PR.forEach((p, i) => tl.to(p, { y: 40 + (i % 3) * 10, rotation: (i % 2 ? 1 : -1) * 14, duration: 0.3, ease: 'bounce.out' }, 3.58));
+      // ---------- "customer kaise khareedega?": the customer bounces off the wall and walks away
+      tl.to('#s21-cu', { x: 1000, rotation: 18, duration: 0.3, ease: 'power3.out' }, 3.62);
+      tl.to('#s21-cu', { x: 1300, rotation: 0, duration: 0.8, ease: 'power2.in' }, 4.9);
+      tl.fromTo('#s21-hd', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(2)' }, 4.75);
+      MK.squash(tl, '#s21-hd', 5.5, { amt: 0.1 });
+      // ---------- draw loop last
+      MK.drive(tl, 0, 6.3, (lt) => { stl.seek(lt, true); ph.setTilt(4, flip.ry - 8 + Math.sin(lt) * 2, 0); ph.el.style.opacity = String(flip.op); gsap.set('#s21-kp', { rotation: Math.sin(lt * 2) * 2 }); });
+      window.__timelines['s21'] = tl;
+    })();
+  </script>
+</template>

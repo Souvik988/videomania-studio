@@ -1,0 +1,209 @@
+<template>
+  <!-- s09 · 57.56–65.70 · "U-P-I, card, ya cash. Paisa seedha aapke account mein. Receipt WhatsApp pe, aur review, bas ek
+       tap mein."
+       · 0.04 U-P-I / 0.92 CARD / 1.48 CASH — three payment tokens slam in one per word: a glowing UPI tile (⚡ + QR),
+         a metal card that SPINS a full turn in 3D, and a fan of notes that flutters; each word of the headline lands on
+         its own beat.
+       · 2.20 PAISA SEEDHA — the tokens lift and melt into a river of ₹ coins that runs DEAD STRAIGHT down a laser rail into
+         the owner's bank app; the spoof "zomaato" pill lunges at the stream with a grabbing claw … and misses; it cries
+         and is flicked off screen.
+       · 3.48 AAPKE ACCOUNT MEIN — two "+₹646" credits slide in glowing, the balance rolls up, coins burst cha-ching.
+       · 4.56 RECEIPT WHATSAPP PE — the bank phone whips away; Riya's phone shows the WhatsApp chat; a giant WhatsApp
+         glyph pops behind it; the receipt PDF bubble springs in.
+       · 5.80 AUR REVIEW — "Kaisa laga khaana?" → tap → the review sheet irises open.
+       · 6.76 BAS EK TAP — the finger taps the 5th star: all five fill in a wave and five big gold stars burst out of the
+         phone and line up across the top; the rating climbs 4.6 → 4.9; Souvik pops up "5 star! ⭐". -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1430; font-family: Inter, sans-serif; color: #fff; }
+    #s09-bg { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 50%, rgba(60,90,200,.35), rgba(0,0,0,0) 70%), radial-gradient(rgba(142,166,255,.08) 2px, transparent 3px) 0 0 / 50px 50px; }
+    #s09-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #s09-bgfx, #s09-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s09-bgfx { z-index: 2; } #s09-fx { z-index: 88; }
+    .s09-tok { position: absolute; z-index: 30; opacity: 0; transform-origin: 50% 50%; }
+    #s09-upi { left: 60px; top: 760px; width: 290px; height: 290px; border-radius: 60px; background: linear-gradient(150deg, #34e27a, #12a150); box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 60px rgba(34,197,94,.5), inset 0 3px 0 rgba(255,255,255,.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    #s09-upi b { font: 900 80px Inter; letter-spacing: -.03em; color: #04210f; line-height: 1; }
+    #s09-upi span { font-size: 70px; line-height: 1; }
+    #s09-card { left: 370px; top: 790px; width: 340px; height: 216px; border-radius: 24px; background: linear-gradient(135deg, #2b3a67, #0b1430 55%, #3d4f8a); box-shadow: 0 30px 60px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.25); padding: 26px 28px; }
+    #s09-card .chip { width: 62px; height: 46px; border-radius: 10px; background: linear-gradient(135deg, #f6d27a, #b8862c); margin-top: 26px; }
+    #s09-card .num { font: 700 24px 'JB Mono', monospace; letter-spacing: .12em; color: #dfe6ff; margin-top: 18px; white-space: nowrap; }
+    #s09-card .nm { font: 800 16px Inter; letter-spacing: .2em; color: #8ea6ff; }
+    #s09-card .bk { position: absolute; inset: 0; border-radius: 24px; background: linear-gradient(135deg, #1b2547, #0b1430); transform: rotateY(180deg); backface-visibility: hidden; }
+    #s09-card .bk i { position: absolute; left: 0; right: 0; top: 34px; height: 46px; background: #000; }
+    #s09-cash { left: 740px; top: 760px; width: 300px; filter: drop-shadow(0 30px 30px rgba(0,0,0,.5)); }
+    #s09-zm { position: absolute; left: 10px; top: 980px; width: 300px; z-index: 60; opacity: 0; transform-origin: 100% 50%; }
+    #s09-claw { position: absolute; left: 250px; top: 960px; z-index: 61; opacity: 0; font-size: 90px; transform-origin: 0 50%; }
+    #s09-ph1, #s09-ph2 { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+    #s09-wa { position: absolute; left: 640px; top: 560px; width: 380px; height: 380px; z-index: 45; opacity: 0; }
+    #s09-wa svg { width: 100%; height: 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
+    #s09-pdf { position: absolute; left: 0; top: 0; width: 220px; height: 280px; margin: -140px 0 0 -110px; z-index: 60; opacity: 0; border-radius: 10px; background: #fffdf8; box-shadow: 0 20px 34px rgba(0,0,0,.4); padding: 20px; font: 700 16px 'JB Mono', monospace; color: #333; line-height: 1.8; }
+    #s09-pdf b { display: block; font: 900 22px Inter; color: #111; }
+    #s09-pdf i { position: absolute; right: 14px; bottom: 14px; padding: 6px 10px; border-radius: 6px; background: #e53935; color: #fff; font: 900 16px Inter; font-style: normal; }
+    #s09-stars { position: absolute; inset: 0; z-index: 70; pointer-events: none; }
+    #s09-stars svg { position: absolute; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; opacity: 0; filter: drop-shadow(0 10px 20px rgba(255,180,0,.6)); }
+    #s09-rate { position: absolute; left: 40px; top: 1450px; z-index: 72; opacity: 0; padding: 20px 34px; border-radius: 40px; background: #fff; color: #1a1a1a; font: 900 70px Inter; white-space: nowrap; box-shadow: 0 24px 40px rgba(0,0,0,.45); display: flex; align-items: center; gap: 14px; }
+    #s09-rate small { font: 800 22px Inter; color: #666; display: block; letter-spacing: .1em; }
+    #s09-mas { position: absolute; left: 700px; top: 1330px; height: 600px; z-index: 74; opacity: 0; transform-origin: 50% 100%; }
+    #s09-mas img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(0,0,0,.5)); }
+    .s09-bub { position: absolute; z-index: 76; padding: 18px 28px; border-radius: 30px; background: #fff; color: #2a1408; font: 900 44px Inter; white-space: nowrap; box-shadow: 0 16px 30px rgba(0,0,0,.4); opacity: 0; transform-origin: 70% 100%; }
+    .s09-bub:after { content: ''; position: absolute; right: 70px; bottom: -22px; border: 14px solid transparent; border-top: 16px solid #fff; }
+    #s09-deb { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+    #s09-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 92; pointer-events: none; }
+    #s09-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s09-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <div id="s09-bg"></div>
+    <div id="s09-cam">
+      <canvas id="s09-bgfx" width="1080" height="1920"></canvas>
+      <div class="s09-tok" id="s09-upi"><span>⚡</span><b>UPI</b></div>
+      <div class="s09-tok" id="s09-card" style="transform-style:preserve-3d"><div class="nm">TADKA PAY</div><div class="chip"></div><div class="num">4417 •••• •••• 0517</div><div class="bk"><i></i></div></div>
+      <img class="s09-tok" id="s09-cash" src="assets/gen2/cash.png" />
+      <div id="s09-zm"></div><div id="s09-claw">🫳</div>
+      <div id="s09-wa"></div>
+      <div id="s09-ph1"></div>
+      <div id="s09-ph2"></div>
+      <div id="s09-pdf"><b>TADKA HOUSE</b>Table 5<br>Biryani F  349<br>…<br>PAID ₹1,292 ✓<i>PDF</i></div>
+      <div id="s09-stars"></div>
+      <div id="s09-rate"><span>⭐</span><div><small>TADKA HOUSE</small><span id="s09-rv">4.6</span></div></div>
+      <div id="s09-mas"><img src="assets/gen2/m-phone.png" /></div>
+      <div class="s09-bub" id="s09-b0" style="left:520px;top:1220px">5 star! ⭐</div>
+      <div id="s09-deb"></div>
+    </div>
+    <div id="s09-hd"></div>
+    <canvas id="s09-fx" width="1080" height="1920"></canvas>
+    <div id="s09-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q), $$ = (q) => Array.from(document.querySelectorAll(q));
+      const DUR = 8.14;
+      const T = { upi: 0.04, card: 0.92, ya: 1.32, cash: 1.48, paisa: 2.20, seedha: 2.68, aapke: 3.16, account: 3.48, mein: 3.88, receipt: 4.56, whatsapp: 4.84, pe: 5.32, aur: 5.80, review: 5.96, bas: 6.76, ek: 7.08, tap: 7.32, mein2: 7.56 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s09-bgfx').getContext('2d'), fx = $('#s09-fx').getContext('2d');
+      const st = { money: 0, rail: 0, cardSpin: 0 };
+
+      // ================================================================== build: owner's bank phone + Riya's phone (whatsapp → review)
+      const PB = 14;
+      const { ph: p1, s: bank } = APP.phoneWith($('#s09-ph1'), RB.bank(), { left: 290, top: 760, w: 500, h: 1040, r: 74, b: PB, depth: 32, color: '#1f6b45' });
+      const { ph: p2, s: wa } = APP.phoneWith($('#s09-ph2'), RB.whatsapp(), { left: 290, top: 600, w: 500, h: 1040, r: 74, b: PB, depth: 32, color: '#2a2a32' });
+      const K = p2.sw / 390, pg2 = (sx, sy) => [290 + PB + sx * K, 600 + PB + sy * K];
+      const rev = RB.review(); APP.mount(p2.scr, rev, { z: 5, w: p2.sw, h: p2.shh }); gsap.set(rev, { clipPath: 'circle(0px at 195px 600px)' });
+      const BQ = (k) => RB.q(bank, k), WQ = (k) => RB.q(wa, k), VQ = (k) => RB.q(rev, k);
+      gsap.set([p1.el, p2.el], { opacity: 0 });
+      ['m1', 'rcpt', 'm2'].forEach((k) => gsap.set(WQ(k), { opacity: 0 }));
+      gsap.set([BQ('tx-0'), BQ('tx-1')], { opacity: 0 });
+      $('#s09-zm').innerHTML = RA.zomaato(300, { cry: false, id: 's09z' });
+      $('#s09-wa').innerHTML = RB.WA(380).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+      const STAR = '<svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18l-6.4 3.4 1.4-7.1-5.3-5 7.2-.9z" fill="#ffcf33" stroke="#b8860b" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+      const BIG = [0, 1, 2, 3, 4].map(() => { const d = document.createElement('div'); d.innerHTML = STAR; const s = d.firstChild; $('#s09-stars').appendChild(s); return s; });
+      const finger = RB.finger($('#s09-cam'));
+
+      // ================================================================== headlines
+      const H = (text, size, color, dark) => { const w = RX.word($('#s09-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const out = (w, t, seed) => RX.blast(tl, w.spans, t, { power: 700, seed, dur: 0.35, up: 140 });
+      // H1 lands word by word on its own beat
+      const H1 = H('UPI, CARD YA CASH', 96, '#fff', '#1b2a6b');
+      const g1 = [[0, 4, T.upi], [5, 9, T.card], [10, 12, T.ya], [13, 17, T.cash]];
+      g1.forEach(([a, b, t], k) => RX.slamLetters(tl, H1.spans.slice(a, b), t, { stagger: 0.03, seed: 3 + k, from: 3, rot: 30, dur: 0.12 }));
+      out(H1, T.paisa - 0.06, 7);
+      const H2 = H('PAISA SEEDHA 🎯', 108, '#ffcf33', '#3a2600'); RX.slamLetters(tl, H2.spans, T.paisa, { stagger: 0.025, seed: 11, from: 3, rot: 30, dur: 0.12 }); out(H2, T.account - 0.08, 12);
+      const H3 = H('AAPKE ACCOUNT MEIN 🏦', 76, '#3ddc84', '#06301a'); RX.slamLetters(tl, H3.spans, T.account - 0.02, { stagger: 0.02, seed: 21, from: 3, rot: 30, dur: 0.12 }); out(H3, T.receipt - 0.06, 22);
+      const H4 = H('RECEIPT WHATSAPP PE 💬', 72, '#25d366', '#053a1e'); RX.slamLetters(tl, H4.spans, T.receipt, { stagger: 0.02, seed: 31, from: 3, rot: 30, dur: 0.12 }); out(H4, T.aur - 0.06, 32);
+      const H5 = H('REVIEW? BAS EK TAP ⭐', 76, '#ffcf33', '#3a2600'); RX.slamLetters(tl, H5.spans, T.review, { stagger: 0.02, seed: 41, from: 3, rot: 30, dur: 0.12 });
+
+      // ================================================================== 0.04 UPI / CARD / CASH — three tokens, one per beat
+      [['#s09-upi', T.upi, -12], ['#s09-card', T.card, 10], ['#s09-cash', T.cash, -8]].forEach(([q, t, r], k) => {
+        tl.fromTo(q, { opacity: 1, scale: 3, rotation: r * 2, y: -200 }, { opacity: 1, scale: 1, rotation: r * 0.3, y: 0, duration: 0.16, ease: 'power4.in', immediateRender: false }, t);
+        FX.shock(tl, '#s09-deb', [205, 540, 890][k], 900, t + 0.16, { n: 2, color: ['rgba(34,197,94,.9)', 'rgba(142,166,255,.9)', 'rgba(255,207,51,.9)'][k], size: 600, dur: 0.45, width: 10 });
+        MK.shake(tl, '#s09-cam', t + 0.16, { amp: 12, dur: 0.22, rot: 0.4 });
+      });
+      stl.fromTo(st, { cardSpin: 0 }, { cardSpin: 1, duration: 0.6, ease: 'power2.inOut' }, T.card + 0.18);
+      tl.fromTo('#s09-cash', { rotation: -2 }, { rotation: 4, duration: 0.12, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false }, T.cash + 0.2);
+      RX.burstImgs(tl, '#s09-deb', 890, 900, T.cash + 0.16, ['assets/gen3/coin.png'], { n: 8, seed: 4, size: [50, 90], power: 900, gravity: 2600, dur: 0.9 });
+      // ================================================================== 2.20 PAISA SEEDHA — tokens melt into a straight ₹ river into the bank app
+      tl.to(['#s09-upi', '#s09-card', '#s09-cash'], { y: -380, scale: 0.42, duration: 0.3, ease: 'power3.inOut', stagger: 0.03 }, T.paisa - 0.1);
+      tl.to(['#s09-upi', '#s09-card', '#s09-cash'], { opacity: 0, duration: 0.2 }, T.account - 0.05);
+      tl.fromTo(p1.el, { opacity: 1, y: 1100 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(1.2)', immediateRender: false }, T.paisa);
+      stl.fromTo(st, { rail: 0 }, { rail: 1, duration: 0.25, ease: 'power3.out' }, T.paisa + 0.1);
+      stl.fromTo(st, { money: 0 }, { money: 1, duration: 0.2 }, T.paisa + 0.2);
+      stl.to(st, { money: 0, rail: 0, duration: 0.25 }, T.receipt - 0.1);
+      // zomaato lunges … and misses
+      tl.fromTo('#s09-zm', { opacity: 1, x: -400 }, { opacity: 1, x: 0, duration: 0.25, ease: 'back.out(1.6)', immediateRender: false }, T.paisa + 0.15);
+      tl.fromTo('#s09-claw', { opacity: 1, x: -400, scale: 0.6 }, { opacity: 1, x: 0, scale: 1, duration: 0.25, ease: 'back.out(1.6)', immediateRender: false }, T.paisa + 0.15);
+      tl.to(['#s09-zm', '#s09-claw'], { x: 120, duration: 0.12, ease: 'power3.in' }, T.seedha);
+      tl.to(['#s09-zm', '#s09-claw'], { x: 0, duration: 0.2, ease: 'power2.out' }, T.seedha + 0.14);
+      MK.drive(tl, T.seedha + 0.2, 0.1, (lt) => { $('#s09-zm').innerHTML = RA.zomaato(300, { cry: lt > 0, id: 's09z' }); });
+      tl.fromTo('#s09-zm', { rotation: 0 }, { rotation: -8, duration: 0.08, yoyo: true, repeat: 3, immediateRender: false }, T.seedha + 0.3);
+      tl.to(['#s09-zm', '#s09-claw'], { x: -700, rotation: -40, duration: 0.3, ease: 'power3.in' }, T.account - 0.1);
+      // ================================================================== 3.48 ACCOUNT — credits slide in, balance rolls
+      [0, 1].forEach((i) => tl.fromTo(BQ('tx-' + i), { opacity: 0, x: 300, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, T.account + i * 0.18));
+      RB.count(tl, BQ('bal'), 247318, 248610, T.account, 0.6, (v) => '₹' + Math.round(v).toLocaleString('en-IN'));
+      tl.fromTo(BQ('bal'), { scale: 1 }, { scale: 1.12, duration: 0.1, yoyo: true, repeat: 1, transformOrigin: '0 50%', immediateRender: false }, T.mein);
+      RX.burstImgs(tl, '#s09-deb', 540, 1100, T.mein, ['assets/gen3/coin.png'], { n: 14, seed: 9, size: [50, 100], power: 1300, gravity: 2600, dur: 1.0 });
+      FX.shock(tl, '#s09-deb', 540, 1100, T.mein, { n: 3, color: 'rgba(61,220,132,.9)', size: 1000, dur: 0.5, width: 12 });
+      // ================================================================== 4.56 RECEIPT WHATSAPP PE
+      tl.to(p1.el, { x: -1100, rotation: -12, duration: 0.3, ease: 'power3.in' }, T.receipt - 0.2);
+      tl.fromTo(p2.el, { opacity: 1, x: 1100, rotation: 12 }, { opacity: 1, x: 0, rotation: 0, duration: 0.32, ease: 'power3.out', immediateRender: false }, T.receipt - 0.05);
+      tl.fromTo(WQ('m1'), { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: 'back.out(2)', immediateRender: false }, T.receipt + 0.25);
+      tl.fromTo('#s09-wa', { opacity: 1, scale: 0, rotation: -40 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.3, ease: 'back.out(2.2)', immediateRender: false }, T.whatsapp);
+      tl.to('#s09-wa', { y: -30, rotation: -4, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 1 }, T.whatsapp + 0.3);
+      FX.shock(tl, '#s09-deb', 830, 750, T.whatsapp + 0.1, { n: 2, color: 'rgba(37,211,102,.9)', size: 700, dur: 0.45, width: 10 });
+      const [rx, ry] = pg2(150, 300);
+      MK.drive(tl, T.whatsapp + 0.1, 0.4, (lt, p) => { const e = gsap.parseEase('power2.in')(p), [x, y] = FX.arcPt(160, 1300, rx, ry, 300, e); gsap.set('#s09-pdf', { x, y, rotation: lerp(-30, 0, e), scale: lerp(1.2, 0.4, e), opacity: lt > 0 && p < 0.98 ? 1 : 0 }); });
+      tl.fromTo(WQ('rcpt'), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2.4)', transformOrigin: '0 0', immediateRender: false }, T.pe - 0.02);
+      tl.to('#s09-wa', { scale: 0, opacity: 0, duration: 0.2, ease: 'power3.in' }, T.aur + 0.2);
+      // ================================================================== 5.80 AUR REVIEW — m2, tap, the sheet irises open
+      tl.fromTo(WQ('m2'), { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: 'back.out(2)', immediateRender: false }, T.aur - 0.1);
+      RB.tap(tl, WQ('m2'), T.review + 0.04);
+      tl.fromTo(rev, { clipPath: 'circle(0px at 195px 600px)' }, { clipPath: 'circle(1000px at 195px 600px)', duration: 0.4, ease: 'power3.inOut', immediateRender: false }, T.review + 0.1);
+      // ================================================================== 6.76 BAS EK TAP — 5th star, wave fill, big stars, rating
+      [0, 1, 2, 3, 4].forEach((i) => {
+        tl.fromTo(VQ('sf-' + i), { scale: 0 }, { scale: 1, duration: 0.2, ease: 'back.out(3)', immediateRender: false }, T.tap + i * 0.05);
+        const [sx, sy] = pg2(195 + (i - 2) * 66, 420), tx = 140 + i * 200, ty = 400;
+        MK.drive(tl, T.tap + 0.1 + i * 0.05, 0.4, (lt, p) => { const e = gsap.parseEase('back.out(1.4)')(p), [x, y] = FX.arcPt(sx, sy, tx, ty, 200, Math.min(1, e)); gsap.set(BIG[i], { x, y, scale: lerp(0.4, 1, e), rotation: (1 - p) * 360, opacity: lt > 0 ? 1 : 0 }); });
+        RF.sparks(tl, '#s09-deb', sx, sy, T.tap + i * 0.05, { n: 5, seed: 20 + i, r: 120, size: 26 });
+      });
+      tl.to(VQ('wow'), { opacity: 1, duration: 0.15 }, T.mein2);
+      tl.fromTo('#s09-rate', { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: 0.25, ease: 'back.out(1.8)', immediateRender: false }, T.tap + 0.1);
+      MK.drive(tl, T.tap + 0.2, 0.4, (lt, p) => { $('#s09-rv').textContent = (4.6 + 0.3 * clamp(p)).toFixed(1); });
+      tl.fromTo('#s09-mas', { opacity: 1, y: 700 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.5)', immediateRender: false }, T.tap + 0.05);
+      tl.fromTo('#s09-b0', { opacity: 0, scale: 0.2, rotation: 10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.22, ease: 'back.out(2.6)', immediateRender: false }, T.mein2);
+      FX.shock(tl, '#s09-deb', 540, 1100, T.tap, { n: 3, color: 'rgba(255,207,51,.9)', size: 1100, dur: 0.55, width: 12 });
+      MK.shake(tl, '#s09-cam', T.tap, { amp: 14, dur: 0.25, rot: 0.5 });
+
+      // ================================================================== finger (one owner)
+      const P = { m2: pg2(150, 560), star: pg2(195 + 2 * 66, 420) };
+      const KEY = [[T.review - 0.25, 900, 1700, 0], [T.review, ...P.m2, 1], [T.review + 0.15, ...P.m2, 1], [T.bas + 0.1, ...P.star, 1], [T.tap + 0.1, ...P.star, 1], [T.tap + 0.35, 1000, 1900, 0]];
+      const PRESS = [T.review + 0.04, T.tap];
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt <= 0) return;
+        let x = 0, y = 0, on = 0;
+        if (lt >= KEY[0][0] && lt < KEY[KEY.length - 1][0]) for (let i = 1; i < KEY.length; i++) if (lt < KEY[i][0]) { const p = gsap.parseEase('power2.inOut')(clamp((lt - KEY[i - 1][0]) / (KEY[i][0] - KEY[i - 1][0]))); x = lerp(KEY[i - 1][1], KEY[i][1], p); y = lerp(KEY[i - 1][2], KEY[i][2], p); on = lerp(KEY[i - 1][3], KEY[i][3], p); break; }
+        const press = PRESS.some((t) => Math.abs(lt - t) < 0.05);
+        gsap.set(finger, { x, y: y + (press ? 6 : 0), scale: press ? 0.86 : 1, opacity: on });
+      });
+
+      // ================================================================== draw loop
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        gsap.set('#s09-card', { rotationY: st.cardSpin * 360, transformPerspective: 1200 });
+        p1.setTilt(Math.sin(lt * 1.3) * 3, -4 + Math.sin(lt * 0.9) * 5, 0);
+        p2.setTilt(Math.sin(lt * 1.2) * 3, 4 + Math.sin(lt * 0.8) * 5, 0);
+        bgx.clearRect(0, 0, 1080, 1920);
+        // the laser rail (dead straight) + the ₹ river on it
+        if (st.rail > 0) {
+          const y0 = 520, y1 = lerp(520, 1150, st.rail);
+          const g = bgx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(255,207,51,.0)'); g.addColorStop(1, 'rgba(255,207,51,.55)');
+          bgx.fillStyle = g; bgx.fillRect(480, y0, 120, y1 - y0);
+          bgx.strokeStyle = 'rgba(255,240,180,.95)'; bgx.lineWidth = 6; bgx.shadowColor = '#ffcf33'; bgx.shadowBlur = 24; bgx.beginPath(); bgx.moveTo(540, y0); bgx.lineTo(540, y1); bgx.stroke(); bgx.shadowBlur = 0;
+        }
+        fx.clearRect(0, 0, 1080, 1920);
+        if (st.money > 0) RX.money(fx, [[200, 520], [540, 560], [540, 1150]], lt, { n: 12, speed: 1.4, size: 34, on: st.money });
+        if (st.money > 0) RX.money(fx, [[880, 520], [540, 600], [540, 1150]], lt + 0.3, { n: 12, speed: 1.4, size: 30, on: st.money });
+        if (lt > T.mein && lt < T.receipt) RX.rings(fx, 540, 1100, lt, { n: 2, period: 0.7, r0: 200, r1: 520, color: '61,220,132', width: 6, a: 0.4 });
+      });
+      window.__timelines['s09'] = tl;
+    })();
+  </script>
+</template>

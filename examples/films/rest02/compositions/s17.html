@@ -1,0 +1,374 @@
+<template>
+  <!-- s17 · 108.10–117.60 · "Demo chahiye? Follow karke comment mein likhiye, RESTAURANT. Nahi toh… Zomato ko commission
+       dete rahiye."  The CTA, played as an act: the phone IS the call to action.
+       · 0.04 DEMO CHAHIYE? — the @shotlin_official profile phone drops out of depth with a 540° spin, two gold 3D "?"
+         slam down beside it and bounce.
+       · 1.24 FOLLOW KARKE — the "?" blast away, Souvik slides in pointing, the finger taps Follow: it turns
+         "Following ✓", followers tick 31.2K → 31.3K, a heart fountain rises, the camera punches in on the button.
+       · 2.36 COMMENT MEIN LIKHIYE — the comment sheet whips up over the profile, the finger taps the box and types
+         R-E-S-T-A-U-R-A-N-T letter by letter.
+       · 3.43 "RESTAURANT" — Post: the comment lands at the top of the thread, and the word BREAKS OUT of the phone:
+         every letter flies out of the input box and slams into a giant 3D word above, an orbit ring of
+         "RESTAURANT · COMMENT KARO" circles the phone.
+       · 4.44 NAHI TOH… — the drop: the phone falls away, lights die, a single spotlight, Souvik rises whispering "psst… 🤫",
+         heartbeat vignette pulses.
+       · 5.68 ZOMATO KO COMMISSION DETE RAHIYE — the zomaato pill swings down on its chains, laughing; Souvik dabs his
+         tears while bundles of ₹500 and coins stream out of his hand along an arc into its mouth; the pill gets fatter
+         with every gulp; a red meter rolls up "₹2,40,000 / saal".
+       · 7.72 STING — the Shotlin bolt cracks down a last time: the pill shatters, the coins burst back out as rain,
+         and the end card builds: bolt, SHOTLIN, RESTAURANT OS, "+ Follow @shotlin_official", "Comment RESTAURANT",
+         Souvik pointing up at it, orbit ring around the bolt. Holds to the end. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1b0b2b; font-family: Inter, sans-serif; color: #fff; }
+    #s17-bg { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 46%, #4a1a6e, #1b0b2b 70%); }
+    #s17-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #s17-zoom { position: absolute; inset: 0; transform-origin: 430px 968px; }
+    #s17-bgfx, #s17-mid, #s17-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s17-bgfx { z-index: 2; } #s17-mid { z-index: 4; } #s17-fx { z-index: 88; }
+    #s17-dk { position: absolute; inset: 0; z-index: 3; background: radial-gradient(60% 40% at 50% 50%, rgba(10,4,14,.82), #050208 80%); opacity: 0; }
+    #s17-ph { position: absolute; inset: 0; z-index: 20; }
+    .s17-q { position: absolute; z-index: 24; opacity: 0; font: 900 380px Inter; line-height: 1; color: #ffcf33; transform-origin: 50% 100%;
+      text-shadow: 0 5px 0 #c08a00, 0 10px 0 #9a6c00, 0 15px 0 #7a5400, 0 20px 0 #5a3c00, 0 26px 0 #3a2600, 0 40px 50px rgba(0,0,0,.55), 0 0 60px rgba(255,207,51,.45); }
+    #s17-pt { position: absolute; left: 650px; top: 1150px; height: 740px; z-index: 30; opacity: 0; transform-origin: 50% 100%; }
+    #s17-pt img, #s17-shh img, #s17-cry img, #s17-up img { display: block; height: 100%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.55)); }
+    #s17-tag { position: absolute; left: 600px; top: 900px; z-index: 34; opacity: 0; padding: 14px 26px; border-radius: 40px; background: #3b5bff; font: 900 44px Inter; white-space: nowrap; box-shadow: 0 16px 40px rgba(59,91,255,.55); }
+    #s17-hearts { position: absolute; inset: 0; z-index: 33; pointer-events: none; }
+    #s17-hearts i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 64px; margin: -32px 0 0 -32px; opacity: 0; }
+    #s17-big { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; z-index: 60; pointer-events: none; }
+    #s17-big > div { left: 540px; top: 370px; transform: translateX(-50%); }
+    #s17-orb, #s17-orb2 { position: absolute; inset: 0; z-index: 58; pointer-events: none; }
+    #s17-shh { position: absolute; left: 330px; top: 860px; height: 1000px; z-index: 30; opacity: 0; transform-origin: 50% 100%; }
+    #s17-psst { position: absolute; left: 640px; top: 900px; z-index: 34; opacity: 0; padding: 18px 30px; border-radius: 40px 40px 40px 6px; background: #fff; color: #1b0b2b; font: 900 56px Inter; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.5); transform-origin: 0 100%; }
+    #s17-zw { position: absolute; left: 160px; top: 440px; width: 760px; height: 274px; z-index: 26; opacity: 0; transform-origin: 50% -500px; }
+    #s17-zf { position: absolute; inset: 0; transform-origin: 50% 50%; }
+    #s17-zp { position: absolute; inset: 0; }
+    .s17-ch { position: absolute; top: -700px; width: 18px; height: 720px; background: repeating-linear-gradient(#9a9aa2 0 26px, #5a5a62 26px 30px); border-radius: 9px; box-shadow: inset 0 0 0 3px rgba(0,0,0,.3); }
+    #s17-cry { position: absolute; left: 10px; top: 1170px; height: 700px; z-index: 30; opacity: 0; transform-origin: 50% 100%; }
+    #s17-cash { position: absolute; inset: 0; z-index: 32; pointer-events: none; }
+    #s17-cash img { position: absolute; left: 0; top: 0; opacity: 0; filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)); }
+    .s17-mt { position: absolute; left: 545px; top: 1330px; width: 500px; z-index: 34; opacity: 0; padding: 22px 28px 26px; border-radius: 28px; background: linear-gradient(160deg, #2a0710, #12030a); border: 4px solid #ff2d3f; box-shadow: 0 24px 60px rgba(255,45,63,.35); transform-origin: 50% 100%; }
+    .s17-mt small { display: block; font: 900 26px Inter; letter-spacing: .12em; color: #ff8a95; }
+    .s17-mt b { display: block; font: 900 84px Inter; letter-spacing: -.03em; color: #ff2d3f; white-space: nowrap; margin-top: 4px; text-shadow: 0 0 30px rgba(255,45,63,.5); }
+    .s17-mt em { font: 800 30px Inter; font-style: normal; color: #ffb0b7; }
+    #s17-lock { position: absolute; inset: 0; z-index: 70; opacity: 0; }
+    #s17-bolt { position: absolute; left: 410px; top: 330px; width: 260px; z-index: 72; transform-origin: 50% 100%; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 40px rgba(255,75,92,.95)); }
+    #s17-wm, #s17-sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 73; pointer-events: none; }
+    #s17-wm > div { left: 540px; top: 800px; transform: translateX(-50%); }
+    #s17-sub > div { left: 540px; top: 990px; transform: translateX(-50%); }
+    .s17-chip { position: absolute; left: 540px; z-index: 74; opacity: 0; white-space: nowrap; border-radius: 60px; display: flex; align-items: center; gap: 16px; }
+    #s17-c1 { top: 1150px; padding: 20px 40px; background: #3b5bff; font: 900 50px Inter; box-shadow: 0 20px 50px rgba(59,91,255,.55), inset 0 3px 0 rgba(255,255,255,.3); }
+    #s17-c2 { top: 1290px; padding: 18px 36px; background: #fff; color: #1b0b2b; font: 900 46px Inter; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+    #s17-c2 span { color: #c8102e; }
+    #s17-up { position: absolute; left: 700px; top: 1400px; height: 560px; z-index: 75; opacity: 0; transform-origin: 50% 100%; }
+    #s17-deb { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+    #s17-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 92; pointer-events: none; }
+    #s17-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s17-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1080" data-height="1920">
+    <div id="s17-bg"></div>
+    <div id="s17-cam">
+      <canvas id="s17-bgfx" width="1080" height="1920"></canvas>
+      <div id="s17-dk"></div>
+      <canvas id="s17-mid" width="1080" height="1920"></canvas>
+      <div id="s17-zoom">
+        <div id="s17-ph"></div>
+        <div class="s17-q" id="s17-q1" style="left:770px;top:470px">?</div>
+        <div class="s17-q" id="s17-q2" style="left:70px;top:760px;font-size:260px">?</div>
+        <div id="s17-hearts"></div>
+        <div id="s17-pt"><img src="assets/gen2/m-point.png" /></div>
+        <div id="s17-tag">+1 follower 💙</div>
+      </div>
+      <div id="s17-orb"></div>
+      <div id="s17-big"></div>
+      <div id="s17-shh"><img src="assets/gen2/m-shh.png" /></div>
+      <div id="s17-psst">psst… 🤫</div>
+      <div id="s17-zw"><i class="s17-ch" style="left:150px"></i><i class="s17-ch" style="left:590px"></i><div id="s17-zf"><div id="s17-zp"></div></div></div>
+      <div id="s17-cry"><img src="assets/gen2/m-cry.png" /></div>
+      <div id="s17-cash"></div>
+      <div class="s17-mt" id="s17-mt"><small>COMMISSION GAYA 💸</small><b id="s17-amt">₹0</b><em>har saal · har order se</em></div>
+      <div id="s17-lock">
+        <img id="s17-bolt" src="assets/gen2/shotlin-bolt.png" />
+        <div id="s17-wm"></div>
+        <div id="s17-sub"></div>
+        <div class="s17-chip" id="s17-c1">＋ Follow <span style="opacity:.85">@shotlin_official</span></div>
+        <div class="s17-chip" id="s17-c2">💬 Comment <span>"RESTAURANT"</span></div>
+      </div>
+      <div id="s17-orb2"></div>
+      <div id="s17-up"><img src="assets/gen3/m-up.png" /></div>
+      <div id="s17-deb"></div>
+    </div>
+    <div id="s17-hd"></div>
+    <canvas id="s17-fx" width="1080" height="1920"></canvas>
+    <div id="s17-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q), $$ = (q) => Array.from(document.querySelectorAll(q));
+      const DUR = 9.5;
+      const T = { demo: 0.04, chahiye: 0.28, follow: 1.24, karke: 1.48, comment: 2.36, mein: 2.60, likhiye: 2.76, restaurant: 3.43,
+        nahi: 4.44, toh: 4.76, zomato: 5.68, ko: 6.24, commission: 6.44, dete: 6.92, rahiye: 7.12, sting: 7.72 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const ease = (n, p) => gsap.parseEase(n)(clamp(p));
+      const bgx = $('#s17-bgfx').getContext('2d'), mid = $('#s17-mid').getContext('2d'), fx = $('#s17-fx').getContext('2d');
+      const st = { spin: 1, drop: 0, fol: 0, sheet: 0, cam: 1, orbOn: 0, dark: 0, spot: 0, swing: 0, fat: 1, laugh: 0, flow: 0, zap: 0, end: 0, orb2: 0 };
+
+      // ================================================================== build: the profile phone + the comment sheet inside it
+      const PL = 290, PT = 560, PB = 14;
+      const prof = RA.profile();
+      const { ph, s: ps } = APP.phoneWith($('#s17-ph'), prof, { left: PL, top: PT, w: 500, h: 1040, r: 74, b: PB, depth: 32, color: '#2a1440' });
+      const K = ph.sw / 390, pg = (sx, sy) => [PL + PB + sx * K, PT + PB + sy * K];
+      const sheet = document.createElement('div');
+      sheet.style.cssText = `position:absolute;left:0;top:0;width:${ph.sw}px;height:${ph.shh}px;overflow:hidden;z-index:5;border-radius:inherit`;
+      ph.scr.appendChild(sheet);
+      const cm = RA.comments(); APP.mount(sheet, cm, { w: ph.sw, h: ph.shh });
+      const PQ = (k) => RB.q(prof, k), CQ = (k) => RB.q(cm, k);
+      // where things are on the screens (390x844 units), with fallbacks if layout isn't ready
+      const at = (e, root, fb) => { if (!e) return fb; const p = APP.pos(e, root); return p.w > 0 && p.cy > 0 ? [p.cx, p.cy] : fb; };
+      const FOL = pg(...at(PQ('fbtn'), prof, [104, 326]));
+      const INP = pg(...at(CQ('in'), cm, [195, 561]));
+      const POST = pg(...at(CQ('post'), cm, [356, 561]));
+      gsap.set('#s17-zoom', { transformOrigin: `${FOL[0]}px ${FOL[1]}px` });
+      // my comment, waiting at the top of the thread (height 0 until Post)
+      const list = cm.querySelector('div[style*="padding:6px 18px"]');
+      const mine = document.createElement('div');
+      mine.style.cssText = 'height:0;overflow:hidden;opacity:0;border-radius:12px;margin:0 -8px;padding:0 8px';
+      mine.innerHTML = `<div class="row" style="gap:10px;padding:9px 0;align-items:flex-start"><div style="width:34px;height:34px;border-radius:50%;background:#fbf7f8;flex:none;display:grid;place-items:center"><img src="assets/gen2/shotlin-bolt.png" style="height:24px"/></div><div><div style="font:800 12px Inter;color:#999">tadka_house · abhi</div><div style="font:900 16px Inter;color:#fff;margin-top:2px">RESTAURANT 🔥</div></div><div style="margin-left:auto;font:800 12px Inter;color:#ff3040">❤ 1</div></div>`;
+      if (list) list.insertBefore(mine, list.firstChild);
+      gsap.set(ph.el, { opacity: 0 });
+      gsap.set(['#s17-c1', '#s17-c2'], { xPercent: -50 });
+      gsap.set(sheet, { y: ph.shh });
+      const finger = RB.finger($('#s17-zoom'));
+
+      // the pill (one owner of its markup: the drive)
+      $('#s17-zp').innerHTML = RA.zomaato(760, { cry: false, id: 's17z' });
+      // the money stream: bundles + coins, flown by the drive
+      const NOTES = Array.from({ length: 18 }, (_, i) => {
+        const im = document.createElement('img'); const bundle = i % 3 !== 2;
+        im.src = bundle ? 'assets/gen2/cash.png' : 'assets/gen3/coin.png'; im.style.width = (bundle ? 150 : 84) + 'px';
+        im.style.marginLeft = (bundle ? -75 : -42) + 'px'; im.style.marginTop = (bundle ? -58 : -42) + 'px';
+        $('#s17-cash').appendChild(im); return { im, t0: 5.95 + i * 0.085, lift: 260 + (i % 4) * 60, spin: (i % 2 ? 1 : -1) * (300 + i * 20) };
+      });
+      // the heart fountain
+      const HEARTS = Array.from({ length: 12 }, (_, i) => { const h = document.createElement('i'); h.textContent = ['💙', '❤️', '💜', '🤍'][i % 4]; $('#s17-hearts').appendChild(h); return { h, t0: T.karke + 0.04 + i * 0.05, dx: ((i * 53) % 9 - 4) * 34, v: 900 + (i * 71) % 400 }; });
+      // orbits
+      const orb = FX.orbit($('#s17-orb'), 'RESTAURANT · COMMENT KARO · ', { cx: 540, cy: 1090, r: 440, size: 54, color: '#ffcf33', tilt: 14 });
+      const orb2 = FX.orbit($('#s17-orb2'), 'SHOTLIN · RESTAURANT OS · ', { cx: 540, cy: 520, r: 320, size: 44, color: '#ff4b5c', tilt: 16 });
+
+      // ================================================================== headlines (a slam on every word)
+      const H = (text, size, color, dark) => { const w = RX.word($('#s17-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const out = (w, t, seed) => RX.blast(tl, w.spans, t, { power: 700, seed, dur: 0.35, up: 140 });
+      const words = (w, groups, seed) => groups.forEach(([a, b, t], k) => RX.slamLetters(tl, w.spans.slice(a, b), t, { stagger: 0.03, seed: seed + k, from: 3, rot: 30, dur: 0.12 }));
+      const H1 = H('DEMO CHAHIYE? 🤔', 96, '#fff', '#3a0a5a'); words(H1, [[0, 4, T.demo], [5, 30, T.chahiye]], 3); out(H1, T.follow - 0.06, 5);
+      const H2 = H('FOLLOW KARKE 👆', 100, '#8fa8ff', '#0a1450'); words(H2, [[0, 6, T.follow], [7, 30, T.karke]], 7); out(H2, T.comment - 0.06, 9);
+      const H3 = H('COMMENT MEIN', 110, '#fff', '#3a0a5a'); words(H3, [[0, 7, T.comment], [8, 30, T.mein]], 11); out(H3, T.likhiye - 0.04, 13);
+      const H4 = H('LIKHIYE 👇', 120, '#ffcf33', '#3a2600'); words(H4, [[0, 30, T.likhiye]], 15); out(H4, T.restaurant - 0.08, 17);
+      const H5 = H('NAHI TOH… 😏', 120, '#fff', '#2a0010'); words(H5, [[0, 4, T.nahi], [5, 30, T.toh]], 19); out(H5, T.zomato - 0.06, 21);
+      const H6 = H('ZOMATO KO', 130, '#ff2d3f', '#3a0006'); words(H6, [[0, 6, T.zomato], [7, 30, T.ko]], 23); out(H6, T.commission - 0.05, 25);
+      const H7 = H('COMMISSION 💸', 110, '#ffcf33', '#3a2600'); words(H7, [[0, 30, T.commission]], 27); out(H7, T.dete - 0.05, 29);
+      const H8 = H('DETE RAHIYE 😭', 104, '#fff', '#3a0006'); words(H8, [[0, 4, T.dete], [5, 30, T.rahiye]], 31); out(H8, T.sting - 0.04, 33);
+
+      // ================================================================== 0.04 DEMO CHAHIYE? — the phone drops out of depth, "?" slam down
+      tl.set(ph.el, { opacity: 1 }, T.demo);
+      stl.fromTo(st, { spin: 1, drop: 0 }, { spin: 0, drop: 1, duration: 0.55, ease: 'power3.out' }, T.demo);
+      FX.shock(tl, '#s17-deb', 540, 1100, T.demo + 0.5, { n: 2, color: 'rgba(200,140,255,.9)', size: 1100, dur: 0.5, width: 10 });
+      MK.shake(tl, '#s17-cam', T.demo + 0.5, { amp: 14, dur: 0.25, rot: 0.5 });
+      [['#s17-q1', T.chahiye, -900, 14], ['#s17-q2', T.chahiye + 0.12, -1100, -16]].forEach(([q, t, y0, r], k) => {
+        tl.fromTo(q, { opacity: 1, y: y0, rotation: r * 2, scaleY: 1 }, { opacity: 1, y: 0, rotation: r, duration: 0.24, ease: 'power3.in', immediateRender: false }, t);
+        tl.to(q, { scaleY: 0.72, scaleX: 1.2, duration: 0.06, yoyo: true, repeat: 1, ease: 'power2.out' }, t + 0.24);
+        tl.to(q, { y: -70, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, t + 0.36);
+        FX.debris(tl, '#s17-deb', k ? 200 : 880, k ? 1020 : 830, t + 0.24, { n: 10, seed: 40 + k, colors: ['#ffcf33', '#c08a00', '#fff3b0'], size: [8, 20], power: 700, gravity: 2600, dur: 0.6 });
+        tl.to(q, { scale: 0, rotation: r * 8, opacity: 0, duration: 0.22, ease: 'back.in(2)' }, T.follow - 0.1 + k * 0.05);
+      });
+
+      // ================================================================== 1.24 FOLLOW KARKE — Souvik points, the tap, Following ✓, hearts, punch-in
+      tl.fromTo('#s17-pt', { opacity: 1, x: 600, rotation: 18 }, { opacity: 1, x: 0, rotation: 0, duration: 0.3, ease: 'back.out(1.5)', immediateRender: false }, T.follow);
+      tl.to('#s17-pt', { x: 700, rotation: 20, duration: 0.28, ease: 'power3.in' }, T.comment - 0.1);
+      const TF = T.karke + 0.02;
+      RB.tap(tl, PQ('fbtn'), TF, { color: 'rgba(255,255,255,.8)' });
+      stl.fromTo(st, { fol: 0 }, { fol: 1, duration: 0.01 }, TF + 0.06);
+      stl.fromTo(st, { cam: 1 }, { cam: 1.22, duration: 0.22, ease: 'power3.out', immediateRender: false }, TF - 0.04);
+      stl.to(st, { cam: 1, duration: 0.4, ease: 'power2.inOut' }, T.comment - 0.3);
+      FX.shock(tl, '#s17-deb', FOL[0], FOL[1], TF + 0.04, { n: 2, color: 'rgba(143,168,255,.95)', size: 700, dur: 0.45, width: 10 });
+      RF.sparks(tl, '#s17-deb', FOL[0], FOL[1], TF + 0.04, { n: 10, seed: 12, r: 240, size: 34, col: '#8fa8ff' });
+      tl.fromTo('#s17-tag', { opacity: 1, scale: 0, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.2, ease: 'back.out(2.4)', immediateRender: false }, TF + 0.12);
+      tl.to('#s17-tag', { y: -120, opacity: 0, duration: 0.3, ease: 'power2.in' }, T.comment - 0.1);
+
+      // ================================================================== 2.36 COMMENT MEIN LIKHIYE — the sheet whips up, typing
+      stl.fromTo(st, { sheet: 0 }, { sheet: 1, duration: 0.3, ease: 'power3.out' }, T.comment - 0.06);
+      MK.shake(tl, '#s17-cam', T.comment + 0.2, { amp: 8, dur: 0.18, rot: 0.3 });
+      const TI = T.likhiye - 0.06, TYPE0 = T.likhiye + 0.06, TYPE1 = T.restaurant - 0.1, TP = T.restaurant;
+      RB.tap(tl, CQ('in'), TI, { color: 'rgba(255,179,71,.6)' });
+      RB.tap(tl, CQ('post'), TP, { color: 'rgba(76,141,255,.7)' });
+      const WORD = 'RESTAURANT';
+      MK.drive(tl, 0, DUR, (lt) => {
+        const it = CQ('it'); if (!it) return;
+        const txt = lt < TYPE0 ? '' : lt < TYPE1 ? WORD.slice(0, Math.max(1, Math.round(((lt - TYPE0) / (TYPE1 - TYPE0)) * WORD.length))) : lt < TP + 0.04 ? WORD : '';
+        if (it.textContent !== txt) it.textContent = txt;
+        const fb = PQ('fbtn'), ft = PQ('ft'), fc = PQ('fc'); const on = st.fol > 0.5;
+        if (fb && fb.dataset.on !== String(on)) { fb.dataset.on = String(on); fb.style.background = on ? '#26262e' : '#3b5bff'; ft.textContent = on ? 'Following ✓' : 'Follow'; fc.textContent = on ? '31.3K' : '31.2K'; }
+      });
+
+      // ================================================================== 3.43 RESTAURANT — Post, the comment lands, the word BREAKS OUT
+      tl.fromTo(mine, { height: 0, opacity: 0, backgroundColor: 'rgba(76,141,255,0)' }, { height: 54, opacity: 1, backgroundColor: 'rgba(76,141,255,.35)', duration: 0.22, ease: 'back.out(1.6)', immediateRender: false }, TP + 0.04);
+      tl.to(mine, { backgroundColor: 'rgba(76,141,255,0)', duration: 0.5 }, TP + 0.4);
+      const BIG = RX.word($('#s17-big'), WORD, { size: 150, color: '#ffcf33', dark: '#3a2600', depth: 16, step: 1.2 });
+      BIG.spans.forEach((s) => (s.style.opacity = 0));
+      // each letter starts at the input box and flies on an arc into its place
+      const BX = (i) => 540 + (i - (WORD.length - 1) / 2) * 150 * 0.62, BY = 445;
+      BIG.spans.forEach((s, i) => {
+        const dx = INP[0] - BX(i), dy = INP[1] - BY, t = TP + 0.06 + i * 0.035;
+        tl.fromTo(s, { opacity: 1, x: dx, y: dy, scale: 0.12, rotation: (i % 2 ? 1 : -1) * 160 }, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(1.7)', immediateRender: false }, t);
+      });
+      const LAND = TP + 0.06 + WORD.length * 0.035 + 0.22;
+      tl.to('#s17-flash', { opacity: 0.6, duration: 0.03, yoyo: true, repeat: 1 }, LAND);
+      FX.shock(tl, '#s17-deb', 540, 450, LAND, { n: 3, color: 'rgba(255,207,51,.95)', size: 1200, dur: 0.5, width: 14 });
+      MK.shake(tl, '#s17-cam', LAND, { amp: 24, dur: 0.35, rot: 0.9 });
+      RF.confetti(tl, '#s17-deb', 540, 460, LAND, { n: 46, seed: 17, power: 1400, dur: 0.36 });
+      stl.fromTo(st, { orbOn: 0 }, { orbOn: 1, duration: 0.25 }, TP + 0.1);
+      stl.to(st, { orbOn: 0, duration: 0.2 }, T.nahi - 0.2);
+      out(BIG, T.nahi - 0.12, 37);
+
+      // ================================================================== 4.44 NAHI TOH… — the drop: phone falls, lights die, Souvik whispers
+      stl.to(st, { drop: 2, duration: 0.45, ease: 'power3.in' }, T.nahi - 0.2);
+      tl.to(ph.el, { opacity: 0, duration: 0.05 }, T.nahi + 0.26);
+      stl.fromTo(st, { dark: 0 }, { dark: 1, duration: 0.12 }, T.nahi - 0.02);
+      stl.fromTo(st, { spot: 0 }, { spot: 1, duration: 0.25, ease: 'power2.out' }, T.nahi + 0.12);
+      tl.fromTo('#s17-shh', { opacity: 1, y: 1100 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', immediateRender: false }, T.nahi + 0.04);
+      tl.to('#s17-shh', { scale: 1.08, duration: 0.9, ease: 'none' }, T.nahi + 0.54);
+      tl.fromTo('#s17-psst', { opacity: 1, scale: 0, rotation: -10 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: 'back.out(2.4)', immediateRender: false }, T.toh);
+      tl.to(['#s17-shh', '#s17-psst'], { y: 1300, duration: 0.3, ease: 'power3.in' }, T.zomato - 0.18);
+      tl.to(['#s17-shh', '#s17-psst'], { opacity: 0, duration: 0.02 }, T.zomato + 0.14);
+
+      // ================================================================== 5.68 ZOMATO KO COMMISSION DETE RAHIYE — the pill eats the money
+      stl.to(st, { spot: 0.4, duration: 0.3 }, T.zomato - 0.1);
+      tl.fromTo('#s17-zw', { opacity: 1, y: -1300 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.2)', immediateRender: false }, T.zomato);
+      stl.fromTo(st, { swing: 1 }, { swing: 0.15, duration: 0.9, ease: 'elastic.out(1, 0.4)' }, T.zomato + 0.2);
+      MK.shake(tl, '#s17-cam', T.zomato + 0.28, { amp: 14, dur: 0.22, rot: 0.5 });
+      tl.fromTo('#s17-cry', { opacity: 1, x: -500, rotation: -10 }, { opacity: 1, x: 0, rotation: 0, duration: 0.3, ease: 'back.out(1.4)', immediateRender: false }, T.ko - 0.3);
+      stl.fromTo(st, { laugh: 0 }, { laugh: 1, duration: 0.2 }, T.ko);
+      stl.fromTo(st, { flow: 0 }, { flow: 1, duration: 0.3 }, T.ko - 0.3);
+      stl.fromTo(st, { fat: 1 }, { fat: 1.42, duration: 1.5, ease: 'power1.in' }, T.ko);
+      tl.fromTo('#s17-mt', { opacity: 1, scale: 0, rotation: 8 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.24, ease: 'back.out(2)', immediateRender: false }, T.commission - 0.04);
+      RB.count(tl, $('#s17-amt'), 0, 240000, T.commission, 1.12, (v) => '₹' + Math.round(v).toLocaleString('en-IN'));
+      tl.to('#s17-mt', { scale: 1.12, duration: 0.08, yoyo: true, repeat: 1 }, T.rahiye);
+      tl.to('#s17-amt', { color: '#fff', duration: 0.06, yoyo: true, repeat: 5 }, T.rahiye);
+
+      // ================================================================== 7.72 STING — the bolt, the pill shatters, money rains back, the end card
+      stl.fromTo(st, { zap: 0 }, { zap: 1, duration: 0.25, ease: 'none' }, T.sting - 0.02);
+      tl.to('#s17-flash', { opacity: 0.95, duration: 0.03, yoyo: true, repeat: 1 }, T.sting);
+      tl.set('#s17-zw', { opacity: 0 }, T.sting + 0.03);
+      FX.debris(tl, '#s17-deb', 540, 580, T.sting + 0.03, { n: 30, seed: 9, colors: ['#ff2d3f', '#c8102e', '#ffd0d6', '#ffffff'], size: [14, 40], power: 1700, gravity: 2600, dur: 1.0 });
+      RX.burstImgs(tl, '#s17-deb', 540, 580, T.sting + 0.03, ['assets/gen3/coin.png', 'assets/gen2/cash.png'], { n: 12, seed: 7, size: [60, 120], power: 1400, gravity: 2200, dur: 1.2 });
+      FX.shock(tl, '#s17-deb', 540, 580, T.sting + 0.03, { n: 4, color: 'rgba(255,75,92,.95)', size: 1500, dur: 0.6, width: 16 });
+      MK.shake(tl, '#s17-cam', T.sting + 0.03, { amp: 34, dur: 0.45, rot: 1.4 });
+      stl.to(st, { flow: 0, dark: 0, spot: 0, duration: 0.15 }, T.sting);
+      tl.to('#s17-cry', { x: -600, rotation: -20, duration: 0.3, ease: 'power3.in' }, T.sting + 0.04);
+      tl.to('#s17-mt', { y: 900, rotation: 25, duration: 0.4, ease: 'power3.in' }, T.sting + 0.06);
+      tl.set(['#s17-cry', '#s17-mt'], { opacity: 0 }, T.sting + 0.5);
+      // end card
+      const TE = T.sting + 0.18;
+      tl.set('#s17-lock', { opacity: 1 }, TE);
+      tl.fromTo('#s17-bolt', { y: -900, rotation: -14, opacity: 1 }, { y: 0, rotation: 0, opacity: 1, duration: 0.18, ease: 'power4.in', immediateRender: false }, TE);
+      tl.fromTo('#s17-bolt', { scaleY: 1 }, { scaleY: 0.84, scaleX: 1.1, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, TE + 0.18);
+      FX.shock(tl, '#s17-deb', 540, 640, TE + 0.18, { n: 2, color: 'rgba(255,255,255,.9)', size: 900, dur: 0.45, width: 10 });
+      const WM = RX.word($('#s17-wm'), 'SHOTLIN', { size: 170, color: '#fff', dark: '#5a0010', depth: 16, step: 1.2 }); WM.spans.forEach((s) => (s.style.opacity = 0));
+      RX.slamLetters(tl, WM.spans, TE + 0.26, { stagger: 0.035, seed: 51, from: 3, rot: 30, dur: 0.12 });
+      const SUB = RX.word($('#s17-sub'), 'RESTAURANT OS', { size: 92, color: '#ff4b5c', dark: '#3a0006', depth: 10, step: 1.1 }); SUB.spans.forEach((s) => (s.style.opacity = 0));
+      RX.slamLetters(tl, SUB.spans, TE + 0.56, { stagger: 0.025, seed: 61, from: 3, rot: 24, dur: 0.12 });
+      tl.fromTo('#s17-c1', { opacity: 1, xPercent: -50, y: 300, scale: 0.6 }, { opacity: 1, xPercent: -50, y: 0, scale: 1, duration: 0.28, ease: 'back.out(1.8)', immediateRender: false }, TE + 0.92);
+      tl.fromTo('#s17-c2', { opacity: 1, xPercent: -50, y: 300, scale: 0.6 }, { opacity: 1, xPercent: -50, y: 0, scale: 1, duration: 0.28, ease: 'back.out(1.8)', immediateRender: false }, TE + 1.04);
+      tl.to('#s17-c1', { scale: 1.08, duration: 0.14, yoyo: true, repeat: 3, ease: 'sine.inOut' }, TE + 1.5);
+      tl.fromTo('#s17-up', { opacity: 1, y: 700 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.5)', immediateRender: false }, TE + 1.16);
+      RF.sparks(tl, '#s17-deb', 540, 1190, TE + 1.2, { n: 10, seed: 71, r: 380, size: 30, col: '#8fa8ff' });
+      stl.fromTo(st, { orb2: 0 }, { orb2: 1, duration: 0.3 }, TE + 0.4);
+      stl.fromTo(st, { end: 0 }, { end: 1, duration: DUR - TE, ease: 'none' }, TE);
+
+      // ================================================================== finger (one owner)
+      const KEY = [[T.follow - 0.2, 980, 1900, 0], [TF - 0.06, ...FOL, 1], [TF + 0.14, ...FOL, 1], [TI - 0.06, ...INP, 1], [TI + 0.12, ...INP, 1], [TP - 0.08, ...POST, 1], [TP + 0.1, ...POST, 1], [TP + 0.45, 1020, 1950, 0]];
+      const PRESS = [TF, TI, TP];
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt <= 0) return;
+        let x = 0, y = 0, on = 0;
+        if (lt >= KEY[0][0] && lt < KEY[KEY.length - 1][0]) for (let i = 1; i < KEY.length; i++) if (lt < KEY[i][0]) { const p = ease('power2.inOut', (lt - KEY[i - 1][0]) / (KEY[i][0] - KEY[i - 1][0])); x = lerp(KEY[i - 1][1], KEY[i][1], p); y = lerp(KEY[i - 1][2], KEY[i][2], p); on = lerp(KEY[i - 1][3], KEY[i][3], p); break; }
+        const press = PRESS.some((t) => Math.abs(lt - t) < 0.05);
+        gsap.set(finger, { x, y: y + (press ? 6 : 0), scale: press ? 0.86 : 1, opacity: on });
+      });
+
+      // ================================================================== draw loop
+      const R = (() => { let s = 77; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+      const BOK = Array.from({ length: 26 }, () => ({ x: R() * 1080, y: R() * 1920, r: 20 + R() * 70, v: 20 + R() * 50, h: R() < 0.5 ? '200,120,255' : '255,120,200' }));
+      const ZAP = []; { let x = 560, y = -40; ZAP.push([x, y]); while (y < 580) { y += 60; x += (R() - 0.5) * 120; ZAP.push([x, y]); } ZAP[ZAP.length - 1] = [540, 580]; }
+      const MOUTH = [540, 590], HAND = [330, 1420];
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        // phone: drops out of depth with a spin, then falls away on NAHI TOH
+        const d1 = clamp(st.drop), d2 = clamp(st.drop - 1);
+        gsap.set(ph.el, { scale: lerp(0.15, 1, d1), y: lerp(-260, 0, d1) + d2 * 1500, z: 0 });
+        ph.setTilt(Math.sin(lt * 1.3) * 3 + d2 * 30, st.spin * 540 + Math.sin(lt * 0.9) * 5, d2 * 24);
+        gsap.set(sheet, { y: (1 - st.sheet) * ph.shh });
+        gsap.set('#s17-zoom', { scale: st.cam });
+        // hearts
+        HEARTS.forEach(({ h, t0, dx, v }) => { const a = lt - t0; if (a <= 0 || a > 0.9) { h.style.opacity = 0; return; } gsap.set(h, { x: FOL[0] + dx * a * 1.6 + Math.sin(a * 12 + dx) * 20, y: FOL[1] - v * a, scale: 0.6 + a, opacity: 1 - a / 0.9 }); });
+        // the pill: swing + laugh + gulps (one owner of rotation and scale)
+        const gulp = st.flow > 0 && lt > 6.35 && lt < 7.95 ? Math.max(0, Math.sin(((lt - 6.35) / 0.085) * Math.PI)) * 0.05 : 0;
+        gsap.set('#s17-zw', { rotation: Math.sin(lt * 9) * 14 * st.swing + Math.sin(lt * 37) * 2.5 * st.laugh });
+        gsap.set('#s17-zf', { scaleX: st.fat * (1 + gulp * 0.4), scaleY: st.fat * (1 - gulp), y: Math.abs(Math.sin(lt * 18)) * -14 * st.laugh });
+        // the money stream
+        NOTES.forEach(({ im, t0, lift, spin }) => {
+          const p = (lt - t0) / 0.55;
+          if (st.flow <= 0 || p <= 0 || p >= 1 || lt > T.sting) { im.style.opacity = 0; return; }
+          const [x, y] = FX.arcPt(HAND[0], HAND[1], MOUTH[0], MOUTH[1], lift, ease('power1.in', p));
+          gsap.set(im, { x, y, rotation: spin * p, scale: lerp(1, 0.35, ease('power2.in', p)), opacity: 1 });
+        });
+        if (lt > T.ko - 0.3 && lt < T.sting) {
+          gsap.set('#s17-cry img', { rotation: Math.sin(lt * 26) * 1.6, y: Math.abs(Math.sin(lt * 13)) * -8, transformOrigin: '50% 100%' });
+        }
+        // canvases
+        bgx.clearRect(0, 0, 1080, 1920); mid.clearRect(0, 0, 1080, 1920); fx.clearRect(0, 0, 1080, 1920);
+        const lit = 1 - st.dark;
+        if (lit > 0.01) BOK.forEach((b) => { const y = ((b.y - lt * b.v) % 1920 + 1920) % 1920; const g = bgx.createRadialGradient(b.x, y, 0, b.x, y, b.r); g.addColorStop(0, `rgba(${b.h},${0.22 * lit})`); g.addColorStop(1, `rgba(${b.h},0)`); bgx.fillStyle = g; bgx.beginPath(); bgx.arc(b.x, y, b.r, 0, Math.PI * 2); bgx.fill(); });
+        if (lt > T.demo && lt < T.nahi) {
+          // slow rays behind the phone
+          bgx.save(); bgx.translate(540, 1080); bgx.rotate(lt * 0.25);
+          for (let k = 0; k < 14; k++) { bgx.rotate((Math.PI * 2) / 14); bgx.fillStyle = `rgba(190,120,255,${0.06 * lit})`; bgx.beginPath(); bgx.moveTo(0, 0); bgx.lineTo(-80, -1400); bgx.lineTo(80, -1400); bgx.closePath(); bgx.fill(); }
+          bgx.restore();
+        }
+        if (st.end > 0) {
+          bgx.save(); bgx.translate(540, 620); bgx.rotate(lt * 0.35);
+          for (let k = 0; k < 18; k++) { bgx.rotate((Math.PI * 2) / 18); bgx.fillStyle = 'rgba(255,75,92,.07)'; bgx.beginPath(); bgx.moveTo(0, 0); bgx.lineTo(-90, -1500); bgx.lineTo(90, -1500); bgx.closePath(); bgx.fill(); }
+          bgx.restore();
+          RX.rings(bgx, 540, 640, lt, { n: 3, period: 1.2, r0: 140, r1: 520, color: '255,75,92', width: 4, a: 0.35 * clamp(st.end * 6) });
+        }
+        // spotlight cone + heartbeat vignette in the dark
+        if (st.spot > 0) {
+          mid.save(); const g = mid.createLinearGradient(540, 0, 540, 1900); g.addColorStop(0, `rgba(255,240,220,${0.3 * st.spot})`); g.addColorStop(1, `rgba(255,240,220,${0.04 * st.spot})`);
+          mid.fillStyle = g; mid.beginPath(); mid.moveTo(470, 0); mid.lineTo(610, 0); mid.lineTo(980, 1900); mid.lineTo(100, 1900); mid.closePath(); mid.fill();
+          const fl = mid.createRadialGradient(540, 1800, 20, 540, 1800, 520); fl.addColorStop(0, `rgba(255,240,220,${0.25 * st.spot})`); fl.addColorStop(1, 'rgba(255,240,220,0)');
+          mid.fillStyle = fl; mid.fillRect(0, 1300, 1080, 620); mid.restore();
+        }
+        if (st.dark > 0.5 && lt < T.sting) {
+          const beat = [T.toh, T.toh + 0.32, 5.3, 5.62].reduce((m, t) => Math.max(m, lt > t ? Math.exp(-(lt - t) * 9) : 0), 0);
+          const v = fx.createRadialGradient(540, 960, 380, 540, 960, 1150); v.addColorStop(0, 'rgba(200,16,46,0)'); v.addColorStop(1, `rgba(200,16,46,${0.55 * beat})`);
+          fx.fillStyle = v; fx.fillRect(0, 0, 1080, 1920);
+        }
+        // the ₹ stream on canvas under the bundles
+        if (st.flow > 0 && lt < T.sting) RX.money(mid, [HAND, [380, 900], MOUTH], lt, { n: 16, speed: 0.9, size: 30, a: st.flow, on: 1 });
+        // the bolt
+        if (st.zap > 0 && st.zap < 1) {
+          const a = st.zap < 0.3 ? 1 : (1 - st.zap) / 0.7 * (0.6 + 0.4 * Math.sin(lt * 80));
+          fx.save(); fx.lineJoin = 'round'; fx.strokeStyle = `rgba(255,255,255,${a})`; fx.lineWidth = 18; fx.shadowColor = '#ff4b5c'; fx.shadowBlur = 60; fx.beginPath(); ZAP.forEach(([x, y], k) => (k ? fx.lineTo(x, y) : fx.moveTo(x, y))); fx.stroke();
+          fx.strokeStyle = `rgba(255,75,92,${a})`; fx.lineWidth = 6; fx.stroke(); fx.restore();
+        }
+        if (lt > T.sting + 0.03) RX.lines(fx, lt, { n: 14, dir: -1, a: 0.22 * Math.max(0, 1 - (lt - T.sting) * 2), seed: 6, y0: 300, y1: 1600 });
+        // orbits
+        if (st.orbOn > 0) orb.draw(lt * 140, 14, st.orbOn); else orb.draw(0, 14, 0);
+        if (st.orb2 > 0) orb2.draw(lt * 110, 16, st.orb2); else orb2.draw(0, 16, 0);
+        // the end card breathes
+        if (st.end > 0) { gsap.set('#s17-lock', { scale: 1 + st.end * 0.04 }); gsap.set('#s17-bolt', { filter: `drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 ${40 + 20 * Math.sin(lt * 6)}px rgba(255,75,92,.95))` }); }
+      });
+      window.__timelines['s17'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# u05 Codex assets — GPT-6.1 Sol, medium effort
+export GPT_BRIDGE_MODEL=gpt-6.1-sol GPT_BRIDGE_EFFORT=medium
+G=./tools/gpt-image; R=./tools/gpt-image-ref
+STY="premium glossy 3D render, soft studio lighting, clay-meets-Pixar miniature style, rich saturated colours, crisp clean edges"
+SHEET="A 3x2 grid sticker sheet of six separate isolated objects on a fully transparent background, each centred in its own cell with generous empty space around it, nothing crossing cell borders:"
+MAS="Create a 3x2 grid character pose sheet of the SAME 3D cartoon man shown in the reference images (same face, curly dark hair, glasses, beard, black zip tracksuit, white sneakers, same render style), full body in every cell, each pose centred with empty space around it, on a fully transparent background:"
+run(){ "$G" "$2" "$1.png" ${3:+--size $3} > "$1.log" 2>&1 && echo "OK $1" || echo "FAIL $1"; }
+runr(){ "$R" "$2" "$1.png" --size 1536x1024 --ref ../mascot/point.png --ref ../mascot/talk.png > "$1.log" 2>&1 && echo "OK $1" || echo "FAIL $1"; }
+run props "$SHEET 1) a single round puffed Indian roti chapati with brown spots, steaming, resting on a black cast-iron tawa pan, 2) a glossy black toy-style sedan taxi car, three-quarter front view, no logos, 3) a sealed brown cardboard delivery box with tape and a little rope handle, 4) a red insulated food delivery backpack bag, no logos, 5) an isometric small Indian godown warehouse building with a rolled-down metal shutter, 6) a printed rent receipt paper slip with a rubber stamp mark and a rupee symbol, no readable words. $STY. No readable text, no logos, transparent background." 1536x1024 &
+run seat "A single luxurious empty executive throne chair, deep crimson velvet upholstery with gold metal trim and gold buttons, tall back, armrests, polished gold swivel base, front three-quarter view, glowing soft rim light, $STY. Isolated on a fully transparent background, no text." 1024x1536 &
+run plate "Vertical 9:16 background plate: a night aerial view of a small Indian town, warm lit shops and narrow streets, rooftops with water tanks, a temple spire, and in the exact centre an empty round town square plaza lit by a single soft spotlight from above, deep blue night sky with a few stars, clean stylised 3D miniature diorama style, tilt-shift depth, cinematic. No readable text, no logos." 1024x1536 &
+runr mseat "$MAS 1) sitting relaxed in a crimson velvet executive throne chair with gold trim, legs crossed, scrolling his phone with a smug smile, 2) standing and holding his phone up toward the viewer showing the screen, proud grin, 3) teasing smirk, wagging one index finger 'no no', 4) shrugging with both palms up, eyebrows raised, 'why?' expression, 5) leaning forward and pointing straight at the viewer with a cheeky grin, 6) tapping his wrist watch with one finger, eyebrow raised, impatient teasing look. Consistent scale. Transparent background, no text." &
+wait

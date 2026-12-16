@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #fff; background: #e3261d; }
+    #s15-bg { position: absolute; left: 0; top: 0; }
+    #s15-stage { position: absolute; inset: 0; perspective: 1600px; z-index: 100; }
+    #s15-big { position: absolute; left: 0; right: 0; top: 150px; text-align: right; padding-right: 60px; font: 900 250px Inter, sans-serif; letter-spacing: -.07em; color: #fff; z-index: 150; opacity: 0; line-height: 1; }
+    #s15-was { position: absolute; right: 70px; top: 120px; font: 800 44px 'JetBrains Mono', monospace; color: rgba(255,255,255,.85); z-index: 150; opacity: 0; }
+    #s15-was s { text-decoration-thickness: 6px; }
+    #s15-arr { position: absolute; left: 640px; top: 420px; width: 200px; height: 420px; z-index: 140; opacity: 0; }
+    #s15-tk { position: absolute; left: 660px; top: 860px; width: 330px; padding: 22px 26px; background: #ffd21f; color: #111; font: 900 42px 'JetBrains Mono', monospace; box-shadow: 0 24px 40px rgba(0,0,0,.3); z-index: 160; opacity: 0; transform-origin: 50% 0%; }
+    #s15-tk small { display: block; font: 800 24px Inter, sans-serif; color: #7a1410; margin-top: 6px; }
+    #s15-late { position: absolute; left: 60px; top: 120px; padding: 12px 24px; background: #111; font: 900 40px Inter, sans-serif; z-index: 150; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
+    <canvas id="s15-bg" width="1080" height="1920"></canvas>
+    <div id="s15-late">⏱ LAST SCREEN</div>
+    <div id="s15-was">was <s>₹110</s></div>
+    <div id="s15-big"><span id="s15-bn" style="display:inline-block">₹110</span></div>
+    <svg id="s15-arr" viewBox="0 0 200 420"><path id="s15-ap" d="M100 410 L100 40" stroke="#fff" stroke-width="34" stroke-linecap="round" /><path d="M30 110 L100 30 L170 110" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
+    <div id="s15-stage"></div>
+    <div id="s15-tk">DELIVERY ₹40<small>+ handling ₹15 · small cart ₹20</small></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const stage = document.querySelector('#s15-stage');
+      // ---------- background: rising "₹" coins of price — they speed up when the total jumps
+      const bv = document.querySelector('#s15-bg'), bx = bv.getContext('2d'), R = MK.rng(1515), st = { sp: 0.4, sh: 0 };
+      const B = Array.from({ length: 34 }, () => ({ x: R() * 1080, y: R() * 1920, r: 20 + R() * 50, p: R() * 6 }));
+      let acc = 0;
+      // ---------- phone: the real cart → payment; the fees show up only at the very end
+      const cart = APP.cart();
+      const { ph } = APP.phoneWith(stage, cart, { left: 110, top: 470, w: 520, h: 1060, r: 76, b: 14, depth: 32 });
+      const pay = APP.payment({ itemTotal: 110 }); APP.mount(ph.scr, pay, { z: 6, w: ph.sw, h: ph.shh });
+      const pose = { rx: 16, ry: 34, y: 1300, rz: 4 };
+      stl.to(pose, { rx: 6, ry: 14, y: 0, rz: 0, duration: 0.7, ease: 'expo.out' }, 0.25);
+      stl.to(pose, { ry: 22, rx: 3, duration: 2.2, ease: 'sine.inOut' }, 1.7);
+      stl.to(pose, { ry: 4, rz: -3, duration: 0.3, ease: 'power3.out' }, 4.6);
+      // "customer phone par hai": cart is calm — ₹110
+      tl.fromTo(APP.q(cart, 'topay'), { scale: 1 }, { scale: 1.3, duration: 0.2, yoyo: true, repeat: 1, transformOrigin: '100% 50%' }, 1.9);
+      APP.tap(tl, APP.q(cart, 'cta'), 2.25);
+      APP.slide(tl, cart, pay, 2.35, { dur: 0.4 });
+      tl.fromTo('#s15-late', { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 2.5);
+      // "delivery charge last mein dikha": a fee ticket drops in late, swinging; the fee rows land one by one
+      tl.fromTo('#s15-tk', { opacity: 0, y: -900, rotation: -20 }, { opacity: 1, y: 0, rotation: 6, duration: 0.5, ease: 'bounce.out' }, 2.9);
+      MK.wiggle(tl, '#s15-tk', 3.4, 1.0, { props: { rotation: 5 }, freq: 2, base: { rotation: 6 } });
+      ['f0', 'f1', 'f2'].forEach((f, i) => tl.fromTo(APP.q(pay, f), { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.2, ease: 'back.out(3)' }, 3.4 + i * 0.18));
+      // "total badh gaya": the number BREAKS OUT of the phone — giant 3D digits, odometer 110 → 185, arrow rockets up
+      FX.extrude('#s15-big', { depth: 16, color: '#7a1410', step: 2 });
+      tl.fromTo('#s15-big', { opacity: 0, scale: 0.3, x: -300, y: 700 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.45, ease: 'back.out(1.6)' }, 4.45);
+      FX.counter(tl, '#s15-bn', 110, 185, 4.55, 0.8, (v) => '₹' + Math.round(v));
+      ['total', 'grand'].forEach((k) => FX.counter(tl, APP.q(pay, k), 110, 185, 4.55, 0.8, (v) => '₹' + Math.round(v)));
+      FX.counter(tl, APP.q(pay, 'paytot'), 110, 185, 4.55, 0.8, (v) => Math.round(v));
+      tl.fromTo('#s15-was', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, 4.7);
+      tl.fromTo('#s15-arr', { opacity: 0, y: 300 }, { opacity: 1, y: 0, duration: 0.35, ease: 'expo.out' }, 4.55);
+      MK.trimPath(tl, '#s15-ap', 4.55, 0.35, { end: [0, 1] });
+      stl.to(st, { sp: 3, sh: 1, duration: 0.15 }, 4.55); stl.to(st, { sh: 0, duration: 0.6 }, 4.8); stl.to(st, { sp: 1.2, duration: 0.8 }, 4.9);
+      MK.flash(tl, '#root', 4.55, { color: '#fff', peak: 0.35, dur: 0.2 });
+      FX.shock(tl, stage, 760, 300, 4.6, { n: 3, color: 'rgba(255,255,255,.7)', size: 1400, width: 6 });
+      // ---------- draw loop last
+      MK.drive(tl, 0, 5.9, (lt) => {
+        stl.seek(lt, true);
+        acc = lt * 120 * (0.4 + st.sp * 0.6);
+        bx.clearRect(0, 0, 1080, 1920);
+        B.forEach((b) => { const y = ((b.y - acc * (b.r / 40)) % 2000 + 2000) % 2000 - 40; bx.globalAlpha = 0.22; bx.strokeStyle = '#fff'; bx.lineWidth = 6; bx.beginPath(); bx.arc(b.x + Math.sin(lt + b.p) * 20, y, b.r, 0, 7); bx.stroke(); bx.font = `900 ${b.r}px Inter`; bx.fillStyle = '#fff'; bx.textAlign = 'center'; bx.textBaseline = 'middle'; bx.fillText('₹', b.x + Math.sin(lt + b.p) * 20, y); });
+        bx.globalAlpha = 1;
+        ph.setTilt(pose.rx + Math.sin(lt * 1.1) * 1, pose.ry, pose.rz);
+        gsap.set(ph.el, { y: pose.y + Math.sin(lt * 1.6) * 6, x: MK.noise(lt * 40, 3) * 22 * st.sh });
+      });
+      window.__timelines['s15'] = tl;
+    })();
+  </script>
+</template>

@@ -59,6 +59,8 @@ import {
   isNeutral, kebabOf, rawDeclarations,
 } from './inspector-look';
 import { makeLook, type Look, type LookRead, type LookSet } from '@/lib/look';
+import { useEditPage } from './EditPages';
+import { ColorGradeSection } from './ColorGradePanel';
 import type { MaskSession } from '@/lib/stage-mask';
 import type { MaskShape } from '@/lib/clip-mask';
 import type { FadeMs } from '@/lib/clip-fade';
@@ -1447,6 +1449,9 @@ function ClipPanel({
     [propsHostOf, block.clipId, block.kind, docLoc],
   );
 
+  const page = useEditPage();
+  /* the Color page shows the grade, the Audio page the sound and timing: the rest is the Edit page's */
+  const showPlace = page !== 'color' && page !== 'audio';
   return (
     /* a line of words of the library's text component remembers its own category, Text the first time */
     <InspectorWorkspace kind={isTextClip(block.src) ? 'text' : what}>
@@ -1462,7 +1467,7 @@ function ClipPanel({
           {/* a page's properties first: what it offers to change */}
           {/* a line of words of the library's text component: its own text, word art and motion; any other page its properties */}
           {/* a template of the library first: its places, its words, picked whole */}
-          {templateSection?.([block])}
+          {showPlace ? templateSection?.([block]) : null}
           {isFilterLayer(block.src) && lookOf && loc ? (
             <FilterLayerSection css={lookOf.css} onPreview={(css) => onPreviewLook?.(loc, css)}
               onCommit={(css) => commit([{ loc, prop: 'style', value: css }])} />
@@ -1472,7 +1477,7 @@ function ClipPanel({
           ) : propsHost ? (
             <PropertiesSection host={propsHost} commit={(next) => commit([{ loc: loc!, prop: 'overrides', value: next as unknown as Record<string, unknown> | null }])} />
           ) : null}
-          {picture && own && geo ? (
+          {showPlace && picture && own && geo ? (
             <ClipPositionSection
               t={t}
               loc={loc!}
@@ -1486,10 +1491,16 @@ function ClipPanel({
             />
           ) : null}
           {/* the fades right under the place: used on most clips */}
-          {docLoc && block.clipId ? <FadeSection t={t} blocks={[block]} fades={fades} commit={commit} /> : null}
+          {page !== 'color' && docLoc && block.clipId ? <FadeSection t={t} blocks={[block]} fades={fades} commit={commit} /> : null}
           {/* how it comes in, goes out and moves while shown */}
-          {motionSection?.(block)}
-          {look ? (
+          {showPlace ? motionSection?.(block) : null}
+          {look && page === 'color' ? (
+            <>
+              <ColorGradeSection look={look} t={t} />
+              <FilterSection look={look} t={t} />
+              <AdjustSection look={look} t={t} />
+            </>
+          ) : look && page !== 'audio' ? (
             <>
               <CropSection
                 look={look}
@@ -2121,6 +2132,7 @@ function MultiClipPanel({
   clipLookOf?: (clipLoc: string) => { css: string; look: ClipLook | null } | null;
   onPreviewLook?: (clipLoc: string, css: string | null) => void;
 }) {
+  const page = useEditPage();
   const t = useT();
   const [refusal, setRefusal] = React.useState<string | null>(null);
   const commit = (edits: ClipEdit[]) => {
@@ -2232,7 +2244,13 @@ function MultiClipPanel({
         </Section>
       ) : null}
       {onEdit && blocks.every((b) => b.clipId && b.loc && parseFilmDocLoc(b.loc) != null) ? <FadeSection t={t} blocks={blocks} fades={fades} commit={commit} /> : null}
-      {look ? (
+      {look && page === 'color' ? (
+        <>
+          <ColorGradeSection look={look} t={t} />
+          <FilterSection look={look} t={t} />
+          <AdjustSection look={look} t={t} />
+        </>
+      ) : look && page !== 'audio' ? (
         <>
           <AppearanceSection look={look} t={t} radius />
           <StrokeSection look={look} t={t} />

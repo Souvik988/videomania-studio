@@ -340,10 +340,19 @@ export async function pageFacts(root, base, rel) {
   const file = inProject(root, rel);
   const info = file ? await stat(file).catch(() => null) : null;
   if (!info?.isFile()) throw new PageFrameError(`${rel} is not there`);
-  return withPage(pageUrl(base, rel), POSTER_W, `${info.mtimeMs}:${info.size}`, null, async (page) => {
+  /* kept in .film/cache/pagefacts by the page's version, like its poster: opening a project with many pages must not
+     open every page in the headless browser again just to learn lengths it already knew */
+  const version = `${info.mtimeMs}:${info.size}`;
+  const dir = join(root, TOOL_DIR, 'cache', 'pagefacts');
+  const kept = join(dir, `${createHash('sha256').update(`${rel}\0${version}`).digest('hex').slice(0, 24)}.json`);
+  const known = await readFile(kept, 'utf8').then((s) => JSON.parse(s), () => null);
+  if (known && typeof known === 'object') return known;
+  const facts = await withPage(pageUrl(base, rel), POSTER_W, version, null, async (page) => {
     const duration = lengthOf(page);
     return { ...(duration != null ? { duration } : {}), width: page.meta.width, height: page.meta.height, ...(page.meta.sized ? {} : { reflows: true }) };
   });
+  await mkdir(dir, { recursive: true }).then(() => writeAtomic(kept, JSON.stringify(facts))).catch(() => {});
+  return facts;
 }
 
 /**

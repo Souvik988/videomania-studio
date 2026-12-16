@@ -1,0 +1,128 @@
+{
+ "format": {
+  "w": 360,
+  "h": 640,
+  "fps": 30.0,
+  "duration": 42.17,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 0,
+  "cuts_per_sec": 0.0,
+  "asl": 42.167,
+  "p10": 42.167,
+  "p50": 42.167,
+  "p90": 42.167,
+  "first_cut": null
+ },
+ "energy": {
+  "mean": 0.123,
+  "events_per_sec": 0.308,
+  "event_gap_p50": 1.5,
+  "curve": [
+   0.478,
+   0.13,
+   0.142,
+   0.084,
+   0.102,
+   0.124,
+   0.071,
+   0.105,
+   0.128,
+   0.087,
+   0.059,
+   0.081,
+   0.106,
+   0.267,
+   0.089,
+   0.15,
+   0.151,
+   0.114,
+   0.12,
+   0.117,
+   0.142,
+   0.072,
+   0.081,
+   0.101,
+   0.084,
+   0.175,
+   0.125,
+   0.232,
+   0.179,
+   0.141,
+   0.167,
+   0.049,
+   0.12,
+   0.09,
+   0.074,
+   0.108,
+   0.144,
+   0.11,
+   0.098,
+   0.12,
+   0.075,
+   0.066,
+   0.041
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 2,
+  "spikes_per_10s": 0.47
+ },
+ "frame": {
+  "graphic_density": 0.1655,
+  "face_share": 0.953,
+  "luma": 0.514,
+  "contrast": 0.007,
+  "saturation": 0.209,
+  "ground": "mid",
+  "palette": [
+   {
+    "hex": "#b5a495",
+    "share": 0.259
+   },
+   {
+    "hex": "#635c48",
+    "share": 0.24
+   },
+   {
+    "hex": "#817a6e",
+    "share": 0.229
+   },
+   {
+    "hex": "#e0cccf",
+    "share": 0.149
+   },
+   {
+    "hex": "#272525",
+    "share": 0.124
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.478,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -14.9,
+   "lra": 5.6,
+   "true_peak": -0.7
+  },
+  "hits_per_10s": 14.7,
+  "silence_share": 0.0,
+  "bpm": 156.0,
+  "dynamics_db": 12.2
+ },
+ "id": "sc-33e172494ee53b8c",
+ "name": "More visual hook examples! ⬇️\n\nVisual hooks are essential fo",
+ "family": "talking-head",
+ "tags": [
+  "talking-head",
+  "slow-cut"
+ ],
+ "source": "ref2.mp4",
+ "notes": "Reference: https://instagram.com/reel/DEzV-wXMuO6",
+ "source_url": "https://instagram.com/reel/DEzV-wXMuO6"
+}

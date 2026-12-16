@@ -11,6 +11,7 @@ changed) and, where it belongs on the timeline, places it with `opsgen edit` (Op
     vm media track     <in> --at <s> --box x,y,w,h [--until <s>] [--film F --attach <clip id>]
                                                              motion tracking (CSRT): keyframes that pin an overlay to it
     vm media beats     <music> [--film F]                    tempo, beats, downbeats, section entries (cut points)
+    vm media sync      <ref> <other> [--film F --ref-id A --other-id B]   multicam: align two cameras by their audio
     vm media broll     <film> --src <file> --word <w> [--nth 1] [--dur 2] [--mode full|pip|split] [--offset 0]
                                                              put a picture or clip on a spoken word, faded in and out
 
@@ -202,11 +203,16 @@ def reframe(a):
         if a.follow == "center" or score.max() <= 0:
             xs.append(0.5); ys.append(0.5); continue
         score = score * bias
-        thr = np.quantile(score, 0.97)
-        w8 = np.where(score >= thr, score, 0)
-        tot = w8.sum() + 1e-9
-        xs.append(float((w8 * (gx + 1) / 2).sum() / tot))
-        ys.append(float((w8 * (gy + 1) / 2).sum() / tot))
+        hot = (score >= np.quantile(score, 0.93)).astype(np.uint8)
+        hot = cv2.dilate(hot, np.ones((9, 9), np.uint8), iterations=2)        # join a subject's parts (head, arm, leg)
+        n_cc, cc, st, _ = cv2.connectedComponentsWithStats(hot)
+        if n_cc > 1:
+            best = max(range(1, n_cc), key=lambda c: float(score[cc == c].sum()))
+            x0, y0, bw, bh = st[best, 0], st[best, 1], st[best, 2], st[best, 3]
+            xs.append(float((x0 + bw / 2) / sw))                      # the box's centre: the whole subject stays in
+            ys.append(float((y0 + bh / 2) / sh))
+        else:
+            xs.append(0.5); ys.append(0.5)
     if not xs:
         raise SystemExit("no frames read")
     cut_samples = [0] + [i for i, d in enumerate(diffs) if i > 0 and d >= 0.12]
@@ -362,6 +368,38 @@ def broll(a):
     return {"word": a.word, "at": t, "clip": clip_id, "mode": a.mode, "timeline": said.splitlines()[-12:]}
 
 
+def sync(a):
+    """audio cross-correlation (GCC-PHAT): how many seconds later `other` starts than `ref`, to align two cameras"""
+    import subprocess as sp
+
+    def pcm(path, sec):
+        raw = sp.run(["ffmpeg", "-v", "error", "-i", str(path), "-t", str(sec), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"],
+                     capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, np.float32).astype(np.float64)
+        return x - x.mean()
+    ref, other = pcm(a.ref, a.window), pcm(a.other, a.window)
+    n = 1 << int(np.ceil(np.log2(len(ref) + len(other))))
+    R, O = np.fft.rfft(ref, n), np.fft.rfft(other, n)
+    G = O * np.conj(R)
+    cc = np.fft.irfft(G / (np.abs(G) + 1e-9), n)               # PHAT weighting: sharp peak, robust to level and echo
+    lags = np.concatenate([np.arange(0, n // 2), np.arange(-n // 2, 0)])
+    cc = np.concatenate([cc[: n // 2], cc[n // 2:]])
+    k = int(np.argmax(np.abs(cc)))
+    lag = int(lags[k])
+    peak = float(np.abs(cc[k]))
+    second = float(np.sort(np.abs(cc))[-6])
+    off = -lag / 8000.0         # positive lag: `other` heard later in its file than in ref -> it must START earlier
+    res = {"offset": round(off, 3), "meaning": f"place `other` {off:+.3f} s from `ref`'s start (positive = later)",
+           "confidence": round(peak / (second + 1e-9), 1), "ok": peak / (second + 1e-9) > 3}
+    if a.film and a.ref_id and a.other_id:
+        p = project_film(a.film)
+        t = json.loads(sp.run([*__import__("vm_openfilm").OF, "tl", "--film", str(p / "openfilm"), "--json"], capture_output=True, text=True,
+                              env=__import__("vm_openfilm").studio_env()).stdout)
+        at_ref = next(c["at"] for tr in t["tracks"] for c in tr["clips"] if c["id"] == a.ref_id)
+        res["applied"] = opsgen_edit(p, [{"op": "move", "id": a.other_id, "at": round(at_ref + off, 3)}]).splitlines()[0]
+    return res
+
+
 # ---------------------------------------------------------------------------------------------------- main
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="vm media", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -373,6 +411,7 @@ def main(argv=None):
     x = sp.add_parser("reframe"); x.add_argument("inp"); x.add_argument("-o", required=True); x.add_argument("--aspect", default="9:16"); x.add_argument("--follow", default="auto", choices=["auto", "motion", "saliency", "depth", "center"]); x.add_argument("--deadzone", type=float, default=0.08); x.add_argument("--no-depth", action="store_true", help="auto without the depth model (faster)"); x.set_defaults(fn=reframe)
     x = sp.add_parser("track"); x.add_argument("inp"); x.add_argument("--at", type=float, required=True); x.add_argument("--box", required=True); x.add_argument("--until", type=float); x.add_argument("--film"); x.add_argument("--attach"); x.add_argument("--stage-scale", type=float, default=1.0); x.set_defaults(fn=track)
     x = sp.add_parser("beats"); x.add_argument("music"); x.add_argument("--film"); x.set_defaults(fn=beats)
+    x = sp.add_parser("sync"); x.add_argument("ref"); x.add_argument("other"); x.add_argument("--window", type=float, default=60.0); x.add_argument("--film"); x.add_argument("--ref-id"); x.add_argument("--other-id"); x.set_defaults(fn=sync)
     x = sp.add_parser("broll"); x.add_argument("film"); x.add_argument("--src", required=True); x.add_argument("--word", required=True); x.add_argument("--nth", type=int, default=1); x.add_argument("--dur", type=float, default=2.0); x.add_argument("--mode", default="pip", choices=["full", "pip", "split"]); x.add_argument("--offset", type=float, default=0.0); x.add_argument("--src-in", type=float, default=0.0); x.set_defaults(fn=broll)
     a = ap.parse_args(argv)
     res = a.fn(a)

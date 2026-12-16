@@ -1,0 +1,235 @@
+<template>
+  <!-- s11 · 70.58–76.26 · "Online order, aapka apna rider, live tracking ke saath. Commission? Zero."
+       · 0.10 ONLINE ORDER — the home-ordering phone punches in; the finger taps "+" on Dum Biryani (a biryani flies into
+         the Order button, the price ticks up), then taps ORDER: the button turns green "Order placed ✓", a kraft bag
+         stamped with the Tadka mark LAUNCHES out of the screen.
+       · 0.98 AAPKA APNA RIDER — the bag lands in the rider's box: the world WHIPS down into the miniature city at dusk
+         (plate_city) and Souvik on the red scooter tears up the winding road from the bottom of the frame, getting
+         smaller with perspective, speed lines and exhaust puffs, ghost trail behind; a "TADKA HOUSE RIDER" tag rides
+         along.
+       · 2.46 LIVE TRACKING — the city falls back and blurs; the phone flies back with the live map: the route draws
+         itself, the scooter dot runs the streets, the minutes count down 12 → 2, a big 3D pin drops on the house on
+         "saath" and rings pulse; "Delivered ✓".
+       · 4.14 COMMISSION? — an interrogation spotlight swings in; the spoof "zomaato" pill sidles in holding a bill
+         "Commission 25%…30%?" that won't stop ticking; Souvik throws up his STOP hand.
+       · 4.86 ZERO. — THE DROP, clean: flash, the frame clears; a giant gold ₹0 coin drops from the sky and CRUSHES the
+         pill flat; shock + debris; "ZERO." slams; then the support line "Har order ka 100% aapka". -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #fbf3e4; font-family: Inter, sans-serif; color: #2a0a12; }
+    #s11-bg { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 55%, rgba(255,179,71,.35), rgba(0,0,0,0) 70%), radial-gradient(rgba(122,20,36,.10) 2px, transparent 3px) 0 0 / 46px 46px; }
+    #s11-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #s11-city { position: absolute; inset: 0; z-index: 4; overflow: hidden; opacity: 0; }
+    #s11-city img { position: absolute; left: -100px; top: 0; width: 1280px; height: 1920px; transform-origin: 600px 1300px; }
+    #s11-city:after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(20,8,4,.55), rgba(20,8,4,0) 26%); }
+    #s11-bgfx, #s11-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s11-bgfx { z-index: 8; } #s11-fx { z-index: 88; }
+    #s11-ghosts { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+    #s11-rider { position: absolute; left: 0; top: 0; width: 520px; margin: -300px 0 0 -260px; z-index: 12; opacity: 0; transform-origin: 50% 80%; }
+    #s11-rider img { display: block; width: 100%; filter: drop-shadow(0 30px 24px rgba(0,0,0,.55)); }
+    #s11-tag { position: absolute; left: 0; top: 0; z-index: 13; opacity: 0; padding: 12px 22px; border-radius: 24px; background: #7a1424; color: #ffd9a8; font: 900 26px Inter; letter-spacing: .12em; white-space: nowrap; box-shadow: 0 12px 24px rgba(0,0,0,.45); }
+    #s11-p0 { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+    #s11-bag { position: absolute; left: 0; top: 0; width: 200px; height: 230px; margin: -115px 0 0 -100px; z-index: 56; opacity: 0; border-radius: 10px 10px 18px 18px; background: linear-gradient(160deg, #d9a66a, #b07a3e); box-shadow: 0 24px 40px rgba(0,0,0,.4), inset 0 -10px 0 rgba(0,0,0,.08); display: flex; align-items: center; justify-content: center; }
+    #s11-bag:before { content: ''; position: absolute; left: 50px; top: -40px; width: 100px; height: 60px; border: 10px solid #8a5a26; border-bottom: none; border-radius: 50px 50px 0 0; }
+    #s11-bag span { width: 110px; height: 110px; border-radius: 55px; background: #7a1424; display: flex; align-items: center; justify-content: center; }
+    #s11-fly { position: absolute; left: 0; top: 0; width: 130px; margin: -60px 0 0 -65px; z-index: 57; opacity: 0; filter: drop-shadow(0 10px 12px rgba(0,0,0,.35)); }
+    #s11-pin { position: absolute; left: 0; top: 0; width: 150px; height: 200px; margin: -200px 0 0 -75px; z-index: 58; opacity: 0; transform-origin: 50% 100%; }
+    #s11-pin svg { width: 100%; height: 100%; filter: drop-shadow(0 18px 14px rgba(0,0,0,.4)); }
+    #s11-done { position: absolute; left: 600px; top: 600px; z-index: 59; opacity: 0; padding: 16px 26px; border-radius: 26px; background: #127a3e; color: #fff; font: 900 38px Inter; white-space: nowrap; box-shadow: 0 16px 30px rgba(0,0,0,.35); }
+    #s11-zm { position: absolute; left: 300px; top: 1060px; width: 480px; z-index: 62; opacity: 0; transform-origin: 50% 100%; }
+    #s11-bill { position: absolute; left: 560px; top: 760px; z-index: 63; opacity: 0; width: 420px; padding: 26px 30px 34px; background: #fffdf8; color: #222; border-radius: 8px; box-shadow: 0 30px 50px rgba(0,0,0,.45); font: 800 30px Inter; transform-origin: 30% 100%; }
+    #s11-bill b { display: block; font: 900 96px Inter; color: #c8102e; letter-spacing: -.04em; line-height: 1.05; }
+    #s11-bill small { font: 700 20px 'JB Mono', monospace; color: #999; letter-spacing: .1em; }
+    #s11-bill:after { content: ''; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px; background: radial-gradient(circle at 10px 0, #fffdf8 10px, transparent 11px) 0 0 / 20px 14px; }
+    #s11-stop { position: absolute; left: -40px; top: 1300px; height: 640px; z-index: 64; opacity: 0; transform-origin: 50% 100%; }
+    #s11-stop img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(0,0,0,.5)); }
+    .s11-bub { position: absolute; z-index: 76; padding: 18px 28px; border-radius: 30px; background: #fff; color: #2a1408; font: 900 42px Inter; white-space: nowrap; box-shadow: 0 16px 30px rgba(0,0,0,.4); opacity: 0; transform-origin: 30% 100%; }
+    .s11-bub:after { content: ''; position: absolute; left: 60px; bottom: -22px; border: 14px solid transparent; border-top: 16px solid #fff; }
+    #s11-dark { position: absolute; inset: 0; z-index: 30; background: #120306; opacity: 0; pointer-events: none; }
+    #s11-coin { position: absolute; left: 270px; top: 600px; width: 540px; height: 540px; z-index: 70; opacity: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffcf33 40%, #c08a00 75%, #8a5c00); box-shadow: 0 50px 80px rgba(0,0,0,.6), inset 0 0 0 22px rgba(255,255,255,.25), inset 0 0 0 30px rgba(138,92,0,.5); display: flex; align-items: center; justify-content: center; font: 900 250px Inter; color: #7a4a00; letter-spacing: -.06em; text-shadow: 0 6px 0 rgba(255,255,255,.4); }
+    #s11-sup { position: absolute; left: 0; right: 0; top: 1470px; z-index: 72; opacity: 0; text-align: center; }
+    #s11-sup span { display: inline-block; padding: 22px 40px; border-radius: 40px; background: #3ddc84; color: #04210f; font: 900 52px Inter; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+    #s11-deb { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+    #s11-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 92; pointer-events: none; }
+    #s11-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s11-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+    <div id="s11-bg"></div>
+    <div id="s11-cam">
+      <div id="s11-city"><img src="assets/gen3/plate_city.png" /></div>
+      <canvas id="s11-bgfx" width="1080" height="1920"></canvas>
+      <div id="s11-ghosts"></div>
+      <div id="s11-rider"><img src="assets/gen3/m-rider.png" /></div>
+      <div id="s11-tag">TADKA HOUSE RIDER</div>
+      <div id="s11-dark"></div>
+      <div id="s11-p0"></div>
+      <div id="s11-bag"><span id="s11-bmk"></span></div>
+      <img id="s11-fly" src="assets/gen2/biryani.png" />
+      <div id="s11-pin"></div>
+      <div id="s11-done">Delivered ✓</div>
+      <div id="s11-bill"><small>ZOMAATO · INVOICE</small><div>Commission</div><b id="s11-pct">25%</b><div style="font:700 22px Inter;color:#888">+ GST + ads + "packaging"</div></div>
+      <div id="s11-zm"></div>
+      <div id="s11-stop"><img src="assets/gen3/m-stop.png" /></div>
+      <div class="s11-bub" id="s11-b0" style="left:330px;top:1000px">Mera hissa? 🥺</div>
+      <div id="s11-coin">₹0</div>
+      <div id="s11-sup"><span>Har order ka 100% aapka 💰</span></div>
+      <div id="s11-deb"></div>
+    </div>
+    <div id="s11-hd"></div>
+    <canvas id="s11-fx" width="1080" height="1920"></canvas>
+    <div id="s11-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q);
+      const DUR = 5.68;
+      const T = { online: 0.10, order: 0.38, aapka: 0.98, apna: 1.50, rider: 1.82, live: 2.46, tracking: 2.78, ke: 3.10, saath: 3.26, commission: 4.14, zero: 4.86 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s11-bgfx').getContext('2d'), fx = $('#s11-fx').getContext('2d');
+      const st = { ride: 0, route: 0, dot: 0, spot: 0, spotA: 0, cityBlur: 0 };
+
+      // ================================================================== build
+      const PB = 14, PL = 290, PT = 560;
+      const { ph: p0, s: hm } = APP.phoneWith($('#s11-p0'), RB.home(), { left: PL, top: PT, w: 500, h: 1040, r: 74, b: PB, depth: 32, color: '#7a1424' });
+      const K = p0.sw / 390, pg = (sx, sy) => [PL + PB + sx * K, PT + PB + sy * K];
+      const trk = RB.track(); APP.mount(p0.scr, trk, { z: 5, w: p0.sw, h: p0.shh }); gsap.set(trk, { clipPath: 'circle(0px at 195px 420px)' });
+      const HQ = (k) => RB.q(hm, k), TQ = (k) => RB.q(trk, k);
+      gsap.set([p0.el], { opacity: 0 });
+      gsap.set(TQ('route'), { attr: { 'stroke-dashoffset': 700 } });
+      $('#s11-bmk').innerHTML = RA.mark(84);
+      $('#s11-zm').innerHTML = RA.zomaato(480, { cry: false, id: 's11z' });
+      $('#s11-pin').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 80"><path d="M30 78C30 78 4 46 4 28a26 26 0 0 1 52 0c0 18-26 50-26 50z" fill="#e2590f" stroke="#7a1424" stroke-width="3"/><circle cx="30" cy="28" r="13" fill="#fff"/><text x="30" y="34" text-anchor="middle" font-size="16">🏠</text></svg>';
+      const ghost = RX.ghost($('#s11-ghosts'), 'assets/gen3/m-rider.png', 5, { w: 520, op: 0.35 });
+      const finger = RB.finger($('#s11-cam'));
+      // the road up the miniature city (page px) and the scale it rides at
+      const ROAD = [[520, 2050], [470, 1700], [420, 1450], [410, 1250], [490, 1060], [650, 880], [700, 690], [705, 500], [800, 370], [860, 190]];
+      // the map route (screen units) — same as the track screen's path
+      const MAP = [[92, 520], [92, 345], [264, 345], [264, 133], [330, 133]];
+
+      // ================================================================== headlines
+      const H = (text, size, color, dark) => { const w = RX.word($('#s11-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const out = (w, t, seed) => RX.blast(tl, w.spans, t, { power: 700, seed, dur: 0.35, up: 140 });
+      const H1 = H('ONLINE ORDER 🛍️', 104, '#7a1424', '#ffd9a8');
+      [[0, 6, T.online], [7, 14, T.order]].forEach(([a, b, t], k) => RX.slamLetters(tl, H1.spans.slice(a, b), t, { stagger: 0.03, seed: 3 + k, from: 3, rot: 30, dur: 0.12 }));
+      out(H1, T.aapka - 0.08, 6);
+      const H2 = H('AAPKA APNA RIDER 🛵', 88, '#fff3e0', '#7a1424');
+      [[0, 5, T.aapka], [6, 10, T.apna], [11, 18, T.rider]].forEach(([a, b, t], k) => RX.slamLetters(tl, H2.spans.slice(a, b), t, { stagger: 0.025, seed: 11 + k, from: 3, rot: 30, dur: 0.12 }));
+      out(H2, T.live - 0.08, 14);
+      const H3 = H('LIVE TRACKING 📍', 100, '#fff', '#e2590f');
+      [[0, 4, T.live], [5, 15, T.tracking]].forEach(([a, b, t], k) => RX.slamLetters(tl, H3.spans.slice(a, b), t, { stagger: 0.025, seed: 21 + k, from: 3, rot: 30, dur: 0.12 }));
+      out(H3, T.commission - 0.08, 24);
+      const H4 = H('COMMISSION? 🤨', 104, '#ff4b5c', '#3a0006');
+      RX.slamLetters(tl, H4.spans, T.commission, { stagger: 0.025, seed: 31, from: 3, rot: 30, dur: 0.12 });
+      out(H4, T.zero - 0.1, 32);
+      const H5 = H('ZERO.', 220, '#ffcf33', '#5a3a00');
+      RX.slamLetters(tl, H5.spans, T.zero + 0.16, { stagger: 0.04, seed: 41, from: 4, rot: 20, dur: 0.12 });
+
+      // ================================================================== 0.10 ONLINE ORDER — + biryani, ORDER, the bag launches
+      tl.fromTo(p0.el, { opacity: 1, scale: 2.6, rotation: -10 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: 'power4.in', immediateRender: false }, T.online - 0.1);
+      FX.shock(tl, '#s11-deb', 540, 1080, T.online + 0.1, { n: 2, color: 'rgba(226,89,15,.9)', size: 900, dur: 0.45, width: 10 });
+      MK.shake(tl, '#s11-cam', T.online + 0.1, { amp: 14, dur: 0.24, rot: 0.5 });
+      const ADD = pg(144, 534), ORD = pg(195, 788);
+      const TA = T.online + 0.24, TO = T.order + 0.22;
+      RB.tap(tl, HQ('hadd-0'), TA, { color: 'rgba(226,89,15,.6)' });
+      MK.drive(tl, TA + 0.02, 0.28, (lt, p) => { const e = gsap.parseEase('power2.in')(p), [x, y] = FX.arcPt(ADD[0] - 80, ADD[1] - 100, ORD[0], ORD[1], 220, e); gsap.set('#s11-fly', { x, y, scale: lerp(1.1, 0.4, e), rotation: e * 200, opacity: lt > 0 && p < 0.97 ? 1 : 0 }); });
+      MK.drive(tl, 0, DUR, (lt) => { const b = HQ('order'); const placed = lt >= TO + 0.04; b.textContent = placed ? 'Order placed ✓' : lt >= TA + 0.28 ? 'Order now · ₹1,027' : 'Order now · ₹678'; b.style.background = placed ? '#127a3e' : '#e2590f'; });
+      tl.fromTo(HQ('order'), { scale: 1 }, { scale: 1.1, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, TA + 0.28);
+      RB.tap(tl, HQ('order'), TO, { color: 'rgba(255,255,255,.7)' });
+      RF.confetti(tl, '#s11-deb', ORD[0], ORD[1], TO + 0.05, { n: 24, seed: 5 });
+      // the bag launches out of the screen and arcs off the top (to the rider)
+      MK.drive(tl, TO + 0.08, 0.5, (lt, p) => { const e = gsap.parseEase('power2.out')(p), [x, y] = FX.arcPt(ORD[0], ORD[1] - 60, 760, -200, 500, e); gsap.set('#s11-bag', { x, y, rotation: lerp(0, 40, e), scale: lerp(0.5, 1.2, Math.min(1, e * 2)), opacity: lt > 0 && p < 0.98 ? 1 : 0 }); });
+      // ================================================================== 0.98 AAPKA APNA RIDER — whip into the city, the scooter tears up the road
+      tl.to(p0.el, { y: 1500, rotation: 14, duration: 0.3, ease: 'power3.in' }, T.aapka - 0.22);
+      tl.fromTo('#s11-city', { opacity: 1, y: -1920 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out', immediateRender: false }, T.aapka - 0.12);
+      tl.fromTo('#s11-city img', { scale: 1.15 }, { scale: 1.0, duration: T.live - T.aapka + 0.1, ease: 'none', immediateRender: false }, T.aapka - 0.12);
+      stl.fromTo(st, { ride: 0 }, { ride: 1, duration: T.live - T.aapka + 0.2, ease: 'power1.in' }, T.aapka + 0.02);
+      tl.fromTo('#s11-tag', { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, T.apna);
+      tl.to('#s11-tag', { opacity: 0, duration: 0.1 }, T.live - 0.1);
+      // ================================================================== 2.46 LIVE TRACKING — city blurs back, the map phone flies in
+      stl.fromTo(st, { cityBlur: 0 }, { cityBlur: 1, duration: 0.3, ease: 'power2.out' }, T.live - 0.1);
+      tl.fromTo(p0.el, { y: 1500, rotation: 14 }, { y: 0, rotation: 0, duration: 0.3, ease: 'back.out(1.2)', immediateRender: false }, T.live - 0.12);
+      tl.set(trk, { clipPath: 'circle(900px at 195px 420px)' }, T.live - 0.12);
+      stl.fromTo(st, { route: 0 }, { route: 1, duration: 0.35, ease: 'power2.inOut' }, T.live + 0.08);
+      stl.fromTo(st, { dot: 0 }, { dot: 1, duration: T.commission - T.tracking - 0.25, ease: 'power1.inOut' }, T.tracking);
+      RB.count(tl, TQ('mins'), 12, 2, T.tracking, T.commission - T.tracking - 0.25, (v) => Math.round(v));
+      const HOUSE = pg(330, 133);
+      tl.fromTo('#s11-pin', { opacity: 1, x: HOUSE[0], y: HOUSE[1] - 700, scale: 1.4 }, { opacity: 1, x: HOUSE[0], y: HOUSE[1], scale: 1, duration: 0.18, ease: 'power4.in', immediateRender: false }, T.saath - 0.12);
+      tl.fromTo('#s11-pin', { scaleY: 1 }, { scaleY: 0.75, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, T.saath + 0.06);
+      FX.shock(tl, '#s11-deb', HOUSE[0], HOUSE[1], T.saath + 0.06, { n: 3, color: 'rgba(226,89,15,.9)', size: 500, dur: 0.45, width: 8 });
+      tl.fromTo('#s11-done', { opacity: 0, scale: 0.3, rotation: 8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.2, ease: 'back.out(2.4)', immediateRender: false }, T.commission - 0.3);
+      RF.sparks(tl, '#s11-deb', 760, 630, T.commission - 0.3, { n: 8, seed: 7, r: 160, size: 26, col: '#3ddc84' });
+      // ================================================================== 4.14 COMMISSION? — spotlight, the pill + its ticking bill, STOP
+      tl.fromTo('#s11-dark', { opacity: 0 }, { opacity: 0.82, duration: 0.2, immediateRender: false }, T.commission - 0.12);
+      tl.to(['#s11-done', '#s11-pin'], { opacity: 0, duration: 0.15 }, T.commission - 0.1);
+      tl.to(p0.el, { x: -900, rotation: -24, duration: 0.3, ease: 'power3.in' }, T.commission - 0.14);
+      stl.fromTo(st, { spot: 0 }, { spot: 1, duration: 0.6, ease: 'sine.inOut' }, T.commission - 0.1);
+      stl.fromTo(st, { spotA: 0 }, { spotA: 1, duration: 0.12 }, T.commission - 0.1);
+      stl.to(st, { spotA: 0, duration: 0.06 }, T.zero - 0.08);
+      tl.fromTo('#s11-zm', { opacity: 1, x: 700, rotation: 12 }, { opacity: 1, x: 0, rotation: 0, duration: 0.25, ease: 'back.out(1.5)', immediateRender: false }, T.commission);
+      tl.fromTo('#s11-bill', { opacity: 1, y: -900, rotation: 20 }, { opacity: 1, y: 0, rotation: 6, duration: 0.22, ease: 'power3.out', immediateRender: false }, T.commission + 0.12);
+      MK.drive(tl, T.commission + 0.12, T.zero - T.commission - 0.1, (lt, p) => { $('#s11-pct').textContent = lt > 0 ? Math.round(18 + 12 * p + Math.sin(lt * 40) * 2) + '%' : '25%'; });
+      tl.fromTo('#s11-b0', { opacity: 0, scale: 0.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.2, ease: 'back.out(2.6)', immediateRender: false }, T.commission + 0.3);
+      tl.fromTo('#s11-stop', { opacity: 1, x: -600, rotation: -12 }, { opacity: 1, x: 0, rotation: 0, duration: 0.24, ease: 'back.out(1.6)', immediateRender: false }, T.commission + 0.38);
+      // ================================================================== 4.86 ZERO. — clear, drop the coin, crush, title, support
+      tl.to('#s11-flash', { opacity: 1, duration: 0.04, yoyo: true, repeat: 1 }, T.zero - 0.06);
+      tl.to(['#s11-bill', '#s11-b0', '#s11-stop', '#s11-city', p0.el], { opacity: 0, duration: 0.04 }, T.zero - 0.04);
+      tl.to('#s11-dark', { opacity: 0.94, duration: 0.04 }, T.zero - 0.04);
+      tl.fromTo('#s11-coin', { opacity: 1, y: -1300, rotation: -40, scale: 1.2 }, { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.16, ease: 'power4.in', immediateRender: false }, T.zero);
+      tl.to('#s11-zm', { y: 80, scaleY: 0.12, scaleX: 1.35, duration: 0.06, ease: 'power4.in' }, T.zero + 0.13);
+      MK.drive(tl, T.zero + 0.16, 0.1, (lt) => { $('#s11-zm').innerHTML = RA.zomaato(480, { cry: lt > 0, id: 's11z' }); });
+      tl.fromTo('#s11-coin', { scaleY: 1 }, { scaleY: 0.88, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: '50% 100%', immediateRender: false }, T.zero + 0.16);
+      FX.shock(tl, '#s11-deb', 540, 1140, T.zero + 0.16, { n: 4, color: 'rgba(255,207,51,.95)', size: 1500, dur: 0.6, width: 16 });
+      FX.debris(tl, '#s11-deb', 540, 1150, T.zero + 0.16, { n: 26, seed: 21, colors: ['#ff4b5c', '#ffcf33', '#fff'], size: [10, 26], power: 1500, gravity: 2600, dur: 0.9 });
+      MK.shake(tl, '#s11-cam', T.zero + 0.16, { amp: 26, dur: 0.4, rot: 1 });
+      RX.burstImgs(tl, '#s11-deb', 540, 1180, T.zero + 0.2, ['assets/gen3/coin.png'], { n: 12, seed: 23, size: [50, 100], power: 1400, gravity: 2600, dur: 1.0 });
+      tl.fromTo('#s11-sup', { opacity: 0, y: 120, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'back.out(2)', immediateRender: false }, T.zero + 0.4);
+
+      // ================================================================== finger (one owner)
+      const KEY = [[T.online + 0.02, 900, 1900, 0], [TA, ...ADD, 1], [TA + 0.1, ...ADD, 1], [TO, ...ORD, 1], [TO + 0.1, ...ORD, 1], [TO + 0.35, 1000, 1950, 0]];
+      const PRESS = [TA, TO];
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt <= 0) return;
+        let x = 0, y = 0, on = 0;
+        if (lt >= KEY[0][0] && lt < KEY[KEY.length - 1][0]) for (let i = 1; i < KEY.length; i++) if (lt < KEY[i][0]) { const p = gsap.parseEase('power2.inOut')(clamp((lt - KEY[i - 1][0]) / (KEY[i][0] - KEY[i - 1][0]))); x = lerp(KEY[i - 1][1], KEY[i][1], p); y = lerp(KEY[i - 1][2], KEY[i][2], p); on = lerp(KEY[i - 1][3], KEY[i][3], p); break; }
+        const press = PRESS.some((t) => Math.abs(lt - t) < 0.05);
+        gsap.set(finger, { x, y: y + (press ? 6 : 0), scale: press ? 0.86 : 1, opacity: on });
+      });
+
+      // ================================================================== draw loop
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        p0.setTilt(Math.sin(lt * 1.3) * 3, -4 + Math.sin(lt * 0.9) * 5, 0);
+        gsap.set('#s11-city', { filter: `blur(${(st.cityBlur * 10).toFixed(1)}px) brightness(${(1 - 0.35 * st.cityBlur).toFixed(2)})` });
+        // the rider: up the road, shrinking with perspective, ghosts behind
+        const riding = lt > T.aapka && st.ride > 0 && st.ride < 0.995 && lt < T.live + 0.1;
+        if (riding) {
+          const p = RX.path(ROAD, st.ride), sc = lerp(1.15, 0.28, st.ride), wob = Math.sin(lt * 30) * 1.5;
+          gsap.set('#s11-rider', { x: p.x, y: p.y, scale: sc, rotation: wob, opacity: 1 });
+          gsap.set('#s11-tag', { x: p.x - 150 * sc, y: p.y - 420 * sc });
+          const G = [1, 2, 3, 4, 5].map((k) => { const q = RX.path(ROAD, Math.max(0, st.ride - k * 0.035)), s2 = lerp(1.15, 0.28, Math.max(0, st.ride - k * 0.035)); return { x: q.x - 260, y: q.y - 300, sx: s2 }; });
+          ghost(G, true);
+        } else { gsap.set('#s11-rider', { opacity: 0 }); ghost([], false); }
+        bgx.clearRect(0, 0, 1080, 1920);
+        if (riding) {
+          // exhaust puffs trailing down the road
+          for (let k = 0; k < 8; k++) { const q = RX.path(ROAD, Math.max(0, st.ride - 0.02 - k * 0.018)), s2 = lerp(1.15, 0.28, st.ride); bgx.fillStyle = `rgba(240,230,220,${0.35 * (1 - k / 8)})`; bgx.beginPath(); bgx.arc(q.x - 160 * s2, q.y + 60 * s2, (20 + k * 9) * s2, 0, Math.PI * 2); bgx.fill(); }
+        }
+        // the map: the route draws, the scooter dot runs it
+        TQ('route').setAttribute('stroke-dashoffset', (700 * (1 - st.route)).toFixed(1));
+        const d = RX.path(MAP, st.dot); TQ('rider').setAttribute('transform', `translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})`);
+        // the interrogation spotlight
+        fx.clearRect(0, 0, 1080, 1920);
+        if (st.spotA > 0) {
+          const ang = lerp(-0.6, 0.05, st.spot) + Math.sin(lt * 3) * 0.04, x0 = 540, y0 = -60, L = 2000;
+          fx.save(); fx.globalAlpha = st.spotA; fx.globalCompositeOperation = 'lighter';
+          const g = fx.createRadialGradient(x0, y0, 10, x0, y0, L); g.addColorStop(0, 'rgba(255,245,200,.35)'); g.addColorStop(1, 'rgba(255,245,200,0)');
+          fx.fillStyle = g; fx.beginPath(); fx.moveTo(x0, y0); fx.lineTo(x0 + Math.sin(ang - 0.22) * L, y0 + Math.cos(ang - 0.22) * L); fx.lineTo(x0 + Math.sin(ang + 0.22) * L, y0 + Math.cos(ang + 0.22) * L); fx.closePath(); fx.fill(); fx.restore();
+        }
+        if (lt > T.zero + 0.16) RX.rings(fx, 540, 870, lt, { n: 3, period: 0.8, r0: 300, r1: 700, color: '255,207,51', width: 7, a: 0.35 });
+        if (riding) RX.lines(fx, lt, { n: 18, dir: -1, a: 0.25, seed: 9, y0: 0, y1: 1920 });
+      });
+      window.__timelines['s11'] = tl;
+    })();
+  </script>
+</template>

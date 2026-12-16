@@ -5,7 +5,11 @@ actually make.
 
 **Read first.** `references/house-rules.md` · `references/input-contracts.md` · `references/pocket-menu.md`
 
-## Do
+## Automatic edits
+
+For a voiceover, music or footage edit in AUTO, use the atlas production line. Choose the treatment from the brief and record it in the film plan. The menu, quoted approval and pick checks below apply to a requested selection session.
+
+## Director-mode choices
 
 1. **Look at what you were given.** Run `preflight.py --input <each path>`. Note which of these exist:
    `footage` (a video to edit), `voiceover` (audio or a script), `topic` (an idea only), `product` (a

@@ -1,0 +1,231 @@
+<template>
+  <!-- s06 · 38.99–44.12 · "Intezaar mein? App se hi Wi-Fi password... aur agle weekend ki table booking bhi."
+       · 0.05 INTEZAAR MEIN? — a giant glass hourglass FLIPS and pours, a wall clock's hands spin in time-lapse, Aman sits
+         sighing "Kitni der? 😩".
+       · 1.13 APP SE HI — the phone corkscrews in (rotationY 540 → 0) and SHATTERS the hourglass (glass + sand debris);
+         Aman is shoved out.
+       · 1.65 WI-FI — a router lands on the right; signal waves ripple from it into the phone, the phone's three arcs light
+         one by one.
+       · 2.05 PASSWORD — the masked dots slot-machine DECODE into "tadka@2024", the finger taps Copy → "Copied ✓",
+         "✓ Connected" pops, a ring of 📶 bursts out.
+       · 2.81 AUR AGLE WEEKEND — the phone FLIPS on its axis into the booking screen; a tear-off calendar on the left rips
+         its pages (18, 19 …) and lands on SAT 20 with a WEEKEND ribbon; the finger taps Sat.
+       · 3.89 TABLE BOOKING — guests 2 → 3 → 4, 8:30 PM, Book; a golden reservation ticket flies out of the phone in 3D.
+       · 4.49 BHI — "BOOKED ✓" stamps onto the ticket, confetti. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #06303a; font-family: Inter, sans-serif; color: #fff; }
+    #s06-bg { position: absolute; left: -100px; top: 0; width: 1280px; height: 1920px; background: url(assets/gen3/table5.png) center/cover; filter: blur(14px) brightness(.4) saturate(.6) hue-rotate(150deg); opacity: .8; }
+    #s06-tint { position: absolute; inset: 0; background: radial-gradient(70% 50% at 50% 50%, rgba(10,76,90,.35), rgba(3,23,28,.85)); }
+    #s06-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #s06-bgfx, #s06-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s06-bgfx { z-index: 2; } #s06-fx { z-index: 95; }
+    #s06-ph { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+    #s06-aman { position: absolute; left: 300px; top: 1180px; height: 720px; z-index: 40; opacity: 0; transform-origin: 50% 100%; }
+    #s06-aman img, #s06-router img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(0,0,0,.5)); }
+    .s06-bub { position: absolute; z-index: 72; padding: 18px 28px; border-radius: 30px; background: #fff; color: #03171c; font: 900 42px Inter; white-space: nowrap; box-shadow: 0 16px 30px rgba(0,0,0,.4); opacity: 0; transform-origin: 30% 100%; }
+    .s06-bub:after { content: ''; position: absolute; left: 70px; bottom: -22px; border: 14px solid transparent; border-top: 16px solid #fff; }
+    #s06-clock { position: absolute; left: 720px; top: 400px; width: 240px; height: 240px; border-radius: 50%; z-index: 30; background: radial-gradient(circle, #f6fbfc 60%, #cfe3e8); border: 14px solid #0f5b6b; box-shadow: 0 20px 40px rgba(0,0,0,.5); opacity: 0; }
+    #s06-clock i { position: absolute; left: 50%; bottom: 50%; background: #03171c; border-radius: 6px; transform-origin: 50% 100%; }
+    #s06-clock .hh { width: 12px; height: 62px; margin-left: -6px; } #s06-clock .mm { width: 8px; height: 92px; margin-left: -4px; background: #e2590f; }
+    #s06-clock b { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; background: #03171c; }
+    #s06-clock s { position: absolute; left: 50%; top: 8px; width: 4px; height: 18px; margin-left: -2px; background: #0f5b6b; transform-origin: 50% 98px; }
+    #s06-router { position: absolute; left: 790px; top: 640px; height: 220px; z-index: 45; opacity: 0; transform-origin: 50% 100%; }
+    #s06-cal { position: absolute; left: 26px; top: 1180px; width: 260px; height: 330px; z-index: 55; opacity: 0; perspective: 900px; }
+    #s06-cal .pg { position: absolute; inset: 0; border-radius: 22px; background: #fff; color: #1a1a1a; box-shadow: 0 20px 34px rgba(0,0,0,.45); transform-origin: 50% 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; backface-visibility: hidden; }
+    #s06-cal .pg .top { width: 100%; height: 76px; background: #c8102e; color: #fff; font: 900 30px Inter; letter-spacing: .2em; display: flex; align-items: center; justify-content: center; }
+    #s06-cal .pg .n { font: 900 150px Inter; letter-spacing: -.06em; line-height: 1; margin-top: 18px; }
+    #s06-cal .pg .d { font: 900 30px Inter; letter-spacing: .2em; color: #8a8a92; }
+    #s06-cal .rings { position: absolute; left: 30px; right: 30px; top: -16px; height: 34px; z-index: 20; display: flex; justify-content: space-between; }
+    #s06-cal .rings i { width: 16px; height: 34px; border-radius: 8px; background: linear-gradient(90deg, #999, #eee, #888); }
+    #s06-rib { position: absolute; left: -10px; right: -10px; top: 250px; height: 60px; background: #ffb347; color: #3a0a12; font: 900 30px Inter; display: flex; align-items: center; justify-content: center; letter-spacing: .08em; transform: rotate(-6deg); box-shadow: 0 10px 18px rgba(0,0,0,.35); z-index: 25; opacity: 0; }
+    #s06-tk { position: absolute; left: 130px; top: 1240px; width: 820px; height: 340px; z-index: 80; opacity: 0; border-radius: 34px; background: linear-gradient(135deg, #ffe08a, #ffb347 45%, #e2590f); color: #3a0a12; padding: 34px 44px; box-shadow: 0 40px 70px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.6); overflow: hidden; }
+    #s06-tk .k { font: 800 24px Inter; letter-spacing: .26em; }
+    #s06-tk .big { font: 900 84px Inter; letter-spacing: -.04em; line-height: 1; margin-top: 10px; }
+    #s06-tk .sub { font: 800 36px Inter; margin-top: 10px; }
+    #s06-tk .perf { position: absolute; right: 230px; top: 0; bottom: 0; border-left: 5px dashed rgba(58,10,18,.35); }
+    #s06-tk .stub { position: absolute; right: 0; top: 0; bottom: 0; width: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 900 92px Inter; }
+    #s06-tk .stub small { font: 800 22px Inter; letter-spacing: .2em; }
+    #s06-tkshine { position: absolute; left: -200px; top: -60px; width: 120px; height: 480px; background: rgba(255,255,255,.45); transform: rotate(20deg); }
+    #s06-stamp { position: absolute; left: 380px; top: 1450px; z-index: 82; opacity: 0; padding: 14px 34px; border: 10px solid #0b8a4a; border-radius: 22px; color: #0b8a4a; font: 900 86px Inter; letter-spacing: .04em; background: rgba(255,255,255,.85); white-space: nowrap; }
+    #s06-orb { position: absolute; left: 0; top: 0; z-index: 90; pointer-events: none; }
+    #s06-deb { position: absolute; inset: 0; z-index: 88; pointer-events: none; }
+    #s06-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 92; pointer-events: none; }
+    #s06-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s06-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+    <div id="s06-bg"></div><div id="s06-tint"></div>
+    <div id="s06-cam">
+      <canvas id="s06-bgfx" width="1080" height="1920"></canvas>
+      <div id="s06-clock"><s style="transform:rotate(0deg)"></s><s style="transform:rotate(90deg)"></s><s style="transform:rotate(180deg)"></s><s style="transform:rotate(270deg)"></s><i class="hh" id="s06-hh"></i><i class="mm" id="s06-mm"></i><b></b></div>
+      <div id="s06-aman"><img src="assets/gen3/g-aman-phone.png" /></div>
+      <div class="s06-bub" id="s06-b0" style="left:560px;top:1060px">Kitni der? 😩</div>
+      <div id="s06-router"><img src="assets/gen3/router.png" /></div>
+      <div id="s06-ph"></div>
+      <div id="s06-cal"><div class="rings"><i></i><i></i><i></i></div></div>
+      <div id="s06-tk"><div class="k">RESERVED · TADKA HOUSE</div><div class="big">Sat, 20 Dec</div><div class="sub">8:30 PM · 4 guests · Table 5</div><div class="perf"></div><div class="stub"><small>TABLE</small>5</div><i id="s06-tkshine"></i></div>
+      <div id="s06-stamp">BOOKED ✓</div>
+      <div id="s06-deb"></div>
+    </div>
+    <div id="s06-orb"></div>
+    <div id="s06-hd"></div>
+    <canvas id="s06-fx" width="1080" height="1920"></canvas>
+    <div id="s06-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q), $$ = (q) => Array.from(document.querySelectorAll(q));
+      const DUR = 5.13;
+      const T = { intezaar: 0.05, mein: 0.49, app: 1.13, se: 1.33, hi: 1.49, wifi: 1.65, pw: 2.05, aur: 2.81, agle: 3.01, weekend: 3.33, ki: 3.73, table: 3.89, booking: 4.21, bhi: 4.49 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s06-bgfx').getContext('2d'), fx = $('#s06-fx').getContext('2d');
+      const st = { hg: 0, hgOn: 0, sand: 0, waves: 0, flip: 0, orbit: 0, orbOn: 0, clock: 0, cork: 0 };
+
+      // ================================================================== build: phone with wifi + booking screens
+      const PL = 290, PT = 520, PB = 14;
+      const { ph, s: wifi } = APP.phoneWith($('#s06-ph'), RB.wifi(), { left: PL, top: PT, w: 500, h: 1040, r: 74, b: PB, depth: 32, color: '#0f5b6b' });
+      const K = ph.sw / 390, pg = (sx, sy) => [PL + PB + sx * K, PT + PB + sy * K];
+      const book = RB.booking(); APP.mount(ph.scr, book, { z: 5, w: ph.sw, h: ph.shh }); gsap.set(book, { opacity: 0 });
+      const WQ = (k) => RB.q(wifi, k), BQ = (k) => RB.q(book, k);
+      [0, 1, 2].forEach((i) => gsap.set(WQ('arc-' + i), { opacity: 0.15 })); gsap.set(WQ('dot'), { opacity: 0.3 });
+      gsap.set(ph.el, { opacity: 0 });
+      const finger = RB.finger($('#s06-cam'));
+      // calendar pad: pages 18 → 20 (top page = 18)
+      const PAGES = [['SAT', 20, 1], ['FRI', 19, 0], ['THU', 18, 0]].map(([d, n, we]) => { const p = document.createElement('div'); p.className = 'pg'; p.innerHTML = `<div class="top">DEC</div><div class="n" style="color:${we ? '#e2590f' : '#1a1a1a'}">${n}</div><div class="d">${d}</div>`; $('#s06-cal').appendChild(p); return p; });
+      const rib = document.createElement('div'); rib.id = 's06-rib'; rib.textContent = 'WEEKEND 🎉'; $('#s06-cal').appendChild(rib);
+      const orb = FX.orbit($('#s06-orb'), 'FREE WI-FI · 📶 · ', { cx: 540, cy: 1060, r: 430, size: 60, color: '#7fe7ff', tilt: 14 });
+
+      // ================================================================== headlines
+      const H = (text, size, color, dark) => { const w = RX.word($('#s06-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const show = (w, t, out, seed) => { RX.slamLetters(tl, w.spans, t, { stagger: 0.025, seed, from: 3, rot: 30, dur: 0.12 }); if (out) RX.blast(tl, w.spans, out, { power: 700, seed: seed + 1, dur: 0.35, up: 140 }); };
+      show(H('INTEZAAR MEIN? ⏳', 92, '#e6fbff', '#0f5b6b'), T.intezaar, T.wifi - 0.06, 5);
+      show(H('WI-FI PASSWORD 🔑', 88, '#7fe7ff', '#03171c'), T.wifi, T.aur - 0.04, 15);
+      show(H('AGLE WEEKEND 🎉', 100, '#ffb347', '#3a0a12'), T.agle, T.table - 0.06, 25);
+      show(H('TABLE BOOKING ✓', 96, '#fff', '#e2590f'), T.table, 0, 35);
+
+      // ================================================================== 0.05 INTEZAAR MEIN — hourglass flip + clock time-lapse + Aman
+      stl.fromTo(st, { hgOn: 0 }, { hgOn: 1, duration: 0.2, ease: 'back.out(2)' }, 0);
+      stl.fromTo(st, { hg: 0 }, { hg: 1, duration: 0.35, ease: 'back.out(1.4)' }, T.intezaar);
+      stl.fromTo(st, { sand: 0 }, { sand: 1, duration: 1.0, ease: 'none' }, T.intezaar + 0.3);
+      stl.to(st, { hgOn: 0, duration: 0.05 }, T.app + 0.12);
+      tl.fromTo('#s06-clock', { opacity: 1, scale: 0, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, T.intezaar + 0.1);
+      stl.fromTo(st, { clock: 0 }, { clock: 1, duration: 1.1, ease: 'power1.in' }, T.intezaar);
+      tl.to('#s06-clock', { x: 500, rotation: 40, opacity: 0, duration: 0.25, ease: 'power3.in' }, T.app - 0.05);
+      tl.fromTo('#s06-aman', { opacity: 1, y: 700 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.4)', immediateRender: false }, 0);
+      tl.fromTo('#s06-aman', { rotation: 0 }, { rotation: -3, duration: 0.25, yoyo: true, repeat: 2, ease: 'sine.inOut', immediateRender: false }, T.mein);
+      tl.fromTo('#s06-b0', { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'back.out(2.6)', immediateRender: false }, T.mein);
+      tl.to(['#s06-b0'], { opacity: 0, scale: 0.4, duration: 0.12 }, T.app);
+      tl.to('#s06-aman', { x: -700, rotation: -25, duration: 0.3, ease: 'power3.in' }, T.app + 0.02);
+      // ================================================================== 1.13 APP SE HI — phone corkscrews in, hourglass shatters
+      tl.fromTo(ph.el, { opacity: 1, x: 900, y: -200, scale: 0.6 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.3, ease: 'power3.out', immediateRender: false }, T.app - 0.12);
+      stl.fromTo(st, { cork: 540 }, { cork: 0, duration: 0.42, ease: 'power3.out' }, T.app - 0.12);
+      FX.debris(tl, '#s06-deb', 540, 960, T.app + 0.12, { n: 22, seed: 5, colors: ['rgba(220,250,255,.85)', 'rgba(180,230,240,.7)', '#ffd27a', '#e8b860'], size: [10, 34], power: 1400, gravity: 2200, dur: 0.9 });
+      FX.shock(tl, '#s06-deb', 540, 960, T.app + 0.12, { n: 3, color: 'rgba(127,231,255,.9)', size: 1000, dur: 0.55, width: 12 });
+      MK.shake(tl, '#s06-cam', T.app + 0.12, { amp: 18, dur: 0.3, rot: 0.6 });
+      // ================================================================== 1.65 WI-FI — router lands, waves, arcs light up
+      tl.fromTo('#s06-router', { opacity: 1, y: -900, rotation: 20 }, { opacity: 1, y: 0, rotation: 0, duration: 0.22, ease: 'power4.in', immediateRender: false }, T.hi - 0.1);
+      tl.fromTo('#s06-router', { scaleY: 1 }, { scaleY: 0.85, duration: 0.05, yoyo: true, repeat: 1, immediateRender: false }, T.hi + 0.12);
+      stl.fromTo(st, { waves: 0 }, { waves: 1, duration: 0.2 }, T.wifi);
+      stl.to(st, { waves: 0, duration: 0.3 }, T.aur);
+      [0, 1, 2].forEach((i) => tl.to(WQ('arc-' + i), { opacity: 1, duration: 0.08 }, T.wifi + 0.08 + i * 0.1));
+      tl.to(WQ('dot'), { opacity: 1, duration: 0.08 }, T.wifi + 0.02);
+      tl.fromTo(WQ('arcs'), { scale: 1 }, { scale: 1.15, duration: 0.1, yoyo: true, repeat: 1, transformOrigin: '50% 90%', immediateRender: false }, T.wifi + 0.32);
+      // ================================================================== 2.05 PASSWORD — decode, copy, connected
+      const PW = 'tadka@2024', GLY = '#$%&@*?!ABXZ0123456789';
+      MK.drive(tl, T.pw, 0.5, (lt, p) => { if (lt <= 0) return; let s = ''; for (let i = 0; i < PW.length; i++) { const lock = p * (PW.length + 3) - 3 > i; s += lock ? PW[i] : GLY[Math.floor((lt * 37 + i * 7) % GLY.length)]; } WQ('pw').textContent = s; });
+      tl.fromTo(WQ('pw'), { color: '#e6fbff' }, { color: '#ffd21f', duration: 0.1, immediateRender: false }, T.pw + 0.5);
+      RB.tap(tl, WQ('copy'), T.pw + 0.42, { color: 'rgba(255,255,255,.7)' });
+      MK.drive(tl, T.pw + 0.44, 0.1, (lt) => { WQ('copy').textContent = lt > 0 ? 'Copied ✓' : 'Copy'; });
+      tl.to(WQ('conn'), { scale: 1, duration: 0.3, ease: 'back.out(3)' }, T.pw + 0.56);
+      RF.sparks(tl, '#s06-deb', 540, 1240, T.pw + 0.6, { n: 10, seed: 4, r: 300, size: 32, col: '#7fe7ff' });
+      stl.fromTo(st, { orbOn: 0 }, { orbOn: 1, duration: 0.25 }, T.pw + 0.1);
+      stl.fromTo(st, { orbit: 0 }, { orbit: 1, duration: 0.8, ease: 'none' }, T.pw + 0.1);
+      stl.to(st, { orbOn: 0, duration: 0.2 }, T.aur - 0.05);
+      tl.to('#s06-router', { x: 400, rotation: 30, opacity: 0, duration: 0.25, ease: 'power3.in' }, T.aur - 0.05);
+      // ================================================================== 2.81 AGLE WEEKEND — phone flip to booking, calendar rips
+      stl.fromTo(st, { flip: 0 }, { flip: 1, duration: 0.3, ease: 'power2.inOut' }, T.aur);
+      tl.set(wifi, { opacity: 0 }, T.aur + 0.15); tl.set(book, { opacity: 1 }, T.aur + 0.15);
+      tl.fromTo('#s06-cal', { opacity: 1, x: -400, rotation: -20 }, { opacity: 1, x: 0, rotation: -4, duration: 0.25, ease: 'back.out(1.6)', immediateRender: false }, T.aur);
+      [2, 1].forEach((pi, k) => {
+        const t0 = T.agle + 0.04 + k * 0.14;
+        tl.fromTo(PAGES[pi], { rotationX: 0, y: 0, x: 0, rotation: 0, opacity: 1 }, { rotationX: -170, y: -260, x: k ? 260 : -160, rotation: k ? 30 : -30, opacity: 0, duration: 0.3, ease: 'power2.in', immediateRender: false }, t0);
+      });
+      tl.fromTo(PAGES[0], { scale: 1 }, { scale: 1.08, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, T.weekend);
+      tl.fromTo('#s06-rib', { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.2, ease: 'back.out(2)', immediateRender: false }, T.weekend + 0.04);
+      FX.shock(tl, '#s06-deb', 156, 1345, T.weekend, { n: 2, color: 'rgba(255,179,71,.9)', size: 500, dur: 0.4, width: 8 });
+      tl.to(BQ('day-2'), { background: '#e2590f', borderColor: '#e2590f', scale: 1.08, duration: 0.15, ease: 'back.out(3)' }, T.weekend + 0.02);
+      tl.to(BQ('day-2').querySelectorAll('span,b'), { color: '#fff', duration: 0.1 }, T.weekend + 0.02);
+      tl.to(BQ('day-3'), { background: '#fff4ea', borderColor: '#ffd2b0', duration: 0.15 }, T.weekend + 0.1);
+      // ================================================================== 3.89 TABLE BOOKING — guests, time, Book, the golden ticket
+      MK.drive(tl, T.ki - 0.02, 0.4, (lt) => { BQ('ppl').textContent = lt <= 0 ? '2' : lt < 0.16 ? '3' : '4'; });
+      RB.tap(tl, BQ('plus'), T.ki - 0.04); RB.tap(tl, BQ('plus'), T.ki + 0.12);
+      tl.fromTo(BQ('ppl'), { scale: 1 }, { scale: 1.4, duration: 0.06, yoyo: true, repeat: 3, immediateRender: false }, T.ki - 0.02);
+      tl.to(BQ('t-3'), { background: '#1a1a1a', color: '#fff', borderColor: '#1a1a1a', duration: 0.1 }, T.table + 0.1);
+      RB.tap(tl, BQ('confirm'), T.booking - 0.02, { color: 'rgba(255,255,255,.7)' });
+      tl.fromTo(BQ('ticket'), { opacity: 0, y: 200, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: 'back.out(1.6)', immediateRender: false }, T.booking + 0.06);
+      const [cx, cy] = pg(195, 400);
+      tl.fromTo('#s06-tk', { opacity: 1, x: cx - 540, y: cy - 1410, scale: 0.25, rotationY: -80, rotation: -10, transformPerspective: 1600 }, { opacity: 1, x: 0, y: 0, scale: 1, rotationY: 0, rotation: -3, duration: 0.32, ease: 'back.out(1.3)', immediateRender: false }, T.booking + 0.1);
+      tl.fromTo('#s06-tkshine', { x: 0 }, { x: 1300, duration: 0.4, ease: 'power2.inOut', immediateRender: false }, T.booking + 0.4);
+      RF.stamp(tl, '#s06-stamp', T.bhi + 0.02, { rot: -8, from: 3.4, dur: 0.2 });
+      FX.shock(tl, '#s06-deb', 620, 1510, T.bhi + 0.15, { n: 3, color: 'rgba(11,138,74,.9)', size: 1000, dur: 0.5, width: 12 });
+      RF.confetti(tl, '#s06-deb', 540, 1300, T.bhi + 0.15, { n: 50, seed: 6 });
+      MK.shake(tl, '#s06-cam', T.bhi + 0.15, { amp: 16, dur: 0.3, rot: 0.6 });
+
+      // ================================================================== finger (one owner)
+      const P = { copy: pg(306, 453), sat: pg(195, 165), plus: pg(333, 284), t3: pg(78, 428), conf: pg(195, 776) };
+      const KEY = [[T.pw + 0.1, 900, 1700, 0], [T.pw + 0.38, ...P.copy, 1], [T.pw + 0.6, ...P.copy, 1], [T.weekend - 0.12, ...P.sat, 1], [T.weekend + 0.15, ...P.sat, 1], [T.ki - 0.1, ...P.plus, 1], [T.ki + 0.2, ...P.plus, 1], [T.table + 0.06, ...P.t3, 1], [T.table + 0.16, ...P.t3, 1], [T.booking - 0.06, ...P.conf, 1], [T.booking + 0.12, ...P.conf, 1], [T.booking + 0.3, 1000, 1900, 0]];
+      const PRESS = [T.pw + 0.42, T.weekend, T.ki - 0.04, T.ki + 0.12, T.table + 0.1, T.booking - 0.02];
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt <= 0) return;
+        let x = 0, y = 0, on = 0;
+        if (lt >= KEY[0][0] && lt < KEY[KEY.length - 1][0]) for (let i = 1; i < KEY.length; i++) if (lt < KEY[i][0]) { const p = gsap.parseEase('power2.inOut')(clamp((lt - KEY[i - 1][0]) / (KEY[i][0] - KEY[i - 1][0]))); x = lerp(KEY[i - 1][1], KEY[i][1], p); y = lerp(KEY[i - 1][2], KEY[i][2], p); on = lerp(KEY[i - 1][3], KEY[i][3], p); break; }
+        const press = PRESS.some((t) => Math.abs(lt - t) < 0.05);
+        gsap.set(finger, { x, y: y + (press ? 6 : 0), scale: press ? 0.86 : 1, opacity: on });
+      });
+
+      // ================================================================== draw loop
+      const hourglass = (c, x, y, s, rot, sand, a) => {
+        c.save(); c.globalAlpha = a; c.translate(x, y); c.rotate(rot); c.lineJoin = 'round';
+        // frame
+        c.fillStyle = '#7a4a1a'; c.fillRect(-s * 0.62, -s * 1.08, s * 1.24, s * 0.12); c.fillRect(-s * 0.62, s * 0.96, s * 1.24, s * 0.12);
+        c.fillStyle = '#a8703a'; [-0.55, 0.5].forEach((k) => c.fillRect(s * k, -s, s * 0.06, s * 1.96));
+        // glass
+        const glass = () => { c.beginPath(); c.moveTo(-s * 0.45, -s * 0.94); c.lineTo(s * 0.45, -s * 0.94); c.quadraticCurveTo(s * 0.45, -s * 0.3, s * 0.06, 0); c.quadraticCurveTo(s * 0.45, s * 0.3, s * 0.45, s * 0.94); c.lineTo(-s * 0.45, s * 0.94); c.quadraticCurveTo(-s * 0.45, s * 0.3, -s * 0.06, 0); c.quadraticCurveTo(-s * 0.45, -s * 0.3, -s * 0.45, -s * 0.94); c.closePath(); };
+        glass(); c.fillStyle = 'rgba(200,245,255,.12)'; c.fill();
+        c.save(); glass(); c.clip();
+        // sand: top shrinks, bottom grows (in the glass's own frame, "top" = up after the flip)
+        c.fillStyle = '#ffcf6a';
+        const top = (1 - sand) * 0.8, bot = sand * 0.8;
+        c.fillRect(-s, -s * 0.08 - top * s * 0.86, s * 2, top * s * 0.86);
+        c.beginPath(); c.moveTo(-s * 0.5, s * 0.94); c.lineTo(s * 0.5, s * 0.94); c.lineTo(s * 0.5, s * 0.94 - bot * s * 0.7); c.lineTo(0, s * 0.94 - bot * s * 0.95); c.lineTo(-s * 0.5, s * 0.94 - bot * s * 0.7); c.closePath(); c.fill();
+        if (sand > 0 && sand < 1) { c.fillRect(-3, -s * 0.05, 6, s * 0.99 - bot * s * 0.95); }
+        c.restore();
+        glass(); c.strokeStyle = 'rgba(220,250,255,.85)'; c.lineWidth = 6; c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 4; c.beginPath(); c.moveTo(-s * 0.32, -s * 0.85); c.quadraticCurveTo(-s * 0.32, -s * 0.4, -s * 0.1, -s * 0.15); c.stroke();
+        c.restore();
+      };
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        // phone: corkscrew entry, then the axis flip (0→90 wifi, -90→0 booking)
+        const fy = (st.flip < 0.5 ? st.flip * 180 : -90 + (st.flip - 0.5) * 180) + st.cork;
+        ph.setTilt(Math.sin(lt * 1.3) * 3, -4 + Math.sin(lt * 0.9) * 5 + fy, 0);
+        // clock hands spin (time-lapse)
+        gsap.set('#s06-mm', { rotation: st.clock * 360 * 6 }); gsap.set('#s06-hh', { rotation: 40 + st.clock * 180 });
+        bgx.clearRect(0, 0, 1080, 1920);
+        // the hourglass
+        if (st.hgOn > 0) hourglass(bgx, 540, 960, 300 * st.hgOn, Math.PI * (1 - st.hg), st.sand, st.hgOn);
+        // wifi waves: router → phone
+        fx.clearRect(0, 0, 1080, 1920);
+        if (st.waves > 0) {
+          fx.save();
+          for (let i = 0; i < 5; i++) { const q = ((lt * 1.6) + i / 5) % 1, r = 60 + q * 620; fx.strokeStyle = `rgba(127,231,255,${(0.8 * (1 - q) * st.waves).toFixed(3)})`; fx.lineWidth = 12 * (1 - q * 0.6); fx.beginPath(); fx.arc(900, 700, r, Math.PI * 0.62, Math.PI * 1.12); fx.stroke(); }
+          fx.restore();
+        }
+        if (st.orbOn > 0) orb.draw(st.orbit * 220, 14, st.orbOn); else orb.draw(0, 14, 0);
+        if (lt > T.bhi) RX.rings(fx, 540, 1410, lt, { n: 2, period: 0.8, r0: 300, r1: 600, color: '255,179,71', width: 6, a: 0.45 });
+      });
+      window.__timelines['s06'] = tl;
+    })();
+  </script>
+</template>

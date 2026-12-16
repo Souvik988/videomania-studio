@@ -1,0 +1,90 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #fff; background: #2c2c30; }
+    #s04-wall { position: absolute; left: -40px; top: -60px; width: 1160px; height: 2040px; object-fit: cover; filter: brightness(.55) contrast(1.1); }
+    #s04-red { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(-45deg, rgba(227,38,29,.0) 0 90px, rgba(227,38,29,.16) 90px 180px); }
+    #s04-stage { position: absolute; inset: 0; perspective: 1700px; z-index: 100; }
+    #s04-step { position: absolute; left: 60px; top: 130px; font: 900 120px Inter, sans-serif; letter-spacing: -.06em; line-height: .9; z-index: 120; }
+    #s04-step small { display: block; font: 800 32px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #ff6b62; }
+    .s04-sat { position: absolute; left: 0; top: 0; width: 230px; height: 230px; object-fit: contain; filter: drop-shadow(0 20px 20px rgba(0,0,0,.45)); opacity: 0; }
+    #s04-note { position: absolute; left: 600px; top: 760px; width: 300px; height: 280px; background: #ffe25c; color: #222; transform-origin: 50% 0%; box-shadow: 0 20px 30px rgba(0,0,0,.35); padding: 40px 26px; box-sizing: border-box; font: italic 700 46px Georgia, serif; z-index: 200; opacity: 0; }
+    #s04-note small { display: block; font: 800 22px Inter, sans-serif; color: #a33; margin-top: 10px; }
+    #s04-tape { position: absolute; left: 90px; top: -18px; width: 120px; height: 40px; background: rgba(255,255,255,.6); transform: rotate(-4deg); }
+    #s04-meter { position: absolute; left: 60px; top: 1600px; width: 500px; z-index: 150; opacity: 0; }
+    #s04-meter b { display: block; font: 800 30px 'JetBrains Mono', monospace; margin-bottom: 12px; }
+    #s04-bars { display: flex; gap: 10px; }
+    #s04-bars i { flex: 1; height: 22px; border-radius: 6px; background: #444; display: block; }
+    #s04-cnt { position: absolute; right: 60px; top: 1600px; text-align: right; font: 900 150px Inter, sans-serif; letter-spacing: -.06em; color: #ff6b62; line-height: .9; z-index: 150; opacity: 0; }
+    #s04-cnt small { display: block; font: 800 28px 'JetBrains Mono', monospace; color: #fff; letter-spacing: .1em; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+    <img id="s04-wall" src="assets/gen2/concrete.jpg" />
+    <div id="s04-red"></div>
+    <div id="s04-step"><small>CHECKOUT KE PEHLE</small><span id="s04-sw" style="position:relative;display:block;height:110px"><span class="s04-sv" id="s04-v0" style="position:absolute;left:0;top:0">ACCOUNT</span><span class="s04-sv" id="s04-v1" style="position:absolute;left:0;top:0;opacity:0">PASSWORD</span><span class="s04-sv" id="s04-v2" style="position:absolute;left:0;top:0;opacity:0">ADDRESS</span></span></div>
+    <div id="s04-sats"></div>
+    <div id="s04-stage"></div>
+    <div id="s04-note"><i id="s04-tape"></i>Riya@#2024!<small>pw — mat bhoolna!!</small></div>
+    <div id="s04-meter"><b id="s04-mt">PASSWORD STRENGTH</b><div id="s04-bars"><i></i><i></i><i></i><i></i></div></div>
+    <div id="s04-cnt"><small>FIELDS</small><span id="s04-n">2</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const stage = document.querySelector('#s04-stage'), root = stage.parentNode;
+      // ---------- a real sign-up wall in the phone
+      const wall = APP.login({ title: 'Pehle account banao', steps: 4 });
+      const { ph, s } = APP.phoneWith(stage, wall, { left: 270, top: 390, w: 540, h: 1100, r: 80, b: 15, depth: 34 });
+      const pose = { rx: 18, ry: 40, y: 1400, rz: 6, push: 0 };
+      stl.to(pose, { rx: 4, ry: -10, y: 0, rz: -1, duration: 0.7, ease: 'expo.out' }, 0);
+      stl.to(pose, { ry: 10, duration: 2.2, ease: 'sine.inOut' }, 0.8);
+      stl.to(pose, { push: 1, duration: 0.2 }, 2.1); stl.to(pose, { push: 0, duration: 0.6, ease: 'elastic.out(1,.4)' }, 2.3);
+      tl.fromTo('#s04-step', { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, 0.2);
+      // ---------- "pehle account banao": email types, progress bar starts its long walk
+      APP.type(tl, wall, 'email', 'riya.sharma@gmail.com', 0.45, 0.75);
+      // ---------- "password yaad rakho": masked typing, strength meter stuck on red, error
+      tl.to('#s04-v0', { y: -60, opacity: 0, duration: 0.2 }, 1.22);
+      tl.fromTo('#s04-v1', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: 'expo.out' }, 1.25);
+      APP.type(tl, wall, 'pass', '••••••••••', 1.3, 0.55, { mask: true });
+      tl.fromTo('#s04-meter', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: 'expo.out' }, 1.3);
+      const bars = [...document.querySelectorAll('#s04-bars i')];
+      [1.4, 1.55, 1.7].forEach((t, i) => tl.fromTo(bars[i], { backgroundColor: '#444444' }, { backgroundColor: i < 2 ? '#e3261d' : '#ffb020', duration: 0.1 }, t));
+      tl.to(bars[2], { backgroundColor: '#e3261d', duration: 0.1 }, 1.95);
+      tl.fromTo(APP.q(wall, 'err'), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.95);
+      MK.shake(tl, s, 1.95, { amp: 10, dur: 0.3 });
+      // "yaad rakho": a sticky note SLAPS onto the phone (because nobody remembers it)
+      tl.fromTo('#s04-note', { opacity: 0, scale: 2.2, rotation: -30, y: -300 }, { opacity: 1, scale: 1, rotation: 7, y: 0, duration: 0.22, ease: 'power4.in' }, 1.9);
+      MK.wiggle(tl, '#s04-note', 2.12, 0.6, { props: { rotation: 4 }, freq: 5, base: { rotation: 7 } });
+      // ---------- friction satellites: Codex 3D props orbit the phone, passing BEHIND it
+      const S = ['lockchain', 'email', 'otp', 'captcha', 'stopwatch'].map((n, i) => { const im = document.createElement('img'); im.className = 's04-sat'; im.src = `assets/gen2/${n}.png`; document.querySelector('#s04-sats').appendChild(im); return im; });
+      const orb = { op: 0, spin: 0 };
+      stl.to(orb, { op: 1, duration: 0.4 }, 0.9); stl.to(orb, { spin: 1, duration: 4.0, ease: 'none' }, 0.8);
+      // ---------- "phir address bharo": the screen pushes to a long address form; fields keep multiplying
+      const addr = APP.address(); APP.mount(ph.scr, addr, { z: 6, w: ph.sw, h: ph.shh });
+      APP.tap(tl, APP.q(wall, 'cta'), 2.6, { color: 'rgba(255,255,255,.4)' });
+      APP.slide(tl, wall, addr, 2.72, { dur: 0.4 });
+      tl.to('#s04-v1', { y: -60, opacity: 0, duration: 0.2 }, 2.72);
+      tl.fromTo('#s04-v2', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: 'expo.out' }, 2.75);
+      tl.fromTo(APP.q(addr, 'pin'), { y: -140 }, { y: 0, duration: 0.45, ease: 'bounce.out' }, 3.0);
+      APP.type(tl, addr, 'flat', 'B-12, 3rd floor, Wing C', 3.15, 0.55);
+      APP.type(tl, addr, 'area', 'Near Hanuman Mandir, MG Rd', 3.75, 0.55);
+      APP.type(tl, addr, 'pin2', '411038', 4.35, 0.3);
+      tl.to('#s04-meter', { opacity: 0, y: 40, duration: 0.25 }, 2.7);
+      tl.fromTo('#s04-cnt', { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 2.9);
+      FX.counter(tl, '#s04-n', 2, 11, 3.0, 1.6, (v) => Math.round(v));
+      tl.to('#s04-note', { y: 900, rotation: 40, opacity: 0, duration: 0.5, ease: 'power2.in' }, 2.75);
+      // ---------- draw loop last
+      MK.drive(tl, 0, 4.8, (lt) => {
+        stl.seek(lt, true);
+        ph.setTilt(pose.rx + Math.sin(lt * 1.2) * 1.2, pose.ry, pose.rz);
+        gsap.set(ph.el, { y: pose.y + pose.push * 30, scale: 1 - pose.push * 0.03 });
+        gsap.set('#s04-wall', { x: Math.sin(lt * 0.4) * 20, scale: 1.04 + lt * 0.01 });
+        S.forEach((im, i) => {
+          const a = (i / S.length) * Math.PI * 2 + orb.spin * Math.PI * 2.2, z = Math.cos(a), x = 540 + Math.sin(a) * 470, y = 960 + z * 190 + pose.y * 0.3;
+          const k = 0.75 + 0.35 * (z * 0.5 + 0.5);
+          gsap.set(im, { x: x - 115, y: y - 115, scale: k, rotation: Math.sin(lt * 2 + i) * 10, opacity: orb.op * (0.45 + 0.55 * (z * 0.5 + 0.5)), zIndex: z > 0 ? 210 : 50, filter: z < -0.2 ? `blur(${(-z * 3).toFixed(1)}px) drop-shadow(0 20px 20px rgba(0,0,0,.45))` : 'drop-shadow(0 20px 20px rgba(0,0,0,.45))' });
+        });
+      });
+      window.__timelines['s04'] = tl;
+    })();
+  </script>
+</template>

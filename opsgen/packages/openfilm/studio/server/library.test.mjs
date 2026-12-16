@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { builtInRoot, libraryFavorites, libraryFile, libraryIndex, libraryVoices, setLibraryFavorites, voiceKey } from './library.mjs';
 import { takeSaved } from './saved.mjs';
 
+/* the person's own library (userRoot) is theirs: these tests check the shipped one */
+process.env.OPSGEN_USER_LIBRARY = mkdtempSync(join(tmpdir(), 'of-userlib-empty-'));
 const index = /** @type {{ groups: Record<string, { id: string }[]>, items: any[] }} */ (libraryIndex());
 const LANGS = ['en', 'zh-CN', 'ja', 'ko', 'es'];
 
@@ -141,5 +143,26 @@ test('the voices are the voice-over services\' own, each once, said as `opsgen g
     assert.deepEqual(libraryFavorites(), [voiceKey(voices[0])]);
   } finally {
     if (was === undefined) delete process.env.OPSGEN_SHARED_HOME; else process.env.OPSGEN_SHARED_HOME = was;
+  }
+});
+
+test('a person-owned library adds catalogs and files beside the shipped ones, and leaves the shipped ones alone', async () => {
+  const { mkdirSync } = await import('node:fs');
+  const root = mkdtempSync(join(tmpdir(), 'of-userlib-'));
+  mkdirSync(join(root, 'catalogs'));
+  mkdirSync(join(root, 'mine', 'a'), { recursive: true });
+  writeFileSync(join(root, 'mine', 'a', 'poster.jpg'), 'x');
+  writeFileSync(join(root, 'catalogs', 'mine.json'), JSON.stringify({ version: 1, groups: { template: [{ id: 'mine-g', name: { en: 'Mine' } }] }, items: [{ id: 'mine/a', cat: 'template', group: 'mine-g', name: { en: 'A' }, kind: 'group' }] }));
+  const was = process.env.OPSGEN_USER_LIBRARY;
+  process.env.OPSGEN_USER_LIBRARY = root;
+  try {
+    const mine = /** @type {{ groups: Record<string, { id: string }[]>, items: any[] }} */ (libraryIndex());
+    assert.ok(mine.items.some((i) => i.id === 'mine/a'), 'its thing is listed');
+    assert.ok(mine.groups.template.some((g) => g.id === 'mine-g'), 'its group is listed');
+    assert.equal(mine.items.length, index.items.length + 1, 'the shipped things are all still there');
+    assert.ok(libraryFile('mine/a/poster.jpg'), 'its poster is found under its root');
+    assert.equal(libraryFile('../package.json'), null, 'nothing outside a root is given out');
+  } finally {
+    if (was === undefined) delete process.env.OPSGEN_USER_LIBRARY; else process.env.OPSGEN_USER_LIBRARY = was;
   }
 });

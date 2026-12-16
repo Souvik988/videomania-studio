@@ -1,0 +1,115 @@
+{
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 23.98,
+  "duration": 29.61,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 35,
+  "cuts_per_sec": 1.182,
+  "asl": 0.991,
+  "p10": 0.167,
+  "p50": 0.501,
+  "p90": 1.96,
+  "first_cut": 0.709
+ },
+ "energy": {
+  "mean": 0.205,
+  "events_per_sec": 0.473,
+  "event_gap_p50": 1.084,
+  "curve": [
+   0.099,
+   0.143,
+   0.262,
+   0.037,
+   0.0,
+   0.0,
+   0.032,
+   0.021,
+   0.35,
+   0.0,
+   0.036,
+   0.219,
+   0.506,
+   0.034,
+   0.073,
+   0.734,
+   0.44,
+   0.177,
+   0.224,
+   0.132,
+   0.338,
+   0.19,
+   0.507,
+   0.412,
+   0.317,
+   0.538,
+   0.007,
+   0.205,
+   0.099,
+   0.012
+  ],
+  "flashes": 1,
+  "flashes_per_10s": 0.34,
+  "spikes": 16,
+  "spikes_per_10s": 5.4
+ },
+ "frame": {
+  "graphic_density": 0.1281,
+  "face_share": 0.155,
+  "luma": 0.389,
+  "contrast": 0.306,
+  "saturation": 0.219,
+  "ground": "mid",
+  "palette": [
+   {
+    "hex": "#0d0b0f",
+    "share": 0.448
+   },
+   {
+    "hex": "#e7e2e2",
+    "share": 0.208
+   },
+   {
+    "hex": "#b8afa6",
+    "share": 0.183
+   },
+   {
+    "hex": "#473e43",
+    "share": 0.147
+   },
+   {
+    "hex": "#3046e7",
+    "share": 0.013
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.754,
+  "flash_in_first_s": true,
+  "cut_in_first_2s": true
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -14.2,
+   "lra": 2.3,
+   "true_peak": -0.8
+  },
+  "hits_per_10s": 14.2,
+  "silence_share": 0.007,
+  "bpm": 99.0,
+  "dynamics_db": 8.3
+ },
+ "id": "sc-9e7b2bd4acd540c0",
+ "name": "Learn how to create visual hooks like this!\n\nCheck out the A",
+ "family": "fast-edit",
+ "tags": [
+  "graphic-heavy",
+  "fast-cut"
+ ],
+ "source": "ref3.mp4",
+ "notes": "Reference: https://instagram.com/reel/Df2FcFYAxQI",
+ "source_url": "https://instagram.com/reel/Df2FcFYAxQI"
+}

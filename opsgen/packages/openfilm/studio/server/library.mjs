@@ -32,6 +32,7 @@ import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { communityCatalog, communityReady, fetchCommunity, isCommunity, refreshCommunity } from './community-library.mjs';
 import { setSharedPref, sharedHome, sharedPref } from '../../src/locations.mjs';
@@ -58,6 +59,13 @@ const SAFE_PLACE = /^[\w.-]+(?:\/[\w.-]+)*$/;
 /** Where the published parts come from: openfilm.dev's library, which sends each person to the copy nearest them. */
 const libraryHost = () => (process.env.OPSGEN_LIBRARY_URL || 'https://openfilm.dev/library').replace(/\/+$/, '');
 
+/**
+ * The person's own library, beside the shipped one: `<root>/catalogs/*.json` are catalogs exactly like the package's
+ * (same shape), and the posters, previews, sounds and bundles they name are found under the same root. It is how
+ * Video Mania puts its motion styles, looks and sounds in the panels (`vm library`), with nothing written into the package.
+ */
+export const userRoot = () => process.env.OPSGEN_USER_LIBRARY || join(homedir(), '.opsgen', 'user-library');
+
 /** Where the fetched ones are kept. */
 export const libraryCache = () => process.env.OPSGEN_LIBRARY_CACHE || join(sharedHome(), 'library');
 
@@ -77,7 +85,7 @@ function inside(root, rel) {
 
 /** A place of the library on this computer: in the package, else among the fetched ones; null for neither. */
 function located(/** @type {string} */ rel) {
-  for (const root of [builtInRoot(), libraryCache()]) {
+  for (const root of [builtInRoot(), libraryCache(), userRoot()]) {
     let at;
     try { at = inside(root, rel); } catch { return null; }
     if (existsSync(at)) {
@@ -200,8 +208,8 @@ export async function fetchItem(id) {
 const kept = new Map();
 
 /** A JSON file of the library as it is (`empty` when there is none); read again when it changes. @param {string} name @param {unknown} empty */
-function read(name, empty) {
-  const file = join(builtInRoot(), name);
+function read(name, empty, root = builtInRoot()) {
+  const file = join(root, name);
   if (!existsSync(file)) return empty;
   const mtime = statSync(file).mtimeMs;
   const was = kept.get(file);
@@ -219,8 +227,30 @@ function read(name, empty) {
 export const catalogFiles = () => ['audio.json', 'stickers.json',
   ...(existsSync(join(builtInRoot(), 'catalogs')) ? readdirSync(join(builtInRoot(), 'catalogs')).filter((f) => f.endsWith('.json')).sort().map((f) => `catalogs/${f}`) : [])];
 
+/** The catalogs of the person's own library (userRoot()/catalogs), by name. */
+export const userCatalogFiles = () => (existsSync(join(userRoot(), 'catalogs')) ? readdirSync(join(userRoot(), 'catalogs')).filter((f) => f.endsWith('.json')).sort().map((f) => `catalogs/${f}`) : []);
+
 /** @type {{ parts: unknown[], index: unknown } | null} */
 let merged = null;
+
+/**
+ * The library as the package ships it: its index and its catalogs, without the person's own library or the community
+ * one. What library/search.json is made from (scripts/library-search-index.mjs), so it is the same on every computer.
+ */
+export function shippedIndex() {
+  const own = /** @type {{ version: number, groups: Record<string, unknown[]>, items: unknown[] }} */ (read('index.json', { version: 1, groups: {}, items: [] }));
+  const groups = { ...own.groups };
+  const items = [...own.items];
+  for (const catalog of catalogFiles().map((name) => /** @type {{ groups?: Record<string, { id: string }[]>, items?: unknown[] } | null} */ (read(name, null)))) {
+    if (!catalog) continue;
+    for (const [cat, list] of Object.entries(catalog.groups ?? {})) {
+      const have = new Set((/** @type {{ id: string }[]} */ (groups[cat] ?? [])).map((g) => g.id));
+      groups[cat] = [...(groups[cat] ?? []), ...list.filter((g) => !have.has(g.id))];
+    }
+    items.push(...(catalog.items ?? []));
+  }
+  return { ...own, groups, items };
+}
 
 /**
  * The library's index: library/index.json, and the things of each other catalog with it (the sounds and music of
@@ -229,6 +259,7 @@ let merged = null;
 export function libraryIndex() {
   const own = /** @type {{ version: number, groups: Record<string, unknown[]>, items: unknown[] }} */ (read('index.json', { version: 1, groups: {}, items: [] }));
   const more = /** @type {({ groups?: Record<string, { id: string }[]>, items?: unknown[] } | null)[]} */ (catalogFiles().map((name) => read(name, null)));
+  more.push(...userCatalogFiles().map((name) => read(name, null, userRoot())));
   more.push(communityCatalog());
   const parts = [own, ...more];
   if (merged && merged.parts.length === parts.length && merged.parts.every((p, i) => p === parts[i])) return merged.index;

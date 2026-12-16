@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { builtInRoot, libraryIndex } from '../studio/server/library.mjs';
+import { builtInRoot, libraryIndex, shippedIndex } from '../studio/server/library.mjs';
 import { LIBRARY_VERBS, findInLibrary, languageOf, libraryGet, libraryVerbs, searchFile, searchLibrary } from './library-search.mjs';
 import { embedder, manifest } from './library-semantic.mjs';
 
@@ -43,7 +43,7 @@ if (semantic) {
 } else process.env.OPSGEN_API_URL = 'http://127.0.0.1:9';
 
 test('library/search.json is of the library as it is (after changing the library, run scripts/library-search-index.mjs)', () => {
-  assert.equal(readFileSync(join(builtInRoot(), 'search.json'), 'utf8'), searchFile(/** @type {any} */ (libraryIndex())));
+  assert.equal(readFileSync(join(builtInRoot(), 'search.json'), 'utf8'), searchFile(/** @type {any} */ (shippedIndex())));
 });
 
 test('calm piano for a morning scene: calm piano music for a morning', () => {
@@ -181,5 +181,20 @@ test('--take copies a thing into the project and says what to write in film.html
     assert.equal((await libraryGet('sfx-search', { take: 'sounds/whoosh.m4a' })).code, 2, 'not in a project');
   } finally {
     process.chdir(before);
+  }
+});
+
+test('the person\'s own library (Video Mania\'s looks, styles, sounds) is searched with the shipped one', () => {
+  const root = mkdtempSync(join(tmpdir(), 'opsgen-user-library-'));
+  mkdirSync(join(root, 'catalogs'));
+  writeFileSync(join(root, 'catalogs', 'mine.json'), JSON.stringify({ groups: {}, items: [{ id: 'mine/looks/teal-night', cat: 'filter', group: 'mine', kind: 'look',
+    name: { en: 'Teal night' }, about: 'a teal and orange night look for neon city streets', tags: ['cinematic-look'] }] }));
+  const was = process.env.OPSGEN_USER_LIBRARY;
+  process.env.OPSGEN_USER_LIBRARY = root;
+  try {
+    const found = findInLibrary('filter', 'teal night neon city', { limit: 5 });
+    assert.ok(JSON.stringify(found).includes('mine/looks/teal-night'), 'found among the shipped looks');
+  } finally {
+    if (was === undefined) delete process.env.OPSGEN_USER_LIBRARY; else process.env.OPSGEN_USER_LIBRARY = was;
   }
 });

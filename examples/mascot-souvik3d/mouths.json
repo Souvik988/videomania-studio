@@ -1,0 +1,40 @@
+{
+ "talk": {
+  "open": "talk.open.png",
+  "closed": "talk.closed.png",
+  "slight": "talk.slight.png"
+ },
+ "present": {
+  "open": "present.open.png",
+  "closed": "present.closed.png",
+  "slight": "present.slight.png"
+ },
+ "point": {
+  "open": "point.open.png",
+  "closed": "point.closed.png",
+  "slight": "point.slight.png"
+ },
+ "confident": {
+  "open": "confident.open.png",
+  "closed": "confident.closed.png",
+  "slight": "confident.slight.png"
+ },
+ "thumbs": {
+  "open": "thumbs.open.png",
+  "closed": "thumbs.closed.png",
+  "slight": "thumbs.slight.png"
+ },
+ "shrug": {
+  "open": "shrug.open.png",
+  "closed": "shrug.closed.png",
+  "slight": "shrug.slight.png"
+ },
+ "think": {
+  "open": "think.open.png",
+  "closed": "think.closed.png",
+  "slight": "think.slight.png"
+ },
+ "cheer": {
+  "open": "cheer.open.png"
+ }
+}

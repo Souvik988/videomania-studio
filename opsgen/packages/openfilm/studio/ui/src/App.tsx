@@ -8,19 +8,24 @@
  * app's to open), `/` is the projects (the window with no tab open), and `opsgen open` is the app's to settle (every
  * tab hears it).
  */
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { Suspense, lazy, useEffect, useState, useSyncExternalStore } from 'react';
 import { api, listen, studioConnection } from './api';
 import { useT } from './i18n';
-import { ProjectView } from './components/ProjectView';
 import { BrandLoadingScreen } from './components/BrandLoadingScreen';
 import { ProjectsPopover } from './components/ProjectsLibrary';
 import { Launcher } from './components/Launcher';
+import { CreateHome } from './components/CreateHome';
 import { studioHost } from './lib/host';
 import { WhatsNew } from './components/WhatsNew';
 import { sourcesApi } from './lib/project-sources';
 import { LIST_WAIT_MS, within } from './lib/projects-page';
 import { afterPaintIdle } from './lib/after-paint-idle';
 import { loadCanvas } from './components/canvas/load';
+
+/* the editor is the biggest part of the app: its own script, loaded when a project opens (and warmed while the first
+   screen is idle, so opening one is not a wait) */
+const loadProjectView = () => import('./components/ProjectView');
+const ProjectView = lazy(() => loadProjectView().then((m) => ({ default: m.ProjectView })));
 
 /**
  * `to` with this page's key in its address (the server puts it there): the address bar is what a person copies, and
@@ -48,7 +53,7 @@ export function App() {
   /* the examples and skills, read as Studio opens: a gallery opened later shows them at once */
   useEffect(() => { sourcesApi.preload(); }, []);
   /* The launcher is usable first. Warm the optional board's code without opening any project's canvas. */
-  useEffect(() => afterPaintIdle(() => { void loadCanvas().catch(() => {}); }), []);
+  useEffect(() => afterPaintIdle(() => { void loadProjectView().catch(() => {}); void loadCanvas().catch(() => {}); }), []);
 
   useEffect(() => {
     const onPop = () => setPath(location.pathname);
@@ -70,8 +75,14 @@ export function App() {
   /* no project in the address: the one opened last that is still there, else the Projects window (`none`); with
      tabs, the projects (no tab is open) */
   const [none, setNone] = useState(false);
+  const [projectsOpen, setProjectsOpen] = useState(false);
   useEffect(() => {
-    if (id || tabs) return;
+    /* the first screen is OpsGen Create (components/CreateHome); the last project is under Continue */
+    if (id || tabs || !CREATE_HOME) return;
+    setNone(true);
+  }, [id]);
+  useEffect(() => {
+    if (id || tabs || CREATE_HOME) return;
     let alive = true;
     /* the list not read (refused, or no answer in time): the Projects window, which says so and tries again */
     void within(api.projects(), LIST_WAIT_MS).then((projects) => {
@@ -83,16 +94,20 @@ export function App() {
     return () => { alive = false; setNone(false); };
   }, [id]);
 
-  const page = id ? <ProjectView key={id} projectId={id} onProject={open} onLeave={leave} />
+  const page = id ? <Suspense fallback={<BrandLoadingScreen labelKey="projects.opening" />}><ProjectView key={id} projectId={id} onProject={open} onLeave={leave} /></Suspense>
+    : CREATE_HOME && !projectsOpen ? <div className="workspace-shell bg-[var(--bg-app)]"><CreateHome onOpen={(pid) => open(pid)} onProjects={() => setProjectsOpen(true)} /></div>
     : tabs ? <Launcher onOpen={open} />
     : !none ? <BrandLoadingScreen labelKey="projects.opening" />
       : (
         <div className="workspace-shell bg-[var(--bg-app)]">
-          <ProjectsPopover open currentProjectId="" onOpen={(next) => go(`/projects/${next}`)} onCurrentRemoved={() => {}} />
+          <ProjectsPopover open currentProjectId="" onOpen={(next) => { setProjectsOpen(false); go(`/projects/${next}`); }} onCurrentRemoved={() => {}} />
         </div>
       );
   return <>{page}<ConnectionNotice /><WhatsNew /></>;
 }
+
+/** OpsGen's first screen is Create (prompt, voiceover, reference); `?home=projects` keeps the old Projects window. */
+const CREATE_HOME = typeof location === 'undefined' || new URLSearchParams(location.search).get('home') !== 'projects';
 
 /**
  * Studio answers, but not this browser: it was opened at Studio's address without the key (pasted, typed, an agent's

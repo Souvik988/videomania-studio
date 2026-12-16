@@ -1,0 +1,1040 @@
+<template>
+<style>
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #070D20;
+  color: #F5F1E8;
+  font-family: Inter, sans-serif;
+}
+.s01-sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 51% 38%, #273E77, #101A3A 40%, #070D20 76%);
+}
+.s01-horizon {
+  position: absolute;
+  left: 180px;
+  top: 650px;
+  width: 720px;
+  height: 360px;
+  border-radius: 50%;
+  background: #284BEE;
+  opacity: 0.24;
+  filter: blur(80px);
+}
+.s01-lens {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+}
+.s01-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 55%;
+}
+.s01-road {
+  position: absolute;
+  left: 220px;
+  top: 670px;
+  width: 640px;
+  height: 1100px;
+  background: linear-gradient(90deg, #172441, #1E2D51 50%, #111D39);
+  clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+}
+.s01-road-edge {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 1200px;
+  background: #FF6554;
+  opacity: 0.42;
+  transform-origin: top;
+}
+.s01-road-edge.left {
+  left: 224px;
+  transform: rotate(12deg);
+}
+.s01-road-edge.right {
+  right: 224px;
+  transform: rotate(-12deg);
+}
+.s01-road-dash {
+  position: absolute;
+  left: 313px;
+  width: 14px;
+  height: 60px;
+  border-radius: 7px;
+  background: #F5F1E8;
+  opacity: 0.48;
+}
+.s01-shop {
+  position: absolute;
+  width: 300px;
+  height: 480px;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+}
+.s01-shop-body {
+  position: absolute;
+  inset: 0;
+  background: #173574;
+  border: 4px solid #335AA2;
+  border-radius: 7px 7px 0 0;
+  box-shadow: 16px 16px 0 #090F24, 20px 35px 35px #050915;
+}
+.s01-sidewall {
+  position: absolute;
+  right: -39px;
+  top: 10px;
+  bottom: 0;
+  width: 40px;
+  background: #142A57;
+  transform: skewY(25deg);
+  transform-origin: left top;
+}
+.s01-roof {
+  position: absolute;
+  left: -14px;
+  top: -13px;
+  width: 328px;
+  height: 22px;
+  border-radius: 5px;
+  background: #415F9A;
+  box-shadow: 0 9px 0 #0E1C39;
+}
+.s01-sign {
+  position: absolute;
+  left: 17px;
+  top: 35px;
+  width: 266px;
+  height: 65px;
+  border-radius: 6px;
+  border: 3px solid #FF6554;
+  background: #101A3A;
+  color: #F5F1E8;
+  text-align: center;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 59px;
+  box-shadow: 0 0 20px #FF655433, inset 0 0 20px #FF655422;
+  transform-origin: 50% 0;
+}
+.s01-sign small {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  color: #CFDCFF;
+  font-size: 15px;
+  letter-spacing: 0.15em;
+  line-height: 25px;
+}
+.s01-bolt {
+  position: absolute;
+  top: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #E6BD76;
+}
+.s01-bolt.left {
+  left: 7px;
+}
+.s01-bolt.right {
+  right: 7px;
+}
+.s01-awning {
+  position: absolute;
+  left: 10px;
+  top: 141px;
+  width: 280px;
+  height: 52px;
+  background: repeating-linear-gradient(90deg, #F5F1E8 0 28px, #284BEE 28px 56px);
+  border-bottom: 11px solid #D5DDF4;
+  transform-origin: 50% 0;
+  box-shadow: 0 16px 20px #05091588;
+  z-index: 6;
+}
+.s01-shop-bay {
+  position: absolute;
+  left: 26px;
+  top: 177px;
+  width: 248px;
+  height: 274px;
+  background: #EBD7AF;
+  border: 8px solid #0A1330;
+  overflow: hidden;
+}
+.s01-lamp {
+  position: absolute;
+  left: 44px;
+  top: 14px;
+  width: 142px;
+  height: 8px;
+  background: #FFF2C7;
+  box-shadow: 0 0 25px #FFF2C7;
+}
+.s01-interior-tile {
+  position: absolute;
+  top: 45px;
+  width: 62px;
+  height: 140px;
+  border: 2px solid #BFAC86;
+  background: #E5CEA2;
+}
+.s01-interior-tile.a {
+  left: 5px;
+}
+.s01-interior-tile.b {
+  left: 83px;
+}
+.s01-interior-tile.c {
+  left: 160px;
+}
+.s01-mini-washer {
+  position: absolute;
+  left: 14px;
+  bottom: 23px;
+  width: 104px;
+  height: 124px;
+  background: #D3DBE1;
+  border: 3px solid #8292A6;
+  border-radius: 5px;
+  box-shadow: 5px 7px 0 #6B8095;
+}
+.s01-mini-washer::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 29px;
+  width: 69px;
+  height: 69px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #365FC7, #101A3A);
+  border: 6px solid #B6C7D5;
+}
+.s01-mini-washer::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FF6554;
+}
+.s01-rack {
+  position: absolute;
+  left: 141px;
+  top: 84px;
+  width: 67px;
+  height: 130px;
+  border-top: 4px solid #495C7C;
+  border-left: 4px solid #495C7C;
+  border-right: 4px solid #495C7C;
+}
+.s01-shirt {
+  position: absolute;
+  left: 9px;
+  top: 15px;
+  width: 42px;
+  height: 65px;
+  background: #F5F1E8;
+  clip-path: polygon(20% 0, 36% 8%, 64% 8%, 80% 0, 100% 23%, 83% 40%, 75% 33%, 75% 100%, 25% 100%, 25% 33%, 17% 40%, 0 23%);
+}
+.s01-shutter {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, #627694 0 11px, #304662 11px 14px);
+  border-bottom: 13px solid #132644;
+  transform-origin: 50% 0;
+  box-shadow: 0 8px 15px #05091599;
+  z-index: 5;
+}
+.s01-handle {
+  position: absolute;
+  left: 91px;
+  bottom: 20px;
+  width: 48px;
+  height: 14px;
+  border: 4px solid #A4B4C7;
+  border-radius: 4px;
+}
+.s01-step {
+  position: absolute;
+  left: 8px;
+  bottom: 0;
+  width: 286px;
+  height: 18px;
+  background: #8B96AC;
+  box-shadow: 0 10px 0 #445370;
+}
+.s01-opening-glow {
+  position: absolute;
+  left: 2px;
+  top: 196px;
+  width: 294px;
+  height: 310px;
+  background: radial-gradient(ellipse at 50% 30%, #F9DB9E88, transparent 68%);
+  opacity: 0;
+}
+.s01-laundry-label {
+  position: absolute;
+  left: 120px;
+  top: 312px;
+  width: 840px;
+  font-size: 43px;
+  letter-spacing: 0.23em;
+  font-weight: 700;
+  line-height: 1;
+  color: #C6D3F6;
+}
+.s01-title {
+  position: absolute;
+  left: 112px;
+  top: 375px;
+  width: 860px;
+  font-weight: 900;
+  font-size: 115px;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  text-shadow: 0 3px #9C422F, 0 6px #713329, 0 9px #492A2B, 0 17px 30px #070D2088;
+}
+.s01-title span {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+.s01-title strong {
+  color: #FF6554;
+}
+.s01-subline {
+  position: absolute;
+  left: 120px;
+  top: 1530px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #C6D3F6;
+}
+.s01-horizon-label {
+  position: absolute;
+  left: 420px;
+  top: 652px;
+  width: 240px;
+  text-align: center;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: #9BE2BF;
+}
+.s01-count {
+  position: absolute;
+  right: 130px;
+  top: 1300px;
+  width: 230px;
+  padding: 18px 22px;
+  border: 2px solid #657BB7;
+  background: #101A3A;
+  color: #F5F1E8;
+  border-radius: 14px;
+  box-shadow: 9px 9px 0 #050918;
+}
+.s01-count small {
+  display: block;
+  font-size: 21px;
+  color: #BDD0FF;
+  line-height: 1.5;
+}
+.s01-count b {
+  display: block;
+  font-size: 52px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.s01-ring {
+  position: absolute;
+  left: 340px;
+  top: 1100px;
+  width: 400px;
+  height: 100px;
+  border: 7px solid #FF6554;
+  border-radius: 50%;
+  opacity: 0;
+}
+.s01-chip {
+  position: absolute;
+  width: 10px;
+  height: 24px;
+  border-radius: 2px;
+  background: #FF6554;
+  opacity: 0;
+}
+.s01-lamp-post {
+  position: absolute;
+  width: 10px;
+  height: 410px;
+  background: #354D79;
+}
+.s01-lamp-post::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -20px;
+  width: 50px;
+  height: 26px;
+  border-radius: 10px 10px 4px 4px;
+  background: #F5E2B8;
+  box-shadow: 0 0 60px #E6BD7699;
+}
+.s01-lamp-post::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -12px;
+  width: 34px;
+  height: 13px;
+  background: #526C9F;
+}
+.s01-cutline {
+  position: absolute;
+  top: 1485px;
+  left: 120px;
+  width: 830px;
+  height: 3px;
+  background: #284BEE;
+  transform-origin: 0 50%;
+}
+</style>
+<div id="root" data-composition-id="s01" data-width="1080" data-height="1920" data-duration="3.18">
+  <div class="s01-sky" data-layout-ignore></div>
+  <div id="s01-horizon" class="s01-horizon" data-layout-ignore></div>
+  <div class="s01-lens">
+    <div id="s01-world" class="s01-world">
+      <div class="s01-road" data-layout-ignore>
+        <div class="s01-road-edge left"></div>
+        <div class="s01-road-edge right"></div>
+        <div id="s01-dash-0" class="s01-road-dash" style="top:80px"></div>
+        <div id="s01-dash-1" class="s01-road-dash" style="top:205px"></div>
+        <div id="s01-dash-2" class="s01-road-dash" style="top:330px"></div>
+        <div id="s01-dash-3" class="s01-road-dash" style="top:455px"></div>
+        <div id="s01-dash-4" class="s01-road-dash" style="top:580px"></div>
+        <div id="s01-dash-5" class="s01-road-dash" style="top:705px"></div>
+        <div id="s01-dash-6" class="s01-road-dash" style="top:830px"></div>
+        <div id="s01-dash-7" class="s01-road-dash" style="top:955px"></div>
+      </div>
+      <div class="s01-horizon-label">OPEN / OPEN / OPEN</div>
+      <div id="s01-shop-8" class="s01-shop" style="left:455px;top:590px;transform:translateZ(-790px) rotateY(-12deg) scale(0.41)">
+        <div class="s01-sidewall"></div>
+        <div class="s01-shop-body" style="background:#244D91"></div>
+        <div class="s01-roof"></div>
+        <div id="s01-sign-8" class="s01-sign">
+          <i class="s01-bolt left"></i>
+          <i class="s01-bolt right"></i>
+          LAUNDRY
+          <small>WASH · PRESS · FOLD</small>
+        </div>
+        <div id="s01-awning-8" class="s01-awning"></div>
+        <div class="s01-shop-bay">
+          <div class="s01-lamp"></div>
+          <div class="s01-interior-tile a"></div>
+          <div class="s01-interior-tile b"></div>
+          <div class="s01-interior-tile c"></div>
+          <div class="s01-mini-washer"></div>
+          <div class="s01-rack"><div class="s01-shirt"></div></div>
+          <div id="s01-shutter-8" class="s01-shutter">
+            <div class="s01-handle"></div>
+          </div>
+        </div>
+        <div id="s01-glow-8" class="s01-opening-glow" data-layout-ignore></div>
+        <div class="s01-step"></div>
+      </div>
+      <div id="s01-shop-7" class="s01-shop" style="left:355px;top:595px;transform:translateZ(-700px) rotateY(12deg) scale(0.45)">
+        <div class="s01-sidewall"></div>
+        <div class="s01-shop-body" style="background:#284BEE"></div>
+        <div class="s01-roof"></div>
+        <div id="s01-sign-7" class="s01-sign">
+          <i class="s01-bolt left"></i>
+          <i class="s01-bolt right"></i>
+          LAUNDRY
+          <small>WASH · PRESS · FOLD</small>
+        </div>
+        <div id="s01-awning-7" class="s01-awning"></div>
+        <div class="s01-shop-bay">
+          <div class="s01-lamp"></div>
+          <div class="s01-interior-tile a"></div>
+          <div class="s01-interior-tile b"></div>
+          <div class="s01-interior-tile c"></div>
+          <div class="s01-mini-washer"></div>
+          <div class="s01-rack"><div class="s01-shirt"></div></div>
+          <div id="s01-shutter-7" class="s01-shutter">
+            <div class="s01-handle"></div>
+          </div>
+        </div>
+        <div id="s01-glow-7" class="s01-opening-glow" data-layout-ignore></div>
+        <div class="s01-step"></div>
+      </div>
+      <div id="s01-shop-6" class="s01-shop" style="left:490px;top:615px;transform:translateZ(-510px) rotateY(-16deg) scale(0.55)">
+        <div class="s01-sidewall"></div>
+        <div class="s01-shop-body" style="background:#3455A1"></div>
+        <div class="s01-roof"></div>
+        <div id="s01-sign-6" class="s01-sign">
+          <i class="s01-bolt left"></i>
+          <i class="s01-bolt right"></i>
+          LAUNDRY
+          <small>WASH · PRESS · FOLD</small>
+        </div>
+        <div id="s01-awning-6" class="s01-awning"></div>
+        <div class="s01-shop-bay">
+          <div class="s01-lamp"></div>
+          <div class="s01-interior-tile a"></div>
+          <div class="s01-interior-tile b"></div>
+          <div class="s01-interior-tile c"></div>
+          <div class="s01-mini-washer"></div>
+          <div class="s01-rack"><div class="s01-shirt"></div></div>
+          <div id="s01-shutter-6" class="s01-shutter">
+            <div class="s01-handle"></div>
+          </div>
+        </div>
+        <div id="s01-glow-6" class="s01-opening-glow" data-layout-ignore></div>
+        <div class="s01-step"></div>
+      </div>
+      <div id="s01-shop-5" class="s01-shop" style="left:290px;top:635px;transform:translateZ(-420px) rotateY(16deg) scale(0.59)">
+        <div class="s01-sidewall"></div>
+        <div class="s01-shop-body" style="background:#244C9B"></div>
+        <div class="s01-roof"></div>
+        <div id="s01-sign-5" class="s01-sign">
+          <i class="s01-bolt left"></i>
+          <i class="s01-bolt right"></i>
+          LAUNDRY
+          <small>WASH · PRESS · FOLD</small>
+        </div>
+        <div id="s01-awning-5" class="s01-awning"></div>
+        <div class="s01-shop-bay">
+          <div class="s01-lamp"></div>
+          <div class="s01-interior-tile a"></div>
+          <div class="s01-interior-tile b"></div>
+          <div class="s01-interior-tile c"></div>
+          <div class="s01-mini-washer"></div>
+          <div class="s01-rack"><div class="s01-shirt"></div></div>
+          <div id="s01-shutter-5" class="s01-shutter">
+            <div class="s01-handle"></div>
+          </div>
+        </div>
+        <div id="s01-glow-5" class="s01-opening-glow" data-layout-ignore></div>
+        <div class="s01-step"></div>
+      </div>
+      <div id="s01-shop-4" class="s01-shop" style="left:590px;top:680px;transform:translateZ(-280px) rotateY(-18deg) scale(0.73)">
+        <div class="s01-sidewall"></div>
+        <div class="s01-shop-body" style="background:#173F8D"></div>
+        <div class="s01-roof"></div>
+        <div id="s01-sign-4" class="s01-sign">
+          <i class="s01-bolt left"></i>
+          <i class="s01-bolt right"></i>
+          LAUNDRY
+          <small>WASH · PRESS · FOLD</small>
+        </div>
+        <div id="s01-awning-4" class="s01-awning"></div>
+        <div class="s01-shop-bay">
+          <div class="s01-lamp"></div>
+          <div class="s01-interior-tile a"></div>
+          <div class="s01-interior-tile b"></div>
+          <div class="s01-interior-tile c"></div>
+          <div class="s01-mini-washer"></div>
+          <div class="s01-rack"><div class="s01-shirt"></div></div>
+          <div id="s01-shutter-4" class="s01-shutter">
+            <div class="s01-handle"></div>
+          </div>
+        </div>
+        <div id="s01-glow-4" class="s01-opening-glow" data-layout-ignore></div>
+        <div class="s01-step"></div>
+      </div>
+      <div id="s01-shop-3" class="s01-shop" style="left:185px;top:715px;transform:translateZ(-200px) rotateY(18deg) scale(0.78)">
+        <div class="s01-sidewall"></div>
+        <div class="s01-shop-body" style="background:#3B5F9E"></div>
+        <div class="s01-roof"></div>
+        <div id="s01-sign-3" class="s01-sign">
+          <i class="s01-bolt left"></i>
+          <i class="s01-bolt right"></i>
+          LAUNDRY
+          <small>WASH · PRESS · FOLD</small>
+        </div>
+        <div id="s01-awning-3" class="s01-awning"></div>
+        <div class="s01-shop-bay">
+          <div class="s01-lamp"></div>
+          <div class="s01-interior-tile a"></div>
+          <div class="s01-interior-tile b"></div>
+          <div class="s01-interior-tile c"></div>
+          <div class="s01-mini-washer"></div>
+          <div class="s01-rack"><div class="s01-shirt"></div></div>
+          <div id="s01-shutter-3" class="s01-shutter">
+            <div class="s01-handle"></div>
+          </div>
+        </div>
+        <div id="s01-glow-3" class="s01-opening-glow" data-layout-ignore></div>
+        <div class="s01-step"></div>
+      </div>
+      <div id="s01-shop-2" class="s01-shop" style="left:720px;top:800px;transform:translateZ(0px) rotateY(-20deg) scale(0.92)">
+        <div class="s01-sidewall"></div>
+        <div class="s01-shop-body" style="background:#335CAE"></div>
+        <div class="s01-roof"></div>
+        <div id="s01-sign-2" class="s01-sign">
+          <i class="s01-bolt left"></i>
+          <i class="s01-bolt right"></i>
+          LAUNDRY
+          <small>WASH · PRESS · FOLD</small>
+        </div>
+        <div id="s01-awning-2" class="s01-awning"></div>
+        <div class="s01-shop-bay">
+          <div class="s01-lamp"></div>
+          <div class="s01-interior-tile a"></div>
+          <div class="s01-interior-tile b"></div>
+          <div class="s01-interior-tile c"></div>
+          <div class="s01-mini-washer"></div>
+          <div class="s01-rack"><div class="s01-shirt"></div></div>
+          <div id="s01-shutter-2" class="s01-shutter">
+            <div class="s01-handle"></div>
+          </div>
+        </div>
+        <div id="s01-glow-2" class="s01-opening-glow" data-layout-ignore></div>
+        <div class="s01-step"></div>
+      </div>
+      <div id="s01-shop-1" class="s01-shop" style="left:50px;top:850px;transform:translateZ(50px) rotateY(20deg) scale(1.04)">
+        <div class="s01-sidewall"></div>
+        <div class="s01-shop-body" style="background:#284BEE"></div>
+        <div class="s01-roof"></div>
+        <div id="s01-sign-1" class="s01-sign">
+          <i class="s01-bolt left"></i>
+          <i class="s01-bolt right"></i>
+          LAUNDRY
+          <small>WASH · PRESS · FOLD</small>
+        </div>
+        <div id="s01-awning-1" class="s01-awning"></div>
+        <div class="s01-shop-bay">
+          <div class="s01-lamp"></div>
+          <div class="s01-interior-tile a"></div>
+          <div class="s01-interior-tile b"></div>
+          <div class="s01-interior-tile c"></div>
+          <div class="s01-mini-washer"></div>
+          <div class="s01-rack"><div class="s01-shirt"></div></div>
+          <div id="s01-shutter-1" class="s01-shutter">
+            <div class="s01-handle"></div>
+          </div>
+        </div>
+        <div id="s01-glow-1" class="s01-opening-glow" data-layout-ignore></div>
+        <div class="s01-step"></div>
+      </div>
+      <div class="s01-lamp-post" style="left:87px;top:880px" data-layout-ignore></div>
+      <div class="s01-lamp-post" style="left:955px;top:780px" data-layout-ignore></div>
+    </div>
+  </div>
+  <div class="s01-laundry-label">AAJKAL</div>
+  <div id="s01-title" class="s01-title">
+    <span id="s01-har">HAR</span>
+    <span id="s01-gali">GALI</span>
+    <span id="s01-mein">MEIN</span><br>
+    <strong id="s01-laundry">LAUNDRY.</strong>
+  </div>
+  <div id="s01-count" class="s01-count">
+    <small>EK AUR DUKAAN</small>
+    <b id="s01-count-value">01</b>
+  </div>
+  <div id="s01-ring" class="s01-ring" data-layout-ignore></div>
+  <div id="s01-impact" data-layout-ignore>
+    <i id="s01-chip-0" class="s01-chip"></i>
+    <i id="s01-chip-1" class="s01-chip"></i>
+    <i id="s01-chip-2" class="s01-chip"></i>
+    <i id="s01-chip-3" class="s01-chip"></i>
+    <i id="s01-chip-4" class="s01-chip"></i>
+    <i id="s01-chip-5" class="s01-chip"></i>
+    <i id="s01-chip-6" class="s01-chip"></i>
+    <i id="s01-chip-7" class="s01-chip"></i>
+    <i id="s01-chip-8" class="s01-chip"></i>
+    <i id="s01-chip-9" class="s01-chip"></i>
+    <i id="s01-chip-10" class="s01-chip"></i>
+    <i id="s01-chip-11" class="s01-chip"></i>
+    <i id="s01-chip-12" class="s01-chip"></i>
+    <i id="s01-chip-13" class="s01-chip"></i>
+    <i id="s01-chip-14" class="s01-chip"></i>
+    <i id="s01-chip-15" class="s01-chip"></i>
+    <i id="s01-chip-16" class="s01-chip"></i>
+    <i id="s01-chip-17" class="s01-chip"></i>
+  </div>
+  <div id="s01-cutline" class="s01-cutline" data-layout-ignore></div>
+  <div class="s01-subline">NAYI DUKAAN. WAHI PURANA SYSTEM.</div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const world = document.querySelector('#s01-world');
+  const count = document.querySelector('#s01-count-value');
+  const camera = {
+    x: 0,
+    y: 15,
+    z: -200,
+    rx: 0,
+    ry: -4,
+    kick: 0
+  };
+  const applyCamera = () => {
+    world.style.transform =
+      'translate3d(' + (camera.x + camera.kick) + 'px,' +
+      camera.y + 'px,' + camera.z + 'px) rotateX(' +
+      camera.rx + 'deg) rotateY(' + camera.ry + 'deg)';
+  };
+  applyCamera();
+  tl.fromTo(
+    camera,
+    { x: 0, y: 15, z: -200, rx: 0, ry: -4 },
+    {
+      x: -18,
+      y: -18,
+      z: -40,
+      rx: 2,
+      ry: 3,
+      duration: 0.92,
+      ease: 'power4.out',
+      onUpdate: applyCamera
+    },
+    0
+  );
+  tl.to(
+    camera,
+    {
+      x: 32,
+      y: -60,
+      z: 45,
+      rx: 5,
+      ry: -4,
+      duration: 0.64,
+      ease: 'power2.inOut',
+      onUpdate: applyCamera
+    },
+    1.05
+  );
+  tl.to(
+    camera,
+    {
+      x: 0,
+      y: -110,
+      z: -155,
+      rx: 8,
+      ry: 0,
+      duration: 0.8,
+      ease: 'power3.inOut',
+      onUpdate: applyCamera
+    },
+    2.18
+  );
+  tl.fromTo(
+    '#s01-har',
+    { scale: 1.28, rotationX: 24 },
+    {
+      scale: 1,
+      rotationX: 0,
+      duration: 0.3,
+      ease: 'power4.out',
+      transformPerspective: 800
+    },
+    0
+  );
+  tl.fromTo(
+    '#s01-gali',
+    { y: 64, rotationX: -64, opacity: 0 },
+    {
+      y: 0,
+      rotationX: 0,
+      opacity: 1,
+      duration: 0.37,
+      ease: 'back.out(1.7)',
+      transformPerspective: 800
+    },
+    0.16
+  );
+  tl.fromTo(
+    '#s01-mein',
+    { x: 88, skewX: -18, opacity: 0 },
+    {
+      x: 0,
+      skewX: 0,
+      opacity: 1,
+      duration: 0.36,
+      ease: 'expo.out'
+    },
+    0.37
+  );
+  tl.fromTo(
+    '#s01-laundry',
+    { scale: 1.16, rotationY: 14 },
+    {
+      scale: 1,
+      rotationY: 0,
+      duration: 0.5,
+      ease: 'power4.out',
+      transformPerspective: 1000
+    },
+    0
+  );
+  const shops = [
+  {
+    "id": 1,
+    "x": 50,
+    "y": 850,
+    "z": 50,
+    "sc": 1.04,
+    "ry": 20,
+    "c": "#284BEE",
+    "delay": 0.05
+  },
+  {
+    "id": 2,
+    "x": 720,
+    "y": 800,
+    "z": 0,
+    "sc": 0.92,
+    "ry": -20,
+    "c": "#335CAE",
+    "delay": 0.22
+  },
+  {
+    "id": 3,
+    "x": 185,
+    "y": 715,
+    "z": -200,
+    "sc": 0.78,
+    "ry": 18,
+    "c": "#3B5F9E",
+    "delay": 0.42
+  },
+  {
+    "id": 4,
+    "x": 590,
+    "y": 680,
+    "z": -280,
+    "sc": 0.73,
+    "ry": -18,
+    "c": "#173F8D",
+    "delay": 0.66
+  },
+  {
+    "id": 5,
+    "x": 290,
+    "y": 635,
+    "z": -420,
+    "sc": 0.59,
+    "ry": 16,
+    "c": "#244C9B",
+    "delay": 1.02
+  },
+  {
+    "id": 6,
+    "x": 490,
+    "y": 615,
+    "z": -510,
+    "sc": 0.55,
+    "ry": -16,
+    "c": "#3455A1",
+    "delay": 1.2
+  },
+  {
+    "id": 7,
+    "x": 355,
+    "y": 595,
+    "z": -700,
+    "sc": 0.45,
+    "ry": 12,
+    "c": "#284BEE",
+    "delay": 1.45
+  },
+  {
+    "id": 8,
+    "x": 455,
+    "y": 590,
+    "z": -790,
+    "sc": 0.41,
+    "ry": -12,
+    "c": "#244D91",
+    "delay": 1.62
+  }
+];
+  shops.forEach((shop) => {
+    const shutter = '#s01-shutter-' + shop.id;
+    const awning = '#s01-awning-' + shop.id;
+    const sign = '#s01-sign-' + shop.id;
+    const glow = '#s01-glow-' + shop.id;
+    tl.fromTo(
+      shutter,
+      { yPercent: 0, scaleY: 1 },
+      {
+        yPercent: -92,
+        scaleY: 0.12,
+        duration: 0.52,
+        ease: 'back.out(1.6)'
+      },
+      shop.delay
+    );
+    tl.fromTo(
+      awning,
+      { rotationX: -55 },
+      {
+        rotationX: 0,
+        duration: 0.62,
+        ease: 'elastic.out(1,0.48)',
+        transformPerspective: 700
+      },
+      shop.delay + 0.06
+    );
+    tl.fromTo(
+      sign,
+      { rotationZ: -5, rotationX: 20 },
+      {
+        rotationZ: 0,
+        rotationX: 0,
+        duration: 0.65,
+        ease: 'elastic.out(1,0.4)',
+        transformPerspective: 800
+      },
+      shop.delay + 0.08
+    );
+    tl.fromTo(
+      glow,
+      { opacity: 0, scale: 0.7 },
+      {
+        opacity: 0.8,
+        scale: 1,
+        duration: 0.42,
+        ease: 'power2.out'
+      },
+      shop.delay + 0.12
+    );
+    tl.fromTo(
+      sign,
+      { borderColor: '#FF6554' },
+      {
+        borderColor: '#9BE2BF',
+        duration: 0.2,
+        immediateRender: false,
+        ease: 'power2.out'
+      },
+      shop.delay + 0.5
+    );
+  });
+  const tally = { n: 1 };
+  tl.fromTo(
+    tally,
+    { n: 1 },
+    {
+      n: 8,
+      duration: 1.76,
+      ease: 'steps(7)',
+      onUpdate: () => {
+        count.textContent = String(Math.round(tally.n)).padStart(2, '0');
+      }
+    },
+    0.2
+  );
+  tl.fromTo(
+    '#s01-count',
+    { y: 60, rotationY: -30, opacity: 0 },
+    {
+      y: 0,
+      rotationY: 0,
+      opacity: 1,
+      duration: 0.5,
+      ease: 'back.out(1.5)',
+      transformPerspective: 900
+    },
+    1.05
+  );
+  tl.fromTo(
+    '#s01-ring',
+    { scale: 0.2, opacity: 0.9 },
+    {
+      scale: 2.3,
+      opacity: 0,
+      duration: 0.55,
+      ease: 'power3.out'
+    },
+    0.04
+  );
+  const impact = { t: 0 };
+  const chips = Array.from({ length: 18 }, (_, i) => ({
+    element: document.querySelector('#s01-chip-' + i),
+    angle: (i / 18) * Math.PI * 2,
+    speed: 180 + (i % 5) * 36,
+    spin: (i % 2 ? 1 : -1) * (160 + i * 12)
+  }));
+  function drawImpact() {
+    const t = impact.t;
+    chips.forEach((p) => {
+      const x = 540 + Math.cos(p.angle) * p.speed * t;
+      const y = 1150 + Math.sin(p.angle) * p.speed * t + 230 * t * t;
+      p.element.style.transform =
+        'translate(' + x + 'px,' + y + 'px) rotate(' + p.spin * t + 'deg)';
+      p.element.style.opacity = t <= 0 ? '0' : String(Math.max(0, 1 - t / 0.7));
+    });
+  }
+  drawImpact();
+  tl.fromTo(
+    impact,
+    { t: 0 },
+    {
+      t: 0.7,
+      duration: 0.7,
+      ease: 'none',
+      onUpdate: drawImpact
+    },
+    0.03
+  );
+  tl.fromTo(
+    '#s01-cutline',
+    { scaleX: 0 },
+    {
+      scaleX: 1,
+      duration: 0.65,
+      ease: 'expo.out'
+    },
+    0.08
+  );
+  tl.fromTo(
+    '#s01-horizon',
+    { scale: 0.85, opacity: 0.2 },
+    {
+      scale: 1.24,
+      opacity: 0.34,
+      duration: 2.9,
+      ease: 'sine.inOut'
+    },
+    0
+  );
+  for (let i = 0; i < 8; i += 1) {
+    tl.fromTo(
+      '#s01-dash-' + i,
+      { y: -32, scaleX: 0.85 },
+      {
+        y: 62,
+        scaleX: 1.05,
+        duration: 2.9,
+        ease: 'power1.inOut'
+      },
+      0
+    );
+  }
+  tl.to(
+    '#s01-title',
+    {
+      y: -20,
+      scale: 0.97,
+      duration: 0.7,
+      ease: 'power2.inOut'
+    },
+    2.36
+  );
+  window.__timelines['s01'] = tl;
+})();
+</script>
+</template>
+

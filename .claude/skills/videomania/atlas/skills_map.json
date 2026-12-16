@@ -1,0 +1,714 @@
+{
+ "version": 1,
+ "date": "2026-11-21",
+ "about": "Every editing skill an editor uses (cuts, effects, compositing, VFX, motion graphics, type, colour, sound, structure), how to SEE it in a reference video (detect), and what this editor runs to DO it (do). status: have | partial | missing. Sources: Video Editing Atlas (2,925 entries), r/VideoEditing + r/editors threads, Adobe/Blackmagic manuals, School of Motion / Noble Desktop compositing curricula, Opus Clip 2026 short-form aesthetics, CapCut 2026 trend pages, invideo reference-matching, 100x-video-reverse, RefVFX (arXiv 2601.07833), cooked. (nextwork-projects/ai-video-editor-cooked).",
+ "skills": [
+  {
+   "cat": "cut",
+   "name": "Hard/straight cut",
+   "detect": "dissect: frame-difference spike",
+   "do": "vm edit split/move",
+   "status": "have"
+  },
+  {
+   "cat": "cut",
+   "name": "Jump cut",
+   "detect": "cut with same shot (histogram/feature match high across cut)",
+   "do": "atlas_edit jump_cut_punch / vm edit split+delete",
+   "status": "have"
+  },
+  {
+   "cat": "cut",
+   "name": "Punch-in / axial cut",
+   "detect": "cut where frame B is a scaled crop of A (ORB homography scale>1.08)",
+   "do": "ax_punch_in / vm edit kf scale",
+   "status": "have"
+  },
+  {
+   "cat": "cut",
+   "name": "J-cut / L-cut (split edit)",
+   "detect": "audio change offset from picture cut (onset vs cut time)",
+   "do": "vm edit: audio clip at offset (montage audio_lead/tail)",
+   "status": "partial"
+  },
+  {
+   "cat": "cut",
+   "name": "Match cut (graphic / shape)",
+   "detect": "edge-map similarity across cut high while content differs",
+   "do": "replicate: pick next clip by edge/colour similarity",
+   "status": "partial"
+  },
+  {
+   "cat": "cut",
+   "name": "Match on action / motion match",
+   "detect": "optical-flow direction continuity across cut",
+   "do": "replicate: pick clip by flow direction",
+   "status": "partial"
+  },
+  {
+   "cat": "cut",
+   "name": "Smash cut",
+   "detect": "loudness jump (quiet->loud or reverse) at a cut",
+   "do": "atlas smash: cut + silence_drop + exposure hit",
+   "status": "have"
+  },
+  {
+   "cat": "cut",
+   "name": "Cut on the beat",
+   "detect": "cut times vs music beat grid (within 80 ms)",
+   "do": "montage --music beat snapping (140 ms)",
+   "status": "have"
+  },
+  {
+   "cat": "cut",
+   "name": "Flash insert / flash frames",
+   "detect": "1-4 frame luminance spike",
+   "do": "atlas_edit flash_frames / ax_exposure_flash",
+   "status": "have"
+  },
+  {
+   "cat": "cut",
+   "name": "Cut to black / white",
+   "detect": "frames of near-uniform luma",
+   "do": "atlas_edit cut_to_black / xfade fadeblack/fadewhite",
+   "status": "have"
+  },
+  {
+   "cat": "cut",
+   "name": "Crosscutting / parallel editing",
+   "detect": "alternating shot clusters (embedding A/B/A/B)",
+   "do": "structure:alternate (two clip banks)",
+   "status": "partial"
+  },
+  {
+   "cat": "cut",
+   "name": "Cutaway / B-roll insert",
+   "detect": "shot change while voice continuous",
+   "do": "vm media broll",
+   "status": "have"
+  },
+  {
+   "cat": "cut",
+   "name": "Rapid montage (0.3-0.8 s shots)",
+   "detect": "shot length distribution",
+   "do": "brain structure Rapid montage / recipe beats",
+   "status": "have"
+  },
+  {
+   "cat": "cut",
+   "name": "Escalating / de-escalating rhythm",
+   "detect": "trend of shot lengths over time",
+   "do": "brain structures (hold factor)",
+   "status": "have"
+  },
+  {
+   "cat": "cut",
+   "name": "Silence / retake removal",
+   "detect": "-",
+   "do": "scripts/cut_speech.py",
+   "status": "have"
+  },
+  {
+   "cat": "transition",
+   "name": "Cross dissolve / dip to black/white",
+   "detect": "dissect dissolves (linear blend fit)",
+   "do": "xfade dissolve/fadeblack/fadewhite",
+   "status": "have"
+  },
+  {
+   "cat": "transition",
+   "name": "Whip pan",
+   "detect": "strong uniform horizontal flow + blur at cut",
+   "do": "ax_whip_pan / gl WhipPan",
+   "status": "have"
+  },
+  {
+   "cat": "transition",
+   "name": "Zoom / crash zoom / zoom-through",
+   "detect": "radial flow divergence + blur around cut",
+   "do": "ax_crash_zoom / gl CrossZoom",
+   "status": "have"
+  },
+  {
+   "cat": "transition",
+   "name": "Spin / roll",
+   "detect": "rotational flow (curl) around cut",
+   "do": "ax_barrel_roll / gl WhipSpin",
+   "status": "have"
+  },
+  {
+   "cat": "transition",
+   "name": "Glitch transition",
+   "detect": "block artifacts + channel misalignment around cut",
+   "do": "ax_glitch_blocks / gl GlitchMemories",
+   "status": "have"
+  },
+  {
+   "cat": "transition",
+   "name": "Wipes (linear, clock, iris, shape, star)",
+   "detect": "moving boundary between two images (mask fit)",
+   "do": "xfade wipe*/radial/circleopen; gl shaders",
+   "status": "have"
+  },
+  {
+   "cat": "transition",
+   "name": "Luma / gradient / ink reveal",
+   "detect": "reveal order follows luminance",
+   "do": "atlas_reveal / gl LumaWipe/InkBleed",
+   "status": "have"
+  },
+  {
+   "cat": "transition",
+   "name": "Light leak / film burn / flash transition",
+   "detect": "warm additive blobs / white peak at cut",
+   "do": "ax_light_leak_gl ax_burn_edges gl FilmBurn",
+   "status": "have"
+  },
+  {
+   "cat": "transition",
+   "name": "Push / slide / split slide",
+   "detect": "both images translate together",
+   "do": "xfade slide*, gl Slides",
+   "status": "have"
+  },
+  {
+   "cat": "transition",
+   "name": "Mask (object/foreground) wipe",
+   "detect": "boundary follows a moving object",
+   "do": "TERM-012 background-wipe recipe + subject matte",
+   "status": "partial"
+  },
+  {
+   "cat": "transition",
+   "name": "Morph cut / morph",
+   "detect": "warp between two faces/shapes",
+   "do": "gl Morph (2-clip); morph cut missing",
+   "status": "partial"
+  },
+  {
+   "cat": "transition",
+   "name": "Seamless 'invisible' transitions (object pass, dark frame)",
+   "detect": "near-black or full-occlusion frame at cut",
+   "do": "shot choice + cut on dark frame",
+   "status": "partial"
+  },
+  {
+   "cat": "transition",
+   "name": "3D cube / flip / page curl",
+   "detect": "perspective quad of outgoing image",
+   "do": "gl Cube/BookFlip/InvertedPageCurl",
+   "status": "have"
+  },
+  {
+   "cat": "camera",
+   "name": "Digital zoom / Ken Burns / push-in",
+   "detect": "global scale change via homography over shot",
+   "do": "ax_ken_burns ax_punch_in / vm edit kf",
+   "status": "have"
+  },
+  {
+   "cat": "camera",
+   "name": "Camera shake (impact, handheld)",
+   "detect": "high-frequency global translation jitter",
+   "do": "ax_earthquake ax_handheld",
+   "status": "have"
+  },
+  {
+   "cat": "camera",
+   "name": "3D camera parallax from a still (2.5D)",
+   "detect": "layered parallax (differential flow by depth)",
+   "do": "vm_depth + DepthFlow / kit relief plates",
+   "status": "have"
+  },
+  {
+   "cat": "camera",
+   "name": "Dolly zoom / vertigo",
+   "detect": "centre stable, periphery radial flow",
+   "do": "ax_dolly_zoom",
+   "status": "have"
+  },
+  {
+   "cat": "camera",
+   "name": "Dutch tilt / rotation",
+   "detect": "global rotation",
+   "do": "ax_dutch_tilt / kf rotate",
+   "status": "have"
+  },
+  {
+   "cat": "camera",
+   "name": "Reframe 16:9 -> 9:16 following subject",
+   "detect": "-",
+   "do": "vm media reframe",
+   "status": "have"
+  },
+  {
+   "cat": "camera",
+   "name": "Stabilisation",
+   "detect": "-",
+   "do": "vm media stabilize",
+   "status": "have"
+  },
+  {
+   "cat": "camera",
+   "name": "3D camera tracking (solve) + inserts",
+   "detect": "-",
+   "do": "missing (needs SfM; substitute planar/point track)",
+   "status": "missing"
+  },
+  {
+   "cat": "time",
+   "name": "Speed ramp / velocity edit",
+   "detect": "flow magnitude vs motion-in-scene ratio changes; frame duplication",
+   "do": "vm edit ramp / atlas_edit speed_ramp",
+   "status": "have"
+  },
+  {
+   "cat": "time",
+   "name": "Slow motion / fast motion / timelapse",
+   "detect": "flow magnitude per frame vs norm",
+   "do": "vm edit speed / atlas_edit",
+   "status": "have"
+  },
+  {
+   "cat": "time",
+   "name": "Freeze frame (+ push)",
+   "detect": "identical consecutive frames",
+   "do": "vm edit freeze / atlas_edit freeze",
+   "status": "have"
+  },
+  {
+   "cat": "time",
+   "name": "Reverse / rewind / boomerang",
+   "detect": "flow reversal vs scene physics (approx)",
+   "do": "atlas_edit reverse/rewind/ping_pong",
+   "status": "have"
+  },
+  {
+   "cat": "time",
+   "name": "Stutter / step print / posterize time",
+   "detect": "repeating frame patterns",
+   "do": "atlas_edit stutter/step_print, ax_posterize_time",
+   "status": "have"
+  },
+  {
+   "cat": "time",
+   "name": "Echo / trails / time displacement",
+   "detect": "ghost copies (blend of past frames)",
+   "do": "ax_echo_feedback ax_trails_zoom ax_time_rgb",
+   "status": "have"
+  },
+  {
+   "cat": "time",
+   "name": "Frame interpolation (optical flow)",
+   "detect": "-",
+   "do": "ffmpeg minterpolate",
+   "status": "have"
+  },
+  {
+   "cat": "composite",
+   "name": "Chroma key (green/blue) + spill + light wrap",
+   "detect": "flat saturated backing / subject over unrelated bg",
+   "do": "greenscreen_key.py, vm media key, ffmpeg chromakey/despill",
+   "status": "have"
+  },
+  {
+   "cat": "composite",
+   "name": "AI background removal / cutout (no green screen)",
+   "detect": "subject on replaced background",
+   "do": "vm atlas cutout (RVM model pending download approval; BiRefNet installed but ~78 s/frame on this CPU)",
+   "status": "partial"
+  },
+  {
+   "cat": "composite",
+   "name": "Rotoscope / subject matte (video)",
+   "detect": "-",
+   "do": "vm atlas cutout --model rvm (pending model)",
+   "status": "partial"
+  },
+  {
+   "cat": "composite",
+   "name": "Masking (shape masks, feather, animated)",
+   "detect": "shape-bounded effect regions",
+   "do": "film.html clip-path / mask CSS + kf; atlas mask param",
+   "status": "partial"
+  },
+  {
+   "cat": "composite",
+   "name": "Text behind subject",
+   "detect": "text occluded by moving foreground",
+   "do": "vm atlas behind FILM --clip ID --text T (cutout above a live title)",
+   "status": "partial"
+  },
+  {
+   "cat": "composite",
+   "name": "Clone effect (multiple copies of subject)",
+   "detect": "same subject appears multiple times in frame",
+   "do": "TERM-011 clone-trail recipe (needs matte)",
+   "status": "partial"
+  },
+  {
+   "cat": "composite",
+   "name": "Freeze-frame cutout stack",
+   "detect": "static cutouts of subject left behind",
+   "do": "recipe VE-01127 via matte",
+   "status": "partial"
+  },
+  {
+   "cat": "composite",
+   "name": "Silhouette / subject colour fill",
+   "detect": "flat shape of subject",
+   "do": "recipe silhouette (matte)",
+   "status": "have"
+  },
+  {
+   "cat": "composite",
+   "name": "Background wipe behind subject",
+   "detect": "bg changes, subject continuous",
+   "do": "recipe background-wipe (matte)",
+   "status": "have"
+  },
+  {
+   "cat": "composite",
+   "name": "Sky replacement",
+   "detect": "sky region differs in texture/motion",
+   "do": "missing (sky segmentation model)",
+   "status": "missing"
+  },
+  {
+   "cat": "composite",
+   "name": "Screen replacement (phone/monitor)",
+   "detect": "planar quad with different content",
+   "do": "vm atlas planar CLIP --at S --quad ... --insert PICTURE (ORB+RANSAC homography, per shot)",
+   "status": "have"
+  },
+  {
+   "cat": "composite",
+   "name": "Planar tracking + corner pin",
+   "detect": "-",
+   "do": "vm atlas planar",
+   "status": "have"
+  },
+  {
+   "cat": "composite",
+   "name": "Point/object tracking + attach text/graphic",
+   "detect": "overlay follows object",
+   "do": "vm media track (CSRT/ViT) -> kf",
+   "status": "have"
+  },
+  {
+   "cat": "composite",
+   "name": "Face tracking / face blur / beauty",
+   "detect": "face-locked overlays",
+   "do": "YuNet face model -> track; ax_beauty_smooth; mosaic",
+   "status": "partial"
+  },
+  {
+   "cat": "composite",
+   "name": "Object removal / clean plate (inpaint)",
+   "detect": "-",
+   "do": "OpenCV inpaint (Telea) baseline; LaMa missing",
+   "status": "partial"
+  },
+  {
+   "cat": "composite",
+   "name": "Blend modes (screen, add, multiply, overlay, difference, exclusion)",
+   "detect": "-",
+   "do": "film.html mix-blend-mode, ffmpeg blend",
+   "status": "have"
+  },
+  {
+   "cat": "composite",
+   "name": "Split screen / picture-in-picture / multi-panel",
+   "detect": "multiple rectangles of independent motion",
+   "do": "film.html boxes, ax_split_panels, vm media broll --mode pip",
+   "status": "have"
+  },
+  {
+   "cat": "composite",
+   "name": "Overlays (dust, light leaks, film, smoke, particles)",
+   "detect": "additive textures",
+   "do": "ax_* overlays + screen blend",
+   "status": "have"
+  },
+  {
+   "cat": "composite",
+   "name": "Depth-based compositing / fog / DOF",
+   "detect": "-",
+   "do": "vm_depth + ax_lens_bokeh",
+   "status": "partial"
+  },
+  {
+   "cat": "effect",
+   "name": "Glitch / RGB split / datamosh / VHS / CRT",
+   "detect": "channel offsets, block artefacts, scanlines",
+   "do": "ax_glitch_blocks ax_rgb_drift ax_datamosh ax_vhs_tape ax_crt_tube",
+   "status": "have"
+  },
+  {
+   "cat": "effect",
+   "name": "Glow / bloom / god rays / lens flare / light sweep",
+   "detect": "highlight halos, radial streaks",
+   "do": "ax_glow ax_bloom_soft ax_god_rays ax_lens_flare ax_light_sweep",
+   "status": "have"
+  },
+  {
+   "cat": "effect",
+   "name": "Blur family (gaussian, directional, radial, lens, tilt-shift, rack focus)",
+   "detect": "local sharpness drop (laplacian variance)",
+   "do": "ax_* blur ops",
+   "status": "have"
+  },
+  {
+   "cat": "effect",
+   "name": "Distortions (wave, ripple, twirl, bulge, turbulence, kaleidoscope, polar)",
+   "detect": "non-rigid flow field",
+   "do": "ax_* distort ops",
+   "status": "have"
+  },
+  {
+   "cat": "effect",
+   "name": "Stylize (halftone, cartoon, sketch, oil, mosaic, ASCII, LED, risograph)",
+   "detect": "pattern texture classifiers",
+   "do": "ax_* stylize ops",
+   "status": "have"
+  },
+  {
+   "cat": "effect",
+   "name": "Flash / strobe / negative / invert",
+   "detect": "luma spikes / inversion",
+   "do": "ax_exposure_flash ax_strobe ax_invert",
+   "status": "have"
+  },
+  {
+   "cat": "effect",
+   "name": "Shake + motion blur 'velocity' combo",
+   "detect": "jitter + directional blur on beats",
+   "do": "stack ax_earthquake + ax_directional_blur on beats",
+   "status": "have"
+  },
+  {
+   "cat": "effect",
+   "name": "Audio-reactive visuals",
+   "detect": "visual change correlated with audio peaks",
+   "do": "fx cues on music beats (vm media beats)",
+   "status": "partial"
+  },
+  {
+   "cat": "effect",
+   "name": "Custom effect from description",
+   "detect": "-",
+   "do": "vm atlas invent forge (GLSL)",
+   "status": "have"
+  },
+  {
+   "cat": "colour",
+   "name": "Primary correction (WB, exposure, contrast)",
+   "detect": "scopes vs neutral",
+   "do": "ax_grade / vm grade / vm scopes",
+   "status": "have"
+  },
+  {
+   "cat": "colour",
+   "name": "Looks / LUTs / film emulation",
+   "detect": "colour statistics fingerprint vs LUT bank",
+   "do": "vm grade --lut (296 LUTs), ax_film_print",
+   "status": "have"
+  },
+  {
+   "cat": "colour",
+   "name": "Shot matching",
+   "detect": "-",
+   "do": "vm grade match (histogram transfer)",
+   "status": "partial"
+  },
+  {
+   "cat": "colour",
+   "name": "Selective colour / colour pop / leave colour",
+   "detect": "single hue saturated, rest grey",
+   "do": "ax_leave_color",
+   "status": "have"
+  },
+  {
+   "cat": "colour",
+   "name": "Secondary grading with masks / power windows",
+   "detect": "-",
+   "do": "atlas op with mask param (partial)",
+   "status": "partial"
+  },
+  {
+   "cat": "type",
+   "name": "Kinetic typography (pop, slide, typewriter, decode, 3D)",
+   "detect": "OCR boxes + per-word appearance timing",
+   "do": "atlas_text 32 families / live text pages",
+   "status": "have"
+  },
+  {
+   "cat": "type",
+   "name": "Word-by-word captions with highlight",
+   "detect": "OCR word builds synced to ASR",
+   "do": "dissect captions / atlas word_highlight",
+   "status": "have"
+  },
+  {
+   "cat": "type",
+   "name": "Number counters / stats",
+   "detect": "OCR numbers changing per frame",
+   "do": "atlas counter / kit counter pages",
+   "status": "have"
+  },
+  {
+   "cat": "type",
+   "name": "Lower thirds, callouts, arrows, highlights",
+   "detect": "graphic boxes with text near subject",
+   "do": "motion kit / HyperFrames",
+   "status": "have"
+  },
+  {
+   "cat": "type",
+   "name": "Text tracked to object",
+   "detect": "text box following flow",
+   "do": "vm media track -> kf on title page",
+   "status": "have"
+  },
+  {
+   "cat": "motion",
+   "name": "Keyframe animation with easing (position/scale/rotation/opacity)",
+   "detect": "-",
+   "do": "vm edit kf (CSS keyframes)",
+   "status": "have"
+  },
+  {
+   "cat": "motion",
+   "name": "Shape layers, icons, UI, charts, maps (motion graphics)",
+   "detect": "flat vector graphics",
+   "do": "HyperFrames motion kit, vm graphic",
+   "status": "have"
+  },
+  {
+   "cat": "motion",
+   "name": "Particles / emitters",
+   "detect": "many small moving sprites",
+   "do": "ax_embers ax_snowfall ax_sparkles, kit particles",
+   "status": "have"
+  },
+  {
+   "cat": "motion",
+   "name": "3D text / objects",
+   "detect": "-",
+   "do": "voxel kit type3d, Three.js pages",
+   "status": "have"
+  },
+  {
+   "cat": "motion",
+   "name": "Stickers / emojis / meme inserts",
+   "detect": "small cutout overlays",
+   "do": "OpsGen library stickers",
+   "status": "have"
+  },
+  {
+   "cat": "sound",
+   "name": "SFX on cuts (whoosh, hit, riser, stinger)",
+   "detect": "transient onsets aligned with cuts",
+   "do": "fx_pass sounds, atlas risers, sfx library",
+   "status": "have"
+  },
+  {
+   "cat": "sound",
+   "name": "Music edit on phrases / beat grid",
+   "detect": "librosa beats/sections",
+   "do": "music_map.py, sound_mix.py",
+   "status": "have"
+  },
+  {
+   "cat": "sound",
+   "name": "Ducking / mix / loudness",
+   "detect": "-",
+   "do": "sound_mix.py (-14 LUFS)",
+   "status": "have"
+  },
+  {
+   "cat": "sound",
+   "name": "Tape stop, filter sweep, reverse reverb, delay throw, silence drop",
+   "detect": "spectral sweep / pitch drop patterns",
+   "do": "atlas_edit sound ops",
+   "status": "have"
+  },
+  {
+   "cat": "sound",
+   "name": "Voice cleanup (denoise, de-ess, EQ)",
+   "detect": "-",
+   "do": "vm media denoise, ffmpeg afftdn/deesser",
+   "status": "have"
+  },
+  {
+   "cat": "structure",
+   "name": "Hook in the first second",
+   "detect": "event density in first 1 s",
+   "do": "fx_pass hook gate",
+   "status": "have"
+  },
+  {
+   "cat": "structure",
+   "name": "Open loops / payoff / CTA",
+   "detect": "script analysis",
+   "do": "vm story, open_loops.py",
+   "status": "have"
+  },
+  {
+   "cat": "structure",
+   "name": "Pattern interrupts every 3-7 s",
+   "detect": "event spacing",
+   "do": "fx_pass check",
+   "status": "have"
+  },
+  {
+   "cat": "structure",
+   "name": "Brainrot stack / split-screen gameplay",
+   "detect": "stacked vertical layers",
+   "do": "film.html stacked boxes",
+   "status": "have"
+  },
+  {
+   "cat": "structure",
+   "name": "Greenscreen explainer side-swap",
+   "detect": "presenter cutout alternating sides",
+   "do": "cutout + box kf",
+   "status": "partial"
+  },
+  {
+   "cat": "workflow",
+   "name": "Reference replication (any video -> same edit on my footage)",
+   "detect": "-",
+   "do": "vm dissect + vm atlas detect REF --id R + vm atlas detect --id R --onto FILM (85 % top-1 / 93 % top-3 on known effects)",
+   "status": "have"
+  },
+  {
+   "cat": "workflow",
+   "name": "Scout most-viewed references in a niche",
+   "detect": "-",
+   "do": "vm scout (Firecrawl needs an API key here; agent web search fallback)",
+   "status": "partial"
+  },
+  {
+   "cat": "workflow",
+   "name": "Learn from my hand edits",
+   "detect": "-",
+   "do": "vm atlas learn FILM (snapshot diff -> taste, pace, rule candidates)",
+   "status": "have"
+  },
+  {
+   "cat": "workflow",
+   "name": "Live preview without rendering",
+   "detect": "-",
+   "do": "vm atlas live FILM (WebGL atlas effects, time remaps, kinetic titles as live clips); default after vm run deliver",
+   "status": "have"
+  },
+  {
+   "cat": "workflow",
+   "name": "Proxies for smooth playback",
+   "detect": "-",
+   "do": "vm atlas proxy FILM on|off (960p, keyframe every 6 frames)",
+   "status": "have"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+<template>
+  <!-- s15 · 74.20–78.55 · "...darwaze pe O-T-P. 'Kapde kahaan hain?' wala phone... ab nahi aata."
+       Style: THE DOOR (warm hallway, real door swing in 3D) → CALLBACK TO THE OLD PHONE → SILENCE.
+       · 0.00 the doorbell rings (ring waves); the door swings open in 3D; the network rider stands there with the bag.
+       · 0.74 "O-T-P": the customer's phone slides in; the OTP boxes fill 4-8-2-7 one key at a time (key flashes),
+         "Delivered ✓" floods, the bag is handed over (slides across).
+       · 2.02 "'KAPDE KAHAAN HAIN?' WALA PHONE…": cut to the old keypad phone from the start of the film, buzzing, with
+         its "Bhaiya, kapde kahaan hain?" bubble.
+       · 3.60 "AB NAHI AATA": the bubble POPS, the buzzing stops dead, a big mute slash, "🔕" and the phone slides down
+         into a drawer that slams shut; the mascot leans back relaxed. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #2a1a12; font-family: Inter, sans-serif; }
+    #p-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #p-hall { position: absolute; inset: 0; background: linear-gradient(180deg, #f1dfc4 0%, #e5ccaa 70%, #8a5a3b 70%, #6b4226 100%); }
+    #p-frame { position: absolute; left: 190px; top: 380px; width: 620px; height: 1000px; background: #4a2c18; box-shadow: inset 0 0 0 22px #6b4226, 0 30px 60px rgba(0,0,0,.35); perspective: 1800px; }
+    #p-in { position: absolute; left: 22px; top: 22px; right: 22px; bottom: 0; background: radial-gradient(ellipse at 50% 40%, #fff7e0, #ffd9a0 60%, #c98f50); overflow: hidden; }
+    #p-rider { position: absolute; left: 40px; top: 360px; width: 520px; height: 574px; }
+    #p-rider img { width: 100%; height: 100%; object-fit: contain; }
+    #p-door { position: absolute; left: 22px; top: 22px; right: 22px; bottom: 0; transform-origin: 0 50%; background: linear-gradient(90deg, #8a4f2a, #a8653a 50%, #8a4f2a); box-shadow: inset 0 0 0 4px #5e3418; }
+    #p-door i { position: absolute; left: 60px; right: 60px; height: 360px; border: 10px solid #74401f; border-radius: 8px; }
+    #p-door b { position: absolute; right: 40px; top: 470px; width: 40px; height: 40px; border-radius: 50%; background: #ffd23f; box-shadow: 0 4px 0 #a87d00; }
+    #p-plate { position: absolute; left: 400px; top: 404px; width: 280px; padding: 10px 0; text-align: center; background: #222; color: #ffd23f; font: 900 34px Inter; border-radius: 10px; }
+    #p-phw { position: absolute; inset: 0; z-index: 20; perspective: 2000px; }
+    #p-key { position: absolute; left: 0; width: 1080px; top: 160px; z-index: 25; text-align: center; }
+    #p-old { position: absolute; inset: 0; z-index: 30; opacity: 0; background: radial-gradient(ellipse at 50% 50%, #2b2f3a, #101218 70%); }
+    #p-kp { position: absolute; left: 330px; top: 760px; width: 420px; height: 640px; }
+    #p-kp img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 30px rgba(0,0,0,.6)); }
+    #p-bub { position: absolute; left: 130px; top: 430px; width: 820px; padding: 34px 40px 44px; border-radius: 50px 50px 50px 10px; background: #fff; color: #0b141a; font: 900 76px/1.05 Inter; box-shadow: 0 14px 0 #c9d3d6; }
+    #p-bub b { color: #e8402f; }
+    #p-mute { position: absolute; left: 290px; top: 760px; width: 500px; height: 640px; z-index: 3; opacity: 0; }
+    #p-drawer { position: absolute; left: 140px; top: 1500px; width: 800px; height: 420px; z-index: 4; background: linear-gradient(180deg, #8a5a3b, #5e3a22); border-top: 14px solid #a87442; box-shadow: 0 -20px 40px rgba(0,0,0,.4); }
+    #p-drawer i { position: absolute; left: 330px; top: 60px; width: 140px; height: 26px; border-radius: 13px; background: #2a1a12; }
+    #p-shh { position: absolute; left: 0; width: 1080px; top: 170px; text-align: center; z-index: 6; }
+    #p-ocv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 40; pointer-events: none; }
+    #p-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
+    <div id="p-cam">
+      <div id="p-hall"></div>
+      <div id="p-frame"><div id="p-in"><div id="p-rider"><img src="assets/gen/rider.png" /></div></div><div id="p-door"><i style="top:60px"></i><i style="top:480px"></i><b></b></div></div>
+      <div id="p-plate">FLAT 302</div>
+      <div id="p-phw"></div>
+      <div id="p-key"></div>
+      <div id="p-old">
+        <div id="p-kp"><img src="assets/gen/keypad.png" /></div>
+        <svg id="p-mute" viewBox="0 0 500 640"><circle cx="250" cy="320" r="230" fill="none" stroke="#ff2d3d" stroke-width="36"/><line x1="90" y1="160" x2="410" y2="480" stroke="#ff2d3d" stroke-width="36" stroke-linecap="round"/></svg>
+        <div id="p-bub">"Bhaiya, kapde <b>kahaan</b> hain?"</div>
+        <div id="p-drawer"><i></i></div>
+        <div id="p-shh"></div>
+      </div>
+    </div>
+    <canvas id="p-ocv" width="1080" height="1920"></canvas>
+    <div id="p-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#p-cam');
+      const DUR = 4.35;
+      const T = { darwaze: 0.16, pe: 0.6, otp: 0.74, kapde: 2.02, kahaan: 2.36, hain: 2.58, wala: 2.72, phone: 2.94, ab: 3.6, nahi: 3.76, aata: 3.96 };
+      const { clamp, lerp, R, E } = L;
+      const oc = $('#p-ocv').getContext('2d');
+      const OPEN = T.darwaze + 0.05, CUT = T.kapde - 0.08, POP = T.ab - 0.02;
+
+      // ---------------------------------------------------------------- the door swings open, the rider is there
+      MK.drive(tl, 0, DUR, (lt) => {
+        const o = E('back.out(1.2)')(clamp((lt - OPEN) / 0.5));
+        gsap.set('#p-door', { rotationY: -o * 105 });
+        gsap.set('#p-rider', { x: lerp(-60, 0, o), scale: lerp(0.94, 1, o), y: Math.sin(lt * 3) * 4 });
+        gsap.set(['#p-frame', '#p-plate'], { scale: lerp(1.15, 1, E('power2.out')(clamp(lt / 0.8))) });
+      });
+
+      // ---------------------------------------------------------------- the OTP phone
+      const PH = { left: 600, top: 820, w: 400, h: 820 };
+      const { ph, s: otp } = APP.phoneWith($('#p-phw'), LA.otp({ code: '4827' }), { ...PH, r: 62, b: 12, depth: 26 });
+      const K = ph.sw / 390, DIG = [T.otp + 0.05, T.otp + 0.25, T.otp + 0.45, T.otp + 0.65];
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - T.pe + 0.05) / 0.35), out = clamp((lt - CUT + 0.1) / 0.2);
+        gsap.set(ph.el, { y: lerp(1200, 0, E('back.out(1.3)')(q)) + out * 1200 });
+        ph.setTilt(6, lerp(-30, -10, q) + Math.sin(lt * 1.5) * 3, lerp(12, 4, q));
+        DIG.forEach((t, i) => { const d = LA.q(otp, 'dg' + i), b = LA.q(otp, 'b' + i); const on = lt > t; if (d) { d.style.opacity = on ? '1' : '0'; gsap.set(d, { scale: on ? 1 + 0.5 * Math.exp(-(lt - t) * 14) : 0.4 }); } if (b) b.style.boxShadow = on ? '0 0 0 3px #14c8c0' : (lt > t - 0.2 && lt < t ? '0 0 0 3px #ffd23f' : ''); });
+        const dn = LA.q(otp, 'done'); if (dn) dn.style.opacity = String(clamp((lt - DIG[3] - 0.2) / 0.15));
+        const dc = LA.q(otp, 'donec'); if (dc) gsap.set(dc, { scale: lerp(0.2, 1, E('back.out(3)')(clamp((lt - DIG[3] - 0.25) / 0.25))) });
+      });
+      const key = L.word($('#p-key'), 'O · T · P', { size: 150, color: '#ffffff', dark: '#0a6f78', n: 14, step: 1.7 });
+      key.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, scale: 0.2, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: 'back.out(3)', immediateRender: false }, T.otp - 0.04 + i * 0.04));
+      key.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: -60, duration: 0.12 }, DIG[3] + 0.2 + i * 0.01));
+      const dl = L.word($('#p-key'), 'DELIVERED ✓', { top: 20, size: 110, color: '#16c46b', dark: '#0b5a30', n: 10, step: 1.5 });
+      dl.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.2, ease: 'power3.out', immediateRender: false }, DIG[3] + 0.3 + i * 0.02));
+
+      // ---------------------------------------------------------------- callback: the old phone, then silence
+      MK.drive(tl, 0, DUR, (lt) => {
+        const on = clamp((lt - CUT) / 0.12);
+        gsap.set('#p-old', { opacity: on, clipPath: `circle(${on * 140}% at 50% 60%)` });
+        const muted = lt > POP + 0.05;
+        const buzz = !muted && Math.floor(lt * 5) % 2 === 0 ? Math.sin(lt * 100) * 10 : 0;
+        const drop = E('power3.in')(clamp((lt - T.nahi - 0.05) / 0.3));
+        gsap.set('#p-kp', { x: buzz, rotation: buzz * 0.5 + (muted ? -4 : 0), y: drop * 700, scale: lerp(1.15, 1, E('power2.out')(clamp((lt - CUT) / 0.4))) });
+        gsap.set('#p-mute', { opacity: muted && drop < 0.6 ? 1 : 0, scale: lerp(2.4, 1, E('power4.in')(clamp((lt - POP - 0.05) / 0.15))), y: drop * 700 });
+        // bubble: inflate, then POP
+        const bq = clamp((lt - CUT - 0.05) / 0.25);
+        const pop = lt > POP;
+        gsap.set('#p-bub', { opacity: pop ? 0 : bq, scale: lerp(0.2, 1, E('back.out(2)')(bq)) * (1 + 0.02 * Math.sin(lt * 25)), rotation: -3 + Math.sin(lt * 4) * 1.5 });
+        // the drawer rises from below and slams shut over the phone
+        const dr = clamp((lt - T.nahi - 0.25) / 0.2);
+        gsap.set('#p-drawer', { y: lerp(500, 0, E('power4.out')(dr)) });
+        // canvas: ring waves while ringing, bubble pop shards
+        oc.clearRect(0, 0, 1080, 1920);
+        if (lt < OPEN + 0.3) for (let k = 0; k < 3; k++) { const p = ((lt * 1.8) + k / 3) % 1; L.ring(oc, 860, 560, p, { r: 300, col: '255,210,63', w: 8 }); }
+        if (on > 0 && !muted) for (let k = 0; k < 3; k++) { const p = ((lt * 1.6) + k / 3) % 1; L.ring(oc, 540, 1080, p, { r: 520, col: '255,90,78', w: 10 }); }
+        if (pop && lt < POP + 0.5) { const p = (lt - POP) / 0.5; for (let i = 0; i < 30; i++) { const q = R(10 + i), a = q() * 6.283, d = p * (200 + q() * 500); oc.fillStyle = `rgba(255,255,255,${1 - p})`; oc.save(); oc.translate(540 + Math.cos(a) * d, 560 + Math.sin(a) * d); oc.rotate(a + p * 4); oc.fillRect(-14, -8, 28, 16); oc.restore(); } }
+      });
+      const me = U5.mascot($('#p-old'), ['m-relax'], { left: 590, top: 1120, w: 470, h: 760, z: 5 });
+      MK.drive(tl, 0, DUR, (lt) => { const q = clamp((lt - T.aata) / 0.25); me.show('m-relax', q); gsap.set(me.el, { x: lerp(500, 0, E('back.out(1.4)')(q)), rotation: lerp(10, -2, q) }); });
+      const sh = L.word($('#p-shh'), 'AB NAHI AATA 🔕', { size: 96, color: '#ffffff', dark: '#3b22b8', n: 10, step: 1.5 });
+      sh.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: -200, rotation: (i % 2 ? 20 : -20) }, { opacity: 1, y: 0, rotation: 0, duration: 0.24, ease: 'back.out(2.4)', immediateRender: false }, T.ab + i * 0.02));
+      FX.kick(tl, cam, OPEN + 0.2, { s: 1.03, r: -0.6, dur: 0.35 });
+      FX.kick(tl, cam, DIG[3] + 0.2, { s: 1.05, r: 1, dur: 0.4 });
+      FX.kick(tl, cam, POP, { s: 1.07, r: -1.6, dur: 0.45 });
+      FX.kick(tl, cam, T.nahi + 0.45, { s: 1.05, r: 1.2, dur: 0.4 });
+      tl.fromTo('#p-flash', { opacity: 0.5 }, { opacity: 0, duration: 0.12, immediateRender: false }, POP);
+      window.__timelines['s15'] = tl;
+    })();
+  </script>
+</template>

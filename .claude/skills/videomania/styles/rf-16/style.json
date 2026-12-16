@@ -1,0 +1,181 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 90.0,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 17,
+  "cuts_per_sec": 0.189,
+  "asl": 5.98,
+  "p10": 1.853,
+  "p50": 5.167,
+  "p90": 8.753,
+  "first_cut": 6.767
+ },
+ "energy": {
+  "mean": 0.112,
+  "events_per_sec": 0.244,
+  "event_gap_p50": 1.5,
+  "curve": [
+   0.042,
+   0.078,
+   0.048,
+   0.178,
+   0.129,
+   0.105,
+   0.049,
+   0.151,
+   0.155,
+   0.12,
+   0.215,
+   0.106,
+   0.115,
+   0.088,
+   0.125,
+   0.142,
+   0.145,
+   0.137,
+   0.104,
+   0.251,
+   0.621,
+   0.1,
+   0.09,
+   0.092,
+   0.052,
+   0.032,
+   0.5,
+   0.031,
+   0.02,
+   0.029,
+   0.204,
+   0.241,
+   0.1,
+   0.097,
+   0.087,
+   0.052,
+   0.022,
+   0.019,
+   0.021,
+   0.223,
+   0.21,
+   0.308,
+   0.158,
+   0.088,
+   0.093,
+   0.05,
+   0.036,
+   0.122,
+   0.127,
+   0.129,
+   0.066,
+   0.026,
+   0.074,
+   0.063,
+   0.424,
+   0.032,
+   0.031,
+   0.052,
+   0.062,
+   0.068,
+   0.064,
+   0.115,
+   0.203,
+   0.15,
+   0.149,
+   0.136,
+   0.111,
+   0.104,
+   0.08,
+   0.057,
+   0.038,
+   0.159,
+   0.112,
+   0.034,
+   0.042,
+   0.159,
+   0.237,
+   0.062,
+   0.236,
+   0.056,
+   0.03,
+   0.033,
+   0.039,
+   0.032,
+   0.032,
+   0.019,
+   0.012,
+   0.053,
+   0.106,
+   0.07
+  ],
+  "flashes": 3,
+  "flashes_per_10s": 0.33,
+  "spikes": 11,
+  "spikes_per_10s": 1.22
+ },
+ "frame": {
+  "graphic_density": 0.0774,
+  "face_share": 0.243,
+  "luma": 0.309,
+  "contrast": 0.148,
+  "saturation": 0.432,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#141e25",
+    "share": 0.391
+   },
+   {
+    "hex": "#313e47",
+    "share": 0.262
+   },
+   {
+    "hex": "#e8c7b2",
+    "share": 0.133
+   },
+   {
+    "hex": "#7a7876",
+    "share": 0.133
+   },
+   {
+    "hex": "#b54d3e",
+    "share": 0.082
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.042,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -14.4,
+   "lra": 3.9,
+   "true_peak": -1.6
+  },
+  "hits_per_10s": 13.1,
+  "silence_share": 0.0,
+  "bpm": 125.0,
+  "dynamics_db": 10.1
+ },
+ "id": "rf-16",
+ "name": "Flat vector story",
+ "family": "illustration",
+ "tags": [
+  "graphic-heavy",
+  "dark-ground",
+  "slow-cut"
+ ],
+ "source": "16_subscribe-to-motiondesigners-2d-see-more-on-www-mo_933230354040919306.mp4",
+ "notes": "Flat vector narrative (1946) in a warm palette with big red numerals; a landscape film rotated sideways inside the vertical frame; cinematic camera moves. Build: illustrated plates with parallax and a big numeral; keep the palette warm.",
+ "family_measured": "kinetic-graphics",
+ "look": [
+  "vector",
+  "narrative",
+  "sideways"
+ ]
+}

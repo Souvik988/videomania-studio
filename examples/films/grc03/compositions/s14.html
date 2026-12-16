@@ -1,0 +1,52 @@
+<template>
+  <!-- s14 · 54.72–57.42 · "Customised ka matlab... sirf logo nahi hota."
+       STYLE: PHOTOREAL MACRO (studio white, real vinyl sticker, watch-like machinery in PBR steel, brass and copper).
+       The film's thesis in one shot: the clone's whole face is a STICKER.
+       · 0.24 phone glides in, macro orbit · 0.88 "MATLAB": fingertip-press on the logo, it wobbles like vinyl
+       · 1.22 "SIRF LOGO": a circular logo sticker peels off by itself and flips away · 1.64 a corner of the whole screen lifts
+       · 2.04 "NAHI": the entire skin rips off in one roll; under it: gears, springs, a rotor, copper lanes: the actual work -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e9edf1; }
+    #s14-gl, #s14-ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+    <canvas id="s14-gl" width="1080" height="1920"></canvas>
+    <canvas id="s14-ui" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s14', 2.70, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K; const ui = c('#s14-ui');
+      const T = { cus: 0.24, ka: 0.76, mat: 0.88, sirf: 1.22, logo: 1.64, nahi: 2.04, hota: 2.22 };
+      const st = T3.stage(q('#s14-gl'), { fov: 30, bg: 0xdfe5ea, exposure: 0.8, bloom: 0.2, th: 1, vig: 0.3, grain: 0.014 }); const S = st.scene; T3.light(S, 'clinic', { sh: 7 }); S.environmentIntensity = 0.5; const bk = T3.plane(40, 60, T3.pbr(0xdfe5ea, { r: 0.9, env: 0.3 })); bk.position.z = -2.6; bk.receiveShadow = true; S.add(bk);
+      const W = 3.9, H = 8.1; const P = new THREE.Group(); S.add(P);
+      const steel = T3.pbr(0xbfc6cf, { m: 1, r: 0.26, bump: T3.brushed(), bs: 0.2 }), brass = T3.pbr(0xe0ac4c, { m: 1, r: 0.24 }), copper = T3.pbr(0xd5743a, { m: 1, r: 0.3 }), dark = T3.pbr(0x14171d, { m: 0.7, r: 0.35 }), ruby = T3.pbr(0xe0203a, { r: 0.08, cc: 1, em: 0x500008, ei: 0.6 });
+      // ------------------------------------------------------------ phone frame: four rails round a deep well
+      const rim = T3.pbr(0x2a2d35, { m: 0.95, r: 0.22, cc: 0.6 }); [[0, H / 2, W + 0.5, 0.26], [0, -H / 2, W + 0.5, 0.26], [-W / 2 - 0.12, 0, 0.26, H], [W / 2 + 0.12, 0, 0.26, H]].forEach(([x, y, w, h]) => P.add(T3.at(T3.box(w, h, 1.1, 0.12, rim), x, y, -0.4))); const floor = T3.plane(W, H, T3.pbr(0x0e1a18, { m: 0.5, r: 0.4 })); floor.position.z = -0.85; floor.receiveShadow = true; P.add(floor);
+      // ------------------------------------------------------------ machinery
+      const gear = (r, n, mat, d = 0.16) => { const s = new THREE.Shape(); for (let i = 0; i < n * 4; i++) { const a = (i / (n * 4)) * 6.2832, k = i % 4 < 2 ? r : r - 0.13; i ? s.lineTo(Math.cos(a) * k, Math.sin(a) * k) : s.moveTo(Math.cos(a) * k, Math.sin(a) * k); } const spokes = 5; for (let i = 0; i < spokes; i++) { const a0 = (i / spokes) * 6.2832 + 0.18, a1 = ((i + 1) / spokes) * 6.2832 - 0.18, h = new THREE.Path(); h.absarc(0, 0, r * 0.72, a0, a1, false); h.absarc(0, 0, r * 0.32, a1 - 0.2, a0 + 0.2, true); h.closePath(); s.holes.push(h); } const g = new THREE.Group(); g.add(T3.mesh(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: 0.018, bevelThickness: 0.018, bevelSegments: 2, curveSegments: 10 }), mat)); const hub = T3.cyl(r * 0.16, r * 0.16, d + 0.14, steel, 24); hub.rotation.x = 1.57; hub.position.z = d / 2; g.add(hub); const j = T3.ball(r * 0.09, ruby, 14); j.position.z = d + 0.1; g.add(j); return g; };
+      const gears = [[-0.95, 2.6, 0.92, 18, brass, 1, -0.62], [0.72, 2.95, 0.72, 14, steel, -1.29, -0.62], [0.95, 1.45, 0.86, 17, copper, 1.06, -0.5], [-0.75, 0.95, 0.66, 13, steel, -1.38, -0.62], [-1.15, -0.55, 0.82, 16, brass, 1.12, -0.5], [0.55, -0.35, 1.02, 20, steel, -0.9, -0.66], [1.2, -1.95, 0.64, 12, brass, 1.5, -0.5], [-0.45, -2.1, 0.96, 19, copper, -0.95, -0.62], [0.75, -3.15, 0.6, 12, steel, 1.55, -0.56], [-1.25, -3.3, 0.54, 11, brass, -1.7, -0.5], [-1.3, 3.55, 0.42, 9, copper, -2.1, -0.46]].map(([x, y, r, n, m, sp, z]) => { const g = gear(r, n, m); T3.at(g, x, y, z); P.add(g); return [g, sp]; });
+      const lanes = []; { const r = R(6); for (let i = 0; i < 22; i++) { const v = r() > 0.5, l = 0.6 + r() * 1.5, x = v ? -1.8 + r() * 3.6 : (r() - 0.5) * (3.7 - l), y = v ? (r() - 0.5) * (7.8 - l) : -3.8 + r() * 7.6; P.add(T3.at(T3.box(v ? 0.05 : l, v ? l : 0.05, 0.02, 0, copper), x, y, -0.83)); } for (let i = 0; i < 16; i++) { const d = T3.mesh(new THREE.SphereGeometry(0.05, 10, 8), T3.glow(i % 2 ? 0xff8a3c : 0x5fffc0, 3), false); d.k = [r(), r(), r() > 0.5]; P.add(d); lanes.push(d); } } const bal = T3.mesh(new THREE.TorusGeometry(0.62, 0.05, 12, 60), brass); T3.at(bal, 0.1, 0.4, -0.24); P.add(bal); const bar = T3.box(1.2, 0.06, 0.05, 0.02, brass); bal.add(bar); const spring = []; for (let i = 0; i < 9; i++) { const t = T3.mesh(new THREE.TorusGeometry(0.12 + i * 0.045, 0.012, 6, 40, 5.6), steel, false); bal.add(t); spring.push(t); }
+      const eng = T3.text('AAPKA KAAM', { size: 0.4, depth: 0.1, bevel: 0.012, mat: brass }); T3.at(eng, 0, -0.18, 0.02); eng.visible = false; P.add(eng);
+      // ------------------------------------------------------------ the skin: vinyl sheet with the clone app printed on it
+      const skT = T3.ctex(780, 1620, (x) => { CLONE.paint(x, 780, 1620, { i: 0, logoK: 0 }); }); const skin = T3.sheet(W - 0.02, H - 0.1, 34, 66, T3.pbr(0xb4b4b4, { map: skT.tex, r: 0.3, cc: 0.9, ccr: 0.1, ds: true })); skin.material.side = THREE.FrontSide; P.add(skin); const under = new THREE.Mesh(skin.geometry, T3.pbr(0xf6f4ee, { r: 0.6 })); under.material.side = THREE.BackSide; under.castShadow = true; P.add(under);
+      // the round logo sticker
+      const lgT = T3.ctex(512, 512, (x) => { x.fillStyle = '#fff'; x.beginPath(); x.arc(256, 256, 250, 0, 7); x.fill(); x.fillStyle = '#1f9d55'; x.beginPath(); x.arc(256, 256, 218, 0, 7); x.fill(); CLONE.logo(x, 0, 256, 262, 128, '#fff'); }); const lg = T3.sheet(1.7, 1.7, 26, 26, T3.pbr(0xbdbdbd, { map: lgT.tex, r: 0.25, cc: 1, tr: true })); const lgB = new THREE.Mesh(lg.geometry, T3.pbr(0xf6f4ee, { r: 0.6, tr: true, map: lgT.tex })); lgB.material.side = THREE.BackSide; lgB.material.color.set(0xffffff); P.add(lg, lgB); lg.castShadow = true; lg.material.alphaTest = 0.4; lgB.material.alphaTest = 0.4;
+      const dust = []; { const r = R(88); for (let i = 0; i < 40; i++) { const m = T3.ball(0.03, T3.pbr(0xffffff, { r: 0.5 }), 8); m.k = [r(), r(), r(), r()]; S.add(m); dust.push(m); } }
+
+      return (lt) => {
+        gears.forEach(([g, sp]) => { g.rotation.z = lt * 2.6 * sp; }); bal.rotation.z = Math.sin(lt * 17) * 1.1; spring.forEach((t, i) => { t.rotation.z = Math.sin(lt * 17) * 0.12 * i; }); lanes.forEach((d) => { const [u, v, s] = d.k, p = (lt * 1.3 + v) % 1; d.position.set(s ? lerp(-1.9, 1.9, p) : -1.8 + u * 3.6, s ? -3.8 + u * 7.6 : lerp(-3.9, 3.9, p), -0.78); });
+        // ---- logo: pressed, wobbles, peels, flies
+        const pr = lt > T.mat ? Math.exp(-(lt - T.mat) * 7) * Math.sin((lt - T.mat) * 34) : 0, lp = K(lt, T.sirf - 0.1, T.logo, 'power1.inOut'), lf = Math.max(0, lt - T.logo + 0.02); T3.peel(lg, lp * 0.82, { rad: 0.24, dir: 0.7, lift: 0.03 }); lg.position.set(-0.75 + lf * 5, 2.55 + lf * 4 - lf * lf * 6, 0.06 + lp * 0.25 + lf * 9); lg.rotation.set(lf * -5, lf * 4, lf * 3); lg.scale.setScalar(1 + pr * 0.14); lgB.position.copy(lg.position); lgB.rotation.copy(lg.rotation); lgB.scale.copy(lg.scale); lg.visible = lgB.visible = lf < 0.6;
+        // ---- whole skin: corner teases on "logo", rips on "nahi"
+        const tease = E('power2.out')(K(lt, T.logo - 0.1, T.logo + 0.2)) * 0.2 + Math.sin(lt * 18) * 0.006 * K(lt, T.logo, T.nahi), rip = E('power2.inOut')(K(lt, T.nahi - 0.08, T.nahi + 0.3)); const p = lerp(tease, 1, rip); T3.peel(skin, p, { rad: lerp(0.3, 0.62, rip), dir: -0.62, lift: 0.02 }); const fly = Math.max(0, lt - T.nahi - 0.22); skin.position.set(-fly * 12, fly * 9, fly * 10); skin.rotation.z = fly * 2; under.position.copy(skin.position); under.rotation.copy(skin.rotation); skin.visible = under.visible = fly < 0.5;
+        dust.forEach((m) => { const [u, v, w, e] = m.k, t = lt - T.nahi - u * 0.24; m.visible = t > 0 && t < 0.5; if (!m.visible) return; m.position.set((0.5 - u) * 5 + (v - 0.5) * 3 * t, (u - 0.5) * 8 + w * 4 * t - 5 * t * t, 0.5 + e * 7 * t); });
+        // ---- phone + camera: macro orbit, pulls back for the rip, pushes into the machine
+        P.rotation.set(Math.sin(lt * 1.4) * 0.05 - 0.04, lerp(-1.1, 0.2, E('power2.out')(clamp(lt / 1.25))) + Math.sin(lt * 1.8) * 0.06 - rip * 0.22, 0.03); P.position.y = -0.15 - K(lt, T.sirf, T.nahi) * 0.75;
+        const CAM = [{ t: 0, p: [3.4, 5.2, 12], l: [-0.5, 2.2, 0], fov: 30 }, { t: T.mat, p: [0.6, 3.2, 9.2], l: [-0.5, 2.3, 0], fov: 30, ease: 'power3.out' }, { t: T.sirf + 0.1, p: [-0.8, 3.0, 9.8], l: [-0.35, 2.2, 0], fov: 30 }, { t: T.nahi, p: [-1.2, 1.0, 21], l: [0, 0.2, 0], fov: 30, ease: 'power3.inOut' }, { t: 2.7, p: [1.6, 0.6, 18.8], l: [0, -0.1, 0], fov: 30, ease: 'power2.out' }]; const sh = [[T.mat, 0.05], [T.nahi, 0.2]].reduce((v, [t, k]) => { const s = T3.shake(lt, t, k, 0.3); return v.map((z, i) => z + s[i]); }, [0, 0, 0]); T3.cam(st.cam, CAM, lt, sh); st.render(lt);
+
+        // ================================================================ clean commercial type
+        ui.setTransform(1, 0, 0, 1, 0, 0); ui.clearRect(0, 0, 1080, 1920); ui.textAlign = 'center'; const word = (s, y, size, t0, col, o = 1) => { const k = clamp((lt - t0 + 0.04) / 0.2); if (k <= 0 || o <= 0) return; ui.save(); ui.globalAlpha = k * o; ui.translate(540, y + (1 - E('power3.out')(k)) * 60); ui.font = `900 ${size}px Inter`; ui.letterSpacing = `${-size * 0.04}px`; ui.lineJoin = 'round'; ui.strokeStyle = 'rgba(255,255,255,.95)'; ui.lineWidth = size * 0.16; ui.strokeText(s, 0, 0); ui.fillStyle = col; ui.fillText(s, 0, 0); ui.restore(); }; const o1 = 1 - K(lt, T.sirf - 0.1, T.sirf); word('Customised?', 250, 150, T.cus, '#16181d', o1); word(lt < T.nahi - 0.04 ? 'Sirf logo' : 'Sirf logo nahi.', 250, 140, T.sirf, lt < T.nahi - 0.04 ? '#16181d' : '#e8352b');
+      };
+    });
+  </script>
+</template>

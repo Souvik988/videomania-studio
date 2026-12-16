@@ -42,10 +42,44 @@ Requirements:
 - Do NOT write a script or fabricate a PNG any other way.
 - Save the result as out.png in your current working directory (relative path out.png).
 - Reply with only the file name."
-if ! codex exec --skip-git-repo-check -s workspace-write -C "$cw" "${args[@]}" -- "$full" </dev/null >"$log" 2>&1; then
-  echo "gpt_image_ref: codex failed; last lines:" >&2; tail -n 30 "$log" >&2; exit 1
-fi
+run_image() {
+  codex exec "$@" --skip-git-repo-check -s workspace-write -C "$cw" "${args[@]}" -- "$full" </dev/null >"$log" 2>&1
+}
+
+session_result() {
+  local session codex_dir
+  session="$(sed -nE 's/^session id: ([0-9a-fA-F-]{36})\r?$/\1/p' "$log" | tail -n 1)"
+  [[ -n "$session" ]] || return 1
+  codex_dir="${CODEX_HOME:-$HOME/.codex}"
+  if command -v cygpath >/dev/null 2>&1; then codex_dir="$(cygpath -u "$codex_dir")"; fi
+  local candidates=("$codex_dir/generated_images/$session/"*.png)
+  # Trust the current Codex session only, and require an unambiguous image.
+  [[ ${#candidates[@]} -eq 1 && -s "${candidates[0]}" ]] && printf '%s\n' "${candidates[0]}"
+}
+
+model_args=()
+if [[ -n "${VM_IMAGE_MODEL:-}" ]]; then model_args=(--model "$VM_IMAGE_MODEL"); fi
+run_image "${model_args[@]}" || true
 f="$workdir/out.png"
-[[ -f "$f" ]] || f="$(ls -t "$workdir"/*.png 2>/dev/null | grep -v '/ref_' | head -1 || true)"
-[[ -n "$f" && -f "$f" ]] || { echo "gpt_image_ref: no image produced; log: $log" >&2; tail -n 20 "$log" >&2; exit 1; }
-cp "$f" "$out"; echo "$out"
+if [[ ! -s "$f" ]]; then f="$(session_result || true)"; fi
+
+# Retry only a rejected coding-model selection, which stops before generation.
+if [[ ! -s "$f" && -z "${VM_IMAGE_MODEL:-}" ]] && grep -q '"code":"model_not_found"' "$log"; then
+  model="$(codex debug models 2>/dev/null | node -e '
+    const models = JSON.parse(require("fs").readFileSync(0, "utf8")).models;
+    const visible = models.filter(m => m.visibility === "list" && m.supported_in_api !== false);
+    if (visible[0]) process.stdout.write(visible[0].slug);
+  ' || true)"
+  if [[ -n "$model" ]]; then
+    run_image --model "$model" || true
+    f="$workdir/out.png"
+    if [[ ! -s "$f" ]]; then f="$(session_result || true)"; fi
+  fi
+fi
+if [[ ! -s "$f" ]]; then
+  echo "gpt_image_ref: no image produced; log: $log" >&2
+  tail -n 20 "$log" >&2
+  exit 1
+fi
+cp "$f" "$out"
+echo "$out"

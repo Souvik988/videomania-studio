@@ -1,0 +1,173 @@
+<template>
+  <!-- s03 · 8.15–12.55 · "Kyun? Kyunki ye beech mein baithe hain. Dukaan aur customer ke beech."
+       Style: BLUEPRINT (navy drafting paper, white chalk strokes that draw themselves, hand-lettered notes).
+       · 0.00 the blueprint grid draws itself line by line.
+       · 0.10 "KYUN?": a giant chalk "?" drops on a string and SWINGS like a pendulum; chalk dust puffs where it stops.
+       · 0.83 "KYUNKI YE BEECH MEIN": the "?" snaps away; a chair draws itself stroke by stroke in the centre.
+       · 1.70 "BAITHE HAIN": two mini zomato/Uber badges fly in from the corners and DROP onto the chair (bounce), a chalk
+         circle scribbles around them: "MIDDLEMAN".
+       · 2.50 "DUKAAN": a shop draws itself on the left (awning, shutter, sign), wobbling into place.
+       · 3.27 "CUSTOMER": a person + house draw on the right.
+       · 3.81 "KE BEECH": two dashed wires draw shop → chair → customer; order packets run along them and every packet that
+         passes the chair drops a gold "+₹" that floats up (the toll). The chair glows gold. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0e2a6b; font-family: Inter, sans-serif; }
+    #c-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #c-paper { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #1a3d8f 0%, #0e2a6b 60%, #081a45 100%); }
+    #c-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 10; }
+    #c-svg .ch { fill: none; stroke: #eaf2ff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; filter: url(#c-chalk); }
+    #c-svg .gd { stroke: rgba(180,210,255,.18); stroke-width: 2; }
+    #c-svg .gold { stroke: #ffc94a; }
+    #c-q { position: absolute; left: 340px; top: 0; width: 400px; height: 1100px; z-index: 30; transform-origin: 200px 0; opacity: 0; }
+    #c-q .str { position: absolute; left: 197px; top: 0; width: 6px; height: 560px; background: repeating-linear-gradient(180deg, #eaf2ff 0 14px, transparent 14px 22px); }
+    #c-q b { position: absolute; left: -100px; top: 470px; width: 600px; text-align: center; font: 900 760px/1 'Caveat', Inter, sans-serif; color: #eaf2ff; text-shadow: 0 0 2px #fff; }
+    .c-badge { position: absolute; z-index: 40; opacity: 0; }
+    .c-note { position: absolute; z-index: 45; font: 700 58px 'Caveat', Inter, sans-serif; color: #ffc94a; white-space: nowrap; opacity: 0; transform: rotate(-6deg); }
+    .c-lab { position: absolute; z-index: 45; font: 900 46px Inter; letter-spacing: .12em; color: #eaf2ff; white-space: nowrap; opacity: 0; }
+    #c-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 50; pointer-events: none; }
+    #c-fx { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+    @font-face { font-family: 'Caveat'; src: url('assets/fonts/Caveat-700-latin.woff2') format('woff2'); font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <div id="c-cam">
+      <div id="c-paper"></div>
+      <svg id="c-svg" viewBox="0 0 1080 1920">
+        <defs><filter id="c-chalk"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></defs>
+        <g id="c-grid"></g>
+        <!-- chair (centre) -->
+        <g id="c-chair" class="ch">
+          <path d="M440 900 L440 700 Q440 660 480 660 L600 660 Q640 660 640 700 L640 900"/>
+          <path d="M410 900 L670 900 L650 960 L430 960 Z"/>
+          <path d="M450 960 L430 1080 M630 960 L650 1080 M540 960 L540 1060"/>
+          <path d="M470 720 L610 720 M470 780 L610 780"/>
+        </g>
+        <!-- shop (left) -->
+        <g id="c-shop" class="ch">
+          <path d="M60 1100 L60 1420 L360 1420 L360 1100"/>
+          <path d="M40 1100 L380 1100 L360 1030 L60 1030 Z"/>
+          <path d="M60 1100 Q102 1150 145 1100 Q187 1150 230 1100 Q272 1150 315 1100 Q338 1130 360 1100"/>
+          <path d="M120 1420 L120 1220 L300 1220 L300 1420 M120 1270 L300 1270 M120 1320 L300 1320 M120 1370 L300 1370"/>
+          <path d="M90 980 L330 980 L330 1030 M90 980 L90 1030"/>
+        </g>
+        <!-- customer (right) -->
+        <g id="c-cust" class="ch">
+          <path d="M720 1180 L870 1060 L1020 1180 L1020 1420 L720 1420 Z"/>
+          <path d="M840 1420 L840 1320 L900 1320 L900 1420"/>
+          <circle cx="940" cy="1210" r="42"/>
+          <path d="M880 1330 Q940 1260 1000 1330"/>
+        </g>
+        <!-- wires -->
+        <path id="c-w1" class="ch gold" d="M360 1250 Q450 1180 540 1110" stroke-dasharray="18 16"/>
+        <path id="c-w2" class="ch gold" d="M540 1110 Q630 1180 720 1250" stroke-dasharray="18 16"/>
+        <!-- scribble circle around the chair -->
+        <path id="c-circ" class="ch gold" d="M540 600 C760 590 800 760 760 960 C720 1150 360 1150 320 960 C280 770 330 610 560 596 C600 594 640 600 660 610"/>
+      </svg>
+      <div id="c-q"><div class="str"></div><b>?</b></div>
+      <div class="c-note" id="c-n1" style="left:600px;top:540px">middleman!</div>
+      <div class="c-lab" id="c-l1" style="left:70px;top:1460px">DUKAAN</div>
+      <div class="c-lab" id="c-l2" style="left:740px;top:1460px">CUSTOMER</div>
+      <canvas id="c-cv" width="1080" height="1920"></canvas>
+      <div id="c-fx"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#c-cam'), fxl = $('#c-fx');
+      const DUR = 4.4;
+      const T = { kyun: 0.105, kyunki: 0.832, ye: 1.086, beech: 1.305, mein: 1.595, baithe: 1.705, hain: 2.007, dukaan: 2.505, aur: 3.05, customer: 3.268, ke: 3.705, beech2: 3.814 };
+      const { clamp, lerp, R } = U5, E = (n) => gsap.parseEase(n);
+      const c = $('#c-cv').getContext('2d');
+      const NS = 'http://www.w3.org/2000/svg';
+
+      // ---------------------------------------------------------------- the grid draws itself
+      const grid = $('#c-grid'), gl = [];
+      for (let i = 0; i <= 12; i++) { const l = document.createElementNS(NS, 'line'); l.setAttribute('class', 'gd'); l.setAttribute('x1', i * 90); l.setAttribute('x2', i * 90); l.setAttribute('y1', 0); l.setAttribute('y2', 1920); grid.appendChild(l); gl.push([l, 1920]); }
+      for (let i = 0; i <= 21; i++) { const l = document.createElementNS(NS, 'line'); l.setAttribute('class', 'gd'); l.setAttribute('y1', i * 90); l.setAttribute('y2', i * 90); l.setAttribute('x1', 0); l.setAttribute('x2', 1080); grid.appendChild(l); gl.push([l, 1080]); }
+      gl.forEach(([l, L]) => { l.style.strokeDasharray = L; l.style.strokeDashoffset = L; });
+      MK.drive(tl, 0, DUR, (lt) => gl.forEach(([l, L], i) => { l.style.strokeDashoffset = L * (1 - E('power2.out')(clamp((lt - i * 0.008) / 0.45))); }));
+
+      // ---------------------------------------------------------------- stroke-draw helper for any group
+      const prep = (sel) => { const ps = [...document.querySelectorAll(sel + ' path, ' + sel + ' circle')]; if (!ps.length) { const p = $(sel); ps.push(p); } return ps.map((p) => { const L = p.getTotalLength ? p.getTotalLength() : 400; p.dataset.len = L; return p; }); };
+      const draw = (ps, t0, dur, lt, dash = false) => { ps.forEach((p, i) => { const L = +p.dataset.len, k = clamp((lt - t0 - i * dur * 0.15) / dur); if (dash) { p.style.opacity = k > 0 ? 1 : 0; p.style.clipPath = `inset(0 ${(1 - k) * 100}% 0 0)`; } else { p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - E('power2.out')(k)); } }); };
+      const chair = prep('#c-chair'), shop = prep('#c-shop'), cust = prep('#c-cust'), circ = prep('#c-circ');
+      const w1 = $('#c-w1'), w2 = $('#c-w2'), W1L = w1.getTotalLength(), W2L = w2.getTotalLength();
+      MK.drive(tl, 0, DUR, (lt) => {
+        draw(chair, T.beech - 0.1, 0.35, lt);
+        draw(shop, T.dukaan - 0.08, 0.3, lt);
+        draw(cust, T.customer - 0.08, 0.3, lt);
+        draw(circ, T.hain + 0.05, 0.45, lt);
+        const k1 = clamp((lt - T.beech2 + 0.15) / 0.3), k2 = clamp((lt - T.beech2) / 0.3);
+        w1.style.opacity = k1 > 0 ? 1 : 0; w2.style.opacity = k2 > 0 ? 1 : 0;
+        w1.style.strokeDashoffset = `${-lt * 60}`; w2.style.strokeDashoffset = `${-lt * 60}`;
+        w1.style.clipPath = `inset(0 ${(1 - k1) * 100}% 0 0)`; w2.style.clipPath = `inset(0 ${(1 - k2) * 100}% 0 0)`;
+        // shop + customer wobble into place
+        const ws = lt > T.dukaan ? Math.sin((lt - T.dukaan) * 16) * 3 * Math.exp(-(lt - T.dukaan) * 4) : 0;
+        $('#c-shop').setAttribute('transform', `rotate(${ws} 210 1420)`);
+        const wc = lt > T.customer ? Math.sin((lt - T.customer) * 16) * 3 * Math.exp(-(lt - T.customer) * 4) : 0;
+        $('#c-cust').setAttribute('transform', `rotate(${wc} 870 1420)`);
+        // the chair glows gold once the money flows
+        const gld = clamp((lt - T.beech2) / 0.3);
+        chair.forEach((p) => { p.style.stroke = gld > 0 ? `rgb(${Math.round(lerp(234, 255, gld))},${Math.round(lerp(242, 201, gld))},${Math.round(lerp(255, 74, gld))})` : ''; });
+        // slow camera drift
+        gsap.set(cam, { scale: 1 + lt * 0.012, rotation: Math.sin(lt * 0.8) * 0.6 });
+      });
+
+      // ---------------------------------------------------------------- the pendulum question mark
+      const Q0 = T.kyun - 0.05, QOUT = T.kyunki + 0.05;
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < Q0) { gsap.set('#c-q', { opacity: 0 }); return; }
+        const q = lt - Q0, f = clamp(q / 0.22);
+        let y = lerp(-1200, 0, f * f), r = q > 0.22 ? 24 * Math.exp(-(q - 0.22) * 1.6) * Math.sin((q - 0.22) * 7) : 0;
+        const out = E('power3.in')(clamp((lt - QOUT) / 0.25));
+        gsap.set('#c-q', { opacity: 1 - out, y: y - out * 900, rotation: r, scaleY: q > 0.22 && q < 0.4 ? 1 - 0.06 * Math.sin((q - 0.22) / 0.18 * Math.PI) : 1 });
+      });
+      FX.kick(tl, cam, Q0 + 0.22, { s: 1.03, r: 0.8, dur: 0.4 });
+
+      // ---------------------------------------------------------------- the two mini badges drop onto the chair
+      const b1 = U5.logo(root, 'zomato', { left: 0, top: 0, w: 200, h: 96 }), b2 = U5.logo(root, 'uber', { left: 0, top: 0, w: 200, h: 96 });
+      [b1, b2].forEach((b) => { b.classList.add('c-badge'); b.querySelector('b').style.fontSize = '46px'; b.style.borderRadius = '22px'; });
+      [[b1, -300, 330, T.baithe - 0.15], [b2, 1300, 560, T.baithe]].forEach(([b, x0, x1, t0]) => {
+        MK.drive(tl, 0, DUR, (lt) => {
+          if (lt < t0) { gsap.set(b, { opacity: 0 }); return; }
+          const q = lt - t0, f = clamp(q / 0.35), e = E('power2.in')(f);
+          const [x, y] = FX.arcPt(x0, 300, x1, 790, 260, E('power1.inOut')(f));
+          let sy = 1, yy = y;
+          if (q > 0.35) { const k = q - 0.35; yy = 790 - Math.abs(Math.sin(k * 12)) * 40 * Math.exp(-k * 7); sy = 1 - 0.16 * Math.exp(-k * 12); }
+          gsap.set(b, { opacity: 1, x, y: yy, scaleY: sy, rotation: q < 0.35 ? (1 - e) * (x0 < 0 ? -30 : 30) : Math.sin(q * 5) * 2, transformOrigin: '50% 100%' });
+        });
+      });
+      MK.drive(tl, 0, DUR, (lt) => { const k = clamp((lt - T.hain - 0.2) / 0.25); gsap.set('#c-n1', { opacity: k, scale: lerp(0.4, 1, E('back.out(3)')(k)) }); });
+      U5.pops(tl, [$('#c-l1')], [T.dukaan + 0.15]);
+      U5.pops(tl, [$('#c-l2')], [T.customer + 0.15]);
+
+      // ---------------------------------------------------------------- canvas: chalk dust, packets + tolls
+      const pts1 = [[360, 1250], [450, 1180], [540, 1110]], pts2 = [[540, 1110], [630, 1180], [720, 1250]];
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        // chalk dust when the "?" lands
+        const land = Q0 + 0.22;
+        if (lt > land && lt < land + 0.8) { const q = (lt - land) / 0.8; for (let i = 0; i < 26; i++) { const r = R(90 + i), a = r() * 6.283, d = q * (80 + r() * 200); c.fillStyle = `rgba(234,242,255,${(0.5 * (1 - q)).toFixed(2)})`; c.beginPath(); c.arc(540 + Math.cos(a) * d, 900 + Math.sin(a) * d * 0.5, 4 + r() * 10, 0, 6.283); c.fill(); } }
+        // order packets: shop → chair → customer; a toll pops at the chair
+        if (lt > T.beech2) {
+          const ph = lt - T.beech2;
+          for (let k = 0; k < 4; k++) {
+            const p = (ph * 1.1 + k * 0.25) % 1, s = ph * 1.1 + k * 0.25; if (s < 0) continue;
+            const pts = p < 0.5 ? pts1 : pts2, u = p < 0.5 ? p * 2 : (p - 0.5) * 2;
+            const x = FX.arcPt(pts[0][0], pts[0][1], pts[2][0], pts[2][1], 40, u)[0], y = FX.arcPt(pts[0][0], pts[0][1], pts[2][0], pts[2][1], 40, u)[1];
+            c.save(); c.shadowColor = '#fff'; c.shadowBlur = 18; c.fillStyle = '#eaf2ff'; c.fillRect(x - 22, y - 18, 44, 36); c.restore();
+            c.strokeStyle = '#8aa8e8'; c.lineWidth = 3; c.strokeRect(x - 22, y - 18, 44, 36); c.beginPath(); c.moveTo(x - 22, y - 4); c.lineTo(x + 22, y - 4); c.stroke();
+          }
+          for (let k = 0; k < 6; k++) {
+            const q = (ph * 1.1 + k * 0.25) % 1.6; if (ph * 1.1 + k * 0.25 < 0.5) continue;
+            const a = clamp((q - 0) / 1.2);
+            c.save(); c.globalAlpha = 1 - a; c.font = "700 96px 'Caveat', Inter"; c.fillStyle = '#ffd35a'; c.textAlign = 'center'; c.shadowColor = 'rgba(255,201,74,.8)'; c.shadowBlur = 16;
+            c.fillText('+₹', 540 + (k % 2 ? 70 : -70) + Math.sin(q * 6 + k) * 20, 640 - a * 300); c.restore();
+          }
+        }
+        FX.grain(c, 1080, 1920, Math.floor(lt * 24) + 33, 0.05, 500);
+      });
+      window.__timelines['s03'] = tl;
+    })();
+  </script>
+</template>

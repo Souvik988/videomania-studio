@@ -116,12 +116,12 @@ const EFFORT_NAMES: Record<string, string> = { auto: 'Auto', off: 'Off', minimal
  */
 export function agentOptions(state: Pick<LocalAgentStore, 'options' | 'roster'> & Partial<Pick<LocalAgentStore, 'prefs'>>, agent: LocalAgentId): ConfigOptions | undefined {
   if (agent === 'openfilm') {
-    const settings = state.roster?.find((a) => a.id === 'openfilm')?.opsgen;
+    const settings = state.roster?.find((a) => a.id === 'openfilm')?.openfilm;
     if (settings) {
       const models = settings.models.filter((m) => m.shown);
       if (!models.length) return undefined;
       const available = models.filter((m) => m.available);
-      const model = available.find((m) => m.id === state.prefs?.opsgen?.model) ?? available.find((m) => m.id === settings.model) ?? available[0];
+      const model = available.find((m) => m.id === state.prefs?.openfilm?.model) ?? available.find((m) => m.id === settings.model) ?? available[0];
       const options: ConfigOptions = [{ id: 'model', name: 'Model', category: 'model', type: 'select', currentValue: model?.id, options: models.map((m) => ({ value: m.id, name: m.name, disabled: !m.available })) }];
       if (model?.levels && model.levels.length > 1) options.push({ id: 'effort', name: 'Effort', category: 'thought_level', type: 'select', currentValue: model.effort,
         options: model.levels.map((level) => ({ value: level, name: EFFORT_NAMES[level] ?? level })) });
@@ -131,7 +131,7 @@ export function agentOptions(state: Pick<LocalAgentStore, 'options' | 'roster'> 
   if (agent !== 'byok') {
     let options = state.options[agent];
     if (agent === 'openfilm' && options) {
-      const settings = state.roster?.find((a) => a.id === 'openfilm')?.opsgen;
+      const settings = state.roster?.find((a) => a.id === 'openfilm')?.openfilm;
       options = options.map((o) => {
         if (o.category !== 'model') return o;
         const choices = orderedModels(o.options ?? [], settings ?? {}, (m) => m.value);

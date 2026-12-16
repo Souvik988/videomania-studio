@@ -90,7 +90,8 @@ function library() {
     const file = JSON.parse(readFileSync(join(builtInRoot(), 'search.json'), 'utf8'));
     if (file.inputs === searchInputs()) rows = file.rows;
   } catch { /* none: worked out here */ }
-  if (rows) rows = [...rows, ...searchRows({ ...library, items: library.items.filter((item) => item.id.startsWith('community/')) }, vocab)];
+  /* the saved rows are the shipped library's: the person's own library and the community's are worked out here */
+  if (rows) { const have = new Set(rows.map((r) => r[0])); rows = [...rows, ...searchRows({ ...library, items: library.items.filter((item) => !have.has(item.id)) }, vocab)]; }
   else rows = searchRows(library, vocab);
   const made = { index, vocab, items: new Map(library.items.map((item) => [item.id, item])), rows: new Map(rows.map((r) => [r[0], r])), docs: new Map() };
   kept = made;

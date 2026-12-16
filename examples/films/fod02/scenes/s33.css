@@ -1,0 +1,4 @@
+    #s33-gl, #s33-ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .s33-ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 22; transform-origin: 540px 960px; }
+    #s33-gl { z-index: 40; } #s33-ui { z-index: 50; }
+    #s33-fx { position: absolute; inset: 0; z-index: 60; pointer-events: none; }

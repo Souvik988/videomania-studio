@@ -287,7 +287,7 @@ const describe = (/** @type {Recent} */ r) => {
   const duration = filmDuration(r.path);
   const cover = coverAt(r.path);
   return {
-    id: r.id, path: r.path, name: basename(r.path), openedAt: r.openedAt, missing: Boolean(missingReason),
+    id: r.id, path: r.path, name: basename(r.path) === 'openfilm' && existsSync(join(dirname(r.path), 'vm.json')) ? basename(dirname(r.path)) : basename(r.path), openedAt: r.openedAt, missing: Boolean(missingReason),
     ...(missingReason ? { missingReason } : {}),
     createdAt: created ? Math.round(created.birthtimeMs || created.ctimeMs) : r.openedAt,
     ...(duration != null ? { duration } : {}),

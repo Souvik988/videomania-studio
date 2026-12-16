@@ -1,0 +1,87 @@
+{
+ "ref": "talk",
+ "tall_px": 560,
+ "scale": 1.2389,
+ "poses": {
+  "talk": {
+   "src": "talk.png",
+   "w": 300,
+   "h": 568
+  },
+  "point": {
+   "src": "point.png",
+   "w": 372,
+   "h": 557
+  },
+  "walk": {
+   "src": "walk.png",
+   "w": 349,
+   "h": 561
+  },
+  "jump": {
+   "src": "jump.png",
+   "w": 336,
+   "h": 511
+  },
+  "sit_code": {
+   "src": "sit_code.png",
+   "w": 411,
+   "h": 549
+  },
+  "think": {
+   "src": "think.png",
+   "w": 236,
+   "h": 570
+  },
+  "cheer": {
+   "src": "cheer.png",
+   "w": 303,
+   "h": 569
+  },
+  "wave": {
+   "src": "wave.png",
+   "w": 284,
+   "h": 570
+  },
+  "shrug": {
+   "src": "shrug.png",
+   "w": 359,
+   "h": 584
+  },
+  "floor_code": {
+   "src": "floor_code.png",
+   "w": 340,
+   "h": 507
+  },
+  "hold_doc": {
+   "src": "hold_doc.png",
+   "w": 303,
+   "h": 583
+  },
+  "surprised": {
+   "src": "surprised.png",
+   "w": 248,
+   "h": 580
+  },
+  "holo_type": {
+   "src": "holo_type.png",
+   "w": 308,
+   "h": 584
+  },
+  "thumbs": {
+   "src": "thumbs.png",
+   "w": 246,
+   "h": 590
+  },
+  "confident": {
+   "src": "confident.png",
+   "w": 250,
+   "h": 587
+  },
+  "present": {
+   "src": "present.png",
+   "w": 343,
+   "h": 590
+  }
+ }
+}

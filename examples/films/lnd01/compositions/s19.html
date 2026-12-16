@@ -1,0 +1,146 @@
+<template>
+  <!-- s19 · 94.42–98.72 · "P-O-S... tees se zyada stores, tees se zyada shehron mein... already live."
+       Style: PROOF — STORE WALL → INDIA MAP DIVE → LIVE.
+       · 0.14 "P-O-S": three giant letters P · O · S stamp down one by one (each a metal plate with rivets),
+         a receipt printer under them spits a receipt.
+       · 0.86 "TEES SE ZYADA STORES": the letters fly off; a 6×6 wall of mini shop fronts fills in a diagonal wave,
+         each shutter rolling up as it lands; an odometer counts 00 → 30+.
+       · 2.06 "TEES SE ZYADA SHEHRON MEIN": the wall shrinks into a single pin and the camera dives onto a relief map of
+         India; 33 city pins drop north→south with ripples; network arcs draw between them; city counter → 30+.
+       · 3.52 "ALREADY LIVE": every pin pulses at once, a red ● LIVE badge slams in, "30+ STORES · 30+ CITIES" bar. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; font-family: Inter, sans-serif; }
+    #v-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #v-mapw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; opacity: 0; }
+    #v-map { position: absolute; left: 40px; top: 540px; width: 1003px; height: 1232px; }
+    #v-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; }
+    #v-pos { position: absolute; left: 0; top: 520px; width: 1080px; height: 560px; z-index: 6; }
+    .v-l { position: absolute; top: 0; width: 300px; height: 380px; border-radius: 30px; background: linear-gradient(160deg, #e9eef3, #9aa6b2); box-shadow: inset 0 -18px 0 #6b7784, 0 30px 40px rgba(0,0,0,.6); display: grid; place-items: center; font: 900 260px/1 Inter; color: #0d1b24; opacity: 0; }
+    .v-l i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #5b6672; box-shadow: inset 0 3px 0 #c9d1d9; }
+    #v-prn { position: absolute; left: 340px; top: 1080px; width: 400px; height: 320px; z-index: 5; opacity: 0; }
+    #v-prn img { width: 100%; height: 100%; object-fit: contain; }
+    #v-rc { position: absolute; left: 450px; top: 1120px; width: 180px; height: 0; z-index: 4; overflow: hidden; background: #fff; box-shadow: 0 10px 20px rgba(0,0,0,.4); font: 700 16px 'JB Mono', monospace; color: #333; padding: 0 12px; box-sizing: border-box; line-height: 1.6; }
+    #v-wall { position: absolute; left: 90px; top: 560px; width: 900px; height: 900px; z-index: 6; transform-origin: 50% 50%; }
+    .v-sh { position: absolute; width: 138px; height: 138px; border-radius: 16px; overflow: hidden; background: #22293a; box-shadow: 0 10px 18px rgba(0,0,0,.5); opacity: 0; }
+    .v-sh .bd { position: absolute; left: 0; right: 0; top: 0; height: 34px; display: grid; place-items: center; font: 900 15px Inter; color: #fff; }
+    .v-sh .win { position: absolute; left: 14px; right: 14px; top: 46px; bottom: 12px; border-radius: 8px; background: linear-gradient(180deg, #fff3c4, #ffc94a); }
+    .v-sh .sht { position: absolute; left: 14px; right: 14px; top: 46px; bottom: 12px; border-radius: 8px; background: repeating-linear-gradient(180deg, #8d96a6 0 8px, #6c7586 8px 12px); transform-origin: 50% 0; }
+    #v-cnt { position: absolute; left: 0; width: 1080px; top: 300px; z-index: 20; text-align: center; opacity: 0; }
+    #v-cnt b { display: inline-block; font: 900 150px/1 'JB Mono', monospace; color: #ffd23f; text-shadow: 0 8px 0 #7a4b00; }
+    #v-cnt span { display: block; font: 900 46px Inter; color: #fff; letter-spacing: .14em; margin-top: 8px; }
+    #v-head { position: absolute; left: 0; width: 1080px; top: 150px; z-index: 30; text-align: center; }
+    #v-live { position: absolute; left: 330px; top: 330px; width: 420px; height: 140px; z-index: 31; border-radius: 70px; background: #ff2d3d; display: flex; align-items: center; justify-content: center; gap: 22px; font: 900 86px Inter; color: #fff; box-shadow: 0 0 0 10px rgba(255,45,61,.3), 0 20px 40px rgba(0,0,0,.5); opacity: 0; }
+    #v-live i { width: 44px; height: 44px; border-radius: 50%; background: #fff; }
+    #v-bar { position: absolute; left: 60px; width: 960px; top: 1700px; z-index: 31; height: 120px; border-radius: 30px; background: rgba(13,27,36,.92); border: 5px solid #ffd23f; display: flex; align-items: center; justify-content: center; font: 900 54px Inter; color: #fff; white-space: nowrap; opacity: 0; }
+    #v-bar em { font-style: normal; color: #ffd23f; margin: 0 14px; }
+    #v-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s19" data-width="1080" data-height="1920">
+    <div id="v-cam">
+      <div id="v-mapw"><img id="v-map" src="assets/gen/india.png" /></div>
+      <canvas id="v-cv" width="1080" height="1920"></canvas>
+      <div id="v-pos"></div>
+      <div id="v-rc">SHOTLIN POS<br/>#INV-30412<br/>Shirt ×4 ₹120<br/>Saree ×1 ₹180<br/>PAID ✓</div>
+      <div id="v-prn"><img src="assets/gen/rcprinter.png" /></div>
+      <div id="v-wall"></div>
+      <div id="v-cnt"><b id="v-cn">00</b><span id="v-cl">STORES</span></div>
+      <div id="v-head"></div>
+      <div id="v-live"><i></i>LIVE</div>
+      <div id="v-bar">30+ STORES <em>·</em> 30+ CITIES</div>
+    </div>
+    <div id="v-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#v-cam');
+      const DUR = 4.3;
+      const T = { pos: 0.14, tees: 0.86, se: 1.04, zyada: 1.22, stores: 1.44, tees2: 2.06, se2: 2.28, zyada2: 2.44, shehron: 2.66, mein: 3.0, already: 3.52, live: 3.76 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#v-cv').getContext('2d');
+      const MAP = T.tees2 - 0.1;
+
+      // ---------------------------------------------------------------- P · O · S plates
+      const LS = ['P', 'O', 'S'].map((ch, i) => L.div($('#v-pos'), 'v-l', ch + '<i style="left:16px;top:16px"></i><i style="right:16px;top:16px"></i><i style="left:16px;bottom:30px"></i><i style="right:16px;bottom:30px"></i>', `left:${45 + i * 340}px`));
+      const LT = [T.pos - 0.04, T.pos + 0.22, T.pos + 0.44];
+      MK.drive(tl, 0, DUR, (lt) => {
+        LS.forEach((el, i) => { const p = clamp((lt - LT[i]) / 0.14), out = clamp((lt - T.tees + 0.1 - i * 0.04) / 0.3);
+          el.style.opacity = p > 0 && out < 1 ? '1' : '0';
+          gsap.set(el, { y: lerp(-900, 0, E('power4.in')(p)) - out * 1400, scale: lt > LT[i] + 0.14 ? 1 + 0.08 * Math.exp(-(lt - LT[i] - 0.14) * 12) : 1, rotation: (i - 1) * 4 * p + out * (i - 1) * 40 }); });
+        const pr = clamp((lt - T.pos) / 0.25), pout = clamp((lt - T.tees + 0.1) / 0.3);
+        $('#v-prn').style.opacity = pr > 0 && pout < 1 ? '1' : '0';
+        gsap.set('#v-prn', { y: lerp(600, 0, E('back.out(1.4)')(pr)) + pout * 900 });
+        gsap.set('#v-rc', { height: clamp((lt - T.pos - 0.35) / 0.4) * 170, y: -clamp((lt - T.pos - 0.35) / 0.4) * 170 + pout * 900, opacity: pout < 1 ? 1 : 0 });
+      });
+
+      // ---------------------------------------------------------------- store wall 6×6 (34 lit = "30+")
+      const NAMES = ['FRESH', 'SPARK', 'PRESS', 'CLEAN', 'STEAM', 'FOLD', 'WASH', 'IRON', 'DHUL', 'NEAT', 'SHINE', 'PURE'];
+      const HUES = ['#14c8c0', '#ff5a4e', '#ffd23f', '#6c3cff', '#ff8a1f', '#16c46b', '#1747ff', '#ff4fa3'];
+      const SH = [];
+      for (let r = 0; r < 6; r++) for (let k = 0; k < 6; k++) { const i = r * 6 + k; SH.push({ el: L.div($('#v-wall'), 'v-sh', `<div class="bd" style="background:${HUES[i % 8]}">${NAMES[i % 12]}</div><div class="win"></div><div class="sht"></div>`, `left:${k * 152}px;top:${r * 152}px`), t: T.tees + (r + k) * 0.045 }); }
+      const WALL_OUT = MAP;
+      MK.drive(tl, 0, DUR, (lt) => {
+        SH.forEach((s, i) => { const p = clamp((lt - s.t) / 0.18); s.el.style.opacity = p > 0 ? '1' : '0'; gsap.set(s.el, { scale: lerp(0.2, 1, E('back.out(2.2)')(p)), rotationX: lerp(-90, 0, p), transformPerspective: 800 });
+          const sh = s.el.querySelector('.sht'); gsap.set(sh, { scaleY: 1 - E('power2.out')(clamp((lt - s.t - 0.12) / 0.2)) }); });
+        const w = E('power3.in')(clamp((lt - WALL_OUT + 0.05) / 0.25));
+        gsap.set('#v-wall', { scale: 1 - w * 0.97, x: w * -120, y: w * -360, rotation: w * 30, opacity: 1 - clamp((lt - WALL_OUT - 0.2) / 0.05) });
+        // counter: stores first, then cities
+        const cn = $('#v-cn'), cl = $('#v-cl');
+        const stores = clamp((lt - T.tees) / 0.65), cities = clamp((lt - T.tees2) / 0.85);
+        const onCity = lt > MAP;
+        const v = onCity ? Math.round(30 * E('power2.out')(cities)) : Math.round(30 * E('power2.out')(stores));
+        cn.textContent = (v >= 30 ? '30+' : String(v).padStart(2, '0')); cl.textContent = onCity ? 'CITIES' : 'STORES';
+        const ck = onCity ? cities : stores;
+        gsap.set('#v-cnt', { opacity: lt > T.tees && lt < T.already - 0.05 ? 1 : 0, scale: 1 + (v >= 30 ? 0.12 * Math.exp(-(lt - (onCity ? T.tees2 + 0.85 : T.tees + 0.65)) * 8) : 0), y: Math.sin(ck * 40) * 3 });
+      });
+
+      // ---------------------------------------------------------------- India map dive + pins + arcs
+      const CITIES = [[330, 330], [175, 760], [320, 1010], [410, 990], [680, 580], [350, 840], [205, 800], [160, 590], [265, 405], [445, 405], [300, 250], [335, 600], [275, 625], [565, 455], [385, 690], [165, 665], [270, 1120], [300, 1090], [860, 440], [600, 680], [530, 785], [455, 655], [565, 545], [360, 265], [255, 210], [505, 445], [415, 420], [365, 380], [275, 1045], [195, 905], [335, 1150], [185, 625], [205, 735]];
+      const order = CITIES.map((p, i) => i).sort((a, b) => CITIES[a][1] - CITIES[b][1]);
+      const pinT = []; order.forEach((ci, k) => pinT[ci] = MAP + 0.25 + k * 0.032);
+      const MX = (x) => 40 + x, MY = (y) => 540 + y;
+      const ARCS = []; for (let i = 0; i < CITIES.length; i++) { const q = R(500 + i), j = Math.floor(q() * CITIES.length); if (j !== i) ARCS.push([i, j, Math.max(pinT[i], pinT[j]) + 0.05]); }
+      MK.drive(tl, 0, DUR, (lt) => {
+        const m = clamp((lt - MAP) / 0.45);
+        const dz = lerp(2.6, 1, E('expo.out')(m)), drift = Math.sin(lt * 0.7) * 0.02;
+        gsap.set('#v-mapw', { opacity: m > 0 ? Math.min(1, m * 3) : 0, scale: dz + drift, x: 540 - 540 * (dz + drift), y: 1150 - 1150 * (dz + drift), rotation: lerp(-8, 0, E('power3.out')(m)) });
+        c.clearRect(0, 0, 1080, 1920);
+        // background before the map: dark studio + light rays
+        if (m < 1) { c.fillStyle = `rgba(8,12,22,${1 - m})`; c.fillRect(0, 0, 1080, 1920); for (let i = 0; i < 7; i++) { c.fillStyle = `rgba(255,210,63,${0.05 * (1 - m)})`; c.beginPath(); c.moveTo(540, -100); c.lineTo(i * 180 - 60, 1920); c.lineTo(i * 180 + 40, 1920); c.fill(); } }
+        if (m <= 0) return;
+        const S = dz + drift, tx = (x) => 540 + (MX(x) - 540) * S, ty = (y) => 1150 + (MY(y) - 1150) * S;
+        // network arcs
+        ARCS.forEach(([a, b, t]) => { const p = clamp((lt - t) / 0.35); if (p <= 0) return; const ax = tx(CITIES[a][0]), ay = ty(CITIES[a][1]), bx = tx(CITIES[b][0]), by = ty(CITIES[b][1]); const mx = (ax + bx) / 2, my = (ay + by) / 2 - Math.hypot(bx - ax, by - ay) * 0.3;
+          c.strokeStyle = 'rgba(20,200,192,.75)'; c.lineWidth = 3; c.setLineDash([]); c.beginPath(); for (let s = 0; s <= 24 * p; s++) { const u = s / 24, x = (1 - u) * (1 - u) * ax + 2 * (1 - u) * u * mx + u * u * bx, y = (1 - u) * (1 - u) * ay + 2 * (1 - u) * u * my + u * u * by; s === 0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); });
+        // pins
+        const allLive = lt > T.already;
+        CITIES.forEach(([x, y], i) => { const p = clamp((lt - pinT[i]) / 0.16); if (p <= 0) return; const X = tx(x), Y = ty(y) - lerp(300, 0, E('bounce.out')(p));
+          const pulse = allLive ? (Math.sin((lt - T.already) * 10 - i * 0.2) * 0.5 + 0.5) : 0;
+          L.ring(c, tx(x), ty(y), clamp((lt - pinT[i] - 0.14) / 0.5), { r: 70, col: '20,200,192', w: 5 });
+          if (allLive) L.ring(c, tx(x), ty(y), ((lt - T.already) * 1.6 + i * 0.03) % 1, { r: 60, col: '255,45,61', w: 4 });
+          c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(tx(x), ty(y) + 4, 12, 5, 0, 0, 6.283); c.fill();
+          c.fillStyle = allLive ? `rgb(255,${Math.round(45 + 120 * pulse)},61)` : '#14c8c0'; c.beginPath(); c.arc(X, Y - 26, 17, 0, 6.283); c.fill(); c.beginPath(); c.moveTo(X - 14, Y - 18); c.lineTo(X, Y); c.lineTo(X + 14, Y - 18); c.fill();
+          c.fillStyle = '#fff'; c.beginPath(); c.arc(X, Y - 26, 7, 0, 6.283); c.fill(); });
+      });
+
+      // ---------------------------------------------------------------- LIVE badge + proof bar + headlines
+      MK.drive(tl, 0, DUR, (lt) => {
+        const l = clamp((lt - T.already) / 0.14);
+        gsap.set('#v-live', { opacity: l > 0 ? 1 : 0, scale: lerp(3, 1, E('power4.in')(l)) * (1 + 0.04 * Math.sin(lt * 12)), rotation: lerp(-20, -3, l) });
+        gsap.set('#v-live i', { opacity: Math.floor(lt * 4) % 2 ? 1 : 0.3 });
+        const b = clamp((lt - T.live) / 0.25);
+        gsap.set('#v-bar', { opacity: b > 0 ? 1 : 0, y: lerp(300, 0, E('back.out(1.6)')(b)) });
+      });
+      const HL = [['30+ STORES', T.tees, MAP - 0.05, '#ffffff', '#0a6f78', 128], ['30+ SHEHRON MEIN', T.tees2, T.already - 0.05, '#ffd23f', '#5a2a00', 104]];
+      HL.forEach(([txt, a, z, col, dk, size]) => { const w = L.word($('#v-head'), txt, { size, color: col, dark: dk, n: 12, step: 1.6 });
+        w.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: 90, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'back.out(2.6)', immediateRender: false }, a + i * 0.016));
+        w.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: -60, duration: 0.08 }, z - 0.05 + i * 0.004)); });
+      LT.forEach((t, i) => { FX.kick(tl, cam, t + 0.14, { s: 1.04 + i * 0.01, r: (i - 1) * 1.2, dur: 0.28 }); });
+      FX.kick(tl, cam, MAP + 0.3, { s: 1.04, r: -1, dur: 0.4 });
+      FX.kick(tl, cam, T.already + 0.14, { s: 1.07, r: 1.6, dur: 0.45 });
+      tl.fromTo('#v-flash', { opacity: 0.55 }, { opacity: 0, duration: 0.12, immediateRender: false }, MAP + 0.05);
+      tl.fromTo('#v-flash', { opacity: 0.35 }, { opacity: 0, duration: 0.1, immediateRender: false }, T.already + 0.14);
+      window.__timelines['s19'] = tl;
+    })();
+  </script>
+</template>

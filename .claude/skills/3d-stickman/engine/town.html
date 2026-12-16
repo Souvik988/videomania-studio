@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:'Poppins ExtraBold';src:url('assets/fonts/Poppins-ExtraBold.ttf');font-weight:900}body{margin:0;background:#000;font-family:'Poppins ExtraBold'}</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script>window.__hf={buildReady:{}};window.__timelines={}</script>
+<script src="assets/js/grc-fx.js"></script><script src="assets/js/three.bundle.js"></script><script src="assets/js/font-poppins.js"></script><script src="assets/js/g3-core.js"></script>
+<script src="assets/js/ng-core.js"></script><script src="assets/js/ng-cast.js"></script><script src="assets/js/ng-roster.js"></script><script src="assets/js/ng-town.js"></script></head><body>.<canvas id="o" width="1080" height="1920"></canvas>
+<script>
+const cv=document.getElementById('o'),cx=cv.getContext('2d');
+
+const views={1:{p:[-9,2.0,5.2],l:[4,2.2,2.5],fov:46,f:9},2:{p:[0.3,1.7,6.6],l:[0,1.9,0],fov:46,f:6},3:{p:[-2,1.6,2.2],l:[1.4,3.2,9.5],fov:56,f:7},4:{p:[-26,26,30],l:[4,0,0],fov:42,f:40},5:{p:[-9.2,9.6,3.4],l:[-9.0,9.6,10],fov:44,f:5},6:{p:[60,1.8,-15.6],l:[60,1.8,-22],fov:42,f:6},7:{p:[2,90,70],l:[0,0,0],fov:50,f:100},8:{p:[12,1.5,4.6],l:[-6,2.6,3.2],fov:44,f:8}};
+const draw=(t)=>{ TOWN.build(); const v=views[Math.floor(t)%10]; const tod=['morning','noon','gold','dusk','night'][Math.round((t%1)*10)%5]; NG.tod(tod); NG.shadow([v.l[0]*.6+v.p[0]*.4,0,4],v.p[1]>20?60:14); Object.values(NG.made).forEach(p=>p.show(false));
+ NG.keys([{t:0,...v}],t,{hand:0}); cx.drawImage(NG.render(t,{focus:v.f,ap:v.p[1]>20?0:.35}),0,0); };
+window.SHOOT={ready:document.fonts.load("900 40px 'Poppins ExtraBold'").then(()=>1),grab:(t,q,w)=>{try{draw(t)}catch(e){console.log('DRAW '+e.message+' '+(e.stack||'').split('\n').slice(1,4).join('|'))}let c=cv;if(w<1){c=document.createElement('canvas');c.width=1080*w;c.height=1920*w;c.getContext('2d').drawImage(cv,0,0,c.width,c.height)}return c.toDataURL('image/jpeg',q).split(',')[1]}};
+</script></body></html>

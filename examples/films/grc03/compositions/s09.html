@@ -1,0 +1,82 @@
+<template>
+  <!-- s09 · 36.62–40.86 · "Toh stock koi haath se bharega. Aur haath se bhara stock jhooth bolta hai."
+       STYLE: SCHOOL-NOTEBOOK DOODLE (everything is drawn live by a pencil on real ruled paper; lines boil; eraser crumbs; ink blots).
+       · 0.24 "STOCK": the pencil rules a register and writes the list: Doodh 24, Bread 12, Ande 60
+       · 0.74 "HAATH SE": a huge doodled hand draws itself, grabs the pencil, the numbers get rubbed and rewritten: 24 → 27 → 24
+       · 1.91 "AUR HAATH SE BHARA STOCK": camera dives into the number 24; it uncurls, grows arms, legs, a face and a grin
+       · 3.32 "JHOOTH": the 24's nose shoots right across the page like Pinocchio, tears through the paper edge
+       · 3.58 "BOLTA HAI": behind it the real shelf is doodled: 0. Two red marker lines, "SACH = 0" -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f3ecd4; }
+    #s09-a { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920"><canvas id="s09-a" width="1080" height="1920"></canvas></div>
+  <script>
+    G3.scene('s09', 4.24, ({ c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K, a = c('#s09-a');
+      const T = { toh: 0.15, stock: 0.24, koi: 0.56, haath: 0.74, se: 1.00, bhar: 1.14, aur: 1.91, h2: 2.10, bhara: 2.54, st2: 2.82, jh: 3.32, bolta: 3.58, hai: 3.96 };
+      const INK = '#22345c', RED = '#d1252f', PEN = '#39414f';
+
+      // ------------------------------------------------------------ handwriting: text revealed left to right with the pencil at its edge
+      const write = (str, x, y, size, p, { col = INK, rot = 0, font = 'Caveat', al = 'left' } = {}) => { if (p <= 0) return [x, y]; a.save(); a.translate(x, y); a.rotate(rot); a.font = `700 ${size}px ${font}`; a.textAlign = al; const w = a.measureText(str).width, x0 = al === 'center' ? -w / 2 : 0; a.beginPath(); a.rect(x0 - 12, -size, (w + 24) * clamp(p), size * 1.5); a.clip(); a.fillStyle = col; a.fillText(str, 0, 0); a.globalAlpha = 0.35; a.fillText(str, 1.6, 1.2); a.restore(); return [x + x0 + w * clamp(p), y - size * 0.2 + Math.sin(p * 40) * size * 0.16]; };
+      const line = (pts, p, lt, o = {}) => D2.wob(a, pts, p, { col: INK, w: 8, amp: 2.4, lt, boil: 7, ...o });
+      // ------------------------------------------------------------ a wooden pencil, tip at the origin
+      const pencil = (x, y, rot, s = 1) => { a.save(); a.translate(x, y); a.rotate(rot); a.scale(s, s); a.lineJoin = 'round'; a.fillStyle = 'rgba(30,25,10,.22)'; a.beginPath(); a.moveTo(14, 26); a.lineTo(500, 120); a.lineTo(520, 190); a.lineTo(60, 84); a.fill(); a.strokeStyle = '#1d1a16'; a.lineWidth = 7; a.fillStyle = '#f0d3a0'; a.beginPath(); a.moveTo(0, 0); a.lineTo(84, -34); a.lineTo(84, 34); a.closePath(); a.fill(); a.stroke(); a.fillStyle = '#1d1a16'; a.beginPath(); a.moveTo(0, 0); a.lineTo(28, -11); a.lineTo(28, 11); a.fill(); [['#f2b61f', -34, 23], ['#ffd75a', -11, 22], ['#d99a10', 11, 23]].forEach(([f, yy, h]) => { a.fillStyle = f; a.fillRect(84, yy, 380, h); }); a.strokeRect(84, -34, 380, 68); a.fillStyle = '#b9c0c8'; a.fillRect(464, -36, 44, 72); a.strokeRect(464, -36, 44, 72); a.fillStyle = '#ee7f8f'; a.beginPath(); a.roundRect(508, -33, 60, 66, 18); a.fill(); a.stroke(); a.restore(); };
+      // ------------------------------------------------------------ the hand that fills stock: closed contour + fingers, drawn then filled
+      const hand = (x, y, s, p, lt, fist) => { a.save(); a.translate(x, y); a.scale(s, s); const f = fist; const pts = [[260, 330], [190, 200], [70, 150], [-40, 120], [-96, 60 + f * 20], [-150, 6 + f * 40], [-120, -30 + f * 40], [-60, 6 + f * 20], [-16, 34], [-70, -40 + f * 40], [-110, -100 + f * 80], [-78, -124 + f * 80], [-20, -60 + f * 40], [24, -8], [-14, -90 + f * 60], [-40, -150 + f * 100], [-4, -166 + f * 100], [40, -80 + f * 50], [72, -16], [54, -100 + f * 60], [48, -154 + f * 100], [84, -158 + f * 100], [106, -80 + f * 50], [130, 6], [200, 70], [300, 150], [420, 260]]; if (p >= 1) { a.fillStyle = '#f6c9a0'; a.beginPath(); pts.forEach(([u, v], i) => (i ? a.lineTo(u, v) : a.moveTo(u, v))); a.lineTo(420, 420); a.lineTo(300, 420); a.fill(); } D2.wob(a, pts, p, { col: '#1d1a16', w: 12, amp: 3, lt, boil: 7 }); if (p >= 1) { a.fillStyle = '#4a74c8'; a.strokeStyle = '#1d1a16'; a.lineWidth = 11; a.beginPath(); a.moveTo(228, 300); a.lineTo(350, 160); a.lineTo(760, 560); a.lineTo(560, 760); a.closePath(); a.fill(); a.stroke(); } a.restore(); };
+
+      // ------------------------------------------------------------ the liar: number 24 as a character
+      const liar = (x, y, s, k, nose, lt) => {
+        a.save(); a.translate(x, y); a.scale(s, s); const b = Math.sin(lt * 12) * 5 * k, tilt = Math.sin(lt * 6) * 0.04 * k; a.rotate(tilt);
+        // legs + arms first
+        if (k > 0) { const st = Math.sin(lt * 12) * 16; line([[-70, 150], [-80, 150 + 120 * k], [-120, 150 + 128 * k]], 1, lt, { w: 13, col: '#1d1a16' }); line([[70, 150], [76, 150 + 120 * k], [36, 150 + 128 * k]], 1, lt, { w: 13, col: '#1d1a16', seed: 4 }); line([[-150, 10], [-150 - 80 * k, 60 * k + st], [-130 - 40 * k, 110 * k + st]], 1, lt, { w: 12, col: '#1d1a16', seed: 5 }); line([[160, 10], [160 + 60 * k, -40 * k - st], [160 + 110 * k, -120 * k - st]], 1, lt, { w: 12, col: '#1d1a16', seed: 6 }); }
+        a.font = '900 360px "Poppins ExtraBold"'; a.textAlign = 'center'; a.lineJoin = 'round'; a.strokeStyle = '#1d1a16'; a.lineWidth = 26; a.strokeText('24', 0, 130 + b); a.fillStyle = k > 0 ? '#ffd23f' : INK; a.fillText('24', 0, 130 + b);
+        if (k > 0.3) { const q = clamp((k - 0.3) / 0.7); // eyes sit on the top of 2 and 4; the mouth spans both
+          [[-92, -30], [66, -30]].forEach(([u, v], i) => { a.fillStyle = '#fff'; a.strokeStyle = '#1d1a16'; a.lineWidth = 9; a.beginPath(); a.ellipse(u, v + b, 40 * q, 46 * q, 0, 0, 7); a.fill(); a.stroke(); a.fillStyle = '#1d1a16'; const lk = nose > 0.02 ? (i ? -1 : 1) * 10 : Math.sin(lt * 3) * 12; a.beginPath(); a.arc(u + lk, v + b + 4, 15 * q, 0, 7); a.fill(); });
+          line([[-140, -100 + b], [-60, -88 + b - nose * 30]], q, lt, { w: 14, col: '#1d1a16', seed: 9 }); line([[30, -88 + b - nose * 30], [110, -104 + b]], q, lt, { w: 14, col: '#1d1a16', seed: 10 }); line([[-90, 78 + b], [-40, 104 + b], [30, 102 + b], [90, 66 + b]], q, lt, { w: 14, col: '#1d1a16', seed: 11 });
+          // the nose
+          const L = 60 + nose * 900; a.fillStyle = '#f08a5a'; a.strokeStyle = '#1d1a16'; a.lineWidth = 11; a.beginPath(); a.moveTo(-14, 6 + b); a.lineTo(-14 + L, 6 + b - nose * 60); a.arc(-14 + L, 24 + b - nose * 60, 18, -1.5, 1.6); a.lineTo(-14, 50 + b); a.closePath(); a.fill(); a.stroke(); for (let i = 1; i < nose * 9; i++) { a.lineWidth = 5; a.beginPath(); a.arc(-14 + i * 96, 26 + b - (i * 96 / 900) * 60, 15, -0.9, 0.9); a.stroke(); }
+        }
+        a.restore();
+      };
+
+      const rows = [['Doodh', '24', 560], ['Bread', '12', 730], ['Ande', '60', 900]];
+      return (lt) => {
+        a.setTransform(1, 0, 0, 1, 0, 0); a.clearRect(0, 0, 1080, 1920); a.lineCap = 'round';
+        const dive = K(lt, T.aur - 0.12, T.aur + 0.24, 'power3.inOut'), back = K(lt, T.jh - 0.1, T.jh + 0.1, 'power3.inOut'); const sh = [[T.haath + 0.3, 8], [T.aur + 0.2, 14], [T.jh + 0.02, 40], [T.bolta + 0.02, 12]].reduce((p, [t, k]) => { const s = T3.shake(lt, t, k, 0.3); return [p[0] + s[0], p[1] + s[1]]; }, [0, 0]);
+        a.save(); a.translate(540 + sh[0], 960 + sh[1]); a.rotate(-0.02 + dive * 0.03 + Math.sin(lt * 0.9) * 0.006); a.translate(-540, -960);
+        D2.cover(a, 'paper', { z: 1.12 + dive * 0.1 + lt * 0.012, x: -10, y: -20 * lt });
+
+        // ================================================================ page one: the register
+        if (dive < 1) {
+          a.save(); const z = 1 + dive * 2.2; a.translate(780, 520); a.scale(z, z); a.translate(-780, -520); a.globalAlpha = 1 - K(dive, 0.65, 1);
+          let tip = [700, 1500]; const head = K(lt, 0.04, 0.3), box = K(lt, 0.12, 0.5); tip = head < 1 ? write('STOCK', 540, 390, 170, head, { col: RED, al: 'center' }) : tip; if (head >= 1) write('STOCK', 540, 390, 170, 1, { col: RED, al: 'center' }); D2.wob(a, [[310, 416], [540, 424], [770, 410]], K(lt, 0.28, 0.4), { col: RED, w: 10, lt, boil: 7 });
+          D2.wob(a, [[120, 452], [960, 446], [966, 960], [116, 966], [120, 452]], box, { col: INK, w: 9, lt, boil: 7, seed: 3 }); D2.wob(a, [[640, 452], [646, 960]], K(lt, 0.3, 0.44), { col: INK, w: 7, lt, boil: 7, seed: 5 });
+          rows.forEach(([n, v, y], i) => { const t0 = 0.34 + i * 0.12; const p = K(lt, t0, t0 + 0.14), q2 = K(lt, t0 + 0.1, t0 + 0.2); const e = write(n, 170, y, 124, p); if (p > 0 && p < 1) tip = e; if (i) { const e2 = write(v, 730, y, 140, q2, { col: PEN }); if (q2 > 0 && q2 < 1) tip = e2; } });
+          // the first number is rubbed out and changed by hand, twice
+          const v1 = lt < 1.02 ? '24' : lt < 1.36 ? '27' : lt < 1.6 ? '18' : '24', chg = [0.44, 1.0, 1.36, 1.6].filter((t) => lt >= t).at(-1) ?? 0.44, wp = K(lt, chg + 0.04, chg + 0.16); const e = write(v1, 730, 560, 140, wp, { col: PEN }); if (wp > 0 && wp < 1) tip = e; if (chg > 0.9) { D2.scribble(a, 712, 458, 190, 96, 1 - wp, { col: 'rgba(238,127,143,.65)', w: 30, n: 6 }); const r = R(Math.round(chg * 100)); for (let i = 0; i < 26; i++) { const d = lt - chg; if (d > 0.5) break; a.fillStyle = '#e58b98'; a.beginPath(); a.ellipse(800 + (r() - 0.5) * 900 * d, 520 - 260 * d * r() + 1300 * d * d, 8, 4, r() * 3, 0, 7); a.fill(); } }
+          // the hand draws itself, grabs the pencil, keeps fixing
+          const hp = K(lt, T.koi, T.haath + 0.12), fist = K(lt, T.haath + 0.12, T.haath + 0.26); if (lt > T.koi) { const hx = hp < 1 ? 640 : lerp(640, tip[0] + 150, K(lt, T.haath + 0.16, T.haath + 0.34)) + (lt > T.se ? Math.sin(lt * 34) * 14 : 0), hy = hp < 1 ? 1240 : lerp(1240, (lt > T.se ? 560 : tip[1]) + 190, K(lt, T.haath + 0.16, T.haath + 0.34)) + (lt > T.se ? Math.cos(lt * 27) * 12 : 0); const s = 0.95; if (hp >= 1 && fist > 0) pencil(hx - 150 * s, hy - 190 * s + 14, 0.78, 0.9); hand(hx, hy, s, hp, lt, fist); if (hp < 1) { const ang = hp * 5; pencil(hx + Math.cos(ang) * 170, hy + Math.sin(ang * 1.3) * 170, 0.6 + Math.sin(lt * 40) * 0.06, 0.9); } } else pencil(tip[0], tip[1], 0.62 + Math.sin(lt * 44) * 0.06, 0.95);
+          if (lt > T.haath) { write('haath se', 190, 1250, 170, K(lt, T.haath, T.haath + 0.24), { col: RED, rot: -0.08 }); D2.arrow(a, [[430, 1130], [520, 1030], [600, 985]], K(lt, T.haath + 0.2, T.haath + 0.4), { col: RED, w: 11, lt, boil: 7 }); }
+          a.restore();
+        }
+        // ================================================================ page two: the number comes alive, then lies
+        if (dive > 0.4) {
+          a.save(); a.globalAlpha = K(dive, 0.4, 0.75); const k = E('back.out(1.7)')(K(lt, T.h2 - 0.02, T.h2 + 0.3)), nose = lt < T.jh - 0.04 ? 0.02 + 0.03 * Math.max(0, Math.sin(lt * 7)) : lerp(0.05, 1.05, E('elastic.out(1,.62)')(K(lt, T.jh - 0.04, T.jh + 0.42)));
+          const lx = lerp(540, 300, back), ly = lerp(820, 900, back), s = lerp(lerp(3, 1.75, dive), 1.12, back);
+          if (lt > T.bhara - 0.1 && back < 1) { a.save(); a.globalAlpha *= 1 - back; const tp = K(lt, T.bhara - 0.06, T.bhara + 0.24); line([[330, 360], [250, 260], [520, 190], [860, 220], [850, 350], [560, 380], [500, 470], [470, 385], [330, 360]], tp, lt, { w: 10, col: '#1d1a16' }); write('"24 pade hain!"', 560, 316, 90, K(lt, T.bhara, T.bhara + 0.34), { al: 'center', col: RED }); a.restore(); }
+          liar(lx, ly, s, k, nose, lt); a.restore();
+          // sparkle of dirt where it hits the edge
+          if (lt > T.jh + 0.04) { const r = R(14), d = lt - T.jh - 0.04; for (let i = 0; i < 22 && d < 0.5; i++) { a.save(); a.translate(1000 - r() * 900 * d, 820 + (r() - 0.5) * 1300 * d + 900 * d * d); a.rotate(r() * 6 + d * 12); a.fillStyle = r() > 0.5 ? '#fffdf0' : '#e4d9b4'; a.strokeStyle = '#1d1a16'; a.lineWidth = 4; a.beginPath(); a.moveTo(-20, -12); a.lineTo(24, -4); a.lineTo(4, 22); a.closePath(); a.fill(); a.stroke(); a.restore(); } }
+          // the truth, drawn underneath
+          const tr = K(lt, T.bolta - 0.02, T.bolta + 0.26); if (tr > 0) { [0, 1].forEach((i) => line([[480, 1190 + i * 150], [1000, 1184 + i * 150]], tr, lt, { w: 12, col: INK, seed: 20 + i })); line([[490, 1060], [490, 1370]], tr, lt, { w: 12, col: INK, seed: 23 }); line([[990, 1060], [994, 1370]], tr, lt, { w: 12, col: INK, seed: 24 }); write('asli shelf', 560, 1170, 88, K(lt, T.bolta, T.bolta + 0.24), {}); write('0', 800, 1322, 190, K(lt, T.bolta + 0.16, T.bolta + 0.3), { col: RED }); D2.circleHand(a, 842, 1266, 120, 100, K(lt, T.hai - 0.1, T.hai + 0.12), { col: RED, w: 13 }); }
+        }
+        a.restore();
+        // ================================================================ headline
+        if (lt > T.jh - 0.02) { const k = clamp((lt - T.jh + 0.02) / 0.16); D2.comic(a, 'JHOOTH!', 540, 400, 220, { fill: RED, line: '#fffdf0', dropCol: '#1d1a16', rot: -0.07 + Math.sin(lt * 28) * 0.008, s: lerp(2.2, 1, E('power4.in')(k)), maxW: 940 }); }
+        // page shadow + grain
+        const g = a.createLinearGradient(0, 0, 130, 0); g.addColorStop(0, 'rgba(70,50,20,.4)'); g.addColorStop(1, 'rgba(70,50,20,0)'); a.fillStyle = g; a.fillRect(0, 0, 130, 1920); D2.grainInk(a, lt, 0.08);
+      };
+    });
+  </script>
+</template>

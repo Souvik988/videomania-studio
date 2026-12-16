@@ -1,0 +1,110 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 19.14,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 0,
+  "cuts_per_sec": 0.0,
+  "asl": 19.137,
+  "p10": 19.137,
+  "p50": 19.137,
+  "p90": 19.137,
+  "first_cut": null
+ },
+ "energy": {
+  "mean": 0.137,
+  "events_per_sec": 0.418,
+  "event_gap_p50": 1.1,
+  "curve": [
+   0.106,
+   0.033,
+   0.068,
+   0.057,
+   0.24,
+   0.038,
+   0.111,
+   0.279,
+   0.218,
+   0.299,
+   0.41,
+   0.278,
+   0.109,
+   0.044,
+   0.138,
+   0.074,
+   0.063,
+   0.068,
+   0.087,
+   0.019
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 3,
+  "spikes_per_10s": 1.57
+ },
+ "frame": {
+  "graphic_density": 0.0929,
+  "face_share": 0.949,
+  "luma": 0.693,
+  "contrast": 0.019,
+  "saturation": 0.186,
+  "ground": "light",
+  "palette": [
+   {
+    "hex": "#eae9e9",
+    "share": 0.587
+   },
+   {
+    "hex": "#231613",
+    "share": 0.151
+   },
+   {
+    "hex": "#77594d",
+    "share": 0.111
+   },
+   {
+    "hex": "#bba597",
+    "share": 0.085
+   },
+   {
+    "hex": "#f4a207",
+    "share": 0.067
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.106,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -14.2,
+   "lra": 1.7,
+   "true_peak": -1.2
+  },
+  "hits_per_10s": 13.1,
+  "silence_share": 0.0,
+  "bpm": 110.0,
+  "dynamics_db": 6.5
+ },
+ "id": "rf-21",
+ "name": "Before and after cards",
+ "family": "before-after",
+ "tags": [
+  "talking-head",
+  "light-ground",
+  "slow-cut"
+ ],
+ "source": "21_talking-head-video-editing-in-a-modern-real-estate_671599363236245110.mp4",
+ "notes": "Before/after template: white ground with orange blobs, a small 'Before' card and a large 'After' card, the After changes treatment per word (dark, spotlight, B/W, golden script), handle at the bottom. Build: two cards, treatment swap on each word.",
+ "family_measured": "talking-head",
+ "look": [
+  "template",
+  "orange-blobs"
+ ]
+}

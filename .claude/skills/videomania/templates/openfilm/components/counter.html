@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  Counter: an editable component (a number counting up as it is said). Its props are on #counter as CSS custom
+  properties: --from, --to, --dur (seconds of counting), --decimals; the label is #unit's text.
+  The line writes one page per counter (components/counter-01.html) with its defaults here; a person's change in Studio is an override
+  on the clip ({"at":"#counter","style":{"--to":"30"}} or {"at":"#unit","text":"CLIPS"}), and an agent makes the same
+  change with `opsgen edit '{"op":"prop","id":"counter-01","at":"#counter","style":{"--to":"30"}}'`.
+-->
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+  #counter {
+    --from: 0; --to: 25; --dur: 0.8; --decimals: 0;
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Arial Black', 'Inter', sans-serif; font-weight: 900; color: #ffffff; line-height: 0.9;
+    text-shadow: 0 0.8vmin 2.4vmin rgba(0, 0, 0, 0.85);
+  }
+  #n { font-size: 46vmin; color: #ffa530; font-variant-numeric: tabular-nums; }
+  #unit { font-size: 15vmin; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+<div id="counter"><span id="n">0</span><span id="unit"></span></div>
+<script>
+  const box = document.getElementById('counter'), n = document.getElementById('n'), unit = document.getElementById('unit');
+  const num = (name, d) => { const v = parseFloat(getComputedStyle(box).getPropertyValue(name)); return Number.isFinite(v) ? v : d; };
+  const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  window.film = {
+    frameReadsOverrides: true,
+    ready: document.fonts ? document.fonts.ready : undefined,
+    frame(t) {
+      const from = num('--from', 0), to = num('--to', 25), dur = Math.max(0.05, num('--dur', 0.8)), dec = Math.max(0, Math.round(num('--decimals', 0)));
+      const v = from + (to - from) * ease(t / dur);
+      n.textContent = v.toFixed(dec);
+      const pop = t < dur ? 1 : Math.max(1, 1.18 - (t - dur) * 1.2);   /* a small pop when it lands */
+      n.style.transform = `scale(${pop.toFixed(3)})`;
+      box.style.opacity = String(Math.min(1, t / 0.08));
+    },
+  };
+</script>
+</body>
+</html>

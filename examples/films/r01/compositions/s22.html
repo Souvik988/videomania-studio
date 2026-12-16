@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #fff; background: #0a0a0b; }
+    #s22-rays { position: absolute; left: 0; top: 0; }
+    #s22-hd { position: absolute; left: 60px; top: 120px; font: 900 92px Inter, sans-serif; letter-spacing: -.05em; line-height: .95; z-index: 40; }
+    #s22-hd b { color: #ffd21f; }
+    #s22-vs { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1400px; z-index: 20; }
+    .s22-c { position: absolute; top: 520px; width: 440px; height: 600px; border-radius: 44px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 50px; box-sizing: border-box; font: 900 60px Inter, sans-serif; letter-spacing: -.03em; box-shadow: 0 40px 80px rgba(0,0,0,.6); opacity: 0; }
+    .s22-c img { width: 300px; height: 300px; object-fit: contain; margin-bottom: 30px; filter: drop-shadow(0 20px 20px rgba(0,0,0,.35)); }
+    .s22-c small { font: 800 26px 'JetBrains Mono', monospace; letter-spacing: .08em; opacity: .85; margin-top: 8px; }
+    #s22-a { left: 60px; background: linear-gradient(160deg, #ff4a3d, #b0150d); transform-origin: 100% 50%; }
+    #s22-b { left: 580px; background: linear-gradient(160deg, #2ee27a, #0c8a43); color: #04130b; transform-origin: 0% 50%; }
+    #s22-x { position: absolute; left: 440px; top: 700px; width: 200px; height: 200px; border-radius: 50%; background: #ffd21f; color: #111; display: grid; place-items: center; font: 900 76px Inter, sans-serif; z-index: 30; opacity: 0; box-shadow: 0 0 60px 10px rgba(255,210,31,.5); }
+    #s22-cm { position: absolute; left: 60px; top: 1260px; width: 610px; height: 130px; border-radius: 65px; background: #fff; color: #111; display: flex; align-items: center; gap: 14px; padding: 0 26px; box-sizing: border-box; font: 800 27px Inter, sans-serif; white-space: nowrap; overflow: hidden; z-index: 40; opacity: 0; }
+    #s22-cm b { color: #0c9b52; }
+    #s22-mk { position: absolute; left: 60px; top: 1440px; display: flex; align-items: center; gap: 18px; font: 900 80px Inter, sans-serif; letter-spacing: -.05em; z-index: 40; opacity: 0; }
+    #s22-mk i { width: 64px; height: 64px; border-radius: 16px; background: #ff5a1f; display: block; }
+  </style>
+  <div id="root" data-composition-id="s22" data-width="1080" data-height="1920">
+    <canvas id="s22-rays" width="1080" height="1920"></canvas>
+    <div id="s22-hd">CHECKOUT PE<br>ZAROORI KYA HAI<b>?</b></div>
+    <div id="s22-vs"><div class="s22-c" id="s22-a"><img src="assets/gen2/lockchain.png" />ACCOUNT<small>PEHLE LOGIN</small></div><div class="s22-c" id="s22-b"><img src="assets/obj/cart.png" />CUSTOMER<small>PEHLE ORDER</small></div></div>
+    <div id="s22-x">VS</div>
+    <div id="s22-cm">💬 Comment: <b id="s22-ct"></b></div>
+    <div id="s22-mk"><i></i>Shotlin</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const rv = document.querySelector('#s22-rays'), rx = rv.getContext('2d'), st = { win: 0, sp: 0.2 };
+      // ---------- split rays: red side vs green side; the green side takes over when the customer wins
+      const rays = (lt) => { rx.clearRect(0, 0, 1080, 1920); rx.save(); rx.translate(540, 800); rx.rotate(lt * st.sp); for (let i = 0; i < 24; i++) { rx.rotate(Math.PI / 12); const ang = (i / 24) * Math.PI * 2 + lt * st.sp; const green = Math.cos(ang) > 1 - st.win * 2.2; rx.fillStyle = i % 2 ? (green ? 'rgba(46,226,122,.12)' : 'rgba(227,38,29,.12)') : 'rgba(0,0,0,0)'; rx.beginPath(); rx.moveTo(0, 0); rx.lineTo(1600, -190); rx.lineTo(1600, 190); rx.closePath(); rx.fill(); } rx.restore(); };
+      tl.fromTo('#s22-hd', { opacity: 0, y: -100 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(2)' }, 0.85);
+      // "account zaroori": the red card swings in on its hinge
+      tl.fromTo('#s22-a', { opacity: 0, rotationY: -90 }, { opacity: 1, rotationY: 8, duration: 0.5, ease: 'back.out(1.6)' }, 2.4);
+      // "ya": VS spark slams between
+      tl.fromTo('#s22-x', { opacity: 0, scale: 3, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: 'power4.in' }, 3.5);
+      FX.shock(tl, '#root', 540, 800, 3.7, { n: 2, color: 'rgba(255,210,31,.8)', size: 1100, width: 8, dur: 0.5 });
+      // "customer zaroori?": the green card swings in… and WINS — it grows, the account card shrinks back
+      tl.fromTo('#s22-b', { opacity: 0, rotationY: 90 }, { opacity: 1, rotationY: -8, duration: 0.5, ease: 'back.out(1.6)' }, 3.85);
+      tl.to('#s22-b', { scale: 1.12, rotationY: 0, x: -40, duration: 0.4, ease: 'back.out(2)' }, 4.35);
+      tl.to('#s22-a', { scale: 0.8, opacity: 0.45, x: -40, filter: 'grayscale(.6)', duration: 0.4 }, 4.35);
+      stl.to(st, { win: 1, sp: 0.6, duration: 0.4 }, 4.35);
+      // comment prompt + brand mark (left side, clear of the mascot)
+      tl.fromTo('#s22-cm', { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, 1.1);
+      MK.typeOn(tl, '#s22-ct', 'ACCOUNT ya CUSTOMER?', 1.4, 0.9);
+      tl.fromTo('#s22-mk', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(2)' }, 1.6);
+      // ---------- draw loop last
+      MK.drive(tl, 0, 4.9, (lt) => { stl.seek(lt, true); rays(lt); gsap.set('#s22-x', { boxShadow: `0 0 ${60 + Math.sin(lt * 12) * 20}px 10px rgba(255,210,31,.5)` }); });
+      window.__timelines['s22'] = tl;
+    })();
+  </script>
+</template>

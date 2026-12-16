@@ -1,0 +1,278 @@
+<template>
+  <!-- s05 · 29.24–38.99 · "Pasand aaya? Ek tap. Aur order seedha kitchen screen pe. Na parchi, na "bhaiya, bhool gaye".
+       Kitchen mein har order live, timer ke saath."
+       · 0.04 PASAND AAYA? — the menu phone over the warm table; hearts bubble up out of the Dum Biryani card, the cart bar
+         rises: "₹349 · 1 item".
+       · 1.04 EK TAP — CRASH ZOOM onto the "Order bhejo →" button (camera ×2.1), the finger lands at 1.24, a ring shock,
+         the screen irises into "Kitchen pahunch gaya!" with the ETA ring drawing.
+       · 1.83 AUR ORDER SEEDHA — a paper KOT ticket tears out of the phone and launches upward; at SEEDHA the whole world
+         WHIP-PANS up a storey (motion blur) into the kitchen; the ticket rockets across with speed lines.
+       · 3.00 KITCHEN SCREEN PE — the ticket slams into the wall TV: the screen flashes, the four older tickets shove one
+         slot right and T5 drops into slot one with a lime glow; the camera dollies into the TV; Chef Souvik pops up
+         "Order aaya! 🔥".
+       · 4.20 NA PARCHI — a torn-paper FLASHBACK (sepia, grain) rips up over the bottom half: the old handwritten parchi
+         ("T5 … biryani?? half/full??"), a red ✕ stamps it, it crumples to a ball and is tossed into the bin.
+       · 5.12 NA "BHAIYA, BHOOL GAYE" — Riya waves "Bhaiya!! Bhool gaye? 😤", the waiter mascot runs in confused "🤔 kya
+         order tha?"; at GAYE a giant NO sign slams across them; the flashback tears away and falls.
+       · 6.76 KITCHEN MEIN HAR ORDER LIVE — camera closer on the TV; three more orders (T2, T7, T9) fly in from the
+         edges and punch into their tickets; LIVE dot pulses.
+       · 8.68 TIMER KE SAATH — the timers fast-forward green → amber → red; a giant split-flap stopwatch pops out under the
+         TV; Souvik points at the camera. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #14100c; font-family: Inter, sans-serif; color: #fff; }
+    #s05-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #s05-world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s05-pw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 662px 1388px; }
+    #s05-pbg { position: absolute; left: -100px; top: 0; width: 1280px; height: 1920px; background: url(assets/gen3/table5.png) center/cover; filter: blur(10px) brightness(.5) saturate(1.2); }
+    #s05-hearts { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 60; pointer-events: none; }
+    #s05-ph { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+    #s05-kw { position: absolute; left: 0; top: -1920px; width: 1080px; height: 1920px; overflow: hidden; }
+    #s05-kin { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 577px 281px; }
+    #s05-plate { position: absolute; left: -100px; top: 0; width: 1280px; height: 1920px; }
+    #s05-ksteam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 3; pointer-events: none; }
+    #s05-tv { position: absolute; inset: 0; z-index: 5; }
+    #s05-tvflash { position: absolute; inset: 0; background: #b6ff3b; opacity: 0; z-index: 40; mix-blend-mode: screen; }
+    #s05-chef { position: absolute; left: 30px; top: 1250px; height: 700px; z-index: 30; opacity: 0; transform-origin: 50% 100%; }
+    #s05-chef img, #s05-point img, #s05-riya img, #s05-wtr img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(0,0,0,.5)); }
+    .s05-bub { position: absolute; z-index: 72; padding: 18px 28px; border-radius: 30px; background: #fff; color: #2a1408; font: 900 40px Inter; white-space: nowrap; box-shadow: 0 16px 30px rgba(0,0,0,.4); opacity: 0; transform-origin: 20% 100%; }
+    .s05-bub:after { content: ''; position: absolute; left: 60px; bottom: -22px; border: 14px solid transparent; border-top: 16px solid #fff; }
+    #s05-kot { position: absolute; left: 0; top: 0; width: 360px; height: 250px; margin: -125px 0 0 -180px; z-index: 85; opacity: 0; background: #fffdf4; color: #111; border-radius: 6px; padding: 18px 22px; font-family: 'JB Mono', monospace; box-shadow: 0 0 0 4px #b6ff3b, 0 0 50px rgba(182,255,59,.8), 0 30px 40px rgba(0,0,0,.5); }
+    #s05-kot:before, #s05-kot:after { content: ''; position: absolute; left: 0; right: 0; height: 12px; background: radial-gradient(circle at 8px 0, transparent 7px, #fffdf4 8px) 0 0 / 16px 12px; }
+    #s05-kot:before { top: -11px; transform: scaleY(-1); } #s05-kot:after { bottom: -11px; }
+    #s05-kot .h { font: 900 18px 'JB Mono', monospace; letter-spacing: .1em; display: flex; justify-content: space-between; border-bottom: 2px dashed #999; padding-bottom: 8px; }
+    #s05-kot .t { font: 900 44px Inter; letter-spacing: -.02em; margin-top: 8px; }
+    #s05-kot .i { font: 800 22px Inter; margin-top: 4px; }
+    #s05-kot .n { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 8px; background: #ffe2d6; color: #c8102e; font: 800 18px Inter; }
+    #s05-fly { position: absolute; inset: 0; z-index: 84; pointer-events: none; }
+    #s05-fly .mt { position: absolute; left: 0; top: 0; width: 150px; height: 104px; margin: -52px 0 0 -75px; border-radius: 6px; background: #fffdf4; color: #111; font: 900 34px Inter; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #7fe7ff, 0 0 30px rgba(127,231,255,.8); opacity: 0; }
+    #s05-fly .mt small { font: 800 15px 'JB Mono', monospace; color: #555; }
+    #s05-fb { position: absolute; left: 0; top: 960px; width: 1080px; height: 1000px; z-index: 70; opacity: 0; transform-origin: 50% 0; }
+    #s05-fbp { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(120,80,30,.07) 0 2px, transparent 2px 46px), radial-gradient(120% 90% at 50% 30%, #f3e4c3, #d9bf8e); filter: sepia(.4); clip-path: polygon(0 4%, 4% 1%, 9% 4%, 14% 0, 20% 3%, 27% 1%, 33% 4%, 40% 0, 46% 3%, 53% 1%, 60% 4%, 66% 0, 73% 3%, 80% 1%, 86% 4%, 92% 0, 97% 3%, 100% 1%, 100% 100%, 0 100%); }
+    #s05-fbtag { position: absolute; left: 40px; top: 70px; padding: 8px 18px; border-radius: 10px; background: #3a1a0a; color: #f3e4c3; font: 900 26px 'JB Mono', monospace; letter-spacing: .12em; }
+    #s05-slip { position: absolute; left: 110px; top: 150px; width: 400px; height: 470px; background: #fffbe0; border-radius: 4px; box-shadow: 0 20px 30px rgba(80,50,10,.35); padding: 26px 30px; transform: rotate(-6deg); background-image: repeating-linear-gradient(0deg, transparent 0 52px, rgba(60,90,200,.25) 52px 54px); }
+    #s05-slip p { margin: 0; font: 700 44px 'Segoe Print', 'Comic Sans MS', cursive; color: #1b2a8a; line-height: 54px; white-space: nowrap; }
+    #s05-slip s { text-decoration-thickness: 5px; text-decoration-color: #1b2a8a; }
+    #s05-x { position: absolute; left: 130px; top: 200px; width: 360px; height: 360px; opacity: 0; z-index: 5; }
+    #s05-ball { position: absolute; left: 0; top: 0; width: 180px; margin: -90px 0 0 -90px; opacity: 0; z-index: 6; }
+    #s05-bin { position: absolute; left: 760px; top: 420px; width: 230px; height: 270px; z-index: 4; }
+    #s05-bin .b { position: absolute; left: 0; right: 0; bottom: 0; height: 230px; background: linear-gradient(90deg, #6d7480, #a7afba 40%, #5b6270); clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
+    #s05-bin .b:after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 34px, rgba(0,0,0,.18) 34px 40px); }
+    #s05-bin .l { position: absolute; left: -14px; right: -14px; top: 22px; height: 26px; border-radius: 10px; background: #4a505a; }
+    #s05-riya { position: absolute; left: 20px; top: 300px; height: 640px; z-index: 8; opacity: 0; transform-origin: 50% 100%; }
+    #s05-wtr { position: absolute; left: 600px; top: 360px; height: 560px; z-index: 8; opacity: 0; transform-origin: 50% 100%; }
+    #s05-no { position: absolute; left: 190px; top: 130px; width: 700px; height: 700px; z-index: 20; opacity: 0; }
+    #s05-big { position: absolute; left: 230px; top: 1060px; width: 620px; height: 190px; z-index: 75; opacity: 0; border-radius: 34px; background: linear-gradient(180deg, #1c232b, #0d1014); border: 4px solid #2c3540; box-shadow: 0 30px 60px rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; gap: 10px; }
+    #s05-big span { display: inline-block; width: 92px; height: 132px; border-radius: 16px; background: #0a0d10; box-shadow: inset 0 -66px 0 rgba(255,255,255,.04), inset 0 0 0 2px #2c3540; font: 900 104px 'JB Mono', monospace; color: #21c26b; display: flex; align-items: center; justify-content: center; }
+    #s05-big span.c { width: 30px; background: none; box-shadow: none; }
+    #s05-big b { font-size: 72px; margin-right: 8px; }
+    #s05-point { position: absolute; left: 640px; top: 1290px; height: 640px; z-index: 76; opacity: 0; transform-origin: 50% 100%; }
+    #s05-deb { position: absolute; inset: 0; z-index: 88; pointer-events: none; }
+    #s05-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 90; pointer-events: none; }
+    #s05-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s05-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 86; pointer-events: none; }
+    #s05-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+    <div id="s05-cam">
+      <div id="s05-world">
+        <div id="s05-pw"><div id="s05-pbg"></div><div id="s05-ph"></div><canvas id="s05-hearts" width="1080" height="1920"></canvas></div>
+        <div id="s05-kw"><div id="s05-kin">
+          <img id="s05-plate" src="assets/gen2/plate_kitchen.png" />
+          <canvas id="s05-ksteam" width="1080" height="1920"></canvas>
+          <div id="s05-tv"></div>
+        </div><div id="s05-chef"><img src="assets/gen2/m-chef.png" /></div></div>
+      </div>
+      <div class="s05-bub" id="s05-b0" style="left:300px;top:1180px">Order aaya! 🔥</div>
+      <div id="s05-fb"><div id="s05-fbp"></div><div id="s05-fbtag">⏪ PEHLE…</div>
+        <div id="s05-slip"><p>T-5</p><p>1 biryani</p><p><s>half</s> full??</p><p>teekha ?? 🤷</p><p style="color:#c8102e">jaldi!!</p></div>
+        <svg id="s05-x" viewBox="0 0 100 100"><path d="M14 14 L86 86 M86 14 L14 86" stroke="#d6141e" stroke-width="14" stroke-linecap="round" opacity=".92"/></svg>
+        <img id="s05-ball" src="assets/gen3/crumple.png" />
+        <div id="s05-bin"><div class="b"></div><div class="l" id="s05-lid"></div></div>
+        <div id="s05-riya"><img src="assets/gen3/g-riya-call.png" /></div>
+        <div id="s05-wtr"><img src="assets/gen3/m-waiter.png" /></div>
+        <div class="s05-bub" id="s05-b1" style="left:150px;top:150px;transform-origin:20% 100%">Bhaiya!! Bhool gaye? 😤</div>
+        <div class="s05-bub" id="s05-b2" style="left:610px;top:270px">🤔 kya order tha?</div>
+        <svg id="s05-no" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#d6141e" stroke-width="9"/><path d="M21 21 L79 79" stroke="#d6141e" stroke-width="9"/></svg>
+      </div>
+      <div id="s05-kot"><div class="h"><span>KOT #TH-0517</span><span>20:41</span></div><div class="t">TABLE 5</div><div class="i">1× Dum Biryani (Full)</div><span class="n">🌶 HOT · via App</span></div>
+      <div id="s05-fly"></div>
+      <div id="s05-big"><b>⏱</b><span id="s05-d0">0</span><span id="s05-d1">0</span><span class="c">:</span><span id="s05-d2">0</span><span id="s05-d3">0</span></div>
+      <div id="s05-point"><img src="assets/gen2/m-point.png" /></div>
+      <div id="s05-deb"></div>
+    </div>
+    <div id="s05-hd"></div>
+    <canvas id="s05-fx" width="1080" height="1920"></canvas>
+    <div id="s05-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q), $$ = (q) => Array.from(document.querySelectorAll(q));
+      const DUR = 9.75;
+      const T = { pasand: 0.04, aaya: 0.32, ek: 1.04, tap: 1.24, aur: 1.83, order: 2.04, seedha: 2.52, kitchen: 3.00, screen: 3.40, pe: 3.64, na: 4.20, parchi: 4.36, na2: 5.12, bhaiya: 5.20, bhool: 5.84, gaye: 6.04, kitchen2: 6.76, mein: 6.96, har: 7.24, order2: 7.48, live: 7.88, timer: 8.68, ke: 8.88, saath: 9.00 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const hx = $('#s05-hearts').getContext('2d'), kx = $('#s05-ksteam').getContext('2d'), fx = $('#s05-fx').getContext('2d');
+      const st = { hearts: 0, pan: 0, speed: 0, ff: 0, live: 0 };
+
+      // ================================================================== build: phone (menu → sent)
+      const PL = 290, PT = 420, PW = 500, PB = 14;
+      const { ph, s: menu } = APP.phoneWith($('#s05-ph'), RB.menu(), { left: PL, top: PT, w: PW, h: 1040, r: 74, b: PB, depth: 32, color: '#3a0a12' });
+      const K = ph.sw / 390, pg = (sx, sy) => [PL + PB + sx * K, PT + PB + sy * K];
+      const MQ = (k) => RB.q(menu, k);
+      gsap.set(MQ('cartbar'), { y: 120 });
+      const sent = RB.sent({ eta: 18 }); APP.mount(ph.scr, sent, { z: 5, w: ph.sw, h: ph.shh });
+      const SQ = (k) => RB.q(sent, k);
+      gsap.set(sent, { clipPath: 'circle(0px at 296px 788px)' });
+      const [bx, by] = pg(296, 788);                      // the "Order bhejo" button on the page
+      const finger = RB.finger($('#s05-pw'));
+      // ================================================================== build: the kitchen TV (exactly over the plate's empty wall TV)
+      const { d: tv, s: kds } = RB.deviceWith($('#s05-tv'), RB.kds(), 1280, { left: 227, top: 87, w: 700, h: 388, r: 10, b: 10, depth: 18, color: '#15181d', kind: 'flat' });
+      const KQ = (k) => RB.q(kds, k);
+      const tvfl = document.createElement('div'); tvfl.id = 's05-tvflash'; tv.scr.appendChild(tvfl);
+      const TK = RB.qa(kds, 'tk-'), TM = [0, 1, 2, 3, 4].map((i) => KQ('tm-' + i));
+      TK.forEach((t, i) => { if (i) gsap.set(t, { x: -250 }); }); gsap.set(TK[0], { opacity: 0 });
+      // kitchen → page mapping (kin zoom: origin O, scale s, translate tx/ty)
+      const O = [577, 281], ks = 680 / 1280;
+      const kdsK = (x, y) => [237 + x * ks, 97 + y * ks];
+      const kp = ([x, y], s, tx, ty) => [O[0] + (x - O[0]) * s + tx, O[1] + (y - O[1]) * s + ty];
+      const tkC = (i) => kdsK(24 + i * 250 + 116, 395);
+      const Z1 = [1.35, -37, 359], Z2 = [1.5, -37, 419];
+      // incoming mini tickets
+      const MT = [['T2', 1, [-120, 700]], ['T7', 2, [1200, 300]], ['T9', 4, [1200, 1100]]].map(([n, slot, from]) => { const d = document.createElement('div'); d.className = 'mt'; d.innerHTML = `${n}<small>via App</small>`; $('#s05-fly').appendChild(d); return { d, slot, from }; });
+
+      // ================================================================== headlines
+      const H = (text, size, color, dark) => { const w = RX.word($('#s05-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const show = (w, t, out, seed) => { RX.slamLetters(tl, w.spans, t, { stagger: 0.025, seed, from: 3, rot: 30, dur: 0.12 }); if (out) RX.blast(tl, w.spans, out, { power: 700, seed: seed + 1, dur: 0.35, up: 140 }); };
+      show(H('PASAND AAYA? 😍', 96, '#fff3e0', '#c8102e'), T.pasand, T.ek - 0.06, 3);
+      show(H('EK TAP 👆', 150, '#ffd21f', '#5a0010'), T.ek, T.aur - 0.04, 13);
+      show(H('SEEDHA KITCHEN 🚀', 84, '#fff', '#e2590f'), T.order, T.screen - 0.1, 23);
+      show(H('KITCHEN SCREEN PE 📺', 74, '#b6ff3b', '#1d3a00'), T.screen, T.na - 0.06, 33);
+      show(H('NA PARCHI ✕', 120, '#ff4b5c', '#3a0006'), T.na, T.na2 - 0.06, 43);
+      show(H('NA “BHOOL GAYE” 🙅', 80, '#fff', '#c8102e'), T.na2, T.kitchen2 - 0.1, 53);
+      show(H('HAR ORDER LIVE 🔴', 88, '#fff', '#c8102e'), T.har, T.timer - 0.08, 63);
+      show(H('TIMER KE SAATH ⏱', 92, '#b6ff3b', '#1d3a00'), T.timer, 0, 73);
+
+      // ================================================================== 0.04 PASAND AAYA — hearts + cart bar
+      tl.fromTo(ph.el, { y: 900, rotationX: 30, transformPerspective: 1600 }, { y: 0, rotationX: 0, duration: 0.3, ease: 'back.out(1.3)', immediateRender: false }, 0);
+      stl.fromTo(st, { hearts: 0 }, { hearts: 1, duration: 0.3 }, T.pasand);
+      stl.to(st, { hearts: 0, duration: 0.3 }, T.ek);
+      tl.fromTo(MQ('img-0'), { scale: 1 }, { scale: 1.3, duration: 0.18, ease: 'back.out(3)', yoyo: true, repeat: 1, immediateRender: false }, T.aaya);
+      tl.to(MQ('cartbar'), { y: 0, duration: 0.3, ease: 'back.out(1.8)' }, T.aaya + 0.1);
+      tl.fromTo(MQ('cartn'), { scale: 0 }, { scale: 1, duration: 0.3, ease: 'back.out(3)', immediateRender: false }, T.aaya + 0.3);
+      // ================================================================== 1.04 EK TAP — crash zoom on the button
+      tl.fromTo('#s05-pw', { scale: 1 }, { scale: 2.1, duration: 0.18, ease: 'power4.in', immediateRender: false }, T.ek);
+      tl.to('#s05-pw', { scale: 1, duration: 0.35, ease: 'power3.inOut' }, T.tap + 0.24);
+      tl.fromTo(finger, { opacity: 1, x: bx + 260, y: by + 380 }, { opacity: 1, x: bx, y: by, duration: 0.18, ease: 'power3.out', immediateRender: false }, T.ek + 0.04);
+      tl.to(finger, { scale: 0.86, duration: 0.05, yoyo: true, repeat: 1 }, T.tap - 0.04);
+      tl.to(finger, { opacity: 0, x: bx + 200, y: by + 300, duration: 0.2 }, T.tap + 0.25);
+      RB.tap(tl, MQ('send'), T.tap - 0.02, { color: 'rgba(255,255,255,.7)' });
+      FX.shock(tl, '#s05-deb', bx, by, T.tap, { n: 3, color: 'rgba(255,210,31,.95)', size: 900, dur: 0.5, width: 14 });
+      MK.shake(tl, '#s05-cam', T.tap, { amp: 18, dur: 0.3, rot: 0.6 });
+      tl.fromTo(sent, { clipPath: 'circle(0px at 296px 788px)' }, { clipPath: 'circle(1000px at 296px 788px)', duration: 0.4, ease: 'power3.inOut', immediateRender: false }, T.tap + 0.06);
+      tl.fromTo(SQ('arc'), { strokeDashoffset: 653.5 }, { strokeDashoffset: 120, duration: 1.0, ease: 'power2.out', immediateRender: false }, T.tap + 0.3);
+      tl.fromTo(SQ('trk'), { width: '0%' }, { width: '40%', duration: 0.5, immediateRender: false }, T.tap + 0.4);
+      // ================================================================== 1.83 AUR ORDER SEEDHA — KOT launch + whip pan up into the kitchen
+      MK.drive(tl, T.aur, 1.2, (lt) => {
+        if (lt <= 0) { gsap.set('#s05-kot', { opacity: 0 }); return; }
+        let x, y, s, r;
+        if (lt < 0.45) { const p = gsap.parseEase('back.out(1.6)')(lt / 0.45); x = 540; y = lerp(1000, 720, p); s = lerp(0.2, 1.15, p); r = Math.sin(lt * 20) * 6 * (1 - lt / 0.45); }
+        else if (lt < 0.95) { const q = (lt - 0.45) / 0.5; x = 540 + Math.sin(q * 6) * 30; y = 720 - q * 60; s = 1.15; r = Math.sin(q * 9) * 5; }
+        else { const q = gsap.parseEase('power3.in')((lt - 0.95) / 0.22); x = lerp(570, O[0], q); y = lerp(660, O[1], q); s = lerp(1.15, 0.3, q); r = lerp(0, -10, q); }
+        gsap.set('#s05-kot', { x, y, scale: s, rotation: r, opacity: lt < 1.17 ? 1 : 0 });
+      });
+      RF.sparks(tl, '#s05-deb', 540, 980, T.aur + 0.05, { n: 10, seed: 6, r: 300, size: 34 });
+      stl.fromTo(st, { pan: 0 }, { pan: 1, duration: 0.42, ease: 'power3.inOut' }, T.seedha - 0.1);
+      stl.fromTo(st, { speed: 0 }, { speed: 1, duration: 0.2 }, T.order);
+      stl.to(st, { speed: 0, duration: 0.2 }, T.kitchen);
+      // ================================================================== 3.00 KITCHEN SCREEN — impact on the TV, tickets shove, dolly in
+      tl.fromTo(tvfl, { opacity: 0 }, { opacity: 0.9, duration: 0.04, immediateRender: false }, T.kitchen);
+      tl.to(tvfl, { opacity: 0, duration: 0.35 }, T.kitchen + 0.04);
+      TK.forEach((t, i) => { if (i) tl.to(t, { x: 0, duration: 0.3, ease: 'back.out(1.6)' }, T.kitchen + 0.02 + i * 0.03); });
+      tl.fromTo(TK[0], { opacity: 1, y: -520, scale: 1.3, rotation: -8 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.22, ease: 'power4.in', immediateRender: false }, T.kitchen + 0.02);
+      tl.fromTo(TK[0], { boxShadow: '0 0 0 0 rgba(182,255,59,0)' }, { boxShadow: '0 0 0 8px rgba(182,255,59,1), 0 0 60px rgba(182,255,59,.9)', duration: 0.15, yoyo: true, repeat: 5, immediateRender: false }, T.kitchen + 0.25);
+      FX.shock(tl, '#s05-deb', O[0], O[1], T.kitchen, { n: 3, color: 'rgba(182,255,59,.9)', size: 1000, dur: 0.55, width: 14 });
+      MK.shake(tl, '#s05-cam', T.kitchen, { amp: 20, dur: 0.35, rot: 0.6 });
+      tl.fromTo('#s05-kin', { scale: 1, x: 0, y: 0 }, { scale: Z1[0], x: Z1[1], y: Z1[2], duration: 0.5, ease: 'power3.inOut', immediateRender: false }, T.kitchen + 0.1);
+      tl.fromTo('#s05-chef', { opacity: 1, y: 760, rotation: -6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.35, ease: 'back.out(1.5)', immediateRender: false }, T.screen);
+      tl.fromTo('#s05-b0', { opacity: 0, scale: 0.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.24, ease: 'back.out(2.6)', immediateRender: false }, T.pe);
+      tl.to(['#s05-b0'], { opacity: 0, scale: 0.5, duration: 0.15 }, T.na - 0.05);
+      tl.to('#s05-chef', { y: 760, duration: 0.25, ease: 'power3.in' }, T.na - 0.05);
+      // ================================================================== 4.20 NA PARCHI — the flashback
+      tl.fromTo('#s05-fb', { opacity: 1, y: 1000, rotation: 3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.28, ease: 'power3.out', immediateRender: false }, T.na - 0.1);
+      tl.fromTo('#s05-slip', { y: 400, rotation: 10 }, { y: 0, rotation: -6, duration: 0.3, ease: 'back.out(1.6)', immediateRender: false }, T.na - 0.02);
+      tl.fromTo('#s05-fbtag', { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.2, immediateRender: false }, T.na);
+      RF.stamp(tl, '#s05-x', T.parchi + 0.02, { rot: -8, from: 3.2, dur: 0.2 });
+      // crumple: slip squeezes into a ball, the ball arcs into the bin
+      tl.to('#s05-slip', { scaleX: 0.2, scaleY: 0.3, rotation: 200, borderRadius: '50%', opacity: 0, duration: 0.18, ease: 'power3.in' }, T.parchi + 0.36);
+      tl.to('#s05-x', { scale: 0.2, opacity: 0, duration: 0.16, ease: 'power3.in' }, T.parchi + 0.36);
+      MK.drive(tl, T.parchi + 0.5, 0.42, (lt, p) => { const [x, y] = FX.arcPt(310, 390, 875, 470, 360, p); gsap.set('#s05-ball', { x, y, rotation: p * 540, scale: lerp(1, 0.7, p), opacity: lt > 0 && p < 0.97 ? 1 : 0 }); });
+      tl.fromTo('#s05-lid', { rotation: 0 }, { rotation: -16, duration: 0.08, yoyo: true, repeat: 3, immediateRender: false }, T.parchi + 0.9);
+      tl.fromTo('#s05-bin', { scaleY: 1 }, { scaleY: 0.9, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, T.parchi + 0.9);
+      FX.debris(tl, '#s05-deb', 875, 1400, T.parchi + 0.9, { n: 8, seed: 3, colors: ['#fffbe0', '#e8e0b0'], size: [10, 22], power: 500, gravity: 1400, dur: 0.6 });
+      tl.to(['#s05-bin', '#s05-fbtag'], { opacity: 0, y: 40, duration: 0.15 }, T.na2 - 0.08);
+      // ================================================================== 5.12 NA "BHAIYA, BHOOL GAYE"
+      tl.fromTo('#s05-riya', { opacity: 1, x: -520, rotation: -10 }, { opacity: 1, x: 0, rotation: 0, duration: 0.28, ease: 'back.out(1.5)', immediateRender: false }, T.na2 - 0.04);
+      tl.fromTo('#s05-b1', { opacity: 0, scale: 0.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.24, ease: 'back.out(2.6)', immediateRender: false }, T.bhaiya);
+      MK.shake(tl, '#s05-b1', T.bhool, { amp: 8, dur: 0.3, rot: 2 });
+      tl.fromTo('#s05-wtr', { opacity: 1, x: 620, rotation: 10 }, { opacity: 1, x: 0, rotation: 0, duration: 0.3, ease: 'back.out(1.4)', immediateRender: false }, T.bhaiya + 0.3);
+      tl.fromTo('#s05-b2', { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(2.6)', immediateRender: false }, T.bhool);
+      tl.fromTo('#s05-wtr', { rotation: 0 }, { rotation: -5, duration: 0.12, yoyo: true, repeat: 3, immediateRender: false }, T.bhool + 0.05);
+      tl.fromTo('#s05-no', { opacity: 0, scale: 3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.16, ease: 'power4.in', immediateRender: false }, T.gaye);
+      FX.shock(tl, '#s05-deb', 540, 1440, T.gaye + 0.16, { n: 3, color: 'rgba(214,20,30,.85)', size: 1100, dur: 0.55, width: 14 });
+      MK.shake(tl, '#s05-cam', T.gaye + 0.16, { amp: 22, dur: 0.35, rot: 0.8 });
+      // the flashback tears away
+      tl.to('#s05-fb', { y: 1100, rotation: 8, duration: 0.4, ease: 'power3.in' }, T.kitchen2 - 0.4);
+      FX.debris(tl, '#s05-deb', 540, 1000, T.kitchen2 - 0.38, { n: 22, seed: 8, colors: ['#f3e4c3', '#d9bf8e', '#c8a46a'], size: [16, 40], power: 900, gravity: 2200, dur: 0.8 });
+      // ================================================================== 6.76 KITCHEN MEIN HAR ORDER LIVE — closer, three orders fly in
+      tl.to('#s05-kin', { scale: Z2[0], x: Z2[1], y: Z2[2], duration: 0.5, ease: 'power3.inOut' }, T.kitchen2 - 0.2);
+      stl.fromTo(st, { live: 0 }, { live: 1, duration: 0.2 }, T.kitchen2);
+      MT.forEach(({ d, slot, from }, k) => {
+        const t0 = T.har + k * 0.22, [ex, ey] = kp(tkC(slot), Z2[0], Z2[1], Z2[2]);
+        MK.drive(tl, t0, 0.32, (lt, p) => { const e = gsap.parseEase('power3.in')(p), [x, y] = FX.arcPt(from[0], from[1], ex, ey, 200, e); gsap.set(d, { x, y, scale: lerp(1.3, 0.5, e), rotation: (1 - e) * (k % 2 ? 40 : -40), opacity: lt > 0 && p < 0.98 ? 1 : 0 }); });
+        tl.fromTo(TK[slot], { scale: 1 }, { scale: 1.08, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, t0 + 0.32);
+        FX.shock(tl, '#s05-deb', ex, ey, t0 + 0.32, { n: 2, color: 'rgba(127,231,255,.9)', size: 420, dur: 0.4, width: 8 });
+      });
+      // ================================================================== 8.68 TIMER — fast-forward + giant split-flap stopwatch + Souvik points
+      stl.fromTo(st, { ff: 0 }, { ff: 1, duration: DUR - T.timer, ease: 'power2.in' }, T.timer);
+      tl.fromTo('#s05-big', { opacity: 1, y: 300, scale: 0.4, rotationX: 70, transformPerspective: 1200 }, { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.3, ease: 'back.out(1.6)', immediateRender: false }, T.timer);
+      FX.shock(tl, '#s05-deb', 540, 1155, T.timer + 0.2, { n: 2, color: 'rgba(33,194,107,.9)', size: 800, dur: 0.5, width: 10 });
+      tl.fromTo('#s05-point', { opacity: 1, y: 700, rotation: 8 }, { opacity: 1, y: 0, rotation: 0, duration: 0.35, ease: 'back.out(1.5)', immediateRender: false }, T.saath);
+
+      // ================================================================== draw loop
+      const BASE = [0, 326, 575, 284, 773];
+      const mmss = (s) => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+      const colAt = (s) => (s < 300 ? '#21c26b' : s < 600 ? '#ffb02e' : '#ff3b47');
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        // whip pan: the world slides down one storey, blurred by its speed
+        const v = Math.sin(st.pan * Math.PI);
+        gsap.set('#s05-world', { y: st.pan * 1920, filter: v > 0.02 ? `blur(${(v * 16).toFixed(1)}px)` : 'none' });
+        ph.setTilt(Math.sin(lt * 1.3) * 3, -4 + Math.sin(lt * 0.9) * 5, 0);
+        // kitchen timers (real time, then fast-forward ×80)
+        const el = Math.max(0, lt - T.kitchen) + st.ff * st.ff * 420;
+        TM.forEach((m, i) => { const s = BASE[i] + el; m.textContent = mmss(s); m.style.background = colAt(s); TK[i].style.borderTopColor = colAt(s); });
+        const s0 = mmss(el); ['#s05-d0', '#s05-d1', '#s05-d2', '#s05-d3'].forEach((q, i) => { const c = s0.replace(':', '')[i], e = $(q); if (e.textContent !== c) e.textContent = c; e.style.color = colAt(el); gsap.set(e, { y: st.ff > 0 ? Math.sin(lt * 40 + i) * 3 * st.ff : 0 }); });
+        KQ('live').style.opacity = String(0.4 + 0.6 * Math.abs(Math.sin(lt * 5)));
+        // hearts out of the biryani card
+        hx.clearRect(0, 0, 1080, 1920);
+        if (st.hearts > 0) {
+          const [cx, cy] = pg(104, 312), R = RX.rng(21);
+          for (let i = 0; i < 18; i++) { const ph0 = R(), sp = 0.7 + R() * 0.6, q = ((lt - T.pasand) * sp + ph0) % 1, x = cx + (R() - 0.5) * 300 + Math.sin(lt * 3 + i) * 30, y = cy - q * 700, s = (20 + R() * 34) * (0.6 + q * 0.6), a = st.hearts * Math.sin(q * Math.PI);
+            hx.save(); hx.globalAlpha = a; hx.fillStyle = i % 3 ? '#ff4b6e' : '#ffb347'; hx.translate(x, y); hx.rotate(Math.sin(lt * 4 + i) * 0.3); hx.beginPath(); hx.moveTo(0, s * 0.3); hx.bezierCurveTo(-s, -s * 0.4, -s * 0.4, -s, 0, -s * 0.45); hx.bezierCurveTo(s * 0.4, -s, s, -s * 0.4, 0, s * 0.3); hx.fill(); hx.restore(); }
+        }
+        // kitchen: steam over the pots + flame glow
+        kx.clearRect(0, 0, 1080, 1920);
+        if (st.pan > 0.3) {
+          RX.steam(kx, 830, 1000, lt, { n: 6, h: 340, w: 120, a: 0.3, seed: 4 }); RX.steam(kx, 1060, 980, lt, { n: 5, h: 300, w: 90, a: 0.25, seed: 9 }); RX.steam(kx, 200, 900, lt, { n: 5, h: 300, w: 100, a: 0.2, seed: 12 });
+          const f = 0.35 + 0.15 * Math.sin(lt * 17) + 0.1 * Math.sin(lt * 29), g = kx.createRadialGradient(390, 960, 20, 390, 960, 420); g.addColorStop(0, `rgba(255,150,40,${f})`); g.addColorStop(1, 'rgba(255,150,40,0)'); kx.fillStyle = g; kx.fillRect(0, 500, 900, 900);
+        }
+        // speed lines around the KOT in flight
+        fx.clearRect(0, 0, 1080, 1920);
+        if (st.speed > 0) { RX.speed(fx, 540, 760, lt, { n: 70, r0: 260, r1: 1400, a: 0.45 * st.speed, seed: 5, color: '182,255,59', width: 5 }); }
+        if (st.live > 0 && lt < T.timer) RX.rings(fx, 540, 700, lt, { n: 2, period: 1.1, r0: 300, r1: 640, color: '255,59,71', width: 5, a: 0.25 * st.live });
+        if (st.ff > 0) RX.rings(fx, 540, 1155, lt, { n: 3, period: 0.5, r0: 200, r1: 520, color: '33,194,107', width: 5, a: 0.5 });
+      });
+      window.__timelines['s05'] = tl;
+    })();
+  </script>
+</template>

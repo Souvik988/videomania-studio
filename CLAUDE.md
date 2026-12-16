@@ -5,6 +5,12 @@ into a premium motion-graphics film: Claude as an After-Effects-grade editor and
 HyperFrames skills it builds on are vendored next to it (`.claude/skills/hyperframes*`, Apache-2.0).
 The motion reference libraries are pinned submodules under `research/`.
 
+## Motion standard (every film, every style)
+Read `.claude/skills/videomania/references/motion-bible.md` before building any film and use the OpsGen motion kit
+(`opsgen/packages/openfilm/src/motion-kit/`). No colour on the same colour, no plain cuts, coded story-driven
+backgrounds, rigs + physics + camera + 3D type in every scene, a surprise every ~10 s. Easy fades and slides are
+not acceptable.
+
 ## First thing in a fresh cloud session
 Run `bash scripts/cloud-setup.sh` (add `--smoke` the first time, to prove rendering works here). It
 installs ffmpeg, Node 22, Python, HyperFrames 0.8.162 with its Chrome, and OpenMontage (pinned). It
@@ -43,3 +49,9 @@ also points OpenMontage's projects at this repo's `projects/` folder.
 - When the user gives a note, fix the film AND write the rule into `house-rules.md` (and a `qa.py`
   check where possible).
 - Nothing paid: music and SFX are procedural; no paid APIs.
+
+## Order for every video, every model (user rule, no exceptions)
+**Think hardest, every time.** For every line ask what is the hardest, most creative, most physical and realistic motion that can be coded for exactly that line; discard the first idea, build the strongest, then look at your own frames and improve them. The examples are the floor, never the target.
+- "3D stickman" -> use `.claude/skills/3d-stickman/SKILL.md`. Other reels -> `.claude/skills/reel-motion/SKILL.md` and its `references/motion-bible.md` (section 0).
+- The user's corrections in `.claude/skills/3d-stickman/references/user-taste.md` apply to every film.
+- Images: the `gpt-image` MCP server (`generate_image`, `image_status`).

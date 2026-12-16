@@ -3,6 +3,22 @@
 Voiceover in, premium motion-graphics film out, with Claude Code (locally or in a Claude Code cloud
 session) using the **Video Mania** skill.
 
+See the [production architecture and commands](docs/claude-editor/PRODUCTION.md) for the desktop editor, footage editing, voiceover scene direction, image generation, EffectCraft and recovery.
+
+## Start here: which film do you want?
+
+Give Claude this repository and say one of these, with your voiceover or script:
+
+| Say | You get | Skill |
+|---|---|---|
+| **"3D stickman"** | one 3D world, real characters, physics, crisp score: the "Khaali Dabba" quality | `.claude/skills/3d-stickman/` (full engine included) |
+| **"motion graphics reel"** | 3D phones, real app mockups, orbit text, mascot | `.claude/skills/reel-motion/` + `examples/` |
+| **"/videomania"** | voiceover to a full edited film | `.claude/skills/videomania/` |
+
+**Images through ChatGPT:** `.mcp.json` starts the `gpt-image` MCP server by itself. Once per machine: `npm i -g @openai/codex` and `codex login` (your ChatGPT plan, no API key; on a server `codex login --device-auth`). Tools: `generate_image`, `image_status`, `check_bridge`.
+
+Every skill carries the same order: think hardest on every shot, and beat the example.
+
 ## What's inside
 
 | Path | What it is |

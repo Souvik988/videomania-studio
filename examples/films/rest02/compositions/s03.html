@@ -1,0 +1,225 @@
+<template>
+  <!-- s03 · 14.68–22.44 · "Dekhiye kaise. Table paanch pe do customers baithe. Q-R scan kiya... aur aapke restaurant ka
+       apna app khul gaya."
+       · 0.04 DEKHIYE KAISE — we are still above the floor: a targeting reticle hunts across the tables (snap, snap) and
+         LOCKS on table 5 (brackets clamp in, "TABLE 05" readout).
+       · 0.60 → 1.10 — the camera DIVES into table 5 (scale 1 → 7 with motion blur) and punches through into the
+         eye-level Codex table plate (white flash, lens blur racks into focus).
+       · 1.16 TABLE PAANCH — the brass number stand glows; a giant extruded "5" rolls up like an odometer 1→5 and lands
+         on the tabletop with a thud and a ring of dust.
+       · 2.20 DO CUSTOMERS — Riya slides in from the left and drops onto her chair (squash, cushion puff), Aman from the
+         right a beat later; name tags flip up; "2 GUESTS" counter ticks.
+       · 2.88 BAITHE — both settle; the room's bokeh drifts; a waiter-less calm.
+       · 3.72 Q-R — the acrylic QR standee SPRINGS up out of the table (scale 0 → 1.2 → 1, wobble), shines, its modules
+         twinkle in a wave.
+       · 4.20 SCAN KIYA — rack focus: the room blurs, Riya's phone comes up huge in the foreground (real 3D phone) on the
+         camera viewfinder screen; the QR sits inside the viewfinder, corner brackets hunt and LOCK, a laser bar sweeps,
+         the beam fans from the phone to the standee.
+       · 5.04 AUR — the QR's modules tear loose as pixels and stream INTO the phone (64 squares on arcs).
+       · 5.24 → 6.76 AAPKE RESTAURANT KA APNA APP — a link banner "tadkahouse.app ✓" drops, then the screen irises open
+         from the centre into the Tadka House welcome; the logo pops, the TABLE 5 plate slams.
+       · 7.00 KHUL GAYA — the phone pulls back and tilts, confetti sparks burst out of the screen, "KHUL GAYA!" orbits the
+         phone in 3D (front letters bright, back letters behind it). -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0d0a08; font-family: Inter, sans-serif; color: #fff; }
+    #s03-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #s03-top { position: absolute; inset: 0; z-index: 5; transform-origin: 262px 1337px; }
+    #s03-floor { position: absolute; left: -100px; top: 100px; width: 1280px; height: 1920px; }
+    #s03-ret { position: absolute; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; z-index: 6; pointer-events: none; }
+    #s03-ret i { position: absolute; width: 70px; height: 70px; border: 10px solid #ffd21f; }
+    #s03-ret .a { left: 0; top: 0; border-right: 0; border-bottom: 0; } #s03-ret .b { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+    #s03-ret .c { left: 0; bottom: 0; border-right: 0; border-top: 0; } #s03-ret .d { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+    #s03-ret b { position: absolute; left: 50%; top: -76px; transform: translateX(-50%); padding: 8px 18px; border-radius: 12px; background: #ffd21f; color: #111; font: 900 30px 'JB Mono', monospace; white-space: nowrap; }
+    #s03-room { position: absolute; inset: 0; z-index: 2; opacity: 0; }
+    #s03-plate { position: absolute; left: -100px; top: 0; width: 1280px; height: 1920px; transform-origin: 540px 1000px; }
+    #s03-bgfx, #s03-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s03-bgfx { z-index: 3; } #s03-fx { z-index: 70; }
+    .s03-g { position: absolute; z-index: 20; opacity: 0; transform-origin: 50% 100%; }
+    .s03-g img { display: block; height: 100%; filter: drop-shadow(0 20px 24px rgba(0,0,0,.55)); }
+    #s03-riya { left: -10px; top: 1030px; height: 640px; }
+    #s03-aman { left: 700px; top: 1010px; height: 660px; }
+    .s03-tag { position: absolute; z-index: 25; height: 64px; padding: 0 24px; border-radius: 32px; background: #fff; color: #2a1408; font: 900 30px Inter; display: flex; align-items: center; gap: 10px; white-space: nowrap; box-shadow: 0 14px 26px rgba(0,0,0,.45); opacity: 0; }
+    #s03-five { position: absolute; left: 540px; top: 760px; width: 0; height: 0; z-index: 15; }
+    #s03-fwin { position: absolute; left: -110px; top: -150px; width: 220px; height: 260px; overflow: hidden; }
+    #s03-fstrip { position: absolute; left: 0; top: 0; width: 220px; }
+    #s03-fstrip div { height: 260px; display: flex; align-items: center; justify-content: center; font: 900 240px Inter; color: #ffd27a; letter-spacing: -.04em; }
+    #s03-qr { position: absolute; left: 430px; top: 760px; width: 220px; height: 300px; z-index: 18; transform-origin: 50% 100%; opacity: 0; }
+    #s03-qr .acr { position: absolute; inset: 0; border-radius: 18px; background: linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,.18)); border: 3px solid rgba(255,255,255,.75); box-shadow: 0 30px 40px rgba(0,0,0,.5); }
+    #s03-qr .card { position: absolute; left: 16px; top: 16px; right: 16px; bottom: 56px; border-radius: 10px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    #s03-qr .card b { font: 900 14px Inter; color: #7a1424; letter-spacing: .08em; }
+    #s03-qr .base { position: absolute; left: 30px; right: 30px; bottom: -14px; height: 26px; border-radius: 8px; background: linear-gradient(180deg,#d8c39a,#8a6a3a); }
+    #s03-qr .ttl { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 900 18px Inter; color: #3a0a12; }
+    #s03-qrsh { position: absolute; left: 16px; top: 16px; width: 70px; height: 220px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); transform: skewX(-18deg) translateX(-120px); }
+    #s03-px { position: absolute; inset: 0; z-index: 65; pointer-events: none; }
+    #s03-px i { position: absolute; left: 0; top: 0; width: 14px; height: 14px; background: #111; border-radius: 2px; opacity: 0; box-shadow: 0 0 10px rgba(127,231,255,.9); }
+    #s03-ph { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+    #s03-hd { position: absolute; left: 0; right: 0; top: 130px; z-index: 80; text-align: center; white-space: nowrap; }
+    #s03-hd > span { display: inline-block; font: 900 96px Inter; letter-spacing: -.04em; margin: 0 14px; opacity: 0; }
+    #s03-orb { position: absolute; left: 0; top: 0; z-index: 90; pointer-events: none; }
+    #s03-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+    #s03-deb { position: absolute; inset: 0; z-index: 75; pointer-events: none; }
+    /* the viewfinder screen (390 x 844 units) */
+    .s03-vf { position: absolute; left: 0; top: 0; width: 390px; height: 844px; overflow: hidden; background: #000; font-family: Inter, sans-serif; }
+    .s03-vf .feed { position: absolute; left: -200px; top: -60px; width: 800px; height: 1200px; background: url(assets/gen3/table5.png) center/cover; filter: blur(3px) brightness(.8); }
+    .s03-vf .qrv { position: absolute; left: 95px; top: 250px; width: 200px; height: 200px; border-radius: 10px; background: #fff; padding: 10px; box-shadow: 0 0 0 6px rgba(255,255,255,.5); }
+    .s03-vf .br { position: absolute; width: 46px; height: 46px; border: 6px solid #fff; border-radius: 6px; }
+    .s03-vf .bar { position: absolute; left: 70px; width: 250px; height: 4px; border-radius: 2px; background: #7fe7ff; box-shadow: 0 0 16px #7fe7ff, 0 0 30px #7fe7ff; }
+    .s03-vf .tip { position: absolute; left: 0; right: 0; top: 120px; text-align: center; color: #fff; font: 800 17px Inter; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+    .s03-vf .lnk { position: absolute; left: 30px; right: 30px; top: 520px; height: 64px; border-radius: 20px; background: rgba(255,255,255,.95); display: flex; align-items: center; gap: 12px; padding: 0 16px; font: 800 16px Inter; color: #111; box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+    .s03-vf .shut { position: absolute; left: 155px; bottom: 50px; width: 80px; height: 80px; border-radius: 50%; border: 6px solid #fff; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <div id="s03-cam">
+      <div id="s03-room"><img id="s03-plate" src="assets/gen3/table5.png" /></div>
+      <canvas id="s03-bgfx" width="1080" height="1920"></canvas>
+      <div id="s03-five"><div id="s03-fwin"><div id="s03-fstrip"></div></div></div>
+      <div id="s03-qr"><div class="acr"></div><div class="card"><div id="s03-qrc"></div><b>SCAN · ORDER · PAY</b></div><div id="s03-qrsh"></div><div class="ttl">TABLE 5</div><div class="base"></div></div>
+      <div class="s03-g" id="s03-riya"><img src="assets/gen3/g-riya-phone.png" /></div>
+      <div class="s03-g" id="s03-aman"><img src="assets/gen3/g-aman-phone.png" /></div>
+      <div class="s03-tag" id="s03-tr" style="left:90px;top:960px">👩🏽 Riya</div>
+      <div class="s03-tag" id="s03-ta" style="left:770px;top:940px">🧔🏽 Aman</div>
+      <div class="s03-tag" id="s03-tg" style="left:360px;top:1720px;background:#ffd21f">👥 <span id="s03-gn">0</span> GUESTS · TABLE 5</div>
+      <div id="s03-top"><img id="s03-floor" src="assets/gen2/plate_floor.png" /><div id="s03-ret"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><b id="s03-rtx">TABLE 01</b></div></div>
+      <div id="s03-ph"></div>
+      <div id="s03-px"></div>
+      <div id="s03-deb"></div>
+    </div>
+    <div id="s03-hd"><span>DEKHIYE</span><span>KAISE</span><span>👀</span></div>
+    <div id="s03-orb"></div>
+    <canvas id="s03-fx" width="1080" height="1920"></canvas>
+    <div id="s03-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q), $$ = (q) => Array.from(document.querySelectorAll(q));
+      const DUR = 7.76;
+      const T = { dekhiye: 0.04, kaise: 0.36, dive: 0.62, table: 1.16, paanch: 1.56, pe: 1.88, do: 2.20, cust: 2.36, baithe: 2.88, qr: 3.72, scan: 4.20, kiya: 4.44, aur: 5.04, aapke: 5.24, rest: 5.80, ka: 6.12, apna: 6.44, app: 6.76, khul: 7.00, gaya: 7.16 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s03-bgfx').getContext('2d'), fx = $('#s03-fx').getContext('2d');
+      const R0 = MK.rng(303);
+      const st = { beam: 0, blur: 0, sweep: 0, lock: 0, bokeh: 1, orbit: 0, orbOn: 0, conf: 0 };
+      const TB = [[262, 475], [825, 475], [262, 912], [825, 912], [262, 1337], [825, 1337], [262, 1737], [825, 1737]];
+
+      // ================================================================== build
+      $$('#s03-hd > span').forEach((s) => { s.style.textShadow = FX.depth('#3a1a00', 10, 1.1, 0.5, 1); }); $$('#s03-hd > span')[1].style.color = '#ffb347';
+      $('#s03-fstrip').innerHTML = [1, 2, 3, 4, 5].map((n) => `<div style="text-shadow:${FX.depth('#6b3a00', 12, 1.2, 0.5, 1)}">${n}</div>`).join('');
+      $('#s03-qrc').innerHTML = RB.qr(150, 11);
+      // the phone + its two screens: the viewfinder and the welcome
+      const vf = document.createElement('div'); vf.className = 's03-vf';
+      vf.innerHTML = `<div class="feed"></div><div class="tip">QR ko frame mein rakho</div><div class="qrv">${RB.qr(180, 11)}</div>
+        <i class="br" style="left:70px;top:225px;border-right:0;border-bottom:0" data-k="b0"></i><i class="br" style="left:274px;top:225px;border-left:0;border-bottom:0" data-k="b1"></i>
+        <i class="br" style="left:70px;top:429px;border-right:0;border-top:0" data-k="b2"></i><i class="br" style="left:274px;top:429px;border-left:0;border-top:0" data-k="b3"></i>
+        <i class="bar" data-k="bar" style="top:260px"></i><div class="lnk" data-k="lnk">${RA.mark(36)}<span style="flex:1">tadkahouse.app</span><b style="color:#1fb85a">✓ Open</b></div><div class="shut"></div>`;
+      const { ph, s: vfs } = APP.phoneWith($('#s03-ph'), vf, { left: 300, top: 640, w: 480, h: 1000, r: 72, b: 14, depth: 32, color: '#2a2a32' });
+      const wel = RB.welcome(); APP.mount(ph.scr, wel, { z: 5, w: ph.sw, h: ph.shh });
+      gsap.set(wel, { clipPath: 'circle(0px at 195px 360px)' });
+      gsap.set(ph.el, { opacity: 0 }); gsap.set('#s03-five', { opacity: 0 });
+      const VQ = (k) => RB.q(vf, k);
+      gsap.set(VQ('lnk'), { y: -700, opacity: 0 });
+      // QR pixels that stream into the phone
+      const PX = []; for (let i = 0; i < 64; i++) { const p = document.createElement('i'); $('#s03-px').appendChild(p); PX.push(p); }
+      // orbit text
+      const orb = FX.orbit($('#s03-orb'), 'KHUL GAYA! · APNA APP · ', { cx: 540, cy: 1180, r: 430, size: 66, color: '#ffd21f', tilt: 16 });
+
+      // ================================================================== 0.04 DEKHIYE KAISE — reticle hunt + lock on table 5
+      const hd = $$('#s03-hd > span');
+      RX.slam(tl, hd[0], T.dekhiye, { from: 2.2, rot: -5 }); RX.slam(tl, hd[1], T.kaise - 0.04, { from: 2.2, rot: 5 }); RX.slam(tl, hd[2], T.kaise + 0.12, { from: 3, rot: 30 });
+      tl.to(hd, { opacity: 0, y: -60, duration: 0.12, stagger: 0.02 }, T.table - 0.2);
+      const hunt = [[0, 0.0], [3, 0.16], [1, 0.3], [4, 0.44]];
+      hunt.forEach(([ti, t], k) => {
+        const prev = k ? TB[hunt[k - 1][0]] : [540, 1100];
+        tl.fromTo('#s03-ret', { x: prev[0], y: prev[1] }, { x: TB[ti][0], y: TB[ti][1], duration: 0.1, ease: 'power3.out', immediateRender: k === 0 }, t);
+        MK.drive(tl, t, 0.06, (lt) => { $('#s03-rtx').textContent = lt > 0 ? 'TABLE 0' + (ti + 1) : $('#s03-rtx').textContent; });
+      });
+      tl.fromTo('#s03-ret', { scale: 1.3 }, { scale: 0.86, duration: 0.14, ease: 'back.out(3)', immediateRender: false }, 0.46);
+      tl.to('#s03-ret b', { background: '#3ddc84', duration: 0.05 }, 0.5);
+      // ================================================================== 0.62 the DIVE into table 5
+      tl.fromTo('#s03-top', { scale: 1, filter: 'blur(0px)' }, { scale: 7, filter: 'blur(10px)', duration: 0.46, ease: 'power3.in', immediateRender: false }, T.dive);
+      tl.fromTo('#s03-flash', { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, T.dive + 0.38);
+      tl.set('#s03-top', { opacity: 0 }, T.dive + 0.46);
+      tl.set('#s03-room', { opacity: 1 }, T.dive + 0.46);
+      tl.to('#s03-flash', { opacity: 0, duration: 0.25 }, T.dive + 0.46);
+      tl.fromTo('#s03-plate', { scale: 1.35, filter: 'blur(14px)' }, { scale: 1.06, filter: 'blur(0px)', duration: 0.7, ease: 'power3.out', immediateRender: false }, T.dive + 0.46);
+      // ================================================================== 1.16 TABLE PAANCH — the odometer 5
+      tl.fromTo('#s03-five', { opacity: 0, scale: 0.4, y: -200 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: 'back.out(2)', immediateRender: false }, T.table);
+      tl.fromTo('#s03-fstrip', { y: 0 }, { y: -1040, duration: 0.5, ease: 'power3.out', immediateRender: false }, T.table + 0.06);
+      MK.drive(tl, T.table, 0.6, (lt, p) => { gsap.set('#s03-fwin', { rotationX: Math.sin(p * Math.PI) * 18, transformPerspective: 800 }); });
+      tl.fromTo('#s03-five', { scaleY: 1 }, { scaleY: 0.86, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, T.paanch + 0.04);
+      FX.shock(tl, '#s03-deb', 540, 880, T.paanch + 0.04, { n: 2, color: 'rgba(255,210,122,.9)', size: 700, dur: 0.5, width: 10 });
+      MK.shake(tl, '#s03-cam', T.paanch + 0.04, { amp: 12, dur: 0.25, rot: 0.4 });
+      tl.to('#s03-five', { scale: 0.45, y: -10, x: -18, opacity: 0.0, duration: 0.3, ease: 'power2.in' }, T.qr - 0.3);
+      // ================================================================== 2.20 DO CUSTOMERS — Riya + Aman sit
+      tl.fromTo('#s03-riya', { opacity: 1, x: -560, y: -60, rotation: -12 }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.3, ease: 'power3.out', immediateRender: false }, T.do - 0.06);
+      tl.fromTo('#s03-riya', { scaleY: 1, scaleX: 1 }, { scaleY: 0.9, scaleX: 1.06, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, T.do + 0.24);
+      tl.fromTo('#s03-aman', { opacity: 1, x: 560, y: -60, rotation: 12 }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.3, ease: 'power3.out', immediateRender: false }, T.cust + 0.1);
+      tl.fromTo('#s03-aman', { scaleY: 1, scaleX: 1 }, { scaleY: 0.9, scaleX: 1.06, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, T.cust + 0.4);
+      FX.debris(tl, '#s03-deb', 220, 1600, T.do + 0.24, { n: 8, seed: 41, colors: ['rgba(255,240,220,.8)', 'rgba(255,220,180,.6)'], size: [14, 30], power: 400, gravity: 600, dur: 0.7 });
+      FX.debris(tl, '#s03-deb', 860, 1600, T.cust + 0.4, { n: 8, seed: 43, colors: ['rgba(255,240,220,.8)', 'rgba(255,220,180,.6)'], size: [14, 30], power: 400, gravity: 600, dur: 0.7 });
+      [['#s03-tr', T.do + 0.2], ['#s03-ta', T.cust + 0.38]].forEach(([q, t]) => { tl.fromTo(q, { opacity: 0, rotationX: -90, y: 30, transformPerspective: 600 }, { opacity: 1, rotationX: 0, y: 0, duration: 0.3, ease: 'back.out(2.4)', immediateRender: false }, t); tl.to(q, { opacity: 0, y: -30, duration: 0.15 }, T.qr + 0.2); });
+      tl.fromTo('#s03-tg', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, T.do);
+      MK.drive(tl, T.do, 0.9, (lt) => { $('#s03-gn').textContent = lt < 0.3 ? '0' : lt < 0.6 ? '1' : '2'; });
+      tl.to('#s03-tg', { opacity: 0, y: 40, duration: 0.15 }, T.qr + 0.2);
+      // ================================================================== 3.72 Q-R — the standee springs up
+      tl.fromTo('#s03-qr', { opacity: 1, scale: 0, rotation: -10 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: MK.springEase(0.32, 3), immediateRender: false }, T.qr - 0.06);
+      tl.fromTo('#s03-qrsh', { x: -120 }, { x: 260, duration: 0.4, ease: 'power2.inOut', immediateRender: false }, T.qr + 0.3);
+      FX.shock(tl, '#s03-deb', 540, 1040, T.qr, { n: 2, color: 'rgba(127,231,255,.9)', size: 600, dur: 0.5, width: 8 });
+      gsap.set('#s03-ph', { zIndex: 50 }); $('#s03-orb').style.zIndex = '90';
+      // ================================================================== 4.20 SCAN KIYA — rack focus, the phone, viewfinder lock
+      stl.fromTo(st, { blur: 0 }, { blur: 1, duration: 0.3, ease: 'power2.inOut' }, T.scan - 0.1);
+      tl.fromTo(ph.el, { opacity: 1, y: 1300, rotation: 14, rotationX: 24, transformPerspective: 1600 }, { opacity: 1, y: 0, rotation: -3, rotationX: 0, duration: 0.42, ease: 'back.out(1.2)', immediateRender: false }, T.scan - 0.16);
+      [0, 1, 2, 3].forEach((k) => { const dx = k % 2 ? 1 : -1, dy = k < 2 ? -1 : 1; tl.fromTo(VQ('b' + k), { x: dx * 60, y: dy * 60, opacity: 0.4 }, { x: 0, y: 0, opacity: 1, duration: 0.2, ease: 'back.out(3)', immediateRender: false }, T.kiya - 0.04 + k * 0.03); });
+      tl.to([VQ('b0'), VQ('b1'), VQ('b2'), VQ('b3')], { borderColor: '#3ddc84', duration: 0.05 }, T.kiya + 0.24);
+      stl.fromTo(st, { beam: 0 }, { beam: 1, duration: 0.2 }, T.scan);
+      stl.to(st, { beam: 0, duration: 0.2 }, T.aur + 0.3);
+      tl.fromTo(VQ('bar'), { y: 0 }, { y: 180, duration: 0.3, ease: 'sine.inOut', yoyo: true, repeat: 2, immediateRender: false }, T.scan);
+      // ================================================================== 5.04 AUR — the QR modules stream into the phone
+      PX.forEach((p, i) => {
+        const sx = 432 + (i % 8) * 28 + R0() * 6, sy = 952 + Math.floor(i / 8) * 28 + R0() * 6, tx = 400 + (i % 8) * 40, ty = 1257 + (R0() - 0.5) * 30, t0 = T.aur - 0.04 + R0() * 0.3;
+        MK.drive(tl, t0, 0.42, (lt, pp) => { const e = gsap.parseEase('power2.in')(pp), [x, y] = FX.arcPt(sx, sy, tx, ty, 160 + (i % 5) * 40, e); gsap.set(p, { x, y, rotation: pp * 360, scale: 1 - pp * 0.6, opacity: lt > 0 && pp < 0.97 ? 1 : 0 }); });
+      });
+      tl.to('#s03-qrc', { opacity: 0.08, duration: 0.3 }, T.aur);
+      // ================================================================== 5.24 → 6.76 the link banner, then the iris into the app
+      tl.fromTo(VQ('lnk'), { y: -700, opacity: 1 }, { y: 0, opacity: 1, duration: 0.3, ease: 'back.out(1.6)', immediateRender: false }, T.aapke);
+      RB.tap(tl, VQ('lnk'), T.rest + 0.1, { color: 'rgba(31,184,90,.5)' });
+      tl.fromTo(wel, { clipPath: 'circle(0px at 195px 360px)' }, { clipPath: 'circle(900px at 195px 360px)', duration: 0.5, ease: 'power3.inOut', immediateRender: false }, T.ka);
+      const WQ = (k) => RB.q(wel, k);
+      tl.fromTo(WQ('logo'), { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(2.6)', immediateRender: false }, T.apna);
+      tl.fromTo(WQ('name'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, T.apna + 0.1);
+      tl.fromTo(WQ('plate'), { scale: 2.4, opacity: 0, rotation: 8 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.18, ease: 'power4.in', immediateRender: false }, T.app);
+      tl.fromTo(WQ('guests'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, T.app + 0.1);
+      tl.fromTo(WQ('cta'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, T.khul);
+      // ================================================================== 7.00 KHUL GAYA — pull back, sparks, orbit
+      tl.to(ph.el, { scale: 0.82, y: -60, rotation: 0, duration: 0.5, ease: 'power3.out' }, T.khul - 0.1);
+      MK.drive(tl, T.scan, DUR - T.scan, (lt) => { ph.setTilt(Math.sin(lt * 1.3) * 4, -6 + Math.sin(lt * 0.9) * 6); });
+      RF.sparks(tl, '#s03-deb', 540, 1000, T.khul, { n: 12, seed: 8, r: 480, size: 38 });
+      RF.confetti(tl, '#s03-deb', 540, 1000, T.khul, { n: 40, seed: 9 });
+      stl.fromTo(st, { orbOn: 0 }, { orbOn: 1, duration: 0.3 }, T.khul);
+      stl.fromTo(st, { orbit: 0 }, { orbit: 1, duration: DUR - T.khul, ease: 'none' }, T.khul);
+      MK.shake(tl, '#s03-cam', T.khul, { amp: 10, dur: 0.25, rot: 0.4 });
+
+      // ================================================================== draw loop
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        // rack focus on the room
+        gsap.set('#s03-room', { filter: `blur(${(st.blur * 9).toFixed(1)}px) brightness(${1 - st.blur * 0.3})` });
+        gsap.set(['#s03-riya', '#s03-aman', '#s03-qr', '#s03-five'], { filter: `blur(${(st.blur * 6).toFixed(1)}px)` });
+        // living room bokeh + steam from the table
+        bgx.clearRect(0, 0, 1080, 1920);
+        if (lt > T.dive + 0.4) {
+          const R = RX.rng(5);
+          for (let i = 0; i < 26; i++) { const x = R() * 1080, y = R() * 900 + 100, r = 20 + R() * 60, a = 0.06 + 0.08 * (0.5 + 0.5 * Math.sin(lt * (0.6 + R()) + i)); bgx.fillStyle = `rgba(255,${180 + Math.round(R() * 60)},110,${a})`; bgx.beginPath(); bgx.arc(x + Math.sin(lt * 0.4 + i) * 20, y, r, 0, Math.PI * 2); bgx.fill(); }
+          if (lt > T.table) { const g = bgx.createRadialGradient(540, 830, 10, 540, 830, 300); g.addColorStop(0, `rgba(255,210,122,${0.35 * clamp((lt - T.table) * 3) * (lt < T.qr ? 1 : 0.3)})`); g.addColorStop(1, 'rgba(255,210,122,0)'); bgx.fillStyle = g; bgx.fillRect(240, 530, 600, 600); }
+        }
+        fx.clearRect(0, 0, 1080, 1920);
+        // the scan beam (phone camera → standee)
+        if (st.beam > 0) RX.rings(fx, 540, 1060, lt, { n: 3, period: 0.7, r0: 120, r1: 330, color: '127,231,255', width: 6, a: 0.7 * st.beam });
+        // QR twinkle wave
+        if (lt > T.qr + 0.2 && lt < T.aur) { const q = ((lt - T.qr) * 2) % 1; fx.fillStyle = 'rgba(127,231,255,.35)'; fx.fillRect(446, 790 + q * 160, 188, 8); }
+        // orbit
+        if (st.orbOn > 0) orb.draw(st.orbit * 220, 16, st.orbOn); else orb.draw(0, 16, 0);
+      });
+      window.__timelines['s03'] = tl;
+    })();
+  </script>
+</template>

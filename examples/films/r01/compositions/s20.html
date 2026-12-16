@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #111; background: #efebe3; }
+    #s20-lines { position: absolute; left: 0; top: 0; }
+    #s20-hd { position: absolute; left: 60px; top: 110px; font: 900 104px Inter, sans-serif; letter-spacing: -.06em; line-height: .9; z-index: 40; }
+    #s20-hd b { color: #e3261d; }
+    #s20-list { position: absolute; left: 150px; top: 420px; width: 780px; height: 1240px; z-index: 20; }
+    .s20-c { position: absolute; left: 0; width: 780px; height: 120px; border-radius: 26px; background: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.1); display: flex; align-items: center; gap: 24px; padding: 0 30px; box-sizing: border-box; font: 900 46px Inter, sans-serif; letter-spacing: -.02em; }
+    .s20-c i { width: 54px; height: 54px; border-radius: 16px; display: block; flex: none; }
+    .s20-c.k i { background: #1fbf5b; } .s20-c.x i { background: #e3261d; }
+    .s20-c small { margin-left: auto; font: 800 24px 'JetBrains Mono', monospace; color: #999; }
+    .s20-tr { position: absolute; left: 0; height: 120px; width: 780px; border-radius: 26px; background: linear-gradient(90deg, rgba(227,38,29,0), rgba(227,38,29,.35)); opacity: 0; }
+    #s20-fing { position: absolute; left: 0; top: 0; width: 130px; height: 130px; object-fit: contain; z-index: 60; opacity: 0; }
+    #s20-g { position: absolute; left: 140px; top: 1380px; width: 800px; height: 200px; border-radius: 50px; background: #1fbf5b; color: #04130b; display: grid; place-items: center; font: 900 74px Inter, sans-serif; letter-spacing: -.03em; box-shadow: 0 24px 0 #0f7a3a, 0 60px 90px rgba(0,0,0,.25); z-index: 100; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s20" data-width="1080" data-height="1920">
+    <canvas id="s20-lines" width="1080" height="1920"></canvas>
+    <div id="s20-hd">ZAROORI <b>RAKHO.</b><br><span id="s20-h2">BAAKI HATAO.</span></div>
+    <div id="s20-list"></div>
+    <img id="s20-fing" src="assets/obj/cursor.png" />
+    <div id="s20-g">GUEST CHECKOUT →</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const root = document.querySelector('#s20-list').parentNode;
+      // ---------- background: vertical speed lines that react to every flick
+      const lv = document.querySelector('#s20-lines'), lx = lv.getContext('2d'), R = MK.rng(2020), st = { kick: 0 };
+      const LN = Array.from({ length: 40 }, () => ({ x: R() * 1080, l: 80 + R() * 300, s: 60 + R() * 200, y: R() * 1920 }));
+      // ---------- the bloated checkout: 8 steps, 4 of them pointless
+      const STEPS = [['Product', 1], ['Create account', 0], ['Verify email', 0], ['Cart', 1], ['Newsletter?', 0], ['Address', 1], ['Captcha', 0], ['Payment', 1]];
+      const list = document.querySelector('#s20-list');
+      const C = STEPS.map(([n, keep], i) => { const tr = document.createElement('div'); tr.className = 's20-tr'; tr.style.top = i * 148 + 'px'; list.appendChild(tr);
+        const c = document.createElement('div'); c.className = 's20-c ' + (keep ? 'k' : 'x'); c.style.top = i * 148 + 'px'; c.innerHTML = `<i></i>${n}<small>${keep ? 'ZAROORI' : 'HATAO'}</small>`; list.appendChild(c); return { c, tr, keep, i }; });
+      // "har zaroori step rakho": the steps drop in as a stack; the zaroori ones get a green pulse
+      C.forEach(({ c, i }) => tl.fromTo(c, { opacity: 0, y: -300, rotation: (i % 2 ? 1 : -1) * 6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.3, ease: 'back.out(1.6)' }, 0.05 + i * 0.07));
+      tl.fromTo('#s20-hd', { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, 0.7);
+      C.filter((q) => q.keep).forEach((q, k) => tl.fromTo(q.c, { scale: 1 }, { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1 }, 1.1 + k * 0.1));
+      // ---------- "baaki hatao": a finger swipes each pointless step OFF screen — velocity, spin, red trail
+      const X = C.filter((q) => !q.keep);
+      tl.fromTo('#s20-fing', { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.25);
+      X.forEach((q, k) => { const t = 2.35 + k * 0.26, y = 420 + q.i * 148 + 40;
+        MK.drive(tl, t, 0.24, (lt, p) => gsap.set('#s20-fing', { x: 250 + p * 600, y: y + Math.sin(p * Math.PI) * -20, rotation: -10 + p * 20 }));
+        tl.fromTo(q.tr, { opacity: 0 }, { opacity: 1, duration: 0.05 }, t + 0.06); tl.to(q.tr, { opacity: 0, duration: 0.3 }, t + 0.2);
+        MK.drive(tl, t + 0.06, 0.7, (lt) => gsap.set(q.c, { x: lt * 2400, y: -lt * 200 + lt * lt * 1200, rotation: lt * 160, opacity: lt <= 0 ? 1 : Math.max(0, 1 - lt / 0.6) }));
+        stl.to(st, { kick: 1, duration: 0.05 }, t + 0.06); stl.to(st, { kick: 0, duration: 0.3 }, t + 0.12); });
+      tl.to('#s20-fing', { opacity: 0, duration: 0.2 }, 3.4);
+      // the survivors close the gaps with springs
+      C.filter((q) => q.keep).forEach((q, k) => tl.to(q.c, { y: (k * 148) - q.i * 148, duration: 0.5, ease: 'back.out(1.6)' }, 3.3 + k * 0.05));
+      // ---------- "guest checkout saamne rakho": the big green button springs to the FRONT, orbit text circles it
+      tl.fromTo('#s20-g', { opacity: 0, y: 500, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, 3.75);
+      tl.to('#s20-g', { y: -680, scale: 1.12, duration: 0.5, ease: 'power3.inOut' }, 4.5);
+      tl.to(list, { scale: 0.85, opacity: 0.35, y: 260, duration: 0.5, ease: 'power3.inOut' }, 4.5);
+      FX.shock(tl, root, 540, 800, 4.95, { n: 2, color: 'rgba(31,191,91,.7)', size: 1300, width: 8 });
+      const orb = FX.orbit(root, 'SAAMNE RAKHO · SAAMNE RAKHO · ', { cx: 540, cy: 800, r: 470, size: 48, color: '#0f7a3a', tilt: 12, ry: 0.4 });
+      const ob = { op: 0 }; stl.to(ob, { op: 1, duration: 0.3 }, 4.7);
+      // ---------- draw loop last
+      MK.drive(tl, 0, 5.5, (lt) => {
+        stl.seek(lt, true);
+        lx.clearRect(0, 0, 1080, 1920); lx.fillStyle = `rgba(17,17,17,${0.05 + st.kick * 0.12})`;
+        LN.forEach((l) => { const y = (l.y + lt * l.s * (1 + st.kick * 6)) % 2200 - 200; lx.fillRect(l.x, y, 3, l.l * (1 + st.kick * 2)); });
+        orb.draw(lt * 70, 12, ob.op, 540, 800);
+      });
+      window.__timelines['s20'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,116 @@
+<template>
+  <!-- s03 · 9.12–13.05 · "Phir logo badla. Rang badla. Naam badla... aur deliver."
+       STYLE: PIXEL MACHINE (real 3D rendered at 270×480, toon-lit, dithered, outlined, hard-upscaled ×4).
+       THE CLONE-O-MATIC: one conveyor, three stations, and a HUD that tells the joke — NEW CODE WRITTEN: 0 LINES — and never moves.
+       · 0.00 belt runs, the naked app rides in on a trolley, camera tracks it, gears and pistons turn behind.
+       · 0.40 "LOGO" banner types · 0.72 "BADLA": the stamp arm swings round and SLAMS a new logo on (sparks, kick, steam).
+       · 1.32 "RANG" · 1.54 "BADLA": two spray guns fire; the paint line runs down the screen, the app turns orange.
+       · 2.15 "NAAM" · 2.44 "BADLA": split-flap hammer flips the name; the old name drops off in letters.
+       · 3.17 "AUR DELIVER": a boot on a spring kicks it into a crate, the lid bangs shut, the crate rockets at the lens.
+       HUD: STEP 1/3 → 3/3, progress pips, SHIPPED counter. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #140c26; }
+    #s03-gl, #s03-ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <canvas id="s03-gl" width="1080" height="1920"></canvas>
+    <canvas id="s03-ui" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s03', 3.93, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K, V = THREE.Vector3;
+      const T = { phir: 0.28, logo: 0.40, b1: 0.72, rang: 1.32, b2: 1.54, naam: 2.15, b3: 2.44, aur: 3.17, del: 3.30 };
+      const ui = c('#s03-ui');
+      const st = T3.stage(q('#s03-gl'), { mode: 'pixel', fov: 34, bg: 0x1b1136, fog: [0x1b1136, 16, 44], exposure: 1.05, vig: 0.3, grain: 0, lineC: 0x120a22 });
+      const S = st.scene, X = [0, 7, 14, 20.5];
+      T3.light(S, 'pixel', { sh: 12 });
+
+      // ------------------------------------------------------------ palette (synth-workshop)
+      const m = { brass: T3.toon(0xf2b23a, { steps: 4 }), dark: T3.toon(0x3a2a5e, { steps: 4 }), steel: T3.toon(0x9aa4d6, { steps: 4 }), red: T3.toon(0xff5340, { steps: 4 }), teal: T3.toon(0x35c8bd, { steps: 4 }), cream: T3.toon(0xffeccb, { steps: 4 }), belt: T3.toon(0x2a1d47), wood: T3.toon(0xb06a35, { steps: 4 }), ink: T3.toon(0x191030) };
+
+      // ------------------------------------------------------------ factory hall: wall panels, pipes, windows with a sunset
+      const hall = new THREE.Group(); S.add(hall);
+      const wall = T3.ctex(512, 256, (x, w, h) => { x.fillStyle = '#2b1c52'; x.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#301f5c' : '#271a4b'; x.fillRect(i * 64, 0, 62, h); x.fillStyle = '#4a3580'; [[10, 12], [50, 12], [10, 240], [50, 240]].forEach(([a, b]) => x.fillRect(i * 64 + a, b, 6, 6)); } x.fillStyle = '#ffb23f'; for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#191030' : '#f2b23a'; x.beginPath(); x.moveTo(i * 32, 200); x.lineTo(i * 32 + 32, 200); x.lineTo(i * 32 + 16, 222); x.lineTo(i * 32 - 16, 222); x.fill(); } }, { repeat: [5, 1], nearest: true });
+      hall.add(T3.at(T3.plane(64, 15, T3.toon(0xffffff, { map: wall.tex })), 12, 5.2, -7));
+      const gears = []; const gear = (r, n, mat) => { const s = new THREE.Shape(); for (let i = 0; i < n * 4; i++) { const a = (i / (n * 4)) * 6.2832, k = i % 4 < 2 ? r : r * 0.82; i ? s.lineTo(Math.cos(a) * k, Math.sin(a) * k) : s.moveTo(Math.cos(a) * k, Math.sin(a) * k); } const h = new THREE.Path(); h.absarc(0, 0, r * 0.3, 0, 6.2832, true); s.holes.push(h); return T3.mesh(new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: false }), mat); };
+      [[-5, 6.6, 2.2, 14, 1], [-1.6, 8.4, 1.5, 10, -1.47], [3.6, 7.4, 2.5, 16, 0.9], [7.6, 9.2, 1.6, 10, -1.4], [11, 7, 2.1, 14, 1.1], [15, 8.4, 2.6, 16, -0.9], [19.4, 6.8, 1.9, 12, 1.2], [23, 8.8, 2.4, 14, -1]].forEach(([x, y, r, n, sp], i) => { const g = gear(r, n, [m.brass, m.steel, m.dark][i % 3]); T3.at(g, x, y, -6.2); hall.add(g); gears.push([g, sp]); });
+      const pipes = []; for (let i = 0; i < 9; i++) { const p = T3.cyl(0.28, 0.28, 12, i % 2 ? m.teal : m.steel, 12); T3.at(p, -6 + i * 4.1, 6, -5.2); hall.add(p); const f = T3.cyl(0.4, 0.4, 0.3, m.brass, 12); T3.at(f, -6 + i * 4.1, 3.4 + (i % 3), -5.2); hall.add(f); pipes.push(f); }
+      const lampL = []; for (let i = 0; i < 6; i++) { const b = T3.mesh(new THREE.ConeGeometry(0.9, 0.8, 16, 1, true), m.red); T3.at(b, -3 + i * 5.5, 7.6, -1); S.add(b); const g = T3.ball(0.28, T3.glow(0xfff0b0, 2.4), 12); T3.at(g, -3 + i * 5.5, 7.25, -1); S.add(g); lampL.push(g); S.add(T3.at(T3.cyl(0.04, 0.04, 6, m.ink, 6), -3 + i * 5.5, 10.8, -1)); }
+
+      // ------------------------------------------------------------ conveyor
+      const beltT = T3.ctex(64, 64, (x) => { x.fillStyle = '#3a2a63'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#4e3a82'; x.fillRect(0, 0, 10, 64); x.fillStyle = '#241641'; x.fillRect(10, 0, 4, 64); }, { repeat: [34, 1], nearest: true }); beltT.tex.wrapS = THREE.RepeatWrapping;
+      const belt = T3.box(40, 0.3, 3.2, 0, T3.toon(0xffffff, { map: beltT.tex })); T3.at(belt, 11, 0.05, 0); S.add(belt); S.add(T3.at(T3.box(40, 1.2, 2.9, 0, m.dark), 11, -0.75, 0)); S.add(T3.at(T3.box(40, 0.22, 0.2, 0, m.brass), 11, 0.14, 1.65));
+      const rollers = []; for (let i = 0; i < 26; i++) { const r = T3.cyl(0.34, 0.34, 0.24, m.steel, 10); r.rotation.x = Math.PI / 2; T3.at(r, -8 + i * 1.5, -0.72, 1.52); S.add(r); const k = T3.box(0.5, 0.1, 0.06, 0, m.ink); k.position.y = 0.14; r.add(k); rollers.push(r); }
+      S.add(T3.at(T3.plane(80, 30, T3.toon(0x1f1440)), 10, -1.5, 0)); S.children.at(-1).rotation.x = -Math.PI / 2;
+
+      // ------------------------------------------------------------ the app on its trolley (screen is repainted live)
+      let PA = { logo: 0, logoK: 0, mix: 0, ny: 0 };
+      const scr = T3.ctex(390, 844, (x) => {
+        const base = { i: 0, name: 'MY APP', name2: 'Fresh Cart' }; const lay = (o) => CLONE.paint(x, 390, 844, { ...base, nameY: PA.ny, logo: PA.logo, logoK: PA.logoK, ...o });
+        lay({ hue: 220, col: PA.mix >= 1 ? undefined : '#8d93a6' }); if (PA.mix > 0) { x.save(); x.beginPath(); x.rect(0, 0, 390, 844 * PA.mix); x.clip(); lay({ hue: 18, col: 'hsl(18 92% 52%)' }); x.restore(); const y = 844 * PA.mix; if (PA.mix < 1) { x.fillStyle = '#ff7a2e'; for (let i = 0; i < 13; i++) x.fillRect(i * 30, y - 4, 30, 14 + ((i * 37) % 40)); } }
+      });
+      const ph = new THREE.Group(); S.add(ph);
+      const body = T3.box(1.98, 4.1, 0.3, 0.12, m.ink); T3.at(body, 0, 2.75, 0); ph.add(body); const sc = T3.card(1.82, 3.92, 0.1, new THREE.MeshBasicMaterial({ map: scr.tex, toneMapped: false })); T3.at(sc, 0, 2.75, 0.17); ph.add(sc);
+      const cart = T3.box(2.5, 0.4, 1.7, 0, m.brass); T3.at(cart, 0, 0.52, 0); ph.add(cart); [-0.9, 0.9].forEach((x) => { const b = T3.box(0.2, 1.1, 0.6, 0, m.red); T3.at(b, x * 1.2, 1.1, 0); ph.add(b); });
+
+      // ------------------------------------------------------------ station 1: the stamp arm
+      const s1 = new THREE.Group(); T3.at(s1, X[0] + 3.1, 3.5, 0.6); S.add(s1); S.add(T3.at(T3.box(1, 7, 1, 0, m.red), X[0] + 3.1, 2.5, 0.2)); S.add(T3.at(T3.box(1.3, 0.5, 1.3, 0, m.brass), X[0] + 3.1, 6.1, 0.2));
+      const arm = T3.box(3.0, 0.42, 0.42, 0, m.steel); T3.at(arm, -1.6, 0.4, 0.6); s1.add(arm); const head = T3.cyl(0.62, 0.62, 0.7, m.wood, 20); head.rotation.x = Math.PI / 2; T3.at(head, -3.1, 0.4, 0.62); s1.add(head); const pad = T3.cyl(0.7, 0.7, 0.16, m.red, 20); pad.rotation.x = Math.PI / 2; T3.at(pad, -3.1, 0.4, 0.24); s1.add(pad);
+      // ------------------------------------------------------------ station 2: spray guns
+      const guns = [-1, 1].map((s) => { const g = new THREE.Group(); g.add(T3.at(T3.box(1.2, 0.7, 0.7, 0, m.teal), 0, 0, 0)); const n = T3.mesh(new THREE.ConeGeometry(0.32, 0.8, 12), m.brass); n.rotation.z = s * Math.PI / 2; T3.at(n, -s * 0.9, 0, 0); g.add(n); const tank = T3.cyl(0.42, 0.42, 1.1, T3.toon(0xff7a2e), 14); T3.at(tank, s * 0.1, 0.8, 0); g.add(tank); T3.at(g, X[1] + s * 2.9, 4.6, 0.9); S.add(g); S.add(T3.at(T3.box(0.5, 8, 0.5, 0, m.dark), X[1] + s * 3.3, 3, 0.2)); return g; });
+      const drops = []; const dm = T3.toon(0xff8a35, { em: 0xff5a10, ei: 0.35 }); { const r = R(51); for (let i = 0; i < 110; i++) { const d = T3.mesh(new THREE.BoxGeometry(0.14, 0.14, 0.14), dm, false); d.k = [r(), r(), r(), r()]; S.add(d); drops.push(d); } }
+      // ------------------------------------------------------------ station 3: the name hammer + falling letters
+      const s3 = new THREE.Group(); T3.at(s3, X[2], 7.6, 0.8); S.add(s3); const rod = T3.box(0.4, 3.4, 0.4, 0, m.steel); T3.at(rod, 0, 1.2, 0); s3.add(rod); const ham = T3.box(2.5, 0.8, 0.9, 0, m.red); T3.at(ham, 0, -0.5, 0); s3.add(ham); S.add(T3.at(T3.box(5.4, 0.7, 1.4, 0, m.brass), X[2], 8.4, -0.2)); [-2.5, 2.5].forEach((x) => S.add(T3.at(T3.box(0.5, 9, 0.6, 0, m.dark), X[2] + x, 4, -0.2)));
+      const letters = T3.text('MYAPP', { size: 0.42, depth: 0.12, bevel: 0, mat: m.cream }); S.add(letters);
+      // ------------------------------------------------------------ deliver: spring boot + crate
+      const boot = new THREE.Group(); const shoe = T3.box(1.3, 0.6, 0.8, 0, m.red); T3.at(shoe, 0.3, 0, 0); boot.add(shoe); boot.add(T3.at(T3.box(0.7, 1.2, 0.8, 0, m.red), -0.1, 0.7, 0)); boot.add(T3.at(T3.box(1.5, 0.18, 0.9, 0, m.cream), 0.3, -0.36, 0)); const spr = []; for (let i = 0; i < 6; i++) { const r = T3.mesh(new THREE.TorusGeometry(0.3, 0.07, 6, 12), m.steel); r.rotation.y = Math.PI / 2; boot.add(r); spr.push(r); } S.add(boot);
+      const crate = new THREE.Group(); const side = T3.ctex(128, 128, (x) => { x.fillStyle = '#c98646'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#a5642e'; for (let i = 0; i < 4; i++) x.fillRect(0, 30 + i * 32, 128, 4); x.strokeStyle = '#8a4f20'; x.lineWidth = 14; x.strokeRect(6, 6, 116, 116); D2.px(x, 'NEW!', 22, 44, 4, '#2a1040'); }, { nearest: true });
+      const cm = T3.toon(0xffffff, { map: side.tex }); [[0, 0, 1.2, 3.4, 2.6, 0.2], [0, 0, -1.2, 3.4, 2.6, 0.2]].forEach(([x, y, z, w, h, d]) => crate.add(T3.at(T3.box(w, h, d, 0, cm), x, y, z))); [-1.6, 1.6].forEach((x) => crate.add(T3.at(T3.box(0.2, 2.6, 2.6, 0, cm), x, 0, 0))); crate.add(T3.at(T3.box(3.4, 0.2, 2.6, 0, cm), 0, -1.3, 0)); const lid = new THREE.Group(); lid.add(T3.at(T3.box(3.5, 0.24, 2.7, 0, cm), 0, 0, 1.35)); T3.at(lid, 0, 1.4, -1.35); crate.add(lid); S.add(crate);
+      const puffs = []; { const r = R(88); for (let i = 0; i < 46; i++) { const p = T3.mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), m.cream, false); p.k = [r(), r(), r(), r()]; S.add(p); puffs.push(p); } }
+      const sparks = []; { const r = R(17); const sm = T3.glow(0xffe07a, 2); for (let i = 0; i < 40; i++) { const p = T3.mesh(new THREE.BoxGeometry(0.13, 0.13, 0.13), sm, false); p.k = [r(), r(), r(), r()]; S.add(p); sparks.push(p); } }
+
+      const hits = [[T.b1, 1], [T.b2, 0.45], [T.b3, 0.9], [T.del + 0.06, 1.2]];
+      const posX = (t) => t < 0.95 ? lerp(-6.5, 0, K(t, -0.1, 0.34, 'power2.out')) : t < 1.98 ? lerp(0, X[1], K(t, 0.95, 1.36, 'power3.inOut')) : t < 2.92 ? lerp(X[1], X[2], K(t, 1.95, 2.28, 'power3.inOut')) : lerp(X[2], X[3] - 2.4, K(t, 2.84, 3.2, 'power3.inOut'));
+      const burst = (arr, t, t0, o, f) => arr.forEach((p) => { const d = t - t0, [a, b, e, g] = p.k; if (d <= 0 || d > f.life) { return; } p.visible = true; f.put(p, d, a, b, e, g, o); });
+
+      return (lt) => {
+        // ---- phone along the belt: rocks with acceleration
+        const x = posX(lt), v = (posX(lt + 0.02) - posX(lt - 0.02)) / 0.04; ph.position.set(x, 0, 0); ph.rotation.z = clamp(-v * 0.012, -0.22, 0.22); ph.rotation.y = Math.sin(lt * 3) * 0.06;
+        beltT.tex.offset.x = -lt * 3; rollers.forEach((r, i) => { r.rotation.y = lt * 12 + i; }); gears.forEach(([g, s]) => { g.rotation.z = lt * 2.2 * s; }); pipes.forEach((p, i) => { p.position.y = 3.4 + (i % 3) + Math.sin(lt * 9 + i) * 0.07; }); lampL.forEach((l, i) => l.scale.setScalar(1 + 0.12 * Math.sin(lt * 22 + i * 2)));
+        // ---- repaint the screen
+        PA.logo = 1; PA.logoK = lt < T.b1 ? 0 : E('elastic.out(1.2,.4)')(clamp((lt - T.b1) / 0.5)); PA.mix = K(lt, T.b2 - 0.06, T.b2 + 0.28, 'power1.in'); PA.ny = -64 * E('back.out(1.6)')(K(lt, T.b3, T.b3 + 0.2)); scr.redraw();
+        // ---- station 1: wind up, whip round, slam, bounce off
+        const a1 = lt < T.b1 ? lerp(0.9, 1.75, K(lt, 0, 0.5, 'power2.out')) * (1 - K(lt, T.b1 - 0.13, T.b1, 'power4.in')) : E('back.out(1.4)')(K(lt, T.b1 + 0.05, T.b1 + 0.4)) * 1.3; s1.rotation.y = a1; arm.scale.x = 1;
+        // ---- station 2: guns recoil and vibrate while firing
+        const fire = lt > T.b2 - 0.1 && lt < T.b2 + 0.34; guns.forEach((g, i) => { const s = i ? 1 : -1; g.position.x = X[1] + s * (2.9 + (fire ? Math.abs(Math.sin(lt * 70)) * 0.16 : 0)); g.position.y = lerp(4.9, 1.5, K(lt, T.b2 - 0.06, T.b2 + 0.28, 'power1.in')); g.rotation.z = fire ? Math.sin(lt * 90 + i) * 0.05 : 0; });
+        drops.forEach((d) => { const [a, b, e, g] = d.k; const t0 = T.b2 - 0.1 + a * 0.4, q = (lt - t0) / 0.24; const s = b > 0.5 ? 1 : -1; d.visible = q > 0 && q < 1; if (!d.visible) return; const gy = lerp(4.9, 1.5, K(t0, T.b2 - 0.06, T.b2 + 0.28, 'power1.in')); d.position.set(X[1] + s * lerp(1.9, 0.1 - e * 0.9, q), gy + (g - 0.5) * 1.6 * q - q * q * 0.5, 0.9 + (e - 0.5) * 0.9 * q); d.scale.setScalar(1.6 - q); });
+        // ---- station 3: hammer drop, old letters fall off
+        const hd = lt < T.b3 ? K(lt, T.b3 - 0.11, T.b3, 'power4.in') : 1 - E('power2.out')(K(lt, T.b3 + 0.04, T.b3 + 0.4)); s3.position.y = 7.9 - hd * 2.25 + (lt < T.b3 - 0.11 ? K(lt, T.naam, T.b3 - 0.12, 'power2.out') * 0.7 : 0);
+        letters.visible = lt > T.b3 && lt < T.b3 + 0.9; letters.chars.forEach((h, i) => { const d = lt - T.b3; h.position.set(X[2] - 0.5 + i * 0.34 + (i - 2) * d * 2.6, 4.2 + d * (2.4 + i * 0.5) - d * d * 13, 0.5 + d * (2 + i * 0.4)); h.rotation.set(d * 9 + i, d * 5, d * 7 * (i % 2 ? 1 : -1)); });
+        // ---- boot kick, crate swallow, lid bang, rocket to the lens
+        const kk = K(lt, T.del - 0.1, T.del, 'power4.in'), bk = K(lt, T.del, T.del + 0.25, 'power2.out'); const bx = lerp(X[3] - 7.4, X[3] - 3.9, kk) - bk * 1.4; boot.position.set(bx, 2.1, 0.2); boot.rotation.z = -0.5 + kk * 0.7; spr.forEach((r, i) => { r.position.set(-0.8 - i * (0.22 + kk * 0.3), 0.7, 0); }); boot.visible = lt > 2.8;
+        const fly = K(lt, T.del, T.del + 0.17, 'power1.in'); if (lt > T.del) { ph.position.x = lerp(X[3] - 2.4, X[3] + 1, fly); ph.position.y = Math.sin(fly * 3.14) * 2.4 + fly * -0.6; ph.rotation.z = -fly * 2.6; ph.scale.setScalar(lerp(1, 0.55, fly)); } else ph.scale.setScalar(1); ph.visible = lt < T.del + 0.17;
+        const bang = T.del + 0.2, lid01 = K(lt, bang - 0.06, bang, 'power3.in'); lid.rotation.x = lerp(-1.9, 0, lid01); const jmp = lt > bang ? E('power2.in')(K(lt, bang + 0.06, 3.93)) : 0; crate.position.set(X[3] + 1 - jmp * 1.0, 1.75 + (lt > bang ? Math.abs(Math.sin((lt - bang) * 24)) * 0.25 * (1 - jmp) : 0) + jmp * 2.6, jmp * 11.2); crate.rotation.set(jmp * 2.4, jmp * 1.2, jmp * 0.8);
+        // ---- particles
+        puffs.forEach((p) => { p.visible = false; }); sparks.forEach((p) => { p.visible = false; });
+        const st1 = (p, d, a, b, e, g, o) => { const an = a * 6.283; p.position.set(o[0] + Math.cos(an) * (0.6 + b * 4 * d), o[1] + Math.sin(an) * (0.4 + e * 3 * d) + d * 1.2, o[2] + g * 1.6); p.scale.setScalar(Math.max(0.01, (1.3 - d * 2.4) * (0.5 + b))); p.rotation.set(d * 4, d * 5 + a, 0); };
+        const sp1 = (p, d, a, b, e, g, o) => { const an = a * 6.283; p.position.set(o[0] + Math.cos(an) * (2 + b * 7) * d, o[1] + Math.sin(an) * (2 + e * 7) * d - d * d * 9, o[2] + (0.5 + g * 5) * d); p.scale.setScalar(Math.max(0.01, 1.4 - d * 2)); };
+        burst(puffs, lt, T.b1, [X[0], 3.8, 0.7], { life: 0.5, put: st1 }); burst(sparks, lt, T.b1, [X[0], 3.9, 0.8], { life: 0.6, put: sp1 }); burst(puffs, lt, T.b3, [X[2], 4.9, 0.7], { life: 0.5, put: st1 }); burst(sparks, lt, T.b3, [X[2], 5, 0.8], { life: 0.5, put: sp1 }); burst(puffs, lt, bang, [X[3] + 1, 0.6, 1.2], { life: 0.5, put: st1 }); burst(sparks, lt, T.del, [X[3] - 2.4, 2.4, 0.8], { life: 0.4, put: sp1 });
+        // ---- camera rides the belt, punches in on every "badla"
+        const sh = hits.reduce((a, [t, k]) => { const s = T3.shake(lt, t, 0.26 * k, 0.34); return [a[0] + s[0], a[1] + s[1], a[2] + s[2]]; }, [0, 0, 0]); const pn = hits.reduce((a, [t, k]) => a + (lt > t ? Math.exp(-(lt - t) * 7) * k : 0), 0);
+        const cx = lt < 3 ? lerp(x, x * 0.9 + 0.4, 0.4) : lerp(X[2] + 2.6, X[3] - 0.6, K(lt, 2.9, 3.3, 'power2.inOut')); const z = lerp(18.5, 15.6, K(lt, 0, 0.6, 'power2.out')) - pn * 1.7 + K(lt, 2.9, 3.3) * 2.6; st.cam.position.set(cx + Math.sin(lt * 1.3) * 1.2 + sh[0], 4.9 + sh[1], z); st.cam.up.set(0, 1, 0); st.cam.lookAt(cx, 3.0, 0); st.cam.rotateZ(sh[2] * 0.12 + Math.sin(lt * 2.1) * 0.012); st.cam.updateMatrixWorld();
+        const fl = hits.reduce((a, [t]) => Math.max(a, lt >= t && lt < t + 0.05 ? 0.7 : 0), 0);
+        st.render(lt, { flash: fl });
+
+        // ================================================================= HUD on the same 4 px grid
+        ui.clearRect(0, 0, 1080, 1920); const step = lt < T.rang - 0.1 ? 0 : lt < T.naam - 0.1 ? 1 : lt < T.aur - 0.05 ? 2 : 3;
+        D2.pxBox(ui, 60, 96, 960, 132, { bg: '#241641', bd: '#ffd23f', hi: '#3a2a63' }); D2.px(ui, 'CLONE-O-MATIC', 92, 124, 8, '#ffd23f', { shadow: '#000' }); D2.px(ui, '3000', 988, 124, 8, '#ff5340', { align: 'r', shadow: '#000' });
+        for (let i = 0; i < 22; i++) { const on = i < Math.round(clamp(lt / 3.4) * 22); ui.fillStyle = on ? (i > 17 ? '#ff5340' : '#35c8bd') : '#140c26'; ui.fillRect(92 + i * 40, 196, 32, 12); }
+        const lab = ['LOGO', 'RANG', 'NAAM', 'DELIVER!'][step], t0 = [T.logo, T.rang, T.naam, T.aur][step], k = clamp((lt - t0 + 0.04) / 0.14); if (k > 0) { const sz = step === 3 ? 20 : 28, w = D2.pxW(lab, sz) + 96, hgt = 7 * sz + 72, dy = (1 - E('back.out(2)')(k)) * -160; D2.pxBox(ui, 540 - w / 2, 268 + dy, w, hgt, { bg: step === 3 ? '#ff5340' : '#ffeccb', bd: '#191030', hi: '#ffffff', b: 12, stripe: step === 3 ? null : '#f2b23a' }); D2.px(ui, lab, 540, 268 + dy + 36, sz, step === 3 ? '#fff8dc' : '#2a1040', { align: 'c', shadow: step === 3 ? '#7a1020' : '#f2b23a' }); }
+        const tb = [T.b1, T.b2, T.b3][step]; if (tb && lt > tb) { const q = clamp((lt - tb) / 0.12), yy = 540; if (Math.floor(lt * 16) % 5 !== 4) D2.px(ui, 'BADLA!', 540 + (1 - q) * 300, yy, 16, '#ff5340', { align: 'c', shadow: '#ffeccb' }); }
+        // the joke: this number never moves
+        D2.pxBox(ui, 60, 1440, 744, 112, { bg: '#0f0a1e', bd: '#35c8bd', hi: '#1c1436' }); D2.px(ui, 'NEW CODE:', 92, 1476, 6, '#8fe8e0'); D2.px(ui, '0 LINES', 432, 1468, 8, Math.floor(lt * 4) % 2 ? '#ff5340' : '#ffd23f'); D2.pxBox(ui, 816, 1440, 204, 112, { bg: '#0f0a1e', bd: '#ffd23f', hi: '#1c1436' }); D2.px(ui, Math.min(3, step + 1) + '/3', 848, 1468, 8, '#ffd23f');
+      };
+    });
+  </script>
+</template>

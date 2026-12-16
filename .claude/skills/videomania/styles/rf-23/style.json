@@ -1,0 +1,142 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 50.2,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 3,
+  "cuts_per_sec": 0.06,
+  "asl": 12.55,
+  "p10": 4.096,
+  "p50": 5.684,
+  "p90": 26.497,
+  "first_cut": 35.267
+ },
+ "energy": {
+  "mean": 0.179,
+  "events_per_sec": 0.359,
+  "event_gap_p50": 1.0,
+  "curve": [
+   0.51,
+   0.17,
+   0.251,
+   0.341,
+   0.137,
+   0.254,
+   0.171,
+   0.2,
+   0.139,
+   0.126,
+   0.122,
+   0.084,
+   0.138,
+   0.157,
+   0.256,
+   0.403,
+   0.355,
+   0.146,
+   0.246,
+   0.086,
+   0.085,
+   0.067,
+   0.125,
+   0.067,
+   0.104,
+   0.071,
+   0.101,
+   0.102,
+   0.095,
+   0.115,
+   0.084,
+   0.084,
+   0.102,
+   0.104,
+   0.097,
+   0.113,
+   0.24,
+   0.068,
+   0.076,
+   0.214,
+   0.246,
+   0.2,
+   0.104,
+   0.128,
+   0.073,
+   0.176,
+   0.147,
+   0.161,
+   0.195,
+   0.272,
+   1.0
+  ],
+  "flashes": 1,
+  "flashes_per_10s": 0.2,
+  "spikes": 10,
+  "spikes_per_10s": 1.99
+ },
+ "frame": {
+  "graphic_density": 0.1062,
+  "face_share": 0.901,
+  "luma": 0.294,
+  "contrast": 0.07,
+  "saturation": 0.241,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#201c19",
+    "share": 0.49
+   },
+   {
+    "hex": "#554132",
+    "share": 0.177
+   },
+   {
+    "hex": "#a2908e",
+    "share": 0.139
+   },
+   {
+    "hex": "#796968",
+    "share": 0.117
+   },
+   {
+    "hex": "#b2bdc3",
+    "share": 0.078
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.51,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -19.0,
+   "lra": 5.0,
+   "true_peak": 4.5
+  },
+  "hits_per_10s": 10.6,
+  "silence_share": 0.0,
+  "bpm": 134.0,
+  "dynamics_db": 9.1
+ },
+ "id": "rf-23",
+ "name": "Big captions, jump cuts",
+ "family": "talking-head",
+ "tags": [
+  "talking-head",
+  "dark-ground",
+  "slow-cut"
+ ],
+ "source": "23_the-secret-is-out-this-is-how-i-get-my-videos-to-b_966514770053175725.mp4",
+ "notes": "Creator to camera with big cream bold captions ('crisp high quality videos'), CapCut screen recordings over the head, gear held to camera, a jump cut about every second, logo pops. Build: big caption words, jump cuts, B-roll icons.",
+ "family_measured": "talking-head",
+ "look": [
+  "big-captions",
+  "jump-cuts",
+  "gear"
+ ]
+}

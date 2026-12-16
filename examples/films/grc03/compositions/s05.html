@@ -1,0 +1,70 @@
+<template>
+  <!-- s05 · 19.15–21.33 · "Ab problem kya hai? Teen."
+       STYLE: STICKMAN × MANGA IMPACT FRAME (flat ink stickman, red halftone, pages that slam in as comic panels).
+       · 0.27 "AB": a torn panel slams in from the left: the buyer, happy, admiring his new app
+       · 0.42 "PROBLEM": second panel slams from the right: the phone shows a crack, eyes go wide
+       · 0.80 "KYA": third panel from below: extreme close-up, sweat, the question mark grows out of his head
+       · 1.00 "HAI?": all panels shatter outwards, the stickman is blown back
+       · 1.67 "TEEN": black/white impact frame, a fist-sized 3D "3" punches through the paper at the lens; three red cracks run off it
+         with the three problems coming: PLAY STORE · DUKAAN · CODE -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e8352b; }
+    #s05-a, #s05-gl, #s05-b { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+    <canvas id="s05-a" width="1080" height="1920"></canvas>
+    <canvas id="s05-gl" width="1080" height="1920"></canvas>
+    <canvas id="s05-b" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s05', 2.18, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K; const a = c('#s05-a'), b = c('#s05-b');
+      const T = { ab: 0.13, prob: 0.42, kya: 0.80, hai: 1.00, teen: 1.67 };
+      const st = T3.stage(q('#s05-gl'), { fov: 34, exposure: 1.2, vig: 0, grain: 0 }); const S = st.scene; T3.light(S, 'day', { sh: 8 }); st.cam.position.set(0, 0, 14); st.cam.lookAt(0, 0, 0);
+      const three = T3.text('3', { size: 4.7, depth: 1.7, bevel: 0.16, mat: T3.toon(0xffd23f, { steps: 3 }), side: T3.toon(0xe0621a, { steps: 3 }) }); three.chars.forEach((h) => T3.outline(h.mesh, 0.1, 0x0b0910)); S.add(three);
+      const scrap = []; { const r = R(33); for (let i = 0; i < 46; i++) { const s = new THREE.Shape(); for (let k = 0; k < 3 + Math.floor(r() * 3); k++) { const an = (k / 5) * 6.283 + r() * 0.8, d = 0.3 + r() * 0.55; k ? s.lineTo(Math.cos(an) * d, Math.sin(an) * d) : s.moveTo(Math.cos(an) * d, Math.sin(an) * d); } const m = T3.mesh(new THREE.ShapeGeometry(s), T3.toon(i % 3 ? 0xfff6e2 : 0xe8352b, { ds: true }), false); m.k = [r(), r(), r(), r()]; S.add(m); scrap.push(m); } }
+
+      // ------------------------------------------------------------ three comic panels: polygon, motion direction, painter
+      const phoneProp = (cr, crack, lt) => { cr.save(); cr.lineWidth = 10; cr.strokeStyle = '#0b0910'; cr.beginPath(); cr.roundRect(-70, -140, 140, 280, 18); cr.fillStyle = '#16101f'; cr.fill(); cr.stroke(); cr.beginPath(); cr.rect(-58, -126, 116, 252); cr.clip(); cr.translate(-58, -126); CLONE.paint(cr, 116, 252, { i: 0 }); cr.restore(); if (crack > 0) { D2.wob(cr, [[-64, -80], [-20, -30], [10, -56], [34, 20], [66, 40]], crack, { col: '#0b0910', w: 10, boil: 0 }); D2.wob(cr, [[10, -56], [0, 40], [-30, 110]], crack, { col: '#0b0910', w: 8, boil: 0, seed: 5 }); } };
+      const panels = [
+        { t: T.ab, poly: [[40, 130], [1040, 70], [1040, 560], [40, 700]], from: [-1300, 0], bg: '#39b7a8', art(cr, lt) { D2.halftone(cr, { x1: 1080, y1: 760, step: 30, col: 'rgba(8,60,60,.35)', f: (u, v) => v * 0.9 }); STK.draw(cr, { x: 360, y: 860, s: 1.02, out: '#f2a51f', hair: 'side', face: { b: 'up', e: 'happy', m: 'smile' }, aR: [170, -330 + Math.sin(lt * 12) * 8], aL: [-110, -230], tilt: Math.sin(lt * 10) * 0.03 }); cr.save(); cr.translate(640, 400 + Math.sin(lt * 12) * 8); cr.rotate(0.12); cr.scale(1.15, 1.15); phoneProp(cr, 0, lt); cr.restore(); D2.comic(cr, 'WAAH!', 850, 260, 78, { fill: '#ffe14a', rot: 0.1 }); } },
+        { t: T.prob, poly: [[40, 740], [1040, 600], [1040, 1090], [40, 1150]], from: [1300, 0], bg: '#ffd23f', art(cr, lt) { D2.speed(cr, 700, 880, lt, { col: 'rgba(11,9,16,.9)', r0: 280, n: 60, w: 0.03 }); cr.save(); cr.translate(730, 890); cr.rotate(-0.1 + Math.sin(lt * 60) * 0.03); cr.scale(1.5, 1.5); phoneProp(cr, clamp((lt - T.prob) / 0.2), lt); cr.restore(); D2.comic(cr, 'KRRAK!', 325, 960, 100, { fill: '#e8352b', rot: -0.16, s: E('back.out(2)')(K(lt, T.prob + 0.06, T.prob + 0.2)) }); } },
+        { t: T.kya, poly: [[40, 1190], [1040, 1130], [1040, 1560], [40, 1560]], from: [0, 1100], bg: '#5a53d8', art(cr, lt) { D2.halftone(cr, { x1: 1080, y0: 1100, y1: 1600, step: 28, col: 'rgba(20,10,70,.45)', f: (u) => 1 - u }); STK.draw(cr, { x: 400, y: 2000, s: 1.62, out: '#f2a51f', hair: 'side', face: { b: 'sad', e: 'wide', m: 'o', look: Math.sin(lt * 30) }, sweat: (lt * 1.6) % 1, aL: [-150, -420], aR: [150, -420], tilt: Math.sin(lt * 55) * 0.01 }); D2.comic(cr, '?', 830, 1500, 360 * lerp(0.4, 1.1, E('back.out(2)')(K(lt, T.kya, T.kya + 0.22))), { fill: '#fff', rot: 0.14 + Math.sin(lt * 9) * 0.05 }); } },
+      ];
+      const path = (cr, p) => { cr.beginPath(); p.forEach(([x, y], i) => (i ? cr.lineTo(x, y) : cr.moveTo(x, y))); cr.closePath(); };
+      const labels = [['PLAY STORE', 350, 330, -0.07, [[540, 760], [420, 600], [340, 380]]], ['DUKAAN', 800, 520, 0.08, [[600, 830], [730, 720], [800, 580]]], ['CODE', 300, 1440, 0.06, [[530, 1060], [430, 1200], [330, 1360]]]];
+
+      return (lt) => {
+        a.setTransform(1, 0, 0, 1, 0, 0); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, 1080, 1920);
+        const bl = lt - T.hai - 0.14, hit = lt - T.teen; const sh = [[T.ab + 0.1, 20], [T.prob + 0.1, 26], [T.kya + 0.1, 26], [T.hai + 0.12, 40], [T.teen, 70]].reduce((p, [t, k]) => { const s = T3.shake(lt, t, k, 0.34); return p.map((v, i) => v + s[i]); }, [0, 0, 0]);
+        // background: red print with rotating rays, turns to ink on the hit
+        a.fillStyle = hit > 0 ? '#0b0910' : '#e8352b'; a.fillRect(0, 0, 1080, 1920); a.save(); a.translate(540, 900); a.rotate(lt * 0.5);
+        for (let i = 0; i < 18; i++) { a.fillStyle = hit > 0 ? (i % 2 ? '#1c1430' : '#0b0910') : (i % 2 ? '#d32a22' : '#e8352b'); a.beginPath(); a.moveTo(0, 0); a.arc(0, 0, 1500, (i / 18) * 6.283, ((i + 1) / 18) * 6.283); a.fill(); } a.restore();
+        D2.halftone(a, { step: 34, col: hit > 0 ? 'rgba(232,53,43,.8)' : 'rgba(90,6,10,.5)', f: (u, v) => (hit > 0 ? Math.hypot(u - 0.5, (v - 0.47) * 1.7) * 1.25 - 0.12 : Math.abs(v - 0.45) * 1.3) });
+
+        // ---- panels slam, then shatter outwards
+        a.save(); a.translate(sh[0], sh[1]);
+        panels.forEach((p, i) => {
+          const k = K(lt, p.t - 0.04, p.t + 0.1, 'power4.in'); if (k <= 0) return; const o = clamp(bl / 0.4); if (o >= 1) return; const oe = E('power2.in')(o); const dir = [[-900, -900], [1100, 100], [-300, 1200]][i];
+          a.save(); a.translate(p.from[0] * (1 - k) + dir[0] * oe, p.from[1] * (1 - k) + dir[1] * oe); a.translate(540, 880); a.rotate(oe * [-0.8, 0.9, 0.5][i]); a.scale(1 + oe * 0.4, 1 + oe * 0.4); a.translate(-540, -880);
+          a.save(); a.translate(14, 20); path(a, p.poly); a.fillStyle = 'rgba(11,9,16,.6)'; a.fill(); a.restore(); a.save(); path(a, p.poly); a.clip(); a.fillStyle = p.bg; a.fillRect(0, 0, 1080, 1920); p.art(a, lt); a.restore(); path(a, p.poly); a.strokeStyle = '#fff'; a.lineWidth = 30; a.lineJoin = 'miter'; a.stroke(); a.strokeStyle = '#0b0910'; a.lineWidth = 14; a.stroke(); a.restore();
+        });
+        // ---- he is blown back by his own question
+        if (bl > 0 && hit < 0.06) { const p = clamp(bl / 0.5), e = E('power3.out')(p), y = 1330 - Math.sin(p * Math.PI) * 220; D2.speed(a, 540, 900, lt, { col: 'rgba(255,255,255,.85)', r0: lerp(900, 420, e), n: 80 }); STK.draw(a, { x: 540, y, s: lerp(0.5, 1.5, e), out: '#f2a51f', hair: 'side', face: { b: 'up', e: 'wide', m: 'shout' }, aL: [-190, -460 + Math.sin(lt * 40) * 18], aR: [190, -460 - Math.sin(lt * 40) * 18], lL: [-110, -40], lR: [110, -60], tilt: Math.sin(lt * 16) * 0.1, sq: 1 + Math.sin(lt * 34) * 0.05 }); D2.comic(a, 'KYA?!', 540, 330, 250, { fill: '#fff', s: E('back.out(2.4)')(clamp(bl / 0.18)), rot: -0.06 + Math.sin(lt * 30) * 0.012 }); }
+        a.restore();
+
+        // ---- the 3 punches through
+        const z = E('power4.in')(K(lt, T.teen - 0.12, T.teen)), back = E('elastic.out(1,.45)')(K(lt, T.teen, T.teen + 0.5)); three.visible = lt > T.teen - 0.12;
+        three.position.set(0, -1.35, hit < 0 ? lerp(-60, 4, z) : lerp(4, 0, back)); three.rotation.set(0.05 + Math.sin(lt * 7) * 0.04, hit < 0 ? (1 - z) * 5 : Math.sin(lt * 4) * 0.28, 0.06);
+        scrap.forEach((m) => { const [u, v, w, e] = m.k; m.visible = hit > 0; if (!m.visible) return; const an = u * 6.283, sp = 4 + v * 10; m.position.set(Math.cos(an) * (1 + sp * hit), Math.sin(an) * (1 + sp * hit) - hit * hit * 6, 1 + w * 14 * hit); m.rotation.set(hit * 9 * e, hit * 11 * v, hit * 7); });
+        st.render(lt);
+
+        // ---- cracks run out of it to the three problems
+        if (hit > 0.04) { b.save(); b.translate(sh[0], sh[1]); labels.forEach(([s, x, y, rot, pts], i) => { const p = K(lt, T.teen + 0.06 + i * 0.07, T.teen + 0.2 + i * 0.07); D2.wob(b, pts, p, { col: '#0b0910', w: 34, amp: 14, boil: 0, seed: i + 2 }); D2.wob(b, pts, p, { col: '#e8352b', w: 18, amp: 14, boil: 0, seed: i + 2 }); if (p >= 1) D2.comic(b, s, x, y, 92, { fill: '#ffe14a', rot, s: E('back.out(2.6)')(K(lt, T.teen + 0.2 + i * 0.07, T.teen + 0.32 + i * 0.07)), maxW: 560 }); }); b.restore(); }
+        // ---- true impact frames: white, then inverted black
+        if (hit >= 0 && hit < 0.045) { b.fillStyle = '#fff'; b.fillRect(0, 0, 1080, 1920); D2.speed(b, 540, 900, lt, { col: '#000', r0: 240, n: 100, w: 0.05 }); D2.comic(b, '3', 540, 1180, 800, { fill: '#000', lw: 0, drop: 0 }); } else if (hit >= 0.045 && hit < 0.085) { b.fillStyle = '#000'; b.fillRect(0, 0, 1080, 1920); D2.speed(b, 540, 900, lt, { col: '#fff', r0: 240, n: 100, w: 0.05 }); D2.comic(b, '3', 540, 1180, 800, { fill: '#fff', lw: 0, drop: 0 }); }
+        D2.grainInk(b, lt, 0.12);
+      };
+    });
+  </script>
+</template>

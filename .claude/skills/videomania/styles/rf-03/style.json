@@ -1,0 +1,109 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 29.97,
+  "duration": 17.89,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 1,
+  "cuts_per_sec": 0.056,
+  "asl": 8.943,
+  "p10": 3.79,
+  "p50": 8.943,
+  "p90": 14.095,
+  "first_cut": 2.502
+ },
+ "energy": {
+  "mean": 0.156,
+  "events_per_sec": 0.168,
+  "event_gap_p50": 6.657,
+  "curve": [
+   0.203,
+   1.0,
+   0.136,
+   0.134,
+   0.094,
+   0.046,
+   0.185,
+   0.075,
+   0.15,
+   0.11,
+   0.038,
+   0.009,
+   0.012,
+   0.198,
+   0.127,
+   0.117,
+   0.161,
+   0.018
+  ],
+  "flashes": 1,
+  "flashes_per_10s": 0.56,
+  "spikes": 6,
+  "spikes_per_10s": 3.35
+ },
+ "frame": {
+  "graphic_density": 0.0463,
+  "face_share": 0.0,
+  "luma": 0.83,
+  "contrast": 0.044,
+  "saturation": 0.044,
+  "ground": "light",
+  "palette": [
+   {
+    "hex": "#d8d8d7",
+    "share": 0.798
+   },
+   {
+    "hex": "#fdfdfd",
+    "share": 0.118
+   },
+   {
+    "hex": "#9e8d90",
+    "share": 0.04
+   },
+   {
+    "hex": "#3b05a2",
+    "share": 0.024
+   },
+   {
+    "hex": "#4b383e",
+    "share": 0.019
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.203,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -13.2,
+   "lra": 3.2,
+   "true_peak": 2.2
+  },
+  "hits_per_10s": 14.0,
+  "silence_share": 0.02,
+  "bpm": 188.0,
+  "dynamics_db": 9.5
+ },
+ "id": "rf-03",
+ "name": "Grid serif explainer",
+ "family": "kinetic-collage",
+ "tags": [
+  "light-ground",
+  "slow-cut",
+  "muted"
+ ],
+ "source": "03_fast-paced-kinetic-typography-reel-and-educational_766456430382366110.mp4",
+ "notes": "Pale grey grid ground. Serif-italic plus sans headline pairs; photo/3D objects (brain, target) with dotted callout rings; gradient bar charts rising; purple and amber shapes (stars, puzzle). Opens on 'Did You Know?' in a blue rounded tag. Build: grid ground, serif+sans pairing, one object per idea, charts that grow.",
+ "family_measured": "cinematic-edit",
+ "look": [
+  "editorial",
+  "serif-italic",
+  "grid"
+ ]
+}

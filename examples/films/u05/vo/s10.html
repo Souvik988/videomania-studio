@@ -1,0 +1,150 @@
+<template>
+  <!-- s10 · 47.40–50.70 · "Pachaas se zyada log... apne shehar ki seat le chuke hain."
+       Style: 3D RELIEF MAP / WAR ROOM (dark, gold).
+       · 0.00 the relief map of India swoops up out of the floor (rotateX 70° → 38°, camera dolly), a scan sweep crosses it.
+       · 0.16 "PACHAAS": the counter starts; gold seat pins rain onto the cities one after another, each lands with a ripple;
+         the counter rolls 0 → 50+ in sync with the pins.
+       · 0.82 "ZYADA LOG": a "+" slams onto the 50; pins keep landing faster; gold arcs link the cities (a network).
+       · 2.27 "SEAT LE CHUKE HAIN": the map tilts flat and pushes in; every pin flips to a ✓ "TAKEN"; a red "SEAT TAKEN"
+         stamp slams; one last empty pulsing slot "AAPKA SHEHAR?" blinks (the setup for the next scene). -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 55%, #2a1806 0%, #0b0703 60%, #000 100%); font-family: Inter, sans-serif; }
+    #j-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #j-persp { position: absolute; inset: 0; perspective: 1600px; perspective-origin: 540px 600px; }
+    #j-plane { position: absolute; left: 90px; top: 520px; width: 900px; height: 1105px; transform-origin: 50% 60%; }
+    #j-plane > img { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; }
+    #j-net { position: absolute; inset: 0; width: 900px; height: 1105px; }
+    .j-pin { position: absolute; width: 0; height: 0; opacity: 0; }
+    .j-pin b { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc23a 55%, #a66a00); box-shadow: 0 6px 0 #5a3a00, 0 0 18px rgba(255,200,80,.9); display: grid; place-items: center; overflow: hidden; }
+    .j-pin b img { width: 30px; height: 44px; object-fit: contain; }
+    .j-pin b i { position: absolute; inset: 0; display: grid; place-items: center; background: #1fbf62; color: #fff; font: 900 30px Inter; font-style: normal; opacity: 0; border-radius: 50%; }
+    .j-pin s { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 4px solid rgba(255,200,80,.9); opacity: 0; }
+    #j-empty { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+    #j-empty b { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 6px dashed #ff3d4f; background: rgba(255,61,79,.15); }
+    #j-empty span { position: absolute; left: 50px; top: -34px; padding: 8px 20px; border-radius: 14px; background: #ff3d4f; color: #fff; font: 900 34px Inter; white-space: nowrap; box-shadow: 0 8px 0 #7a0a14; }
+    #j-cnt { position: absolute; left: 0; width: 1080px; top: 120px; text-align: center; z-index: 30; white-space: nowrap; opacity: 0; }
+    #j-cnt .num { font: 900 300px/1 Inter; color: #ffd76a; letter-spacing: -.04em; text-shadow: 0 10px 0 #7a4b00, 0 20px 0 #3a2400, 0 0 60px rgba(255,200,80,.5); display: inline-block; font-variant-numeric: tabular-nums; }
+    #j-cnt .plus { font: 900 260px/1 Inter; color: #fff; display: inline-block; text-shadow: 0 10px 0 #7a4b00; opacity: 0; }
+    #j-sub { position: absolute; left: 0; width: 1080px; top: 440px; text-align: center; z-index: 30; font: 900 52px Inter; letter-spacing: .14em; color: #fff; opacity: 0; white-space: nowrap; }
+    #j-stamp { position: absolute; left: 160px; top: 1100px; z-index: 40; padding: 10px 36px; border: 14px solid #ff2d3d; border-radius: 22px; color: #ff2d3d; font: 900 88px/1 Inter; white-space: nowrap; background: rgba(255,255,255,.92); opacity: 0; box-shadow: 0 12px 0 rgba(90,0,8,.5); }
+    #j-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+    #j-fx { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+    #j-flash { position: absolute; inset: 0; z-index: 200; background: #fff3c4; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div id="j-cam">
+      <div id="j-persp"><div id="j-plane"><img src="assets/gen/india.png" /><svg id="j-net" viewBox="0 0 900 1105"></svg><div id="j-empty"><b></b><span>AAPKA SHEHAR?</span></div></div></div>
+      <canvas id="j-cv" width="1080" height="1920"></canvas>
+      <div id="j-cnt"><span class="num" id="j-num">0</span><span class="plus" id="j-plus">+</span></div>
+      <div id="j-sub">SHEHAR · SEAT LE CHUKE</div>
+      <div id="j-stamp">SEAT TAKEN ✓</div>
+      <div id="j-fx"></div>
+    </div>
+    <div id="j-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#j-cam'), fxl = $('#j-fx');
+      const DUR = 3.3;
+      const T = { pachaas: 0.164, zyada: 0.818, log: 1.109, apne: 1.545, shehar: 1.764, seat: 2.273, le: 2.491, chuke: 2.636, hain: 2.855 };
+      const { clamp, lerp, R } = U5, E = (n) => gsap.parseEase(n);
+      const c = $('#j-cv').getContext('2d');
+      const P = [[0.370,0.299],[0.557,0.405],[0.335,0.745],[0.145,0.360],[0.671,0.390],[0.476,0.571],[0.409,0.546],[0.293,0.347],[0.387,0.631],[0.330,0.690],[0.262,0.526],[0.171,0.460],[0.600,0.511],[0.406,0.681],[0.376,0.419],[0.237,0.621],[0.496,0.629],[0.264,0.218],[0.436,0.380],[0.213,0.260],[0.557,0.460],[0.315,0.264],[0.108,0.488],[0.224,0.384],[0.316,0.625],[0.556,0.560],[0.678,0.473],[0.228,0.310],[0.324,0.884],[0.297,0.172],[0.378,0.471],[0.335,0.811],[0.362,0.364],[0.327,0.543],[0.300,0.481],[0.454,0.445],[0.064,0.437],[0.196,0.516],[0.498,0.481],[0.166,0.297],[0.282,0.579],[0.622,0.560],[0.631,0.433],[0.252,0.718],[0.244,0.438],[0.198,0.573],[0.382,0.852],[0.796,0.381],[0.267,0.836],[0.857,0.377],[0.091,0.314],[0.525,0.360],[0.393,0.771],[0.146,0.411],[0.282,0.782],[0.429,0.325],[0.310,0.424],[0.435,0.494]];
+      const EMPTY = P.pop(); // the last free seat is "aapka shehar"
+      const N = P.length; // 57
+      const plane = $('#j-plane'), net = $('#j-net');
+
+      // ---------------------------------------------------------------- pins (landing order: north → south sweep with jitter)
+      const order = P.map((p, i) => [p, i]).sort((a, b) => (a[0][1] + R(a[1])() * 0.15) - (b[0][1] + R(b[1])() * 0.15));
+      const t0 = T.pachaas, t1 = T.seat - 0.1;
+      const pins = order.map(([p], k) => {
+        const el = document.createElement('div'); el.className = 'j-pin';
+        el.style.left = (p[0] * 900) + 'px'; el.style.top = (p[1] * 1105) + 'px';
+        el.innerHTML = `<s></s><b><img src="assets/gen/seat.png"/><i>✓</i></b>`;
+        plane.appendChild(el);
+        const u = k / (N - 1);
+        return { el, x: p[0] * 900, y: p[1] * 1105, at: t0 + (t1 - t0) * Math.pow(u, 0.8) };
+      });
+      $('#j-empty').style.left = (EMPTY[0] * 900) + 'px'; $('#j-empty').style.top = (EMPTY[1] * 1105) + 'px';
+      // network arcs: each pin links to the previous-landed nearest pin
+      const links = pins.map((p, k) => { if (!k) return null; let best = 0, bd = 1e9; for (let j = 0; j < k; j++) { const d = (pins[j].x - p.x) ** 2 + (pins[j].y - p.y) ** 2; if (d < bd) { bd = d; best = j; } } return [best, k]; }).filter(Boolean);
+      net.innerHTML = links.map(([a, b]) => { const A = pins[a], B = pins[b], mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 - 40; return `<path d="M${A.x},${A.y} Q${mx},${my} ${B.x},${B.y}" fill="none" stroke="rgba(255,200,80,.75)" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`; }).join('');
+      const paths = [...net.querySelectorAll('path')];
+
+      // ---------------------------------------------------------------- the map plane: rise, tilt, flatten + push-in
+      MK.drive(tl, 0, DUR, (lt) => {
+        const up = E('power3.out')(clamp(lt / 0.6));
+        const flat = E('power2.inOut')(clamp((lt - T.seat + 0.15) / 0.5));
+        const rx = lerp(lerp(72, 38, up), 0, flat);
+        const ty = lerp(500, 0, up) + lerp(0, -40, flat);
+        const s = lerp(0.8, 1, up) * lerp(1, 0.92, flat);
+        plane.style.transform = `translateY(${ty}px) rotateX(${rx}deg) rotateZ(${lerp(-8, 0, up) + Math.sin(lt * 0.9) * 1}deg) scale(${s})`;
+        plane.style.opacity = clamp(lt / 0.2);
+        // slow dolly on the whole camera
+        gsap.set(cam, { scale: 1 + lt * 0.012 });
+      });
+
+      // ---------------------------------------------------------------- pins land
+      MK.drive(tl, 0, DUR, (lt) => {
+        pins.forEach((p, k) => {
+          const q = lt - p.at;
+          if (q < 0) { p.el.style.opacity = 0; return; }
+          const f = clamp(q / 0.14);
+          let y = lerp(-260, 0, f * f), sc = 1;
+          if (q > 0.14) { const g = q - 0.14; y = -Math.abs(Math.sin(g * 16)) * 14 * Math.exp(-g * 10); sc = 1 + 0.25 * Math.exp(-g * 12); }
+          p.el.style.opacity = 1;
+          const b = p.el.querySelector('b'), r = p.el.querySelector('s');
+          // pins stand up against the plane tilt
+          b.style.transform = `translateY(${y}px) scale(${sc})`;
+          const rq = clamp((q - 0.14) / 0.5); r.style.opacity = q > 0.14 ? 1 - rq : 0; r.style.transform = `scale(${1 + rq * 2.4})`;
+          // ✓ flip on "seat le chuke"
+          const fl = clamp((lt - T.seat - 0.05 - k * 0.008) / 0.15);
+          p.el.querySelector('i').style.opacity = fl;
+          b.style.transform += ` rotateY(${Math.sin(fl * Math.PI) * 90}deg)`;
+        });
+        paths.forEach((pa, i) => { const [a, bb] = links[i]; const q = clamp((lt - pins[bb].at - 0.05) / 0.25); pa.setAttribute('stroke-dashoffset', (1 - q).toFixed(3)); pa.style.opacity = lt > T.seat ? 1 - 0.6 * clamp((lt - T.seat) / 0.4) : 1; });
+        // the empty seat, pulsing
+        const e = clamp((lt - T.chuke) / 0.2);
+        gsap.set('#j-empty', { opacity: e * (0.7 + 0.3 * Math.sin(lt * 14)), scale: lerp(2, 1, E('back.out(2)')(e)) });
+      });
+
+      // ---------------------------------------------------------------- counter 0 → 50+
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < t0 - 0.05) { gsap.set('#j-cnt', { opacity: 0 }); gsap.set('#j-sub', { opacity: 0 }); return; }
+        const k = clamp((lt - t0 + 0.05) / 0.2);
+        const landed = pins.filter((p) => lt >= p.at + 0.14).length;
+        $('#j-num').textContent = Math.min(50, Math.round(landed * 50 / N * 1.08));
+        const tick = pins.some((p) => lt > p.at + 0.14 && lt < p.at + 0.2) ? 1.04 : 1;
+        gsap.set('#j-cnt', { opacity: k, scale: lerp(1.8, 1, E('power4.in')(k)) * tick, y: Math.sin(lt * 3) * 4 });
+        const pl = clamp((lt - T.zyada) / 0.14);
+        gsap.set('#j-plus', { opacity: pl, scale: lerp(3, 1, E('power4.in')(pl)), rotation: lerp(-40, 0, pl) });
+        const sb = clamp((lt - T.log) / 0.3);
+        gsap.set('#j-sub', { opacity: sb, letterSpacing: `${lerp(0.5, 0.14, E('power2.out')(sb))}em` });
+      });
+      FX.kick(tl, cam, T.zyada + 0.14, { s: 1.04, r: 1, dur: 0.35 });
+      FX.shock(tl, root, 700, 270, T.zyada + 0.14, { n: 2, color: 'rgba(255,215,106,.85)', size: 900, dur: 0.5 });
+
+      // ---------------------------------------------------------------- SEAT TAKEN stamp
+      MK.drive(tl, 0, DUR, (lt) => {
+        const st = T.le;
+        if (lt < st) { gsap.set('#j-stamp', { opacity: 0 }); return; }
+        const k = clamp((lt - st) / 0.13);
+        gsap.set('#j-stamp', { opacity: 1, scale: lerp(3.2, 1, E('power4.in')(k)), rotation: -9 + (1 - k) * 18 });
+      });
+      tl.fromTo('#j-flash', { opacity: 0.5 }, { opacity: 0, duration: 0.2, immediateRender: false }, T.le + 0.13);
+      FX.kick(tl, cam, T.le + 0.13, { s: 1.05, r: -1.5, dur: 0.4 });
+      FX.debris(tl, fxl, 540, 1120, T.le + 0.13, { n: 22, seed: 4, colors: ['#ff2d3d', '#ffd76a', '#ffffff'], size: [10, 34], power: 1100, gravity: 2000 });
+
+      // ---------------------------------------------------------------- canvas: scan sweep, dust motes, grain
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        const sw = clamp((lt - 0.2) / 1.2);
+        if (sw > 0 && sw < 1) { const y = lerp(500, 1750, sw); const g = c.createLinearGradient(0, y - 80, 0, y + 10); g.addColorStop(0, 'rgba(255,200,80,0)'); g.addColorStop(1, 'rgba(255,200,80,.35)'); c.fillStyle = g; c.fillRect(0, y - 80, 1080, 90); c.fillStyle = 'rgba(255,230,160,.8)'; c.fillRect(0, y, 1080, 3); }
+        for (let i = 0; i < 40; i++) { const r = R(700 + i), ph = (lt * (0.08 + r() * 0.1) + r()) % 1; c.fillStyle = `rgba(255,200,100,${(0.4 * Math.sin(ph * Math.PI)).toFixed(2)})`; c.beginPath(); c.arc(r() * 1080, 1900 - ph * 1500, 1.5 + r() * 2.5, 0, 6.283); c.fill(); }
+        FX.grain(c, 1080, 1920, Math.floor(lt * 24) + 41, 0.05, 500);
+      });
+      window.__timelines['s10'] = tl;
+    })();
+  </script>
+</template>

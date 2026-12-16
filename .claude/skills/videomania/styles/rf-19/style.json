@@ -1,0 +1,129 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 37.3,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 2,
+  "cuts_per_sec": 0.054,
+  "asl": 18.633,
+  "p10": 11.113,
+  "p50": 18.633,
+  "p90": 26.153,
+  "first_cut": 28.033
+ },
+ "energy": {
+  "mean": 0.111,
+  "events_per_sec": 0.509,
+  "event_gap_p50": 1.2,
+  "curve": [
+   0.278,
+   0.28,
+   0.078,
+   0.128,
+   0.006,
+   0.139,
+   0.026,
+   0.137,
+   0.037,
+   0.32,
+   0.218,
+   0.13,
+   0.09,
+   0.137,
+   0.174,
+   0.063,
+   0.114,
+   0.011,
+   0.005,
+   0.069,
+   0.008,
+   0.005,
+   0.023,
+   0.001,
+   0.148,
+   0.314,
+   0.293,
+   0.481,
+   0.164,
+   0.068,
+   0.052,
+   0.048,
+   0.15,
+   0.025,
+   0.001,
+   0.001,
+   0.002,
+   0.0
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 4,
+  "spikes_per_10s": 1.07
+ },
+ "frame": {
+  "graphic_density": 0.129,
+  "face_share": 0.547,
+  "luma": 0.226,
+  "contrast": 0.1,
+  "saturation": 0.464,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#131013",
+    "share": 0.608
+   },
+   {
+    "hex": "#624539",
+    "share": 0.162
+   },
+   {
+    "hex": "#b49781",
+    "share": 0.095
+   },
+   {
+    "hex": "#b56e44",
+    "share": 0.091
+   },
+   {
+    "hex": "#e9ded1",
+    "share": 0.044
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.278,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -20.0,
+   "lra": 7.3,
+   "true_peak": -5.0
+  },
+  "hits_per_10s": 11.8,
+  "silence_share": 0.076,
+  "bpm": 188.0,
+  "dynamics_db": 20.4
+ },
+ "id": "rf-19",
+ "name": "Screen tutorial captions",
+ "family": "screen-tutorial",
+ "tags": [
+  "talking-head",
+  "dark-ground",
+  "slow-cut",
+  "saturated"
+ ],
+ "source": "19_pinterest-video_954481714798663108.mp4",
+ "notes": "Phone screen-recording tutorial: UI recordings with bold yellow captions, a rolling-word effect on the food footage, white boxes highlighting each tool. Build: screen recording plus yellow caption bar, highlight box per step.",
+ "family_measured": "talking-head",
+ "look": [
+  "capcut",
+  "yellow-captions"
+ ]
+}

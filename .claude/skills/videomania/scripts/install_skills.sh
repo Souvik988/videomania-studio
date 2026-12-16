@@ -83,3 +83,10 @@ if [ $CHECK -eq 1 ] && [ $drift -eq 1 ]; then
   exit 1
 fi
 echo "Done. Source: $SRC"
+
+# the sibling skills this one relies on (added 2026-12-17)
+if [ "$CHECK" -eq 0 ]; then
+  for d in "${HOST_DIRS[@]}"; do for k in 3d-stickman reel-motion gpt-image-bridge real-sfx; do
+    [ -d "$SRC/../$k" ] && [ "$(cd "$SRC/.." && pwd)" != "$(cd "$(dirname "$d")" && pwd)" ] && mkdir -p "$(dirname "$d")/$k" && cp -r "$SRC/../$k/." "$(dirname "$d")/$k/"
+  done; done; echo "installed 3d-stickman, reel-motion, gpt-image-bridge, real-sfx"
+fi

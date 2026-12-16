@@ -139,3 +139,12 @@ def loudness(path: str | Path) -> dict:
         elif line.startswith("Peak:"):
             res["true_peak_dbtp"] = float(line.split()[1])
     return res
+
+
+def bash() -> str:
+    """A real POSIX bash. On Windows plain `bash` is often WSL's (it cannot run our scripts): prefer Git Bash."""
+    import shutil
+    for c in (r"C:\Program Files\Git\bin\bash.exe", r"C:\Program Files\Git\usr\bin\bash.exe", r"C:\Program Files (x86)\Git\bin\bash.exe"):
+        if Path(c).exists():
+            return c
+    return shutil.which("bash") or "bash"

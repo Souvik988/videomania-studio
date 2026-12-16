@@ -1,0 +1,125 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 23.98,
+  "duration": 33.05,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 4,
+  "cuts_per_sec": 0.121,
+  "asl": 8.238,
+  "p10": 3.37,
+  "p50": 7.758,
+  "p90": 13.488,
+  "first_cut": 14.514
+ },
+ "energy": {
+  "mean": 0.066,
+  "events_per_sec": 0.121,
+  "event_gap_p50": 1.919,
+  "curve": [
+   0.283,
+   0.803,
+   0.078,
+   0.135,
+   0.027,
+   0.005,
+   0.036,
+   0.006,
+   0.13,
+   0.066,
+   0.018,
+   0.029,
+   0.046,
+   0.0,
+   0.015,
+   0.041,
+   0.038,
+   0.05,
+   0.041,
+   0.06,
+   0.005,
+   0.014,
+   0.063,
+   0.042,
+   0.002,
+   0.003,
+   0.037,
+   0.023,
+   0.016,
+   0.084,
+   0.027,
+   0.008,
+   0.001,
+   0.0
+  ],
+  "flashes": 2,
+  "flashes_per_10s": 0.61,
+  "spikes": 3,
+  "spikes_per_10s": 0.91
+ },
+ "frame": {
+  "graphic_density": 0.0331,
+  "face_share": 0.388,
+  "luma": 0.45,
+  "contrast": 0.338,
+  "saturation": 0.545,
+  "ground": "mid",
+  "palette": [
+   {
+    "hex": "#f3e4cf",
+    "share": 0.326
+   },
+   {
+    "hex": "#170f21",
+    "share": 0.292
+   },
+   {
+    "hex": "#42348b",
+    "share": 0.182
+   },
+   {
+    "hex": "#7f0b12",
+    "share": 0.111
+   },
+   {
+    "hex": "#efd32c",
+    "share": 0.089
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.283,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -14.3,
+   "lra": 2.2,
+   "true_peak": -0.2
+  },
+  "hits_per_10s": 13.6,
+  "silence_share": 0.003,
+  "bpm": 82.0,
+  "dynamics_db": 8.6
+ },
+ "id": "rf-08",
+ "name": "Agency showreel, neon",
+ "family": "showreel",
+ "tags": [
+  "talking-head",
+  "slow-cut",
+  "saturated"
+ ],
+ "source": "08_a-short-visual-reel-showcasing-my-video-editing-gr_1130825787699976808.mp4",
+ "notes": "Agency showreel: every scene a different look. Red glow type, navy with light-beam rays and cursor, orange gradient circles with pill labels (Discover and Planning, Client, Editor), glass chat bubbles. Fast scene changes. Build: a montage of 3-4 looks, each with its own colour world.",
+ "family_measured": "talking-head",
+ "look": [
+  "agency",
+  "neon",
+  "montage"
+ ]
+}

@@ -1,0 +1,102 @@
+<template>
+  <!-- s07 · 26.38–32.48 · "Ek jaisa design, ek jaisa experience, alag-alag naam se. Aur aise apps pe action hota hai."
+       STYLE: X-RAY LAB (night lab, real 3D scanner; whatever is inside the beam turns into glowing bones via live clipping planes).
+       · phones of different colours ride a rail through the scanner gate. Outside: different skins. Inside: the SAME skeleton.
+       · 0.72 "DESIGN": phone one locks in the beam, layout bones light up · 1.77 "EXPERIENCE": phone two locks: flow-bones pulse
+       · 2.59 / 3.00 "ALAG-ALAG NAAM": phone three; name plates flicker over it, bones do not change; MATCH 100% three times
+       · 3.77 "AUR AISE APPS": gate turns red, siren beams sweep, camera rips back: seven clones stand on one long platform
+       · 5.13 "ACTION": the platform splits: trapdoor. They drop, tumbling, into the dark; the word ACTION slams where they stood -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #020914; }
+    #s07-gl, #s07-ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+    <canvas id="s07-gl" width="1080" height="1920"></canvas>
+    <canvas id="s07-ui" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s07', 6.10, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K; const ui = c('#s07-ui');
+      const T = { ek: 0.20, design: 0.72, ek2: 1.25, exp: 1.77, alag: 2.59, naam: 3.00, aur: 3.77, aise: 4.02, apps: 4.32, action: 5.13, hota: 5.46 };
+      T3.renderer().localClippingEnabled = true;
+      const st = T3.stage(q('#s07-gl'), { fov: 34, bg: 0x020914, fog: [0x020914, 20, 60], exposure: 1.15, bloom: 0.55, th: 0.85, vig: 0.5, grain: 0.03, ca: 0.0015 });
+      const S = st.scene; S.environment = T3.env(); S.environmentIntensity = 0.25; S.add(new THREE.HemisphereLight(0x3a6a9a, 0x05070c, 0.7));
+      const key = T3.sun(S, 0xbfe4ff, 1.6, [4, 10, 12], 14); const L1 = new THREE.PointLight(0x27d3ff, 60, 26); T3.at(L1, 0, 5, 3); S.add(L1); const sir = [-1, 1].map((s) => { const l = new THREE.SpotLight(0xff1f2e, 0, 60, 0.5, 0.6, 1.2); T3.at(l, s * 9, 9, 8); S.add(l, l.target); return l; });
+
+      // ------------------------------------------------------------ the beam: two moving clip planes
+      const HW = 1.75; const pL = new THREE.Plane(new THREE.Vector3(1, 0, 0), HW), pR = new THREE.Plane(new THREE.Vector3(-1, 0, 0), HW); // inside = both positive
+      const oL = new THREE.Plane(new THREE.Vector3(-1, 0, 0), -HW), oR = new THREE.Plane(new THREE.Vector3(1, 0, 0), -HW); // outside = either positive
+      const clipSkin = (g) => g.traverse((m) => { if (m.isMesh) { m.material.clippingPlanes = [oL, oR]; m.material.clipIntersection = true; } });
+      const clipBone = (g) => g.traverse((m) => { if (m.isMesh) m.material.clippingPlanes = [pL, pR]; });
+
+      // ------------------------------------------------------------ the one skeleton (drawn once, used by every phone)
+      const boneT = T3.ctex(780, 1688, (x) => {
+        x.scale(2, 2); x.strokeStyle = '#7fe9ff'; x.fillStyle = 'rgba(60,210,255,.16)'; x.lineWidth = 3; const rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); x.stroke(); };
+        x.fillStyle = 'rgba(8,60,110,.55)'; x.fillRect(0, 0, 390, 844); x.fillStyle = 'rgba(60,210,255,.16)'; rr(6, 6, 378, 832, 30); rr(22, 57, 50, 50, 14); rr(84, 60, 170, 24, 6); rr(84, 92, 110, 14, 5); rr(20, 126, 350, 44, 12); rr(20, 204, 350, 118, 18);
+        for (let k = 0; k < 6; k++) { const a = 20 + (k % 2) * 180, b = 340 + Math.floor(k / 2) * 142; rr(a, b, 170, 132, 16); rr(a + 10, b + 10, 150, 66, 10); x.beginPath(); x.moveTo(a + 10, b + 10); x.lineTo(a + 160, b + 76); x.moveTo(a + 160, b + 10); x.lineTo(a + 10, b + 76); x.stroke(); rr(a + 112, b + 100, 48, 24, 8); x.fillRect(a + 12, b + 88, 80, 8); x.fillRect(a + 12, b + 106, 50, 10); }
+        x.strokeRect(0, 772, 390, 1); for (let k = 0; k < 4; k++) rr(42 + k * 88, 788, 26, 26, 8);
+        x.strokeStyle = 'rgba(255,210,63,.95)'; x.lineWidth = 2.5; x.setLineDash([8, 6]); [[195, 170, 195, 204], [195, 322, 105, 340], [195, 322, 285, 340], [105, 472, 105, 482], [285, 472, 285, 482], [105, 614, 105, 624], [285, 614, 285, 624], [195, 756, 195, 772]].forEach(([a, b, d, e]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(d, e); x.stroke(); }); x.setLineDash([]);
+        x.fillStyle = '#ffe9a0'; x.font = "700 22px 'JB Mono'"; x.textAlign = 'center'; x.fillText('SOURCE v1.0', 195, 258); x.font = "700 17px 'JB Mono'"; x.fillText('id: 7F3A-001', 195, 286);
+      });
+      const hueOf = [0, 1, 2, 3, 4, 5, 8]; const SCL = 2.35;
+      const ph = hueOf.map((i, n) => {
+        const g = new THREE.Group(), p = CLONE.phone({ i, body: [0x15161c, 0xe9e9ef, 0x2a1440, 0x10304a, 0x5a1030, 0x3a2f10, 0x15161c][n] }); g.add(p.g);
+        const b = new THREE.Group(); const bm = T3.plane(0.9, 1.94, new THREE.MeshBasicMaterial({ map: boneT.tex, transparent: true, toneMapped: false, side: THREE.DoubleSide, depthWrite: false, color: new THREE.Color(1.25, 1.25, 1.25) })); bm.position.z = 0.06; b.add(bm);
+        // depth bones: battery, chips, rails – glowing edges in real 3D
+        const em = new THREE.LineBasicMaterial({ color: 0x4fe3ff, transparent: true, opacity: 0.9, toneMapped: false, clippingPlanes: [pL, pR] }); [[0, 0, 0, 0.94, 2, 0.1], [0.1, -0.3, -0.02, 0.5, 0.9, 0.05], [-0.2, 0.62, -0.02, 0.34, 0.34, 0.06], [0.2, 0.55, -0.02, 0.22, 0.3, 0.05], [0, -0.86, -0.02, 0.6, 0.1, 0.05]].forEach(([x, y, z, w, h, d]) => { const l = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d)), em); T3.at(l, x, y, z); b.add(l); });
+        g.add(b); g.scale.setScalar(SCL); clipSkin(p.g); clipBone(b); S.add(g); return { g, p, b, bm };
+      });
+
+      // ------------------------------------------------------------ gate
+      const dark = T3.pbr(0x16243a, { m: 0.8, r: 0.35 }), edge = T3.glow(0x27d3ff, 2.2), gate = new THREE.Group(); const edges = [];
+      [-1, 1].forEach((s) => { gate.add(T3.at(T3.box(0.9, 8.4, 2.6, 0.16, dark), s * (HW + 0.75), 3.4, 0)); const e = T3.box(0.07, 7.4, 0.07, 0, edge); T3.at(e, s * (HW + 0.28), 3.4, 1.28); gate.add(e); edges.push(e); for (let k = 0; k < 6; k++) gate.add(T3.at(T3.box(0.5, 0.12, 0.06, 0.02, T3.pbr(0x3a5a80, { m: 0.9, r: 0.3 })), s * (HW + 0.8), 1 + k * 0.9, 1.33)); });
+      gate.add(T3.at(T3.box(6.1, 1.1, 2.6, 0.2, dark), 0, 7.7, 0)); const led = T3.ctex(700, 110, (x, w, h, s = 'SCAN', col = '#27d3ff') => { x.fillStyle = '#01060d'; x.fillRect(0, 0, w, h); D2.px(x, s, w / 2, 28, 8, col, { align: 'c' }); }, { nearest: true }); gate.add(T3.at(T3.plane(4.6, 0.72, new THREE.MeshBasicMaterial({ map: led.tex, toneMapped: false })), 0, 7.7, 1.31)); S.add(gate);
+      const laser = T3.plane(HW * 2, 0.09, T3.glow(0xbdf6ff, 3, { add: true, tr: true, dw: false })); S.add(laser); const haze = T3.plane(HW * 2, 7.4, T3.flat(0x27d3ff, { tr: true, op: 0.05, dw: false })); T3.at(haze, 0, 3.4, -0.4); S.add(haze);
+
+      // ------------------------------------------------------------ floor, platform (two trap halves), rails
+      const fl = T3.plane(90, 60, T3.pbr(0x0a1626, { r: 0.28, m: 0.4, env: 0.6 })); fl.rotation.x = -Math.PI / 2; T3.at(fl, 0, -6.5, -4); S.add(fl);
+      const trap = [-1, 1].map((s) => { const p = new THREE.Group(); T3.at(p, 0, 0.5, s * 1.5); const b = T3.box(24, 0.35, 1.5, 0.05, T3.pbr(0x22344e, { m: 0.7, r: 0.35 })); T3.at(b, 0, -0.18, -s * 0.75); p.add(b); const t = T3.box(24, 0.04, 0.1, 0, T3.glow(0x27d3ff, 1.6)); T3.at(t, 0, 0.02, -s * 0.05); p.add(t); p.t = t; for (let k = 0; k < 16; k++) p.add(T3.at(T3.box(0.5, 0.03, 0.9, 0, T3.flat(k % 2 ? 0xffc21f : 0x0a0f18)), -11.2 + k * 1.5, 0.012, -s * 0.75)); S.add(p); return p; });
+      const pit = []; for (let i = 0; i < 9; i++) { const r = T3.mesh(new THREE.TorusGeometry(3 + i * 0.02, 0.03, 8, 4), T3.glow(0xff2a36, 1.8), false); r.rotation.x = Math.PI / 2; T3.at(r, 0, -1.5 - i * 1.4, 0); r.scale.set(3.4, 0.75, 1); S.add(r); pit.push(r); }
+      const word = T3.text('ACTION', { size: 1.22, depth: 0.6, bevel: 0.05, mat: T3.pbr(0xff2f3a, { r: 0.3, cc: 1, em: 0xff1020, ei: 0.45 }), side: T3.pbr(0x5a0810, { r: 0.5 }) }); S.add(word);
+
+      // rail position of the train: phone n is centred when pos === n
+      const pos = (t) => (t < 1.1 ? lerp(-1.2, 0, K(t, -0.1, 0.62, 'power3.out')) : t < 2.3 ? lerp(0, 1, K(t, 1.08, 1.62, 'power3.inOut')) : lerp(1, 2, K(t, 2.28, 2.8, 'power3.inOut')));
+      const locks = [[T.design, 0], [T.exp, 1], [T.naam, 2]];
+
+      return (lt) => {
+        const red = K(lt, T.aur - 0.05, T.aur + 0.15), wide = K(lt, T.aur, T.aise + 0.35, 'power3.inOut'), dropT = lt - T.action;
+        // ---- phones: spacing opens from train to line-up
+        const ps = pos(lt); ph.forEach((o, n) => {
+          const tr = (n - ps) * -4.1, line = (n - 3) * 2.75; const x = lerp(tr, line, wide); let y = 3.05, rz = 0, rx = 0, ry = lerp(clamp((x) * -0.1, -0.5, 0.5), 0, wide);
+          const lk = locks.find(([t, i]) => i === n && lt > t); if (lk && wide < 1) { const d = lt - lk[0]; y += Math.exp(-d * 7) * Math.sin(d * 34) * 0.14; }
+          if (wide > 0.5) ry = Math.sin(lt * 2 + n) * 0.12; if (lt > T.aise) { const tremble = K(lt, T.apps, T.action) * 0.05; y += Math.sin(lt * 70 + n * 2) * tremble; rz += Math.cos(lt * 64 + n) * tremble * 0.5; }
+          const d = dropT - Math.abs(n - 3) * 0.028; if (d > 0) { y -= 17 * d * d + 1.2 * d; rz += d * (n % 2 ? 4 : -4.6) * (0.5 + n * 0.09); rx += d * (2 + n * 0.5); }
+          o.g.position.set(x, y, 0); o.g.rotation.set(rx, ry, rz); o.g.visible = y > -16; o.p.set({}); const beat = locks.reduce((a, [t]) => a + (lt > t ? Math.exp(-(lt - t) * 5) : 0), 0); o.bm.material.color.setScalar(1.15 + beat * 1.3);
+        });
+        // ---- gate opens out of the way and turns red
+        const up = E('power3.in')(K(lt, T.aur, T.aur + 0.4)); gate.position.y = up * 14; laser.position.set(0, 3.4 + Math.sin(lt * 6.5) * 3.2 + up * 14, 0.45); haze.position.y = 3.4 + up * 14; const hw = up > 0.02 ? -50 : HW; pL.constant = pR.constant = hw; oL.constant = oR.constant = -hw; edge.color.set(0x27d3ff).lerp(new THREE.Color(0xff2030), red).multiplyScalar(2.2 + Math.sin(lt * 20) * 0.3);
+        const lock = [...locks].reverse().find(([t]) => lt > t); led.redraw(red > 0 ? 'COPY!' : lock && lt - lock[0] < 0.5 ? 'MATCH 100%' : 'SCANNING', red > 0 ? '#ff3a44' : lock && lt - lock[0] < 0.5 ? '#ffd23f' : '#27d3ff');
+        L1.color.set(0x27d3ff).lerp(new THREE.Color(0xff2030), red); L1.position.x = Math.sin(lt * 3) * 2; sir.forEach((l, i) => { l.intensity = red * (900 + 500 * Math.sin(lt * 16 + i * 3)); l.target.position.set(Math.sin(lt * 7 + i * 3.1) * 8, 2, 0); l.target.updateMatrixWorld(); });
+        // ---- trapdoor
+        const op = dropT > 0 ? Math.min(1.5, E('power3.in')(clamp(dropT / 0.14)) * 1.5) + (dropT > 0.14 ? Math.exp(-(dropT - 0.14) * 6) * Math.sin((dropT - 0.14) * 30) * 0.16 : 0) : 0; trap[0].rotation.x = -op * -1; trap[1].rotation.x = -op; trap.forEach((t) => { t.t.material.color.set(red > 0.5 ? 0xff2030 : 0x27d3ff).multiplyScalar(1.6); }); pit.forEach((r, i) => { r.visible = dropT > 0; r.position.y = -1.5 - ((i * 1.4 + lt * 9) % 12.6); });
+        // ---- ACTION drops where they stood
+        const ws = T.action + 0.1; word.visible = lt > ws; word.chars.forEach((h, i) => { const p = clamp((lt - ws - i * 0.025) / 0.16), e = E('power4.in')(p), l = lt - ws - i * 0.025 - 0.16; h.position.set(h.home.x, lerp(9, 2.5, e) + (l > 0 ? Math.exp(-l * 9) * Math.abs(Math.sin(l * 22)) * 0.6 : 0), lerp(7, 2.6, e)); h.rotation.x = (1 - e) * -1.6; h.rotation.y = Math.sin(lt * 3 + i * 0.5) * 0.1; });
+        // ---- camera
+        const CAM = [{ t: 0, p: [3.4, 3.4, 15], l: [0, 3.5, 0], fov: 34 }, { t: 0.7, p: [0.8, 3.3, 14.2], l: [0, 3.6, 0], fov: 34, ease: 'power3.out' }, { t: 1.7, p: [-1.4, 3.2, 13.4], l: [0, 3.6, 0], fov: 34 }, { t: 2.9, p: [1.5, 3.8, 12.8], l: [0, 3.7, 0], fov: 34 }, { t: T.aur, p: [0.6, 3.7, 12.2], l: [0, 3.7, 0], fov: 34 }, { t: T.apps + 0.1, p: [-1.6, 5.6, 22], l: [0, 2.2, 0], fov: 44, ease: 'power3.inOut' }, { t: T.action, p: [0.6, 5.8, 20], l: [0, 1.8, 0], fov: 44 }, { t: T.action + 0.4, p: [0, 6.4, 19], l: [0, 2.2, 0], fov: 44, ease: 'power3.out' }, { t: 6.1, p: [0.8, 5.8, 17.4], l: [0, 2.3, 0], fov: 44 }];
+        const sh = [...locks.map(([t]) => [t, 0.12]), [T.aur, 0.2], [T.action, 0.4], [ws + 0.2, 0.6]].reduce((p, [t, k]) => { const s = T3.shake(lt, t, k, 0.36); return p.map((v, i) => v + s[i]); }, [0, 0, 0]); T3.cam(st.cam, CAM, lt, sh);
+        st.render(lt, { flash: locks.some(([t]) => lt >= t && lt < t + 0.045) ? 0.35 : 0, ca: 0.0015 + (dropT > 0 ? Math.exp(-dropT * 5) * 0.012 : 0) });
+
+        // ================================================================ readouts
+        ui.clearRect(0, 0, 1080, 1920); const off = 1 - K(lt, T.aur - 0.02, T.aur + 0.16); ui.save(); ui.globalAlpha = off; ui.textBaseline = 'alphabetic';
+        const big = lt < T.design - 0.05 ? ['EK JAISA', ''] : lt < T.ek2 - 0.06 ? ['EK JAISA', 'DESIGN'] : lt < T.exp - 0.05 ? ['EK JAISA', ''] : lt < T.alag - 0.06 ? ['EK JAISA', 'EXPERIENCE'] : ['ALAG-ALAG', lt > T.naam - 0.05 ? 'NAAM' : '']; const bt = lt < T.ek2 - 0.06 ? T.design : lt < T.alag - 0.06 ? T.exp : T.naam;
+        if (off > 0) { ui.textAlign = 'center'; ui.fillStyle = '#c9f6ff'; ui.shadowColor = '#27d3ff'; ui.shadowBlur = 30; ui.font = "700 62px 'JB Mono'"; ui.fillText(big[0], 540, 190); if (big[1]) { const k = clamp((lt - bt + 0.05) / 0.14), s = lerp(1.7, 1, E('power4.in')(k)); ui.save(); ui.translate(540, 320); ui.scale(s, s); ui.globalAlpha = off * k; ui.fillStyle = big[1] === 'NAAM' ? '#ffd23f' : '#fff'; ui.font = "900 128px 'Poppins ExtraBold'"; ui.fillText(big[1], 0, 0); ui.restore(); } }
+        // log of the three scans
+        if (off > 0 && lt > T.design) { ui.save(); ui.shadowBlur = 0; ui.fillStyle = 'rgba(1,8,18,.88)'; ui.beginPath(); ui.roundRect(80, 1336, 920, 208, 14); ui.fill(); ui.strokeStyle = '#1b6c96'; ui.lineWidth = 3; ui.stroke(); ui.restore(); }
+        locks.forEach(([t, n], i) => { const k = K(lt, t + 0.06, t + 0.3); if (k <= 0) return; const y = 1390 + i * 62; ui.textAlign = 'left'; ui.shadowBlur = 12; ui.font = "700 40px 'JB Mono'"; ui.fillStyle = `hsl(${CLONE.hues[n]} 85% 68%)`; const s = CLONE.names[n].padEnd(15, '.'); ui.fillText(s.slice(0, Math.ceil(s.length * k)), 110, y); ui.fillStyle = '#fff'; if (k >= 1) ui.fillText('id 7F3A-001', 650, y); }); ui.restore();
+        { const k = clamp((lt - T.aise + 0.05) / 0.16) * (1 - K(lt, T.action - 0.14, T.action - 0.04)); if (k > 0) { ui.save(); ui.textAlign = 'center'; ui.globalAlpha = k; ui.translate(540, 330); ui.scale(lerp(1.6, 1, k), lerp(1.6, 1, k)); ui.shadowColor = '#ff2030'; ui.shadowBlur = 34; ui.fillStyle = '#fff'; ui.font = "900 138px 'Poppins ExtraBold'"; ui.fillText('AISE APPS', 0, 0); ui.shadowBlur = 0; ui.font = "700 40px 'JB Mono'"; ui.fillStyle = '#ff6a70'; ui.fillText(`MILTE JULTE: ${Math.round(100 * K(lt, T.aise, T.action - 0.2))}`, 0, 76); ui.restore(); } }
+        // corner brackets lock on the beam
+        if (off > 0) { const k = locks.reduce((a, [t]) => a + (lt > t ? Math.exp(-(lt - t) * 6) : 0), 0), w = 330 + (1 - Math.min(1, k)) * 26, h = 560, cy = 880; ui.save(); ui.globalAlpha = off; ui.strokeStyle = k > 0.2 ? '#ffd23f' : '#27d3ff'; ui.lineWidth = 7; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => { ui.beginPath(); ui.moveTo(540 + a * w, cy + b * (h - 70)); ui.lineTo(540 + a * w, cy + b * h); ui.lineTo(540 + a * (w - 70), cy + b * h); ui.stroke(); }); ui.restore(); }
+      };
+    });
+  </script>
+</template>

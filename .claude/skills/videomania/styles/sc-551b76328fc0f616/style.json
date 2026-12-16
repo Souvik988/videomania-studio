@@ -1,0 +1,101 @@
+{
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0,
+  "duration": 14.42,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 4,
+  "cuts_per_sec": 0.277,
+  "asl": 2.884,
+  "p10": 2.013,
+  "p50": 2.5,
+  "p90": 3.895,
+  "first_cut": 2.5
+ },
+ "energy": {
+  "mean": 0.154,
+  "events_per_sec": 0.347,
+  "event_gap_p50": 2.15,
+  "curve": [
+   0.356,
+   0.044,
+   0.064,
+   0.13,
+   0.102,
+   0.085,
+   0.123,
+   0.201,
+   0.171,
+   0.168,
+   0.271,
+   0.179,
+   0.128,
+   0.168,
+   0.125
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 1,
+  "spikes_per_10s": 0.69
+ },
+ "frame": {
+  "graphic_density": 0.1375,
+  "face_share": 0.69,
+  "luma": 0.315,
+  "contrast": 0.036,
+  "saturation": 0.373,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#1c1713",
+    "share": 0.337
+   },
+   {
+    "hex": "#4a3e2d",
+    "share": 0.287
+   },
+   {
+    "hex": "#766550",
+    "share": 0.204
+   },
+   {
+    "hex": "#b29b85",
+    "share": 0.117
+   },
+   {
+    "hex": "#e0e3e0",
+    "share": 0.055
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.356,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -16.5,
+   "lra": 8.7,
+   "true_peak": -0.3
+  },
+  "hits_per_10s": 10.4,
+  "silence_share": 0.383,
+  "bpm": 82.0,
+  "dynamics_db": 71.1
+ },
+ "id": "sc-551b76328fc0f616",
+ "name": "5 VFX hooks that went viral 👀\n\nNot just cool effects — these",
+ "family": "talking-head",
+ "tags": [
+  "talking-head",
+  "dark-ground",
+  "slow-cut"
+ ],
+ "source": "ref1.mp4",
+ "notes": "Reference: https://instagram.com/reel/DdB5jkBsOtF",
+ "source_url": "https://instagram.com/reel/DdB5jkBsOtF"
+}

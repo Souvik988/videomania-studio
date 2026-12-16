@@ -3,14 +3,16 @@ import assert from 'node:assert/strict';
 import { DEFAULT_WORKSPACE, DEFAULT_CANVAS_WORKSPACE, workspacePresets, readWorkspaceLayout } from './workspaces.ts';
 import { defaultDockTree, dockFrames, dockPanels, readDockTree, visibleDockPanels, moveDock, resizeDock, dockDropAt, type DockNode } from './workspace-dock.ts';
 
-const all = { ...DEFAULT_WORKSPACE, assets:true, layers:true, libraryDock:'left' as const };
+const all = { ...DEFAULT_WORKSPACE, assets:true, layers:true, inspector:true, chat:true, libraryDock:'left' as const };
 const leaves = (node: DockNode): string[] => 'panel' in node ? [node.panel] : [...leaves(node.first),...leaves(node.second)];
 const equalRect = (a: object|undefined,b:object|undefined) => assert.deepEqual(a,b);
 
-test('every preset stays in its own mode and defaults retain the original chat/library UI',()=>{
+test('every preset stays in its own mode; the clean default is the viewer and timeline, panels behind the left rail',()=>{
   for(const mode of ['edit','canvas'] as const)for(const preset of workspacePresets(mode))assert.equal(preset.layout.mode,mode);
-  assert.equal(DEFAULT_WORKSPACE.libraryDock,'chat');
+  assert.equal(DEFAULT_WORKSPACE.libraryDock,'left');
   assert.equal(DEFAULT_WORKSPACE.assets,false);
+  assert.equal(DEFAULT_WORKSPACE.inspector,false);
+  assert.equal(DEFAULT_WORKSPACE.chat,false);
   assert.equal(DEFAULT_CANVAS_WORKSPACE.assets,false);
   assert.deepEqual(workspacePresets('edit').map(p=>p.id),['standard','library','focus']);
 });

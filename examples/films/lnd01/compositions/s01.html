@@ -1,0 +1,199 @@
+<template>
+  <!-- s01 · 0.00–3.30 · "Aajkal har gali mein... ek nayi laundry khul rahi hai."
+       Style: 3D NIGHT LANE (hand-projected diorama street, camera dollies down the gali).
+       · 0.00 frame 0: black + a white light-slice tears open the frame (pattern interrupt) → the lane is revealed under it,
+         every shop shutter DOWN, signs dark, moon, wet road reflections.
+       · "AAJKAL" (0.00) block word flips up out of the road; "HAR GALI MEIN" (0.56–1.20): three words drop on strings
+         and swing like shop boards.
+       · 1.60 → 2.42: shutters SLAM up one after another, near → far, alternating sides, each with a dust puff, a rattle
+         wobble and its neon "LAUNDRY" sign flickering on. Camera dollies forward the whole time; soap bubbles pour out.
+       · 2.18 "LAUNDRY": the giant extruded "NAYI LAUNDRY" slams down from above (blur → squash), shockwave + camera kick.
+       · 2.42 "KHUL RAHI HAI": a pill stamps in with a rolling-shutter icon that rolls up; then everything accelerates
+         toward the vanishing point (speed lines) into the cut. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050816; font-family: Inter, sans-serif; }
+    #a-cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+    #a-sky { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #1d2a6a 0%, #0b1236 45%, #050816 80%); }
+    #a-moon { position: absolute; left: 700px; top: 170px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fffbe8, #ffe9a8 55%, #e0b85a); box-shadow: 0 0 80px 30px rgba(255,220,140,.25); }
+    #a-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #a-street { position: absolute; inset: 0; z-index: 1; }
+    #a-street .l-shop { will-change: transform; }
+    #a-title { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+    .a-board { position: absolute; top: 0; padding: 18px 34px 22px; border-radius: 18px; background: #ffd23f; color: #0a1430; font: 900 80px Inter; letter-spacing: -.04em; white-space: nowrap; transform-origin: 50% -260px; box-shadow: 0 14px 0 #9a7400, 0 30px 40px rgba(0,0,0,.5); opacity: 0; }
+    .a-board::before { content: ''; position: absolute; left: 50%; top: -260px; width: 6px; height: 262px; margin-left: -3px; background: linear-gradient(#cfd6e6, #8a93a8); }
+    #a-pill { position: absolute; left: 0; width: 1080px; top: 1180px; text-align: center; opacity: 0; z-index: 70; }
+    #a-pill span { display: inline-flex; align-items: center; gap: 20px; padding: 16px 40px 18px; border-radius: 60px; background: #14c8c0; color: #05202a; font: 900 64px Inter; white-space: nowrap; box-shadow: 0 12px 0 #07666f, 0 30px 50px rgba(0,0,0,.5); }
+    #a-pill i { position: relative; display: inline-block; width: 70px; height: 62px; border-radius: 8px; background: #05202a; overflow: hidden; }
+    #a-pill i b { position: absolute; left: 6px; right: 6px; top: 6px; bottom: 6px; background: repeating-linear-gradient(180deg, #b7bfc8 0 6px, #6f7883 6px 8px); transform-origin: 50% 0; }
+    #a-big { position: absolute; left: 0; width: 1080px; top: 640px; z-index: 65; text-align: center; opacity: 0; }
+    #a-slice { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 90; pointer-events: none; }
+    #a-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+    #a-vig { position: absolute; inset: 0; z-index: 80; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.65) 100%); }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+    <div id="a-cam">
+      <div id="a-sky"></div>
+      <div id="a-moon"></div>
+      <canvas id="a-cv" width="1080" height="1920"></canvas>
+      <div id="a-street"></div>
+      <div id="a-title"></div>
+      <div id="a-big"></div>
+      <div id="a-pill"><span><i><b id="a-pb"></b></i>KHUL RAHI HAI</span></div>
+    </div>
+    <canvas id="a-slice" width="1080" height="1920"></canvas>
+    <div id="a-vig"></div>
+    <div id="a-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#a-cam');
+      const DUR = 3.3;
+      const T = { aajkal: 0.0, har: 0.56, gali: 0.9, mein: 1.2, ek: 1.6, nayi: 2.0, laundry: 2.18, khul: 2.42, rahi: 2.7, hai: 2.84 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#a-cv').getContext('2d'), sc = $('#a-slice').getContext('2d');
+
+      // ---------------------------------------------------------------- the street: shops placed in depth, projected by hand
+      // world: x = side * 330 (left/right of the lane), z = depth. camera at z = camZ looking down +z. f = focal.
+      const F = 900, HOR = 820;
+      const COLS = ['#14c8c0', '#ff5a4e', '#ffd23f', '#3fe3d9', '#ff8ad8', '#7fe0a8', '#5b8cff', '#ffb347', '#14c8c0', '#ff5a4e', '#ffd23f', '#7fe0a8'];
+      const NAMES = ['LAUNDRY', 'LAUNDRY', 'DRY CLEAN', 'LAUNDRY', 'PRESS', 'LAUNDRY', 'LAUNDRY', 'WASH', 'LAUNDRY', 'LAUNDRY', 'LAUNDRY', 'LAUNDRY'];
+      const WALLS = [['#3a4256', '#1d2333'], ['#4a3550', '#22172a'], ['#2f4a4e', '#152426'], ['#4b3c2c', '#241b12'], ['#36405e', '#181d2e'], ['#3d4a38', '#1a2218']];
+      const shops = [];
+      for (let i = 0; i < 12; i++) {
+        const side = i % 2 ? 1 : -1, z = 1300 + Math.floor(i / 2) * 760 + (side > 0 ? 300 : 0);
+        const [w1, w2] = WALLS[i % WALLS.length];
+        const s = L.shop($('#a-street'), { left: 0, top: 0, w: 420, h: 600, c: COLS[i], w1, w2, name: NAMES[i], fs: NAMES[i].length > 7 ? 46 : 58, z: 100 - i });
+        s.el.style.transformOrigin = '50% 100%';
+        // open order: near → far, alternating, packed between "ek" and "khul"
+        s.open = lerp(T.ek - 0.05, T.khul + 0.05, i / 11) + (i === 0 ? 0 : 0);
+        s.side = side; s.z = z; s.seed = 40 + i * 7;
+        shops.push(s);
+      }
+      const camAt = (lt) => lerp(0, 1350, E('power1.in')(clamp(lt / DUR))) + E('power3.in')(clamp((lt - 2.95) / 0.35)) * 1500;
+      MK.drive(tl, 0, DUR, (lt) => {
+        const cz = camAt(lt), sway = Math.sin(lt * 1.7) * 14;
+        shops.forEach((s) => {
+          const d = s.z - cz;
+          if (d < 160) { s.el.style.opacity = '0'; return; }
+          const k = F / d, x = 540 + (s.side * 470 + sway) * k, y = HOR + 900 * k;
+          // shutter: closed → slam up with overshoot + rattle
+          const q = lt - s.open; let p = 0;
+          if (q > 0) { p = E('power4.out')(clamp(q / 0.16)); if (q > 0.16) p = 1 - 0.05 * Math.exp(-(q - 0.16) * 9) * Math.abs(Math.cos((q - 0.16) * 30)); }
+          s.setShutter(p);
+          s.setSign(q > 0 ? (q > 0.35 ? 1 : (R(s.seed + Math.floor(q * 40))() > 0.4 ? 1 : 0)) : 0);
+          const wob = q > 0 && q < 0.5 ? Math.sin(q * 50) * 2.5 * (1 - q / 0.5) : 0;
+          gsap.set(s.el, { x: x - 210, y: y - 600, scale: k, rotationY: -s.side * 34, transformPerspective: 1400, rotation: wob, opacity: clamp((d - 160) / 300), zIndex: Math.round(10000 - d) });
+        });
+      });
+
+      // ---------------------------------------------------------------- canvas: road, wet reflections, lamps, bubbles, speed lines
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        const cz = camAt(lt);
+        // road
+        const g = c.createLinearGradient(0, HOR, 0, 1920); g.addColorStop(0, '#0d1430'); g.addColorStop(1, '#05070f');
+        c.fillStyle = g; c.beginPath(); c.moveTo(540 - 40, HOR); c.lineTo(540 + 40, HOR); c.lineTo(1080 + 600, 1920); c.lineTo(-600, 1920); c.fill();
+        // lane dashes rushing toward camera
+        for (let i = 0; i < 26; i++) {
+          const z = 300 + i * 300 - (cz % 300), d = z; if (d < 120) continue;
+          const k = F / d, y = HOR + 900 * k, h = 140 * k;
+          c.fillStyle = `rgba(255,210,63,${clamp(1.2 - d / 5000).toFixed(2)})`; c.fillRect(540 - 12 * k * 3, y - h, 24 * k * 3, h * 0.55);
+        }
+        // neon reflections from open shops (wet road)
+        shops.forEach((s) => {
+          const d = s.z - cz; if (d < 160 || lt < s.open) return;
+          const k = F / d, x = 540 + s.side * 470 * k, y = HOR + 900 * k;
+          const a = 0.35 * clamp((lt - s.open) / 0.3) * clamp(1.3 - d / 6000);
+          const rg = c.createRadialGradient(x, y + 40 * k, 0, x, y + 40 * k, 420 * k);
+          rg.addColorStop(0, COLS[shops.indexOf(s)] + Math.round(a * 255).toString(16).padStart(2, '0')); rg.addColorStop(1, 'rgba(0,0,0,0)');
+          c.fillStyle = rg; c.fillRect(x - 420 * k, y - 100 * k, 840 * k, 600 * k);
+        });
+        // street lamps (glow posts) both sides
+        for (let i = 0; i < 8; i++) {
+          const side = i % 2 ? 1 : -1, z = 1700 + Math.floor(i / 2) * 1520 - cz; if (z < 150) continue;
+          const k = F / z, x = 540 + side * 700 * k, y = HOR + 900 * k;
+          c.strokeStyle = '#2a3350'; c.lineWidth = Math.max(1, 16 * k); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 1100 * k); c.lineTo(x - side * 140 * k, y - 1100 * k); c.stroke();
+          const lg = c.createRadialGradient(x - side * 140 * k, y - 1080 * k, 0, x - side * 140 * k, y - 1080 * k, 260 * k); lg.addColorStop(0, 'rgba(255,230,160,.9)'); lg.addColorStop(1, 'rgba(255,200,120,0)');
+          c.fillStyle = lg; c.beginPath(); c.arc(x - side * 140 * k, y - 1080 * k, 260 * k, 0, 6.283); c.fill();
+        }
+        // soap bubbles once shops open
+        L.bubbles(c, lt, { n: 46, seed: 7, x0: 80, x1: 1000, y0: 1500, y1: 300, speed: 0.35, r: [6, 30], a: clamp((lt - T.ek) / 0.5) });
+        // speed lines into the cut
+        const sp = clamp((lt - 2.9) / 0.3); if (sp > 0) U5.speed(c, lt, { cx: 540, cy: HOR, n: 70, col: `rgba(255,255,255,${(0.6 * sp).toFixed(2)})`, r0: 200 });
+      });
+
+      // ---------------------------------------------------------------- frame 0: the light slice opens the frame
+      MK.drive(tl, 0, DUR, (lt) => {
+        sc.clearRect(0, 0, 1080, 1920);
+        const p = clamp(lt / 0.34);
+        if (p >= 1) return;
+        const open = E('power3.inOut')(p) * 1000;
+        sc.fillStyle = '#020308';
+        sc.fillRect(0, 0, 1080, 960 - open); sc.fillRect(0, 960 + open, 1080, 1920);
+        sc.save(); sc.shadowColor = '#fff'; sc.shadowBlur = 60; sc.fillStyle = '#fff';
+        const lw = lerp(1080, 1080, p), th = 10 * (1 - p) + 2;
+        sc.fillRect(540 - lw / 2, 960 - open - th / 2, lw, th); sc.fillRect(540 - lw / 2, 960 + open - th / 2, lw, th);
+        sc.restore();
+        // the carrier dot
+        sc.fillStyle = '#ffd23f'; sc.shadowColor = '#ffd23f'; sc.shadowBlur = 40; sc.beginPath(); sc.arc(540, 960, 26 * (1 - p), 0, 6.283); sc.fill(); sc.shadowBlur = 0;
+      });
+      tl.fromTo('#a-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.18, immediateRender: false }, 0.0);
+
+      // ---------------------------------------------------------------- "AAJKAL" flips up out of the road, "HAR GALI MEIN" boards swing in
+      const aaj = L.word($('#a-title'), 'AAJKAL', { left: 0, top: 260, size: 150, color: '#fff', dark: '#0a2a6a', n: 12, step: 1.5 });
+      aaj.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, rotationX: -100, y: 120, transformPerspective: 700 }, { opacity: 1, rotationX: 0, y: 0, duration: 0.42, ease: 'back.out(2.2)', immediateRender: false }, 0.06 + i * 0.035));
+      tl.to(aaj.el, { y: -520, scale: 0.6, opacity: 0, duration: 0.4, ease: 'power3.in' }, T.ek - 0.1);
+      const boards = [['HAR', 70, T.har, -6], ['GALI', 380, T.gali, 4], ['MEIN', 700, T.mein, -3]].map(([t, x, at, rot]) => {
+        const b = L.div($('#a-title'), 'a-board', t, `left:${x - 30}px;top:470px;`);
+        return { b, at, rot };
+      });
+      MK.drive(tl, 0, DUR, (lt) => {
+        boards.forEach(({ b, at, rot }, i) => {
+          const q = lt - at + 0.05;
+          if (q < 0) { b.style.opacity = '0'; return; }
+          const drop = E('power2.in')(clamp(q / 0.18));
+          const sw = q > 0.18 ? Math.sin((q - 0.18) * 11) * 16 * Math.exp(-(q - 0.18) * 3.2) : 0;
+          const out = E('power3.in')(clamp((lt - T.nayi + 0.12 - i * 0.04) / 0.3));
+          gsap.set(b, { opacity: 1, y: lerp(-700, 0, drop) - out * 900, rotation: rot + sw, scaleY: q > 0.18 && q < 0.26 ? 0.9 : 1 });
+        });
+      });
+
+      // ---------------------------------------------------------------- "NAYI LAUNDRY": the giant slab slam on the spoken word
+      const big = $('#a-big');
+      big.innerHTML = `<div id="a-b1" style="display:inline-block"></div><br/><div id="a-b2" style="display:inline-block;margin-top:10px"></div>`;
+      FX.block($('#a-b1'), 'NAYI', { size: 150, color: '#ffd23f', dark: '#7a5200', n: 14, step: 1.8 });
+      FX.block($('#a-b2'), 'LAUNDRY', { size: 210, color: '#ffffff', dark: '#0a6f78', n: 18, step: 2 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const t1 = T.nayi - 0.04, t2 = T.laundry - 0.04;
+        big.style.opacity = lt > t1 ? '1' : '0';
+        const q1 = clamp((lt - t1) / 0.14), q2 = clamp((lt - t2) / 0.16);
+        const imp = lt - t2 - 0.16, sq = imp > 0 ? Math.exp(-imp * 9) * Math.cos(imp * 34) : 0;
+        gsap.set('#a-b1', { scale: lerp(3, 1, E('power4.in')(q1)), opacity: q1, rotation: -4, filter: `blur(${(1 - q1) * 14}px)` });
+        gsap.set('#a-b2', { y: lerp(-900, 0, E('power4.in')(q2)), opacity: q2 > 0 ? 1 : 0, scaleY: 1 - sq * 0.18, scaleX: 1 + sq * 0.12, rotation: 2 * Math.sin(lt * 3) });
+        const out = E('power3.in')(clamp((lt - 2.95) / 0.3));
+        gsap.set(big, { scale: 1 + out * 2.6, opacity: 1 - out });
+      });
+      FX.shock(tl, root, 540, 900, T.laundry + 0.12, { n: 3, color: 'rgba(255,255,255,.9)', size: 1400, dur: 0.6, width: 12 });
+      FX.kick(tl, cam, T.laundry + 0.12, { s: 1.07, r: -1.6, dur: 0.45 });
+      FX.debris(tl, root, 540, 1000, T.laundry + 0.12, { n: 16, seed: 5, colors: ['#ffd23f', '#14c8c0', '#ffffff'], size: [10, 30], power: 1300, gravity: 2600, dur: 1.1 });
+      tl.fromTo('#a-flash', { opacity: 0.5 }, { opacity: 0, duration: 0.15, immediateRender: false }, T.laundry + 0.12);
+
+      // ---------------------------------------------------------------- "KHUL RAHI HAI" pill: the little shutter rolls up inside it
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - T.khul + 0.04) / 0.22);
+        const out = clamp((lt - 3.0) / 0.25);
+        gsap.set('#a-pill', { opacity: q * (1 - out), scale: lerp(0.3, 1, E('back.out(2.6)')(q)) * (1 + out * 0.6), y: Math.sin(lt * 4) * 5, rotation: -3 });
+        $('#a-pb').style.transform = `scaleY(${(1 - E('power3.out')(clamp((lt - T.rahi) / 0.25))).toFixed(3)})`;
+      });
+
+      // ---------------------------------------------------------------- camera: slow push + sway; small kicks on each slam
+      MK.drive(tl, 0, DUR, (lt) => {
+        gsap.set('#a-moon', { x: -lt * 30, y: lt * 12 });
+        gsap.set('#a-sky', { scale: 1 + lt * 0.03 });
+      });
+      shops.slice(0, 6).forEach((s, i) => FX.kick(tl, cam, s.open + 0.06, { s: 1.015 + i * 0.002, r: (i % 2 ? 1 : -1) * 0.5, dur: 0.3 }));
+      window.__timelines['s01'] = tl;
+    })();
+  </script>
+</template>

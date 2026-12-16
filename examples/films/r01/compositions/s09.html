@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #fff; background: #2a4bff; }
+    #s09-dots { position: absolute; left: 0; top: 0; }
+    #s09-box { position: absolute; left: 330px; top: 380px; width: 420px; height: 420px; z-index: 30; }
+    #s09-bx { position: absolute; left: 0; top: 0; width: 420px; height: 420px; }
+    #s09-x { position: absolute; left: -20px; top: -20px; width: 460px; height: 460px; }
+    #s09-an { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font: 900 110px Inter, sans-serif; letter-spacing: -.06em; z-index: 30; }
+    #s09-an s { text-decoration-thickness: 14px; text-decoration-color: #e3261d; }
+    #s09-stage { position: absolute; inset: 0; perspective: 1600px; z-index: 50; }
+    .s09-ok { color: #0c9b52; font: 900 22px Inter, sans-serif; position: absolute; right: 14px; top: 16px; opacity: 0; }
+    .s09-br { position: absolute; width: 80px; height: 34px; background: linear-gradient(#b5523a, #8f3b27); box-shadow: inset 0 -4px 0 rgba(0,0,0,.25), inset 0 2px 0 rgba(255,255,255,.2); border-radius: 3px; opacity: 0; }
+    #s09-deb { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+    #s09-tg { position: absolute; left: 60px; top: 1640px; display: flex; gap: 14px; z-index: 60; }
+    #s09-tg span { padding: 14px 24px; border-radius: 40px; background: #fff; color: #111; font: 800 32px Inter, sans-serif; opacity: 0; }
+    #s09-tg span.n { background: #e3261d; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <canvas id="s09-dots" width="1080" height="1920"></canvas>
+    <div id="s09-an"><s>ANONYMOUS</s> DELIVERY?</div>
+    <div id="s09-box"><svg id="s09-bx" viewBox="0 0 420 420"><path d="M40 140 L210 70 L380 140 L380 340 L210 410 L40 340 Z" fill="#c8995c" /><path d="M40 140 L210 210 L380 140" fill="none" stroke="#8a6436" stroke-width="8" /><path d="M210 210 L210 410" stroke="#8a6436" stroke-width="8" /><path d="M120 105 L290 175" stroke="#e8d3a6" stroke-width="28" /><text x="210" y="330" text-anchor="middle" font-family="Inter" font-weight="900" font-size="140" fill="#5b3f1d">?</text></svg>
+      <svg id="s09-x" viewBox="0 0 460 460"><path id="s09-x1" d="M40 40 L420 420" stroke="#e3261d" stroke-width="36" stroke-linecap="round" fill="none" /><path id="s09-x2" d="M420 40 L40 420" stroke="#e3261d" stroke-width="36" stroke-linecap="round" fill="none" /></svg></div>
+    <div id="s09-stage"></div>
+    <div id="s09-deb"></div>
+    <div id="s09-tg"><span>✓ Naam</span><span>✓ Address</span><span class="n">✗ Password wall</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const stage = document.querySelector('#s09-stage');
+      // ---------- background dots grid that ripples on impacts
+      const dv = document.querySelector('#s09-dots'), dx = dv.getContext('2d'), st = { rip: 0, rt: 0 };
+      const dots = (lt) => { dx.clearRect(0, 0, 1080, 1920); dx.fillStyle = 'rgba(255,255,255,.18)'; for (let y = 40; y < 1920; y += 80) for (let x = 40; x < 1080; x += 80) { const d = Math.hypot(x - 540, y - 1100), w = st.rip * Math.sin(d / 60 - (lt - st.rt) * 14) * Math.exp(-d / 500) * 18; dx.beginPath(); dx.arc(x, y + w, 4 + Math.max(0, w) * 0.2, 0, 7); dx.fill(); } };
+      // ---------- "anonymous delivery nahi": the mystery parcel wobbles in… and gets crossed out by hand
+      tl.fromTo('#s09-an', { opacity: 0, y: -100 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(2)' }, 1.2);
+      tl.fromTo('#s09-box', { y: 900, rotation: 20 }, { y: 0, rotation: 0, duration: 0.5, ease: 'back.out(1.6)' }, 1.3);
+      MK.wiggle(tl, '#s09-box', 1.8, 0.7, { props: { rotation: 6, y: 10 }, freq: 4 });
+      MK.trimPath(tl, '#s09-x1', 2.5, 0.16, { end: [0, 1] });
+      MK.trimPath(tl, '#s09-x2', 2.64, 0.16, { end: [0, 1] });
+      tl.to(['#s09-box', '#s09-an'], { y: -700, opacity: 0, duration: 0.45, ease: 'power3.in' }, 3.05);
+      // ---------- a real guest-checkout form in the phone
+      const form = document.createElement('div'); form.className = 'ap-s'; APP.css();
+      form.innerHTML = `<div class="ap-sb">${'<span>11:47</span><b><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px"></i></b>'}</div>
+        <div style="padding:8px 22px"><div style="font:700 13px Inter;color:#0c9b52;letter-spacing:.06em">GUEST CHECKOUT · NO ACCOUNT</div><div style="font:900 28px Inter;margin-top:6px;letter-spacing:-.02em">Bas itna batao</div>
+        <div class="ap-lab">Naam</div><div class="ap-in" data-k="nm"><span data-k="nmt"></span><i class="cr"></i><b class="s09-ok" data-k="ok1">✓</b></div>
+        <div class="ap-lab">Delivery address</div><div class="ap-in" data-k="ad" style="height:84px;align-items:flex-start;padding-top:16px"><span data-k="adt"></span><i class="cr"></i><b class="s09-ok" data-k="ok2">✓</b></div>
+        <div class="ap-lab">Phone (delivery updates)</div><div class="ap-in" data-k="phn"><span data-k="phnt"></span><b class="s09-ok" data-k="ok3">✓</b></div>
+        <div class="ap-lab" data-k="pwl" style="color:#e3261d">Create password *</div><div class="ap-in" data-k="pw" style="border-color:#e3261d;position:relative;overflow:visible"><span style="color:#e3261d">🔒 ••••••••</span><div data-k="bricks" style="position:absolute;left:0;bottom:0;width:100%;height:0"></div></div></div>
+        <div class="ap-btnp" data-k="cta" style="position:absolute;left:22px;right:22px;bottom:30px;background:#0c9b52;color:#fff">Place order →</div>`;
+      const { ph } = APP.phoneWith(stage, form, { left: 270, top: 420, w: 540, h: 1100, r: 80, b: 15, depth: 34 });
+      const pose = { rx: 14, ry: 30, y: 1400, rz: 0 };
+      stl.to(pose, { rx: 5, ry: -8, y: 0, duration: 0.6, ease: 'expo.out' }, 3.2);
+      stl.to(pose, { ry: 6, duration: 3.0, ease: 'sine.inOut' }, 3.9);
+      // "naam aur address toh chahiye": they fill, each gets a green tick
+      APP.type(tl, form, 'nm', 'Riya Sharma', 3.5, 0.35);
+      tl.fromTo(APP.q(form, 'ok1'), { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.15 }, 3.86);
+      APP.type(tl, form, 'ad', 'B-12, 3rd floor, MG Rd', 3.9, 0.45);
+      tl.fromTo(APP.q(form, 'ok2'), { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.15 }, 4.36);
+      APP.type(tl, form, 'phn', '98xxx 4x2x1', 4.4, 0.3);
+      tl.fromTo(APP.q(form, 'ok3'), { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.15 }, 4.72);
+      const tg = [...document.querySelectorAll('#s09-tg span')];
+      tl.fromTo(tg[0], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25 }, 3.86); tl.fromTo(tg[1], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25 }, 4.36);
+      // ---------- "bas password ki deewar": bricks climb out of the password field and wall off the button
+      const bh = APP.q(form, 'bricks'), B = [];
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) { const b = document.createElement('i'); b.className = 's09-br'; Object.assign(b.style, { left: (c * 70 - (r % 2 ? 35 : 0)) + 'px', top: (40 + r * 36) + 'px' }); bh.appendChild(b); B.push(b); }
+      B.forEach((b, i) => tl.fromTo(b, { opacity: 0, y: -260, rotation: (i % 3 - 1) * 20 }, { opacity: 1, y: 0, rotation: 0, duration: 0.22, ease: 'bounce.out' }, 5.3 + i * 0.022));
+      tl.fromTo(tg[2], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25 }, 5.6);
+      MK.shake(tl, form, 6.1, { amp: 10, dur: 0.3 });
+      // ---------- "mat rakho": the wall crumbles — bricks blow out of the phone, the button is free
+      B.forEach((b, i) => { const vx = ((i % 5) - 2) * 160 + ((i * 37) % 60), sp = (i % 2 ? 1 : -1) * (300 + i * 9);
+        MK.drive(tl, 6.5 + (i % 7) * 0.01, 1.1, (lt) => gsap.set(b, { x: vx * lt, y: -400 * lt + 2600 * lt * lt, rotation: sp * lt, opacity: lt <= 0 ? 1 : Math.max(0, 1 - lt / 1.1) })); });
+      FX.debris(tl, '#s09-deb', 540, 1150, 6.5, { n: 18, seed: 9, power: 1000, gravity: 2600, dur: 1.2, colors: ['#b5523a', '#8f3b27', '#d2c7b8'], size: [12, 34] });
+      stl.to(st, { rip: 1, rt: 6.5, duration: 0.01 }, 6.5); stl.to(st, { rip: 0, duration: 1.2 }, 6.55);
+      tl.set(tg[2], { textDecoration: 'line-through' }, 6.6); tl.to(tg[2], { opacity: 0.5, duration: 0.2 }, 6.6);
+      tl.fromTo(APP.q(form, 'cta'), { scale: 1 }, { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1 }, 6.75);
+      // ---------- draw loop last
+      MK.drive(tl, 0, 7.8, (lt) => { stl.seek(lt, true); dots(lt); ph.setTilt(pose.rx + Math.sin(lt * 1.2), pose.ry, 0); gsap.set(ph.el, { y: pose.y + Math.sin(lt * 1.6) * 6 }); });
+      window.__timelines['s09'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #111; background: #ffd21f; }
+    #s05-bag { position: absolute; left: 330px; top: 880px; width: 420px; height: 480px; object-fit: contain; z-index: 20; filter: drop-shadow(0 30px 30px rgba(0,0,0,.25)); }
+    .s05-g { position: absolute; left: 0; top: 0; width: 170px; height: 170px; object-fit: contain; z-index: 15; opacity: 0; }
+    #s05-hd { position: absolute; left: 60px; top: 130px; font: 900 112px Inter, sans-serif; letter-spacing: -.06em; line-height: .9; z-index: 30; }
+    #s05-paper { position: absolute; left: 90px; top: 360px; width: 700px; height: 1120px; background: #fff; box-shadow: 0 40px 80px rgba(0,0,0,.3); padding: 50px 46px; box-sizing: border-box; z-index: 40; transform-origin: 50% 50%; }
+    #s05-paper h3 { margin: 0; font: 900 44px Inter, sans-serif; letter-spacing: -.02em; }
+    #s05-paper .m { font: 700 22px 'JetBrains Mono', monospace; color: #888; margin: 6px 0 22px; }
+    .s05-q { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 2px dashed #e5e5e5; font: 800 30px Inter, sans-serif; }
+    .s05-q span { display: flex; gap: 12px; }
+    .s05-q i { width: 34px; height: 34px; border-radius: 50%; border: 4px solid #111; box-sizing: border-box; display: block; }
+    #s05-sw { position: absolute; left: 740px; top: 380px; width: 270px; height: 330px; object-fit: contain; z-index: 45; opacity: 0; }
+    #s05-pen { position: absolute; left: 0; top: 0; width: 60px; height: 300px; z-index: 50; opacity: 0; transform-origin: 30px 300px; }
+    #s05-st { position: absolute; left: 140px; top: 760px; padding: 20px 46px; border: 16px solid #e3261d; border-radius: 26px; color: #e3261d; font: 900 120px Inter, sans-serif; letter-spacing: -.04em; z-index: 60; opacity: 0; mix-blend-mode: multiply; }
+    #s05-tm { position: absolute; left: 790px; top: 720px; font: 900 56px 'JetBrains Mono', monospace; color: #e3261d; z-index: 45; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+    <div id="s05-hd">SAMAAN<br>KHAREEDNA HAI.</div>
+    <div id="s05-gs"></div>
+    <img id="s05-bag" src="assets/obj/bag.png" />
+    <div id="s05-paper"><h3>CHECKOUT ENTRANCE EXAM</h3><div class="m">Time: 3:00 · Do not refresh · All fields mandatory*</div><div id="s05-qs"></div></div>
+    <img id="s05-sw" src="assets/gen2/stopwatch.png" />
+    <div id="s05-tm">2:59</div>
+    <svg id="s05-pen" viewBox="0 0 60 300"><rect x="10" y="0" width="40" height="240" rx="8" fill="#ffd21f" stroke="#111" stroke-width="4" /><rect x="10" y="0" width="40" height="34" fill="#e3261d" stroke="#111" stroke-width="4" /><path d="M10 240 L30 298 L50 240 Z" fill="#f3d2a2" stroke="#111" stroke-width="4" /><path d="M24 282 L30 298 L36 282 Z" fill="#111" /></svg>
+    <div id="s05-st">NAHI DENA.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // ---------- "samaan khareedna hai": real groceries arc into the bag, the bag bounces with each
+      const G = ['milk', 'bread', 'tomato', 'banana', 'eggs'], gs = document.querySelector('#s05-gs');
+      tl.fromTo('#s05-hd', { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, 0.1);
+      tl.fromTo('#s05-bag', { y: 700, rotation: -10 }, { y: 0, rotation: 0, duration: 0.45, ease: 'back.out(1.6)' }, 0.05);
+      G.forEach((k, i) => { const im = document.createElement('img'); im.className = 's05-g'; im.src = APP.img(k); gs.appendChild(im);
+        const x0 = i % 2 ? 1100 : -200, t0 = 0.35 + i * 0.16;
+        tl.set(im, { opacity: 1 }, t0);
+        MK.drive(tl, t0, 0.5, (lt, p) => gsap.set(im, { x: x0 + (455 - x0) * p, y: 500 + (930 - 500) * p * p - Math.sin(p * Math.PI) * 300, rotation: (i % 2 ? -1 : 1) * 360 * p, scale: 1 - p * 0.35, opacity: p <= 0 || p > 0.95 ? 0 : 1 }));
+        MK.squash(tl, '#s05-bag', t0 + 0.5, { amt: 0.12, dur: 0.25 }); });
+      // ---------- "entrance exam": the exam paper slams over everything; stopwatch starts; the pencil races
+      const Q = ['1. Email address?', '2. Password (8+, symbol)?', '3. Confirm password?', '4. Captcha?', '5. OTP?', '6. Full address?', '7. Phone number?'], qs = document.querySelector('#s05-qs');
+      Q.forEach((q) => { const d = document.createElement('div'); d.className = 's05-q'; d.innerHTML = `${q}<span><i></i><i></i><i></i></span>`; qs.appendChild(d); });
+      tl.to(['#s05-hd', '#s05-bag'], { opacity: 0.15, filter: 'blur(4px)', duration: 0.25 }, 1.75);
+      tl.fromTo('#s05-paper', { y: 1500, rotation: 12 }, { y: 0, rotation: -2, duration: 0.4, ease: 'expo.out' }, 1.75);
+      tl.fromTo('#s05-sw', { opacity: 0, scale: 0.3, rotation: -40 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.35, ease: 'back.out(2.4)' }, 2.0);
+      tl.fromTo('#s05-tm', { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.2);
+      FX.counter(tl, '#s05-tm', 179, 168, 2.2, 1.15, (v) => { const s = Math.round(v); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; });
+      MK.wiggle(tl, '#s05-sw', 2.35, 1.0, { props: { rotation: 6 }, freq: 9, base: { rotation: 8 } });
+      // the pencil fills one bubble per question at speed (the customer is now an exam candidate)
+      const bub = [...document.querySelectorAll('.s05-q i')];
+      tl.fromTo('#s05-pen', { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.15);
+      Q.forEach((q, i) => { const b = bub[i * 3 + (i * 7) % 3], t = 2.2 + i * 0.07;
+        tl.fromTo(b, { backgroundColor: 'rgba(17,17,17,0)' }, { backgroundColor: 'rgba(17,17,17,1)', duration: 0.05 }, t + 0.05); });
+      MK.drive(tl, 2.2, 0.55, (lt, p) => { const i = Math.min(6, Math.floor(p * 7)), col = (i * 7) % 3; gsap.set('#s05-pen', { x: 90 + 46 + 520 + col * 46 - 30 + Math.sin(lt * 60) * 6, y: 360 + 128 + i * 76 - 300 + 30, rotation: 18 + Math.sin(lt * 40) * 6 }); });
+      // ---------- "nahi dena": the stamp SLAMS; the paper crumples and is tossed
+      tl.fromTo('#s05-st', { opacity: 0, scale: 3, rotation: -30 }, { opacity: 1, scale: 1, rotation: -14, duration: 0.16, ease: 'power4.in' }, 2.5);
+      MK.shake(tl, '#root', 2.66, { amp: 18, dur: 0.3 });
+      FX.shock(tl, '#root', 460, 860, 2.66, { n: 2, color: 'rgba(227,38,29,.6)', size: 1200, width: 8 });
+      tl.to('#s05-pen', { opacity: 0, x: 1200, rotation: 200, duration: 0.4, ease: 'power2.in' }, 2.7);
+      tl.to(['#s05-paper', '#s05-st', '#s05-sw', '#s05-tm'], { scale: 0.35, rotation: 220, x: -900, y: 600, opacity: 0, duration: 0.55, ease: 'power3.in', stagger: 0.03 }, 3.4);
+      tl.to(['#s05-hd', '#s05-bag'], { opacity: 1, filter: 'blur(0px)', duration: 0.3 }, 3.6);
+      MK.squash(tl, '#s05-bag', 3.75, { amt: 0.12 });
+      window.__timelines['s05'] = tl;
+    })();
+  </script>
+</template>

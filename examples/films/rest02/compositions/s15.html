@@ -1,0 +1,212 @@
+<template>
+  <!-- s15 · 95.64–103.56 · "Ye hai... Shotlin Restaurant O-S. Table se kitchen, kitchen se ghar tak... poora restaurant,
+       ek system mein."
+       · 0.04 YE HAI… — THE DROP, set up clean: pitch black, dust in a single spotlight, an ember heartbeat line runs
+         across the frame and SPIKES on "hai".
+       · 0.88 SHOTLIN — the bolt falls out of the dark and STRIKES the floor: white flash, branching lightning, the floor
+         cracks, shockwave, debris, the camera kicks; then "SHOTLIN" slams letter by letter in 3D.
+       · 1.60 RESTAURANT / 2.04 O-S — the support line lands, then the "OS" badge stamps under it with a ring burst; a
+         3D ring of text starts orbiting the bolt.
+       · 3.08 TABLE SE KITCHEN, KITCHEN SE GHAR TAK — the lockup steps back; three portals open — TABLE, KITCHEN, GHAR
+         (the film's own photos inside) — and a live ember wire draws node to node on each word; on "tak" Souvik on his
+         scooter rides the wire end to end.
+       · 5.60 POORA RESTAURANT — every feature from the film flies in around them as a constellation (QR, menu, KDS,
+         Wi-Fi, booking, bill, UPI, review, app, rider, offers, website, dashboard, report).
+       · 6.76 EK SYSTEM MEIN — everything IMPLODES into one point; the bolt slams back out of it, the full lockup
+         returns, rings burst on "mein". -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050304; font-family: Inter, sans-serif; color: #fff; }
+    #s15-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #s15-bgfx, #s15-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s15-bgfx { z-index: 2; } #s15-fx { z-index: 88; }
+    #s15-halo { position: absolute; left: 90px; top: 310px; width: 900px; height: 900px; z-index: 3; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgba(255,75,92,.55), rgba(200,16,46,.18) 55%, rgba(0,0,0,0)); }
+    #s15-lock { position: absolute; inset: 0; z-index: 20; transform-origin: 540px 900px; }
+    #s15-bolt { position: absolute; left: 360px; top: 420px; width: 360px; z-index: 22; opacity: 0; transform-origin: 50% 100%; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 40px rgba(255,75,92,.95)); }
+    #s15-wm, #s15-sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 24; pointer-events: none; }
+    #s15-wm > div { left: 540px; top: 1100px; transform: translateX(-50%); }
+    #s15-sub > div { left: 540px; top: 1300px; transform: translateX(-50%); }
+    #s15-os { position: absolute; left: 400px; top: 1440px; width: 280px; height: 150px; z-index: 25; opacity: 0; border-radius: 40px; background: linear-gradient(150deg, #ff4b5c, #c8102e 60%, #7a0a1c); box-shadow: 0 30px 60px rgba(200,16,46,.55), inset 0 4px 0 rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font: 900 100px Inter; letter-spacing: .04em; color: #fff; }
+    #s15-orb { position: absolute; inset: 0; z-index: 26; pointer-events: none; }
+    .s15-node { position: absolute; top: 850px; width: 300px; height: 300px; margin-left: -150px; z-index: 30; opacity: 0; border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 0 0 8px #ff4b5c, 0 0 60px rgba(255,75,92,.7), 0 30px 60px rgba(0,0,0,.6); }
+    .s15-node b { position: absolute; left: 50%; top: 330px; transform: translateX(-50%); font: 900 52px Inter; letter-spacing: .06em; white-space: nowrap; color: #fff; text-shadow: 0 6px 0 #7a0a1c; }
+    #s15-rider { position: absolute; left: 0; top: 0; width: 230px; margin: -230px 0 0 -115px; z-index: 34; opacity: 0; filter: drop-shadow(0 16px 16px rgba(0,0,0,.6)); }
+    .s15-chip { position: absolute; z-index: 32; opacity: 0; height: 84px; padding: 0 26px; margin: -42px 0 0 0; border-radius: 42px; background: #16101a; border: 3px solid rgba(255,75,92,.7); color: #fff; display: flex; align-items: center; gap: 12px; font: 900 34px Inter; white-space: nowrap; box-shadow: 0 0 30px rgba(255,75,92,.35); transform: translateX(-50%); }
+    .s15-chip span { font-size: 40px; }
+    #s15-deb { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+    #s15-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 92; pointer-events: none; }
+    #s15-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s15-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
+    <div id="s15-cam">
+      <canvas id="s15-bgfx" width="1080" height="1920"></canvas>
+      <div id="s15-halo"></div>
+      <div id="s15-lock">
+        <img id="s15-bolt" src="assets/gen2/shotlin-bolt.png" />
+        <div id="s15-wm"></div>
+        <div id="s15-sub"></div>
+        <div id="s15-os">OS</div>
+      </div>
+      <div id="s15-orb"></div>
+      <div class="s15-node" id="s15-n0" style="left:190px;background-image:url(assets/gen3/table5.png)"><b>TABLE</b></div>
+      <div class="s15-node" id="s15-n1" style="left:540px;background-image:url(assets/gen2/plate_kitchen.png)"><b>KITCHEN</b></div>
+      <div class="s15-node" id="s15-n2" style="left:890px;background-image:url(assets/gen3/plate_home.png)"><b>GHAR</b></div>
+      <img id="s15-rider" src="assets/gen3/m-rider.png" />
+      <div id="s15-chips"></div>
+      <div id="s15-deb"></div>
+    </div>
+    <div id="s15-hd"></div>
+    <canvas id="s15-fx" width="1080" height="1920"></canvas>
+    <div id="s15-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q), $$ = (q) => Array.from(document.querySelectorAll(q));
+      const DUR = 7.92;
+      const T = { ye: 0.04, hai: 0.28, shotlin: 0.88, restaurant: 1.60, os: 2.04, table: 3.08, se: 3.32, kitchen: 3.48, kitchen2: 4.16, se2: 4.52, ghar: 4.76, tak: 5.00, poora: 5.60, restaurant2: 6.16, ek: 6.76, system: 6.92, mein: 7.32 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s15-bgfx').getContext('2d'), fx = $('#s15-fx').getContext('2d');
+      const st = { spot: 0, ecg: 0, fall: 0, bolt: 0, crack: 0, orbit: 0, orbOn: 0, w1: 0, w2: 0, ride: 0, wireOn: 0 };
+      const R = MK.rng ? MK.rng(77) : (() => { let s = 77; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+
+      // ================================================================== the lockup words
+      const word = (host, text, size, color, dark) => { const w = RX.word($(host), text, { size, color, dark, depth: 16, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const WM = word('#s15-wm', 'SHOTLIN', 176, '#ffffff', '#7a0a1c');
+      const SUB = word('#s15-sub', 'RESTAURANT', 100, '#ff4b5c', '#3a0006');
+      const orb = FX.orbit($('#s15-orb'), 'TABLE · KITCHEN · GHAR · EK SYSTEM · ', { cx: 540, cy: 780, r: 400, size: 50, color: '#ff4b5c', tilt: 16 });
+      // the constellation of everything in the film
+      const FEATS = [['📱', 'QR menu'], ['🍛', 'Photo menu'], ['🧾', 'KDS'], ['📶', 'Wi-Fi'], ['📅', 'Booking'], ['🔔', 'Waiter call'], ['💳', 'UPI · Card'], ['⭐', 'Reviews'], ['🤖', 'Own app'], ['🛵', 'Own rider'], ['🎂', 'Offers'], ['🌐', 'Website'], ['📊', 'Dashboard'], ['🌙', 'Report']];
+      const CX = 540, CY = 1000;
+      const CH = FEATS.map(([e, n], i) => {
+        const d = document.createElement('div'); d.className = 's15-chip'; d.innerHTML = `<span>${e}</span>${n}`; $('#s15-chips').appendChild(d);
+        const L = i < 7, k = L ? i : i - 7, x = L ? 215 : 865, y = 545 + k * 152, a = L ? Math.PI : 0;
+        Object.assign(d.style, { left: x + 'px', top: y + 'px' }); return { d, x, y, a };
+      });
+
+      // ================================================================== headlines
+      const H = (text, size, color, dark) => { const w = RX.word($('#s15-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const out = (w, t, seed) => RX.blast(tl, w.spans, t, { power: 700, seed, dur: 0.35, up: 140 });
+      const words = (w, groups, seed) => groups.forEach(([a, b, t], k) => RX.slamLetters(tl, w.spans.slice(a, b), t, { stagger: 0.03, seed: seed + k, from: 3, rot: 30, dur: 0.12 }));
+      const H0 = H('YE HAI…', 90, 'rgba(255,255,255,.85)', '#3a0006'); words(H0, [[0, 2, T.ye], [3, 30, T.hai]], 3); out(H0, T.shotlin - 0.1, 5);
+      const H1 = H('TABLE SE KITCHEN', 92, '#fff', '#7a0a1c'); words(H1, [[0, 5, T.table], [6, 8, T.se], [9, 30, T.kitchen]], 7); out(H1, T.kitchen2 - 0.06, 9);
+      const H2 = H('KITCHEN SE GHAR TAK', 80, '#fff', '#7a0a1c'); words(H2, [[0, 7, T.kitchen2], [8, 10, T.se2], [11, 15, T.ghar], [16, 30, T.tak]], 11); out(H2, T.poora - 0.06, 15);
+      const H3 = H('POORA RESTAURANT', 90, '#ff4b5c', '#3a0006'); words(H3, [[0, 5, T.poora], [6, 30, T.restaurant2]], 17); out(H3, T.ek - 0.06, 19);
+      const H4 = H('EK SYSTEM MEIN ⚡', 98, '#fff', '#c8102e'); words(H4, [[0, 2, T.ek], [3, 9, T.system], [10, 30, T.mein]], 21);
+
+      // ================================================================== 0.04 YE HAI… — spotlight, heartbeat line spikes
+      stl.fromTo(st, { spot: 0 }, { spot: 1, duration: 0.5, ease: 'power2.out' }, 0);
+      stl.fromTo(st, { ecg: 0 }, { ecg: 1, duration: T.shotlin - 0.05, ease: 'none' }, 0);
+      MK.shake(tl, '#s15-cam', T.hai + 0.04, { amp: 6, dur: 0.15, rot: 0.2 });
+      // ================================================================== 0.88 SHOTLIN — the bolt strikes, the floor cracks, the word slams
+      stl.fromTo(st, { fall: 0 }, { fall: 1, duration: 0.24, ease: 'power4.in' }, T.shotlin - 0.24);
+      stl.fromTo(st, { crack: 0 }, { crack: 1, duration: 0.5, ease: 'power2.out' }, T.shotlin);
+      stl.to(st, { spot: 0, duration: 0.3 }, T.shotlin);
+      tl.to('#s15-flash', { opacity: 1, duration: 0.03, yoyo: true, repeat: 1 }, T.shotlin);
+      tl.fromTo('#s15-halo', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out', immediateRender: false }, T.shotlin);
+      tl.fromTo('#s15-bolt', { scaleY: 1 }, { scaleY: 0.86, scaleX: 1.08, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, T.shotlin);
+      FX.shock(tl, '#s15-deb', 540, 1080, T.shotlin, { n: 4, color: 'rgba(255,75,92,.95)', size: 1700, dur: 0.6, width: 18 });
+      FX.shock(tl, '#s15-deb', 540, 1080, T.shotlin + 0.05, { n: 2, color: 'rgba(255,255,255,.9)', size: 1000, dur: 0.4, width: 8 });
+      FX.debris(tl, '#s15-deb', 540, 1080, T.shotlin, { n: 30, seed: 7, colors: ['#3a2a2a', '#6b5050', '#ff4b5c'], size: [10, 34], power: 1700, gravity: 2600, dur: 1.0 });
+      MK.shake(tl, '#s15-cam', T.shotlin, { amp: 34, dur: 0.5, rot: 1.4 });
+      RX.slamLetters(tl, WM.spans, T.shotlin + 0.08, { stagger: 0.05, seed: 31, from: 4, rot: 24, dur: 0.12 });
+      // ================================================================== 1.60 RESTAURANT / 2.04 OS
+      RX.slamLetters(tl, SUB.spans, T.restaurant, { stagger: 0.03, seed: 33, from: 3, rot: 30, dur: 0.12 });
+      tl.fromTo('#s15-os', { opacity: 1, scale: 3.2, rotation: -16 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.14, ease: 'power4.in', immediateRender: false }, T.os - 0.06);
+      FX.shock(tl, '#s15-deb', 540, 1515, T.os + 0.08, { n: 3, color: 'rgba(255,75,92,.9)', size: 900, dur: 0.5, width: 12 });
+      MK.shake(tl, '#s15-cam', T.os + 0.08, { amp: 18, dur: 0.3, rot: 0.6 });
+      RF.sparks(tl, '#s15-deb', 540, 1515, T.os + 0.08, { n: 10, seed: 5, r: 260, size: 32, col: '#ff8a96' });
+      stl.fromTo(st, { orbOn: 0 }, { orbOn: 1, duration: 0.3 }, T.os + 0.2);
+      stl.fromTo(st, { orbit: 0 }, { orbit: 1, duration: T.table - T.os, ease: 'none' }, T.os + 0.2);
+      stl.to(st, { orbOn: 0, duration: 0.15 }, T.table - 0.15);
+      // ================================================================== 3.08 TABLE → KITCHEN → GHAR — portals + the live wire, Souvik rides it
+      tl.to('#s15-lock', { scale: 0.32, y: -470, opacity: 0.0, duration: 0.3, ease: 'power3.inOut' }, T.table - 0.2);
+      tl.to('#s15-halo', { opacity: 0.35, duration: 0.3 }, T.table - 0.2);
+      [[0, T.table], [1, T.kitchen], [2, T.ghar]].forEach(([i, t]) => {
+        tl.fromTo('#s15-n' + i, { opacity: 1, scale: 0, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.24, ease: 'back.out(2)', immediateRender: false }, t);
+        FX.shock(tl, '#s15-deb', [190, 540, 890][i], 1000, t + 0.1, { n: 2, color: 'rgba(255,75,92,.9)', size: 600, dur: 0.4, width: 10 });
+      });
+      stl.fromTo(st, { wireOn: 0 }, { wireOn: 1, duration: 0.1 }, T.table + 0.1);
+      stl.fromTo(st, { w1: 0 }, { w1: 1, duration: 0.3, ease: 'power2.inOut' }, T.se);
+      stl.fromTo(st, { w2: 0 }, { w2: 1, duration: 0.3, ease: 'power2.inOut' }, T.se2);
+      tl.fromTo('#s15-n1', { scale: 1 }, { scale: 1.1, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, T.kitchen2);
+      stl.fromTo(st, { ride: 0 }, { ride: 1, duration: 0.55, ease: 'power1.inOut' }, T.tak - 0.05);
+      tl.fromTo('#s15-n2', { scale: 1 }, { scale: 1.14, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, T.tak + 0.5);
+      RF.confetti(tl, '#s15-deb', 890, 1000, T.tak + 0.5, { n: 30, seed: 9 });
+      // ================================================================== 5.60 POORA RESTAURANT — the constellation
+      tl.to(['#s15-n0', '#s15-n1', '#s15-n2'], { scale: 0.55, duration: 0.3, ease: 'power3.inOut' }, T.poora - 0.1);
+      tl.to('#s15-n0', { x: 350, y: -240, duration: 0.3, ease: 'power3.inOut' }, T.poora - 0.1);
+      tl.to('#s15-n2', { x: -350, y: 240, duration: 0.3, ease: 'power3.inOut' }, T.poora - 0.1);
+      
+      stl.to(st, { wireOn: 0, duration: 0.2 }, T.poora - 0.1);
+      CH.forEach((c, i) => tl.fromTo(c.d, { opacity: 1, x: Math.cos(c.a) * 700, y: (i % 7 - 3) * 60, scale: 0.4, xPercent: -50 }, { opacity: 1, x: 0, y: 0, scale: 1, xPercent: -50, duration: 0.3, ease: 'back.out(1.6)', immediateRender: false }, T.poora + i * 0.04));
+      // ================================================================== 6.76 EK SYSTEM MEIN — implode, the bolt slams back, lockup, rings
+      CH.forEach((c, i) => tl.to(c.d, { x: CX - c.x, y: CY - c.y, scale: 0, duration: 0.2, ease: 'power3.in' }, T.ek + i * 0.008));
+      tl.to(['#s15-n0', '#s15-n1', '#s15-n2'], { x: (i) => [CX - 190, 0, CX - 890][i], y: (i) => [0, 0, 0][i], scale: 0, duration: 0.2, ease: 'power3.in' }, T.ek);
+      tl.to('#s15-flash', { opacity: 0.9, duration: 0.03, yoyo: true, repeat: 1 }, T.system - 0.02);
+      tl.fromTo('#s15-lock', { scale: 0.2, y: 0, opacity: 1 }, { scale: 1, y: 0, opacity: 1, duration: 0.24, ease: 'back.out(1.6)', immediateRender: false }, T.system);
+      tl.to('#s15-halo', { opacity: 1, duration: 0.2 }, T.system);
+      FX.shock(tl, '#s15-deb', 540, 960, T.system, { n: 4, color: 'rgba(255,75,92,.95)', size: 1800, dur: 0.6, width: 16 });
+      MK.shake(tl, '#s15-cam', T.system, { amp: 26, dur: 0.4, rot: 1 });
+      stl.to(st, { orbOn: 1, duration: 0.2 }, T.system + 0.1);
+      stl.fromTo(st, { orbit: 1 }, { orbit: 1.8, duration: DUR - T.system, ease: 'none', immediateRender: false }, T.system + 0.1);
+      FX.shock(tl, '#s15-deb', 540, 760, T.mein, { n: 3, color: 'rgba(255,255,255,.85)', size: 1400, dur: 0.55, width: 10 });
+      RF.sparks(tl, '#s15-deb', 540, 760, T.mein, { n: 14, seed: 13, r: 420, size: 36, col: '#ff8a96' });
+
+      // ================================================================== draw loop
+      const DUST = Array.from({ length: 70 }, (_, i) => ({ x: 300 + ((i * 131.7) % 480), y: (i * 211.3) % 1900, s: 1 + (i % 3), v: 20 + ((i * 7) % 30) }));
+      // lightning branches (seeded, fixed)
+      const BR = [];
+      const branch = (x, y, a, len, depth) => { const pts = [[x, y]]; let cx = x, cy = y; for (let k = 0; k < 8; k++) { cx += Math.cos(a) * len / 8 + (R() - 0.5) * 40; cy += Math.sin(a) * len / 8 + (R() - 0.5) * 40; pts.push([cx, cy]); if (depth < 2 && R() < 0.28) branch(cx, cy, a + (R() - 0.5) * 1.4, len * 0.5, depth + 1); } BR.push({ pts, w: 6 - depth * 2 }); };
+      for (let k = 0; k < 7; k++) branch(540, 1080, Math.PI * (0.05 + k * 0.15) + (R() - 0.5) * 0.2, 520, 0);
+      const SKY = []; { let x = 560, y = -40; SKY.push([x, y]); while (y < 1080) { y += 80; x += (R() - 0.5) * 120; SKY.push([x, y]); } SKY[SKY.length - 1] = [540, 1080]; }
+      const N = [[190, 1000], [540, 1000], [890, 1000]];
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        // the bolt (one owner): falls, then breathes
+        const by = lerp(-1300, 0, st.fall);
+        gsap.set('#s15-bolt', { y: by, opacity: st.fall > 0 ? 1 : 0, rotation: (1 - st.fall) * -14 + (lt > T.shotlin ? Math.sin(lt * 2) * 1.5 : 0) });
+        bgx.clearRect(0, 0, 1080, 1920);
+        // spotlight + dust
+        if (st.spot > 0.01) {
+          bgx.save(); const g = bgx.createLinearGradient(0, 0, 0, 1500); g.addColorStop(0, `rgba(255,240,230,${0.22 * st.spot})`); g.addColorStop(1, 'rgba(255,240,230,0)');
+          bgx.fillStyle = g; bgx.beginPath(); bgx.moveTo(470, -20); bgx.lineTo(610, -20); bgx.lineTo(860, 1500); bgx.lineTo(220, 1500); bgx.closePath(); bgx.fill();
+          DUST.forEach((d) => { const y = (d.y + lt * d.v) % 1500; const xx = 540 + (d.x - 540) * (y / 1500) * 1.3; bgx.fillStyle = `rgba(255,255,255,${0.5 * st.spot})`; bgx.beginPath(); bgx.arc(xx, y, d.s, 0, Math.PI * 2); bgx.fill(); });
+          bgx.restore();
+        }
+        // the floor crack (stays, faint) + the lightning (flickers out)
+        if (st.crack > 0) {
+          bgx.save(); bgx.lineCap = 'round'; bgx.lineJoin = 'round';
+          BR.forEach((b) => { const n = Math.max(2, Math.ceil(b.pts.length * Math.min(1, st.crack * 1.6))); bgx.strokeStyle = `rgba(255,75,92,${0.55 * (lt < T.table ? 1 : Math.max(0, 1 - (lt - T.table) * 3))})`; bgx.lineWidth = b.w; bgx.shadowColor = '#ff4b5c'; bgx.shadowBlur = 20; bgx.beginPath(); b.pts.slice(0, n).forEach(([x, y], k) => (k ? bgx.lineTo(x, y * 0.35 + 1080 * 0.65) : bgx.moveTo(x, y * 0.35 + 1080 * 0.65))); bgx.stroke(); });
+          bgx.restore();
+        }
+        // the live wire between the portals
+        if (st.wireOn > 0) {
+          bgx.save(); bgx.globalAlpha = st.wireOn; bgx.lineCap = 'round'; bgx.strokeStyle = '#ff4b5c'; bgx.shadowColor = '#ff4b5c'; bgx.shadowBlur = 30; bgx.lineWidth = 12;
+          const seg = (a, b, p) => { if (p <= 0) return; bgx.beginPath(); bgx.moveTo(a[0], a[1]); for (let k = 1; k <= 30 * p; k++) { const q = k / 30; bgx.lineTo(lerp(a[0], b[0], q), a[1] + Math.sin(q * Math.PI * 3 + lt * 6) * 18); } bgx.stroke(); };
+          seg(N[0], N[1], st.w1); seg(N[1], N[2], st.w2);
+          // pulses travelling the wire
+          if (st.w2 > 0.99) for (let k = 0; k < 3; k++) { const q = (lt * 0.8 + k / 3) % 1, x = lerp(N[0][0], N[2][0], q); bgx.fillStyle = '#fff'; bgx.beginPath(); bgx.arc(x, 1000 + Math.sin(q * 6 * Math.PI + lt * 6) * 18, 12, 0, Math.PI * 2); bgx.fill(); }
+          bgx.restore();
+        }
+        // Souvik rides the wire
+        if (st.ride > 0 && st.ride < 1) { const x = lerp(N[0][0], N[2][0], st.ride); gsap.set('#s15-rider', { x, y: 870 + Math.sin(st.ride * Math.PI * 3) * 14, opacity: 1, rotation: Math.sin(lt * 30) * 2 }); } else gsap.set('#s15-rider', { opacity: 0 });
+        if (st.orbOn > 0) orb.draw(st.orbit * 240, 16, st.orbOn); else orb.draw(0, 16, 0);
+        fx.clearRect(0, 0, 1080, 1920);
+        // heartbeat line: flat, small blips, one big spike on "hai"
+        if (st.ecg > 0 && st.ecg < 1) {
+          fx.save(); fx.strokeStyle = 'rgba(255,75,92,.95)'; fx.lineWidth = 6; fx.shadowColor = '#ff4b5c'; fx.shadowBlur = 24; fx.beginPath();
+          const head = st.ecg * 1180 - 50;
+          for (let x = -50; x <= head; x += 6) { let y = 960; const spike = (cx, h) => { const d = x - cx; if (Math.abs(d) < 40) y -= h * (d < 0 ? (40 + d) / 40 : (40 - d) / 40) * (Math.abs(d) < 14 ? -1.2 : 1); }; spike(170, 60); spike(330, 320); spike(700, 90); fx.lineTo ? (x === -50 ? fx.moveTo(x, y) : fx.lineTo(x, y)) : 0; }
+          fx.stroke(); fx.restore();
+        }
+        // the sky bolt streak during the fall + strike
+        if (lt > T.shotlin - 0.02 && lt < T.shotlin + 0.2) {
+          const a = 1 - (lt - T.shotlin + 0.02) / 0.22; fx.save(); fx.strokeStyle = `rgba(255,255,255,${a})`; fx.lineWidth = 14; fx.shadowColor = '#ff4b5c'; fx.shadowBlur = 50; fx.beginPath(); SKY.forEach(([x, y], k) => (k ? fx.lineTo(x, y) : fx.moveTo(x, y))); fx.stroke(); fx.restore();
+        }
+        if (lt > T.mein) RX.rings(fx, 540, 760, lt, { n: 3, period: 0.8, r0: 300, r1: 760, color: '255,75,92', width: 7, a: 0.4 });
+      });
+      window.__timelines['s15'] = tl;
+    })();
+  </script>
+</template>

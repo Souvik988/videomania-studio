@@ -9,10 +9,12 @@
  * the same key, so the pages open on it reconnect by themselves. It is not started again when it stopped because it
  * was asked to (exit 0: replaced by a newer one, or quit), when another Studio has taken over the machine (run.json
  * names it), or after five ends within a minute (something a restart does not fix; studio.log says what).
+ * A Studio asked to quit says so first (OPSGEN_STUDIO_QUITTING, a file the supervisor names): on Windows the process
+ * can still end with a crash while its handles close (a libuv assertion), and that must not bring it back.
  */
 import { spawn } from 'node:child_process';
-import { fstatSync, openSync, readFileSync } from 'node:fs';
-import { devNull, setPriority } from 'node:os';
+import { existsSync, fstatSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { devNull, setPriority, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -59,7 +61,13 @@ let stopping = false;
 const stop = async () => {
   if (stopping) return;
   stopping = true;
-  await studio?.close();
+  /* the supervisor is told first: whatever way the process now ends, it was asked to */
+  if (process.env.OPSGEN_STUDIO_QUITTING) { try { writeFileSync(process.env.OPSGEN_STUDIO_QUITTING, String(process.pid)); } catch { /* the supervisor then goes by the exit code */ } }
+  /* a clean close, but never a hang: a client still connected (a browser's kept-alive socket, a preview) must not
+     keep a Studio asked to quit running; after a while it ends anyway */
+  const slow = setTimeout(() => { console.error('Studio did not close within 8 s; it ends now'); process.exit(0); }, 8_000);
+  await studio?.close().catch((e) => console.error('closing:', e));
+  clearTimeout(slow);
   process.exit(0);
 };
 /* the port is taken (by something else: the CLI asks run.json for a running Studio first) or reserved (Windows keeps
@@ -96,13 +104,18 @@ async function supervise() {
   /** @type {import('node:child_process').ChildProcess | null} */
   let child = null;
   let stopping = false;
+  /* where the worker says it was asked to quit */
+  const quitting = join(tmpdir(), `opsgen-studio-quitting-${process.pid}`);
+  rmSync(quitting, { force: true });
   const start = (/** @type {boolean} */ restarted) => {
     /** @type {NodeJS.ProcessEnv} */
-    const env = { ...process.env, OPSGEN_STUDIO_WORKER: '1', OPSGEN_STUDIO_SUPERVISOR: String(process.pid) };
+    const env = { ...process.env, OPSGEN_STUDIO_WORKER: '1', OPSGEN_STUDIO_SUPERVISOR: String(process.pid), OPSGEN_STUDIO_QUITTING: quitting };
     if (restarted) env.OPSGEN_STUDIO_RESTARTED = '1';
     const worker = spawn(process.execPath, [fileURLToPath(import.meta.url)], { env, stdio: 'inherit', windowsHide: true });
     child = worker;
     worker.once('exit', (code, signal) => {
+      /* asked to quit, however it then ended (a crash while closing included): not started again */
+      if (existsSync(quitting)) { rmSync(quitting, { force: true }); process.exit(0); }
       if (stopping || code === 0) process.exit(code ?? 0);
       const now = Date.now();
       ends.push(now);

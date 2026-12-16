@@ -1,0 +1,55 @@
+<template>
+  <!-- s18 · 72.12–75.10 · "Aisa system pehle lakhon mein banta tha."
+       STYLE: 1920s SILENT FILM (sepia, 16 fps, gate weave, scratches, iris-in, intertitle lettering). The only breath before the drop.
+       · 0.00 iris opens on a wall-sized mainframe, tape reels turning, lamps blinking, a clerk cranking its handle
+       · 0.90 "PEHLE": the intertitle plate "PEHLE..." · 1.41 "LAKHON": bundles of notes thunder down beside it, camera tilts up and up
+         a tower of money that never ends · 1.82 the clerk faints · 2.49 "THA": the film sticks, melts and burns into the iris -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0c0804; }
+    #s18-gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; visibility: hidden; }
+    #s18-a { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s18" data-width="1080" data-height="1920">
+    <canvas id="s18-gl" width="1080" height="1920"></canvas>
+    <canvas id="s18-a" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s18', 2.98, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K; const a = c('#s18-a'), gl = q('#s18-gl');
+      const T = { aisa: 0.18, sys: 0.48, pehle: 0.90, lakh: 1.41, mein: 1.82, ban: 2.13, tha: 2.49 };
+      const st = T3.stage(gl, { fov: 36, bg: 0x2a2a2a, fog: [0x2a2a2a, 26, 60], exposure: 1.15, vig: 0.2, grain: 0 }); const S = st.scene; S.add(new THREE.HemisphereLight(0xffffff, 0x222222, 0.9)); T3.sun(S, 0xffffff, 3.2, [-7, 12, 9], 14, 2048);
+      const G = (v, o = {}) => T3.pbr(new THREE.Color(v, v, v).getHex(), { r: 0.6, env: 0, ...o });
+      const fl = T3.plane(80, 60, G(0.35)); fl.rotation.x = -1.5708; S.add(fl); const wl = T3.plane(80, 120, G(0.28)); T3.at(wl, 0, 40, -5); wl.receiveShadow = true; S.add(wl);
+
+      // ------------------------------------------------------------ the machine
+      const M = new THREE.Group(); T3.at(M, -1.6, 0, -1.6); S.add(M); M.add(T3.at(T3.box(6.4, 8, 2.4, 0.2, G(0.62)), 0, 4.2, 0)); M.add(T3.at(T3.box(6.7, 0.5, 2.7, 0.1, G(0.2)), 0, 0.3, 0)); M.add(T3.at(T3.box(6.7, 0.5, 2.7, 0.1, G(0.2)), 0, 8.3, 0));
+      const reels = [-1.6, 1.6].map((x, n) => { const g = new THREE.Group(); const d = T3.cyl(1.25, 1.25, 0.2, G(0.85, { r: 0.3 }), 40); d.rotation.x = 1.5708; g.add(d); for (let i = 0; i < 5; i++) { const h = T3.cyl(0.3, 0.3, 0.24, G(0.1), 20); h.rotation.x = 1.5708; T3.at(h, Math.cos(i * 1.2566) * 0.75, Math.sin(i * 1.2566) * 0.75, 0.02); g.add(h); } const c0 = T3.cyl(0.2, 0.2, 0.4, G(0.3), 20); c0.rotation.x = 1.5708; g.add(c0); T3.at(g, x, 6.4, 1.3); M.add(g); return g; }); M.add(T3.at(T3.box(2.2, 0.06, 0.1, 0, G(0.08)), 0, 5.1, 1.34));
+      const lamps = []; for (let j = 0; j < 4; j++) for (let i = 0; i < 9; i++) { const l = T3.ball(0.13, new THREE.MeshBasicMaterial({ color: 0x222222 }), 12); T3.at(l, -2.2 + i * 0.55, 3.9 - j * 0.45, 1.24); l.k = (i * 7 + j * 11) % 13; M.add(l); lamps.push(l); } const dial = [0, 1, 2].map((i) => { const d = T3.cyl(0.48, 0.48, 0.1, G(0.95), 32); d.rotation.x = 1.5708; T3.at(d, -2 + i * 1.3, 1.5, 1.24); M.add(d); const n = T3.box(0.06, 0.42, 0.05, 0, G(0.05)); n.geometry.translate(0, 0.18, 0); T3.at(n, -2 + i * 1.3, 1.5, 1.32); M.add(n); return n; });
+      const crank = new THREE.Group(); T3.at(crank, 2.2, 1.6, 1.5); const ca = T3.box(0.16, 1.1, 0.16, 0.04, G(0.15)); ca.geometry.translate(0, 0.5, 0); crank.add(ca); const ch = T3.cyl(0.13, 0.13, 0.7, G(0.1), 14); ch.rotation.x = 1.5708; T3.at(ch, 0, 1.0, 0.35); crank.add(ch); M.add(crank); const steam = []; { const r = R(2); for (let i = 0; i < 14; i++) { const s = T3.ball(0.5, G(0.95, { tr: true, op: 0.5 }), 14); s.castShadow = false; s.k = [r(), r(), r()]; S.add(s); steam.push(s); } }
+      const man = STK.board({ w: 700, h: 800, size: 4 }); S.add(man.m);
+      // ------------------------------------------------------------ bundles of notes: an endless stack
+      const nt = T3.ctex(512, 256, (x) => { x.fillStyle = '#dcdcdc'; x.fillRect(0, 0, 512, 256); x.strokeStyle = '#4a4a4a'; x.lineWidth = 10; x.strokeRect(16, 16, 480, 224); x.lineWidth = 3; for (let i = 0; i < 14; i++) { x.beginPath(); x.ellipse(256, 128, 40 + i * 14, 24 + i * 7, 0, 0, 7); x.stroke(); } x.fillStyle = '#2a2a2a'; x.font = "900 130px 'Poppins ExtraBold'"; x.textAlign = 'center'; x.fillText('₹', 256, 174); }); const edge = T3.ctex(256, 64, (x) => { x.fillStyle = '#c9c9c9'; x.fillRect(0, 0, 256, 64); for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#a5a5a5' : '#e2e2e2'; x.fillRect(0, i * 4, 256, 2); } x.fillStyle = '#333'; x.fillRect(104, 0, 48, 64); }); const em = T3.pbr(0xffffff, { map: edge.tex, r: 0.9, env: 0 }), tm = T3.pbr(0xffffff, { map: nt.tex, r: 0.9, env: 0 }); const N = 190, stack = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 0.42, 0.95), [em, em, tm, tm, em, em], N); stack.castShadow = stack.receiveShadow = true; stack.frustumCulled = false; S.add(stack); const sr = R(90), sk = []; for (let i = 0; i < N; i++) { const col = i % 5; sk.push({ x: 3.2 + (col < 3 ? (col - 1) * 1.7 : (col - 3.5) * 1.8) * 0.72, z: col < 3 ? 0.4 : 1.5, y: 0.21 + Math.floor(i / 5) * 0.42, r: (sr() - 0.5) * 0.28, d: i * 0.0052 }); } const m4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), U = new T3.V3(0, 1, 0), P = new T3.V3(), O = new T3.V3(1, 1, 1);
+
+      return (lt0) => {
+        const stuck = lt0 > T.tha + 0.02; const fr = Math.floor(lt0 * 16 + 1e-4), lt = stuck ? Math.floor(T.tha * 16) / 16 : fr / 16, jr = R(fr * 5 + 3);
+        reels.forEach((g, i) => { g.rotation.z = -lt * (5 + i); }); lamps.forEach((l) => l.material.color.setScalar((Math.floor(lt * 9) + l.k) % 4 < 2 ? 1.6 : 0.12)); dial.forEach((n, i) => { n.rotation.z = Math.sin(lt * (7 + i * 3) + i) * 1.1; }); crank.rotation.z = -lt * 8; steam.forEach((s) => { const [u, v, w] = s.k, p = (lt * 1.1 + u) % 1; s.position.set(-3 + v * 3 - p * 1.5, 8.6 + p * 4, -1 + w); s.scale.setScalar(0.4 + p * 2); s.material.opacity = 0.45 * (1 - p); });
+        // the clerk cranks; when the money lands he throws his arms up and topples
+        const fall = K(lt, T.mein, T.mein + 0.34, 'power2.in'), scare = lt > T.lakh; const hx = 60 + Math.cos(lt * 8 + 1.57) * 60, hy = -290 - Math.sin(lt * 8 + 1.57) * 60; man.m.position.set(1.7 - fall * 0.5, 0.1, 1.9); man.m.rotation.z = fall * 1.45; man.set({ out: '#8a8a8a', out2: '#6a6a6a', hair: 'side', hc: '#222', mou: true, glasses: true, aL: scare ? [-160, -520] : [-hx, hy], aR: scare ? [160, -520] : [110, -230], face: { b: scare ? 'up' : 'flat', e: scare ? 'wide' : 'dot', m: scare ? 'o' : 'line' }, tilt: Math.sin(lt * 8) * 0.06 });
+        // money thunders down
+        for (let i = 0; i < N; i++) { const s = sk[i], p = clamp((lt - T.lakh + 0.1 - s.d) / 0.16), e = p * p; P.set(s.x, p <= 0 ? -20 : lerp(s.y + 16, s.y, e), s.z); Q.setFromAxisAngle(U, s.r); m4.compose(P, Q, O); stack.setMatrixAt(i, m4); } stack.instanceMatrix.needsUpdate = true;
+        const tilt = K(lt, T.lakh + 0.14, T.ban + 0.3, 'power2.inOut'); st.cam.position.set(lerp(0.2, 1.6, tilt) + (jr() - 0.5) * 0.07, lerp(4.6, 3.2, tilt) + (jr() - 0.5) * 0.07, lerp(20, 13.5, tilt)); const sh = T3.shake(lt, T.lakh, 0.6, 0.8); st.cam.position.x += sh[0]; st.cam.position.y += sh[1]; st.cam.up.set(0, 1, 0); st.cam.lookAt(lerp(-0.2, 2.6, tilt), lerp(4.8, 10.5, tilt), 0); st.cam.updateMatrixWorld(); st.render(lt);
+
+        // ================================================================ print it to old stock: gate weave, sepia, rounded gate
+        a.setTransform(1, 0, 0, 1, 0, 0); a.fillStyle = '#0c0804'; a.fillRect(0, 0, 1080, 1920); const wx = (jr() - 0.5) * 9, wy = (jr() - 0.5) * 11 + (jr() > 0.94 ? 30 : 0); a.save(); a.beginPath(); a.roundRect(34 + wx, 46 + wy, 1012, 1828, 90); a.clip(); a.filter = `sepia(1) saturate(1.15) contrast(1.22) brightness(${(0.92 + jr() * 0.16).toFixed(3)})`; a.drawImage(gl, wx, wy); a.filter = 'none';
+        // intertitle plate
+        const pk = lt >= T.pehle - 0.06 && lt < T.lakh - 0.04; if (pk) { a.fillStyle = '#120c06'; a.fillRect(0, 0, 1080, 1920); a.strokeStyle = '#e9d9b0'; a.lineWidth = 7; a.strokeRect(120, 560, 840, 760); a.lineWidth = 3; a.strokeRect(144, 584, 792, 712); [[120, 560], [960, 560], [960, 1320], [120, 1320]].forEach(([x, y]) => { a.fillStyle = '#120c06'; a.beginPath(); a.arc(x, y, 40, 0, 7); a.fill(); a.strokeStyle = '#e9d9b0'; a.lineWidth = 5; a.stroke(); a.fillStyle = '#e9d9b0'; a.beginPath(); a.arc(x, y, 14, 0, 7); a.fill(); }); a.textAlign = 'center'; a.fillStyle = '#f2e6c6'; a.font = "400 230px 'Instrument Serif'"; a.fillText('Pehle…', 540, 1000); }
+        D2.film(a, lt0, {}); const v = a.createRadialGradient(540, 960, 480, 540, 960, 1180); v.addColorStop(0, 'rgba(20,10,0,0)'); v.addColorStop(1, 'rgba(14,7,0,.88)'); a.fillStyle = v; a.fillRect(0, 0, 1080, 1920); a.restore();
+        if (lt >= T.lakh) { const k = clamp((lt - T.lakh) / 0.14); a.save(); a.textAlign = 'center'; a.translate(540, 330); const s = lerp(2, 1, E('power3.in')(k)); a.scale(s, s); a.globalAlpha = k; a.font = "400 270px 'Instrument Serif'"; a.lineJoin = 'round'; a.strokeStyle = 'rgba(18,12,6,.95)'; a.lineWidth = 30; a.strokeText('Lakhon', 0, 0); a.fillStyle = '#fff6d6'; a.fillText('Lakhon', 0, 0); a.restore(); }
+        // iris in
+        const ir = K(lt0, 0.02, 0.5, 'power2.out'); if (ir < 1) { a.fillStyle = '#0c0804'; a.beginPath(); a.rect(0, 0, 1080, 1920); a.arc(540, 940, 60 + ir * 1180, 0, 6.2832, true); a.fill(); }
+        // the frame sticks and melts
+        if (stuck) { const m = (lt0 - T.tha - 0.02) / 0.4; const r = R(44); for (let i = 0; i < 6; i++) { const x = 250 + r() * 600, y = 560 + r() * 800, z = clamp(m - r() * 0.3) * (260 + r() * 420); if (z <= 0) continue; const g = a.createRadialGradient(x, y, z * 0.25, x, y, z); g.addColorStop(0, '#fff6d8'); g.addColorStop(0.5, '#f7c568'); g.addColorStop(0.72, '#a8400e'); g.addColorStop(0.9, 'rgba(30,10,0,.9)'); g.addColorStop(1, 'rgba(30,10,0,0)'); a.fillStyle = g; a.beginPath(); a.arc(x, y, z, 0, 7); a.fill(); } }
+      };
+    });
+  </script>
+</template>

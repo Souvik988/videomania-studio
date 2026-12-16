@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #111; background: #efebe3; }
+    #s10-rays { position: absolute; left: 0; top: 0; }
+    #s10-stage { position: absolute; inset: 0; perspective: 1700px; z-index: 100; }
+    #s10-conf { position: absolute; left: 0; top: 0; z-index: 140; pointer-events: none; }
+    #s10-cur { position: absolute; left: 0; top: 0; width: 120px; height: 120px; object-fit: contain; z-index: 200; opacity: 0; filter: drop-shadow(0 10px 10px rgba(0,0,0,.3)); }
+    #s10-l1, #s10-l2 { position: absolute; left: 60px; font: 900 108px Inter, sans-serif; letter-spacing: -.06em; line-height: .92; z-index: 120; }
+    #s10-l1 { top: 120px; } #s10-l1 b { color: #0c9b52; }
+    #s10-l2 { top: 120px; opacity: 0; } #s10-l2 b { color: #2a4bff; }
+    #s10-ord { position: absolute; left: 60px; top: 1650px; display: flex; gap: 12px; z-index: 120; }
+    #s10-ord span { padding: 14px 24px; border-radius: 40px; font: 800 30px Inter, sans-serif; background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.1); opacity: 0; }
+    #s10-ord span.on { background: #111; color: #fff; }
+    #s10-rc { position: absolute; left: 790px; top: 1280px; width: 240px; height: 250px; object-fit: contain; z-index: 90; opacity: 0; filter: drop-shadow(0 20px 20px rgba(0,0,0,.25)); }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <canvas id="s10-rays" width="1080" height="1920"></canvas>
+    <div id="s10-l1">PEHLE <b>ORDER</b></div>
+    <div id="s10-l2">PHIR <b>ACCOUNT</b></div>
+    <img id="s10-rc" src="assets/gen2/receipt.png" />
+    <div id="s10-stage"></div>
+    <canvas id="s10-conf" width="1080" height="1920"></canvas>
+    <img id="s10-cur" src="assets/obj/cursor.png" />
+    <div id="s10-ord"><span class="on">1 · Order ✓</span><span>2 · Account?</span><span>3 · Customer ka faisla</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const stage = document.querySelector('#s10-stage'), root = stage.parentNode;
+      // ---------- sun rays behind the phone; they spin up on success
+      const rv = document.querySelector('#s10-rays'), rx = rv.getContext('2d'), st = { sp: 0.2, glow: 0, sheet: 0 };
+      const rays = (lt) => { rx.clearRect(0, 0, 1080, 1920); rx.save(); rx.translate(540, 980); rx.rotate(lt * st.sp); for (let i = 0; i < 24; i++) { rx.rotate(Math.PI / 12); rx.fillStyle = i % 2 ? `rgba(12,155,82,${0.05 + st.glow * 0.12})` : 'rgba(0,0,0,0)'; rx.beginPath(); rx.moveTo(0, 0); rx.lineTo(1400, -150); rx.lineTo(1400, 150); rx.closePath(); rx.fill(); } rx.restore(); };
+      // ---------- phone: payment → success → account sheet (AFTER the order)
+      const pay = APP.payment({ itemTotal: 110, fees: [['Delivery fee', 25]] });
+      const { ph, s } = APP.phoneWith(stage, pay, { left: 260, top: 380, w: 560, h: 1140, r: 82, b: 15, depth: 34 });
+      const ok = APP.success(); APP.mount(ph.scr, ok, { z: 6, w: ph.sw, h: ph.shh });
+      gsap.set(ok, { opacity: 0 });
+      const pose = { rx: 14, ry: -30, y: 1300, rz: -4 };
+      stl.to(pose, { rx: 5, ry: -8, y: 0, rz: 0, duration: 0.6, ease: 'expo.out' }, 0);
+      stl.to(pose, { ry: 6, duration: 2.0, ease: 'sine.inOut' }, 1.2); stl.to(pose, { ry: -4, rx: 2, duration: 2.0, ease: 'sine.inOut' }, 3.4);
+      tl.fromTo('#s10-l1', { opacity: 0, y: -100 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(1.8)' }, 0.25);
+      // ---------- "order complete ho jaaye": real Pay tap → success screen → tick draws → confetti with gravity
+      APP.tap(tl, APP.q(pay, 'cta'), 0.72);
+      tl.fromTo(ok, { opacity: 0, scale: +ok.dataset.scale * 0.92 }, { opacity: 1, scale: +ok.dataset.scale, duration: 0.3, ease: 'back.out(1.8)' }, 0.95);
+      gsap.set(ok, { transformOrigin: '0 0' });
+      MK.trimPath(tl, APP.q(ok, 'tickp'), 1.1, 0.35, { end: [0, 1] });
+      tl.fromTo(APP.q(ok, 'tick'), { scale: 0.4 }, { scale: 1, duration: 0.4, ease: 'back.out(3)' }, 1.0);
+      stl.to(st, { sp: 1.2, glow: 1, duration: 0.3 }, 1.05); stl.to(st, { sp: 0.3, duration: 1.5 }, 1.4);
+      MK.drive(tl, 1.3, 2.6, (lt, p) => gsap.set(APP.q(ok, 'rider'), { x: p * 270, y: -Math.sin(p * Math.PI * 1.4) * 30 }));
+      tl.fromTo('#s10-rc', { opacity: 0, y: 200, rotation: 30 }, { opacity: 1, y: 0, rotation: -8, duration: 0.5, ease: 'back.out(1.6)' }, 1.3);
+      tl.fromTo(['#s10-ord span'], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.12, ease: 'back.out(2)' }, 1.4);
+      // confetti: deterministic particles, gravity + flutter
+      const cv = document.querySelector('#s10-conf'), cx = cv.getContext('2d'), R = MK.rng(1010);
+      const C = Array.from({ length: 90 }, () => ({ a: -Math.PI / 2 + (R() - 0.5) * 2.4, v: 700 + R() * 900, w: 10 + R() * 14, h: 6 + R() * 10, c: ['#0c9b52', '#ffd21f', '#e3261d', '#2a4bff', '#111'][Math.floor(R() * 5)], s: (R() - 0.5) * 20, f: R() * 6 }));
+      const confetti = (t) => { cx.clearRect(0, 0, 1080, 1920); if (t <= 0 || t > 3) return; C.forEach((q) => { const x = 540 + Math.cos(q.a) * q.v * t + Math.sin(t * 6 + q.f) * 30, y = 820 + Math.sin(q.a) * q.v * t + 900 * t * t; cx.save(); cx.translate(x, y); cx.rotate(q.s * t); cx.scale(1, Math.cos(t * 9 + q.f)); cx.fillStyle = q.c; cx.globalAlpha = Math.max(0, 1 - t / 3); cx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); cx.restore(); }); };
+      // ---------- "tab account ka option do": the sheet rises AFTER the order; headline flips
+      const sheet = APP.q(ok, 'sheet');
+      tl.fromTo(sheet, { y: 320 }, { y: 0, duration: 0.45, ease: 'expo.out' }, 2.05);
+      tl.to('#s10-l1', { y: -140, opacity: 0, duration: 0.3, ease: 'power3.in' }, 2.05);
+      tl.fromTo('#s10-l2', { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.35, ease: 'expo.out' }, 2.15);
+      tl.to('#s10-ord span:nth-child(2)', { backgroundColor: '#2a4bff', color: '#fff', duration: 0.15 }, 2.6);
+      // ---------- "customer ko faisla karne do": the finger hovers between both answers — both are fine
+      const yes = APP.q(ok, 'yes'), no = APP.q(ok, 'no');
+      tl.fromTo('#s10-cur', { opacity: 0, x: 900, y: 1700 }, { opacity: 1, x: 420, y: 1330, duration: 0.5, ease: 'power3.out' }, 3.25);
+      MK.drive(tl, 3.75, 1.9, (lt) => gsap.set('#s10-cur', { x: 520 + Math.sin(lt * 4.2) * 150, y: 1330 + Math.abs(Math.cos(lt * 4.2)) * 16 }));
+      MK.drive(tl, 3.75, 1.9, (lt) => { const sd = Math.sin(lt * 4.2); gsap.set(yes, { scale: 1 + Math.max(0, -sd) * 0.07, boxShadow: `0 0 0 ${Math.max(0, -sd) * 8}px rgba(12,155,82,.35)` }); gsap.set(no, { scale: 1 + Math.max(0, sd) * 0.07, boxShadow: `0 0 0 ${Math.max(0, sd) * 8}px rgba(0,0,0,.15)` }); });
+      tl.to('#s10-ord span:nth-child(3)', { backgroundColor: '#ffd21f', duration: 0.15 }, 4.15);
+      // orbit: "FAISLA CUSTOMER KA" circles the phone
+      const orb = FX.orbit(root, 'FAISLA CUSTOMER KA · FAISLA CUSTOMER KA · ', { cx: 540, cy: 980, r: 450, size: 48, color: '#111', tilt: 12, ry: 0.4 });
+      const ob = { op: 0 }; stl.to(ob, { op: 1, duration: 0.4 }, 4.0);
+      // ---------- draw loop last
+      MK.drive(tl, 0, 5.9, (lt) => {
+        stl.seek(lt, true); rays(lt); confetti(lt - 1.05);
+        ph.setTilt(pose.rx + Math.sin(lt * 1.1) * 1, pose.ry, pose.rz);
+        gsap.set(ph.el, { y: pose.y + Math.sin(lt * 1.6) * 6 });
+        gsap.set('#s10-rc', { x: Math.sin(lt * 1.4) * 14 });
+        orb.draw(lt * 60, 12, ob.op, 540, 980);
+      });
+      window.__timelines['s10'] = tl;
+    })();
+  </script>
+</template>

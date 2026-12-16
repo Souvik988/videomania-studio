@@ -470,7 +470,16 @@ PRESETS = {
     "flash_cut": P(fx_flash_cut, "transition", "swell", 0.24, "around", "White flash across the cut: a new world.", "max 3 flashes per second", [("cinematic-drum-big", "peak", -4)]),
     "pixel_cut": P(fx_pixel_cut, "transition", "swell", 0.4, "around", "Pixelate out and back in: pixel worlds.", "", [("digital-glitch-subtle", "peak", -2)]),
 }
-FLASHY = {"flash_white", "flash_color", "flash_cut", "invert_flash", "negative", "flash_zoom_hook"}
+from atlas_reveal import render as render_atlas_reveal
+PRESETS["atlas_reveal"] = P(render_atlas_reveal, "transition", "hold", 0.48, "start",
+                            "A held outgoing frame reveals the moving shot through its light and geometry.",
+                            "uncut shots", [("swish-medium", "start", -7)])
+try:  # the atlas GPU operator language: ax_<operator> and inv_<invention> presets
+    import atlas_fx
+    atlas_fx.register(PRESETS, P)
+except ImportError as _e:  # moderngl missing: the built-in presets still work
+    print("atlas_fx unavailable:", _e, file=sys.stderr)
+FLASHY = {"flash_white", "flash_color", "flash_cut", "invert_flash", "negative", "flash_zoom_hook", "ax_exposure_flash", "ax_strobe", "ax_invert"}
 
 
 # ----------------------------------------------------------------------------------------------- media io
@@ -517,6 +526,8 @@ def apply(inp, cues_path, out, lufs_target=-14.0, no_sfx=False):
     cues = json.loads(Path(cues_path).read_text(encoding="utf-8"))["cues"]
     wins = []
     for n, c in enumerate(cues):
+        if len(c.get("layers", [])) > 2 or any(key not in PRESETS for key in c.get("layers", [])):
+            raise ValueError("An atlas cue needs at most two registered companion effects")
         t0, t1, d = window(c)
         wins.append((t0, t1, d, n, c))
     tmp_v = Path(out).with_suffix(".fxvideo.mp4")
@@ -539,15 +550,28 @@ def apply(inp, cues_path, out, lufs_target=-14.0, no_sfx=False):
                 u = (t - t0) / max(1e-6, d)
                 k = ENV[c.get("env", p["env"])](u) * c.get("amount", 1.0)
                 i = int(round((t - t0) * fps))
-                ctx = ctxs.setdefault(n, dict(c.get("params", {}), amount=c.get("amount", 1.0), seed=n + 1))
+                ctx = ctxs.setdefault(n, dict(c.get("params", {}), amount=c.get("amount", 1.0), seed=n + 1, fps=fps))
                 ctx["buf"], ctx["prev"], ctx["prev_out"] = buf, (buf[-2] if len(buf) > 1 else None), prev_out
                 rng = np.random.default_rng(10007 * (n + 1) + k_frame)
                 out_img = p["fn"](np.ascontiguousarray(out_img), float(k), float(u), i, rng, ctx)
+                for layer_index, key in enumerate(c.get("layers", [])):
+                    layer = PRESETS[key]
+                    layer_ctx = ctxs.setdefault((n, layer_index), {"amount": 0.35, "fps": fps, "seed": n + 11})
+                    layer_ctx.update(buf=buf, prev=ctx["prev"], prev_out=prev_out)
+                    strength = ENV[layer["env"]](u) * c.get("amount", 1.0) * 0.35
+                    out_img = layer["fn"](np.ascontiguousarray(out_img), strength, u, i, rng, layer_ctx)
         enc.stdin.write(np.ascontiguousarray(out_img, dtype=np.uint8).tobytes())
         buf.append(img)
         if len(buf) > 8:
             buf.pop(0)
         prev_out = out_img
+        for t0, t1, d, n, cue in wins:
+            if t < t1 <= t + 1/fps:
+                expired = ctxs.pop(n, {})
+                if "gpu_manager" in expired:
+                    expired["gpu_manager"].__exit__(None, None, None)
+                for j in range(len(cue.get("layers", []))):
+                    ctxs.pop((n, j), None)
         k_frame += 1
     enc.stdin.close(); enc.wait(); dec.wait()
 
@@ -686,6 +710,7 @@ def check(cues_path):
     cues = d["cues"]
     dur = d.get("duration") or (cues[-1]["t"] + 1)
     fails, warns = [], []
+    cues = [c for c in cues if not c.get("film_grade")]   # a film-wide grade is not a pattern interrupt
     first = [c for c in cues if c["t"] <= 0.3]
     if not first or PRESETS[first[0]["fx"]]["family"] not in ("hook",) and first[0]["fx"] not in ("digital_glitch", "shake", "shockwave", "zoom_punch"):
         fails.append("no hook effect in the first 0.3 s (use universe_warp / glitch_hook / shockwave / flash_zoom_hook)")

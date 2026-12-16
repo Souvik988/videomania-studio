@@ -1,0 +1,128 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 37.86,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 11,
+  "cuts_per_sec": 0.291,
+  "asl": 4.18,
+  "p10": 1.187,
+  "p50": 2.8,
+  "p90": 8.012,
+  "first_cut": 6.7
+ },
+ "energy": {
+  "mean": 0.168,
+  "events_per_sec": 0.238,
+  "event_gap_p50": 2.15,
+  "curve": [
+   0.056,
+   0.122,
+   0.1,
+   0.16,
+   0.373,
+   0.095,
+   0.248,
+   0.6,
+   0.046,
+   0.185,
+   0.05,
+   0.157,
+   0.101,
+   0.086,
+   0.229,
+   0.146,
+   0.182,
+   0.454,
+   0.075,
+   0.184,
+   0.134,
+   0.478,
+   0.096,
+   0.164,
+   0.107,
+   0.135,
+   0.211,
+   0.116,
+   0.107,
+   0.13,
+   0.148,
+   0.133,
+   0.128,
+   0.119,
+   0.191,
+   0.076,
+   0.223,
+   0.044
+  ],
+  "flashes": 3,
+  "flashes_per_10s": 0.79,
+  "spikes": 9,
+  "spikes_per_10s": 2.38
+ },
+ "frame": {
+  "graphic_density": 0.0606,
+  "face_share": 0.605,
+  "luma": 0.227,
+  "contrast": 0.24,
+  "saturation": 0.284,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#0b0a0d",
+    "share": 0.494
+   },
+   {
+    "hex": "#302b2e",
+    "share": 0.291
+   },
+   {
+    "hex": "#f7f0d1",
+    "share": 0.115
+   },
+   {
+    "hex": "#a68e86",
+    "share": 0.052
+   },
+   {
+    "hex": "#8f514d",
+    "share": 0.048
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.056,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -15.4,
+   "lra": 5.8,
+   "true_peak": 0.9
+  },
+  "hits_per_10s": 14.5,
+  "silence_share": 0.0,
+  "bpm": 117.0,
+  "dynamics_db": 11.2
+ },
+ "id": "rf-09",
+ "name": "Talking head and cinematic inserts",
+ "family": "talking-head",
+ "tags": [
+  "talking-head",
+  "dark-ground",
+  "slow-cut"
+ ],
+ "source": "09_subscribe-to-motiondesigners-2d-lucas-edithh-see-m_933230354045109691.mp4",
+ "notes": "Presenter in a dark room with heavy white bottom captions (word groups), cut with cinematic inserts: dark halftone text-message scene, cream paper scene with an orange scribble line, chrome '2025' type. Build: talking head with caption lines bottom-centre and 3 designed insert scenes.",
+ "family_measured": "talking-head",
+ "look": [
+  "captions",
+  "cinematic-inserts"
+ ]
+}

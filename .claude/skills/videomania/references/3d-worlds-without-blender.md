@@ -13,6 +13,7 @@ tested here (Ryzen 5600H, 7.4 GB RAM, Radeon RX 5500M, no CUDA).
 | img2threejs / Image Blaster | an agent decomposes a picture into three.js elements | research/img2threejs |
 | relief plates (in the kit) | one picture pushed back along its depth map (Depth Anything ONNX, CPU) | **works**: moves up to ~30 voxels |
 | layered generated plates | the image bridge makes a clean background and transparent objects; the kit stacks them at depths | **works, best quality** (asset-first; user rule 2026-11-13) |
+| world_layers.py (`vm world`) | image bridge: far plate + transparent object sheet -> parallax layers, one command | **preferred**: every layer is a whole picture, nothing stretches; needs image-bridge credits (`--reuse` rebuilds from existing pictures) |
 | world_build.py (auto-split) | one picture -> depth -> far / ground / object layers, filled behind | **experimental**: parallax is real, but splitting a single photo by depth leaves seams and doubled edges on big moves |
 
 ## What to do (in order of quality)

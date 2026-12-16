@@ -19,9 +19,25 @@
     vm recipe list|show ID|save <film> ID|use ID <film>
     vm brain sync|ask "q"|log <film>|vault  the director's memory (Obsidian vault + vectors)
     vm tl <film> / vm edit <film> '<ops>'   the OpsGen timeline in a few lines / edits as JSON operations
+    vm montage <film> --voice V --reels DIR [--words W --music M]   footage montage cut to the words, with effects + sounds
+    vm correct <film> [--max 3]   close the gaps to the reference: compare, patch the one cause, rebuild, keep the best
+    vm dissect <video|url> | apply <id> <film> | note <id> "..." | show <id>   the postmortem of any video and a recipe to rebuild it
+    vm run <film> --voice V [--reels DIR] [--brief B]   the production line: hear, scout, plan, build, fx, sound, qa, deliver (resumable)
+    vm atlas stats|search|show|parts|teach|lessons|apply|jsx   editing knowledge and render adapters
+    vm atlas make ID CLIP -o OUT | fx | text | edit | invent | compile | brain FILM | rate FILM 1-5   the atlas engine
+    vm scout <film> [--brief ...] [--queries | --results F]   the editor's hands: find, learn and pick how the best videos of this niche are edited
+    vm style learn <video...> | list | show <id> | brief <id> <film> | note <id> "..."   learn a style from any video and build in it
+    vm library build|status                  put the motion styles, film looks and hook sounds into the editor's panels
     vm media reverse|stabilize|denoise|key|reframe|track|beats|broll ...   footage edits (vm media -h)
     vm studio <film>                        EDITOR FIRST: open the film in OpsGen; every stage after it updates the timeline live
-    vm openfilm setup|export|open|render|diff|studio [<film>]   the editable timeline in OpsGen
+    vm graphic <film> [--ref id] [--art mascot|bridge|none] [--render]   graphic explainer, every layer editable
+    vm bench [--quick]               benchmark: dissect/see by category, plan, render, scopes, object edit (time + memory)
+    vm object <video> --at s --box x,y,w,h (--recolor #hex | --remove)   edit an object inside footage (CPU)
+    vm scopes <film|video> <t>       colour scopes of a frame + levels, clipping, cast and what to fix
+    vm see <id> [--sheet|--apply f|--show]   the director's eyes: each reference shot measured, then judged
+    vm story <film> [--ref <id>]     the director's plan: reference beats mapped onto the script (storyboard/plan.md)
+    vm undo|redo [<film>]            the last agent edit or merge on the OpsGen timeline put back / done again
+    vm openfilm setup|export|open|render|diff|studio|sync [<film>]   the editable timeline in OpsGen (sync: effects moved in Studio are re-applied)
     vm doctor                               what this machine has
     vm mcp                                  serve every command as MCP tools over stdio
 
@@ -253,7 +269,7 @@ def cmd_assets(a):
         out({"film": p.name, "generated": 0, "note": "nothing to generate (all gen rows exist)"})
         return
     procs, done = [], []
-    bash = shutil.which("bash") or "bash"
+    bash = vm_env.bash()
     for r in todo:
         dst = p / "source" / r["file"]
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -340,7 +356,7 @@ def cmd_score(a):
     sc = p / "audio" / "score.sh"
     if sc.exists():
         env = dict(os.environ, S=str(S), P=str(p), VOICE=st["voice"], PY=py())
-        r = subprocess.run([shutil.which("bash") or "bash", str(sc)], env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        r = subprocess.run([vm_env.bash(), str(sc)], env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if r.returncode:
             raise SystemExit(r.stderr[-2000:] or r.stdout[-2000:])
         spread = [l for l in r.stdout.splitlines() if "momentary" in l]
@@ -502,28 +518,56 @@ def cmd_openfilm(a):
         out(of.setup())
         return
     p = resolve(a.film)
-    out({"export": of.export, "open": of.open_, "render": of.render, "diff": of.diff, "studio": of.studio}[a.action](p))
+    out({"export": (lambda q: of.export(q, live=a.live)), "open": of.open_, "render": of.render, "diff": of.diff, "studio": of.studio, "sync": of.sync}[a.action](p))
 
 
 def cmd_tl(a):
     import vm_openfilm as of
     p = resolve(a.film)
-    r = of._run([*of.OF, "tl", "--film", p / "openfilm"] + (["--json"] if JSON_OUT else []), check=False, timeout=120)
+    r = of._run([*of.OF, "tl", "--film", of.editor_folder(p)] + (["--json"] if JSON_OUT else []), check=False, timeout=120)
+    print((r.stdout or r.stderr).strip())
+
+
+def cmd_undo(a):
+    """the last agent edit or merge on the OpsGen timeline put back (redo: done again); Studio keeps its own undo"""
+    import vm_openfilm as of
+    p = resolve(a.film)
+    r = of._run([*of.OF, a.cmd, "--film", of.editor_folder(p)], check=False, timeout=120)
     print((r.stdout or r.stderr).strip())
 
 
 def cmd_edit(a):
     import vm_openfilm as of
     p = resolve(a.film)
-    r = of._run([*of.OF, "edit", a.ops, "--film", p / "openfilm"] + (["--dry"] if a.dry else []), check=False, timeout=300)
+    r = of._run([*of.OF, "edit", a.ops, "--film", of.editor_folder(p)] + (["--dry"] if a.dry else []), check=False, timeout=300)
     print((r.stdout or r.stderr).strip())
     if r.returncode:
         raise SystemExit(1)
+    if not a.dry:
+        folder = Path(of.editor_folder(p))
+        if (folder / ".agent-snapshot.html").exists():   # the agent's own edit is not a correction to learn from
+            import atlas_web
+            atlas_web.snapshot(folder)
+            if (folder / "components" / "live").is_dir():
+                atlas_web.sync(folder.parent)            # live atlas clips follow the clips they were moved with
 
 
 def cmd_media(a):
     import vm_media
     vm_media.main(a.rest)
+
+
+def cmd_world(a):
+    p = resolve(a.film)
+    cmd = [py(), S / "world_layers.py", "--name", a.name, "-o", p / "source", "--far-z", str(a.far_z)]
+    if a.reuse:
+        cmd.append("--reuse")
+    else:
+        cmd += ["--prompt", a.prompt, "--objects", a.objects]
+    r = run(cmd, timeout=3600, quiet=True, check=False)
+    print(r.stdout.strip() or r.stderr.strip()[-800:])
+    if r.returncode:
+        raise SystemExit(1)
 
 
 def cmd_mcp(a):
@@ -541,9 +585,75 @@ def main(argv=None):
             pass
     raw = list(sys.argv[1:] if argv is None else argv)
     rest = [x for x in raw if x != "--json"]
+    if rest[:1] == ["atlas"]:
+        import vm_atlas
+        vm_atlas.main(rest[1:])
+        return
+    if rest[:1] == ["comp"]:
+        import vm_comp
+        vm_comp.main(rest[1:])
+        return
     if rest[:1] == ["media"]:                    # footage edits have their own options (vm media -h)
         import vm_media
         vm_media.main(rest[1:])
+        return
+    if rest[:1] == ["montage"]:                  # footage montage from a voice-over (vm montage -h)
+        import vm_montage
+        vm_montage.main(rest[1:])
+        return
+    if rest[:1] == ["correct"]:                  # render -> compare -> patch -> verify, bounded, with rollback (vm correct -h)
+        import vm_correct
+        vm_correct.main(rest[1:])
+        return
+    if rest[:1] == ["bench"]:                    # speed and memory of every part, by video category (vm bench -h)
+        import vm_bench
+        vm_bench.main(rest[1:])
+        return
+    if rest[:1] == ["object"]:                   # select an object once: followed, cut out, recoloured or removed (vm object -h)
+        import vm_objects
+        vm_objects.main(rest[1:])
+        return
+    if rest[:1] == ["scopes"]:                   # waveform, parade, vectorscope, histogram + numbers for a frame (vm scopes -h)
+        import vm_scopes
+        vm_scopes.main(rest[1:])
+        return
+    if rest[:1] == ["graphic"]:                  # a graphic explainer from the director's plan, every beat an editable page (vm graphic -h)
+        import vm_graphic
+        vm_graphic.main(rest[1:])
+        return
+    if rest[:1] == ["see"]:                      # the director's eyes on a dissection: measured + judged per shot (vm see -h)
+        import vm_see
+        vm_see.main(rest[1:])
+        return
+    if rest[:1] == ["story"]:                    # the reference's beats mapped onto a new script, every decision explained (vm story -h)
+        import vm_story
+        vm_story.main(rest[1:])
+        return
+    if rest[:1] == ["dissect"]:                  # take a video apart like code: shots, camera, effects, text, sound, why it works (vm dissect -h)
+        import vm_dissect
+        vm_dissect.main(rest[1:])
+        return
+    if rest[:1] == ["run"]:                      # the production line: voice-over -> scouted, built, checked, delivered (vm run -h)
+        if Path(sys.executable).resolve() != vm_env.venv_python().resolve() and "--status" not in rest:
+            raise SystemExit(subprocess.call([str(vm_env.venv_python()), str(Path(__file__).resolve()), *rest]))
+        import vm_run
+        vm_run.main(rest[1:])
+        return
+    if rest[:1] == ["scout"]:                    # research before building: niche -> presets -> the web's best -> learned (vm scout -h)
+        import vm_scout
+        vm_scout.main(rest[1:])
+        return
+    if rest[:1] == ["dictate"]:                  # speech -> text for the editor's mic (vm dictate <audio>)
+        import vm_dictate
+        vm_dictate.main(rest[1:])
+        return
+    if rest[:1] == ["style"]:                    # learn a style from any video, brief a build in it (vm style -h)
+        import vm_style
+        vm_style.main(rest[1:])
+        return
+    if rest[:1] == ["library"]:                  # motion styles, looks and sounds in the editor panels (vm library -h)
+        import vm_library
+        vm_library.main(rest[1:])
         return
     ap = argparse.ArgumentParser(prog="vm", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", action="store_true", help="machine-readable output")
@@ -565,11 +675,14 @@ def main(argv=None):
     x = sp.add_parser("presets"); x.add_argument("action", choices=["build", "search", "show", "kinds"]); x.add_argument("query", nargs="?", default=""); x.add_argument("-k", type=int, default=12); x.add_argument("--kind"); x.set_defaults(fn=cmd_presets)
     x = sp.add_parser("recipe"); x.add_argument("action", choices=["list", "show", "save", "use"]); x.add_argument("args", nargs="*"); x.add_argument("--title"); x.add_argument("--about"); x.set_defaults(fn=cmd_recipe)
     x = sp.add_parser("brain"); x.add_argument("action", choices=["sync", "ask", "log", "vault"]); x.add_argument("text", nargs="?", default=""); x.add_argument("-k", type=int, default=8); x.add_argument("--verdict"); x.add_argument("--good", action="store_true"); x.add_argument("--bad", action="store_true"); x.set_defaults(fn=cmd_brain)
-    x = sp.add_parser("openfilm"); x.add_argument("action", choices=["setup", "export", "open", "render", "diff", "studio"]); x.add_argument("film", nargs="?"); x.set_defaults(fn=cmd_openfilm)
+    x = sp.add_parser("openfilm"); x.add_argument("action", choices=["setup", "export", "open", "render", "diff", "studio", "sync"]); x.add_argument("film", nargs="?"); x.add_argument("--live", action="store_true", help="export: the voxel kit as a live page (re-renders inside OpsGen)"); x.set_defaults(fn=cmd_openfilm)
     x = sp.add_parser("studio"); x.add_argument("film", nargs="?"); x.set_defaults(fn=lambda a: cmd_openfilm(argparse.Namespace(action="studio", film=a.film)))
     x = sp.add_parser("tl"); x.add_argument("film", nargs="?"); x.set_defaults(fn=cmd_tl)
+    for c in ("undo", "redo"):
+        x = sp.add_parser(c); x.add_argument("film", nargs="?"); x.set_defaults(fn=cmd_undo, cmd=c)
     x = sp.add_parser("edit"); x.add_argument("film"); x.add_argument("ops"); x.add_argument("--dry", action="store_true"); x.set_defaults(fn=cmd_edit)
     x = sp.add_parser("media", add_help=False); x.add_argument("rest", nargs=argparse.REMAINDER); x.set_defaults(fn=cmd_media)
+    x = sp.add_parser("world"); x.add_argument("film"); x.add_argument("--name", required=True); x.add_argument("--prompt"); x.add_argument("--objects"); x.add_argument("--reuse", action="store_true"); x.add_argument("--far-z", type=float, default=-72); x.set_defaults(fn=cmd_world)
     x = sp.add_parser("doctor"); x.set_defaults(fn=cmd_doctor)
     x = sp.add_parser("mcp"); x.set_defaults(fn=cmd_mcp)
     a = ap.parse_args(argv)

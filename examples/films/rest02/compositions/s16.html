@@ -1,0 +1,152 @@
+<template>
+  <!-- s16 · 103.56–108.10 · "Na Zomato ko commission. Na Pet-pooja ko har feature ka bill."
+       Callback to s01, now the giants LOSE.
+       · 0.02 NA ZOMATO — the spoof "zomaato" pill swings back in on its chains, grinning, % badge spinning.
+       · 0.74 KO COMMISSION — a gold "%" commission coin launches up out of the restaurant toward its mouth … a Shotlin
+         bolt cracks down from the sky and ZAPS the coin mid-air: it shatters into pieces; a red ✕ stamps on the pill and
+         a "₹0" stamp under it; the pill starts crying, the chains snap, and it drops out of frame.
+       · 1.94 NA PET-POOJA — the round-bellied POS rolls in, smug.
+       · 2.82 KO HAR FEATURE KA — its tongue prints a per-feature bill, one line per word (Inventory, KDS, Reports, Online
+         orders, Loyalty …) and with every line its BELLY swells bigger; the total rolls up "₹4,195/mo 😱".
+       · 3.98 BILL — Souvik's STOP hand slams in from the side: the belly POPS (debris, shock), the bill is TORN in two and
+         falls, a red ✕ stamps on. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0708; font-family: Inter, sans-serif; color: #fff; }
+    #s16-bg { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 45%, rgba(200,16,46,.25), rgba(0,0,0,0) 70%); }
+    #s16-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #s16-bgfx, #s16-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s16-bgfx { z-index: 2; } #s16-fx { z-index: 88; }
+    #s16-zw { position: absolute; left: 160px; top: 600px; width: 760px; height: 274px; z-index: 20; opacity: 0; transform-origin: 50% -500px; }
+    #s16-zp { position: absolute; inset: 0; }
+    .s16-ch { position: absolute; top: -700px; width: 18px; height: 720px; background: repeating-linear-gradient(#9a9aa2 0 26px, #5a5a62 26px 30px); border-radius: 9px; box-shadow: inset 0 0 0 3px rgba(0,0,0,.3); }
+    #s16-coin { position: absolute; left: 0; top: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; z-index: 24; opacity: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffcf33 45%, #c08a00); box-shadow: 0 0 40px rgba(255,207,51,.6), inset 0 0 0 12px rgba(255,255,255,.3); display: flex; align-items: center; justify-content: center; font: 900 110px Inter; color: #7a4a00; }
+    .s16-x { position: absolute; z-index: 40; opacity: 0; font: 900 360px Inter; line-height: 1; color: #ff2d3f; text-shadow: 0 0 40px rgba(255,45,63,.8), 0 12px 0 #5a0008; }
+    #s16-zero { position: absolute; left: 330px; top: 1000px; z-index: 41; opacity: 0; padding: 14px 40px; border: 10px solid #3ddc84; border-radius: 26px; color: #3ddc84; background: rgba(4,33,15,.8); font: 900 120px Inter; letter-spacing: -.03em; }
+    #s16-pp svg { overflow: visible; }
+    #s16-pp { position: absolute; left: 150px; top: 560px; width: 900px; height: 324px; z-index: 22; opacity: 0; transform-origin: 20% 100%; }
+    .s16-rc { position: absolute; left: 150px; top: 900px; width: 520px; z-index: 21; opacity: 0; background: #fffdf8; color: #222; padding: 26px 30px 40px; border-radius: 4px; box-shadow: 0 30px 50px rgba(0,0,0,.5); font: 700 30px 'JB Mono', monospace; transform-origin: 50% 0; }
+    .s16-rc .l { display: flex; justify-content: space-between; height: 54px; align-items: center; opacity: 0; white-space: nowrap; }
+    .s16-rc .l i { font-style: normal; color: #c8102e; }
+    .s16-rc .tt { margin-top: 10px; border-top: 4px dashed #ccc; padding-top: 14px; display: flex; justify-content: space-between; font: 900 40px Inter; color: #c8102e; white-space: nowrap; opacity: 0; }
+    .s16-rc small { display: block; font: 800 20px Inter; letter-spacing: .2em; color: #999; margin-bottom: 10px; }
+    #s16-stop { position: absolute; left: 520px; top: 1060px; height: 860px; z-index: 50; opacity: 0; transform-origin: 80% 100%; }
+    #s16-stop img { display: block; height: 100%; transform: scaleX(-1); filter: drop-shadow(0 30px 30px rgba(0,0,0,.6)); }
+    #s16-deb { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+    #s16-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 92; pointer-events: none; }
+    #s16-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s16-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+    <div id="s16-bg"></div>
+    <div id="s16-cam">
+      <canvas id="s16-bgfx" width="1080" height="1920"></canvas>
+      <div id="s16-zw"><i class="s16-ch" style="left:150px"></i><i class="s16-ch" style="left:590px"></i><div id="s16-zp"></div></div>
+      <div id="s16-coin">%</div>
+      <div class="s16-x" id="s16-x1" style="left:330px;top:540px">✕</div>
+      <div id="s16-zero">₹0</div>
+      <div class="s16-rc" id="s16-rc"><small>PET-POOJA · MONTHLY</small>
+        <div class="l">Inventory <i>₹999</i></div><div class="l">KDS add-on <i>₹799</i></div><div class="l">Reports <i>₹499</i></div><div class="l">Online orders <i>₹1,299</i></div><div class="l">Loyalty <i>₹599</i></div>
+        <div class="tt"><span>TOTAL</span><span id="s16-tot">₹0/mo</span></div></div>
+      <div id="s16-pp"></div>
+      <div class="s16-x" id="s16-x2" style="left:330px;top:620px">✕</div>
+      <div id="s16-stop"><img src="assets/gen3/m-stop.png" /></div>
+      <div id="s16-deb"></div>
+    </div>
+    <div id="s16-hd"></div>
+    <canvas id="s16-fx" width="1080" height="1920"></canvas>
+    <div id="s16-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q), $$ = (q) => Array.from(document.querySelectorAll(q));
+      const DUR = 4.54;
+      const T = { na: 0.02, zomato: 0.18, ko: 0.74, commission: 0.90, na2: 1.94, petpooja: 2.18, ko2: 2.82, har: 3.14, feature: 3.46, ka: 3.78, bill: 3.98 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s16-bgfx').getContext('2d'), fx = $('#s16-fx').getContext('2d');
+      const st = { swing: 0, coin: 0, zap: 0, belly: 1, cry: 0, fall: 0 };
+
+      // ================================================================== headlines (a slam every half second)
+      const H = (text, size, color, dark) => { const w = RX.word($('#s16-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const out = (w, t, seed) => RX.blast(tl, w.spans, t, { power: 700, seed, dur: 0.35, up: 140 });
+      const words = (w, groups, seed) => groups.forEach(([a, b, t], k) => RX.slamLetters(tl, w.spans.slice(a, b), t, { stagger: 0.03, seed: seed + k, from: 3, rot: 30, dur: 0.12 }));
+      const H1 = H('NA ZOMATO 🚫', 120, '#fff', '#8a0010'); words(H1, [[0, 2, T.na], [3, 30, T.zomato]], 3); out(H1, T.ko - 0.06, 5);
+      const H2 = H('KO COMMISSION', 104, '#ff2d3f', '#3a0006'); words(H2, [[0, 2, T.ko], [3, 30, T.commission]], 7); out(H2, T.na2 - 0.06, 9);
+      const H3 = H('NA PET-POOJA 🚫', 104, '#fff', '#7a3a00'); words(H3, [[0, 2, T.na2], [3, 30, T.petpooja]], 11); out(H3, T.ko2 - 0.06, 13);
+      const H4 = H('KO HAR FEATURE', 100, '#ffb02e', '#3a1a00'); words(H4, [[0, 2, T.ko2], [3, 6, T.har], [7, 30, T.feature]], 15); out(H4, T.ka - 0.06, 18);
+      const H5 = H('KA BILL ✕', 140, '#ff2d3f', '#3a0006'); words(H5, [[0, 2, T.ka], [3, 30, T.bill]], 21);
+
+      // ================================================================== 0.02 NA ZOMATO — the pill swings back in on its chains
+      MK.drive(tl, 0, DUR, (lt) => { const c = st.cry > 0.5; const k = c ? 1 : 0; if ($('#s16-zp').dataset.k !== String(k)) { $('#s16-zp').innerHTML = RA.zomaato(760, { cry: c, id: 's16z' }); $('#s16-zp').dataset.k = String(k); } });
+      tl.fromTo('#s16-zw', { opacity: 1, y: -1300 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.2)', immediateRender: false }, T.na);
+      stl.fromTo(st, { swing: 1 }, { swing: 0, duration: 0.8, ease: 'elastic.out(1, 0.4)' }, T.na + 0.2);
+      // ================================================================== 0.74 KO COMMISSION — the coin launches, the bolt zaps it, ✕, ₹0, the pill falls
+      stl.fromTo(st, { coin: 0 }, { coin: 1, duration: 0.3, ease: 'power2.out' }, T.ko - 0.1);
+      stl.fromTo(st, { zap: 0 }, { zap: 1, duration: 0.25, ease: 'none' }, T.commission - 0.02);
+      tl.to('#s16-flash', { opacity: 0.9, duration: 0.03, yoyo: true, repeat: 1 }, T.commission);
+      FX.debris(tl, '#s16-deb', 540, 1120, T.commission + 0.02, { n: 22, seed: 4, colors: ['#ffcf33', '#c08a00', '#fff3b0'], size: [12, 34], power: 1500, gravity: 2600, dur: 0.9 });
+      RX.burstImgs(tl, '#s16-deb', 540, 1120, T.commission + 0.02, ['assets/gen3/coin.png'], { n: 8, seed: 6, size: [40, 80], power: 1200, gravity: 2600, dur: 0.8 });
+      FX.shock(tl, '#s16-deb', 540, 1120, T.commission + 0.02, { n: 3, color: 'rgba(255,75,92,.95)', size: 1100, dur: 0.5, width: 14 });
+      MK.shake(tl, '#s16-cam', T.commission + 0.02, { amp: 26, dur: 0.4, rot: 1 });
+      tl.set('#s16-x1', { opacity: 1 }, T.commission + 0.14);
+      RF.stamp(tl, '#s16-x1', T.commission + 0.14, { rot: -8, from: 3, dur: 0.12 });
+      tl.set('#s16-zero', { opacity: 1 }, T.commission + 0.3);
+      RF.stamp(tl, '#s16-zero', T.commission + 0.3, { rot: 6, from: 3, dur: 0.12 });
+      stl.fromTo(st, { cry: 0 }, { cry: 1, duration: 0.01 }, T.commission + 0.2);
+      tl.to('.s16-ch', { opacity: 0, duration: 0.05 }, T.commission + 0.6);
+      tl.to('#s16-zw', { y: 1500, duration: 0.45, ease: 'power3.in' }, T.commission + 0.62);
+      tl.to('#s16-zw', { opacity: 0, duration: 0.05 }, T.commission + 1.02);
+      stl.fromTo(st, { fall: 0 }, { fall: 1, duration: 0.45, ease: 'power3.in' }, T.commission + 0.62);
+      tl.to('#s16-x1', { y: 1500, rotation: 35, duration: 0.45, ease: 'power3.in' }, T.commission + 0.62);
+      tl.to('#s16-zero', { y: 1200, rotation: -25, duration: 0.45, ease: 'power3.in' }, T.commission + 0.7);
+      // ================================================================== 1.94 NA PET-POOJA — the POS rolls in, smug
+      tl.fromTo('#s16-pp', { opacity: 1, x: 1100, rotation: 20 }, { opacity: 1, x: 0, rotation: 0, duration: 0.32, ease: 'back.out(1.4)', immediateRender: false }, T.petpooja - 0.1);
+      MK.shake(tl, '#s16-cam', T.petpooja + 0.22, { amp: 12, dur: 0.22, rot: 0.4 });
+      // ================================================================== 2.82 KO HAR FEATURE KA — the bill prints, the belly swells per line
+      tl.fromTo('#s16-rc', { opacity: 1, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.25, ease: 'power2.out', immediateRender: false }, T.ko2);
+      const LT = [T.har, T.har + 0.16, T.feature, T.feature + 0.16, T.ka];
+      $$('#s16-rc .l').forEach((l, i) => {
+        tl.fromTo(l, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.12, ease: 'power3.out', immediateRender: false }, LT[i]);
+        stl.to(st, { belly: 1 + 0.09 * (i + 1), duration: 0.12, ease: 'back.out(3)' }, LT[i]);
+        RF.sparks(tl, '#s16-deb', 760, 1010 + i * 54, LT[i], { n: 4, seed: 30 + i, r: 80, size: 20, col: '#ffb02e' });
+      });
+      tl.fromTo('#s16-rc .tt', { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, T.ka + 0.08);
+      RB.count(tl, $('#s16-tot'), 0, 4195, T.ka + 0.08, 0.18, (v) => '₹' + Math.round(v).toLocaleString('en-IN') + '/mo 😱');
+      // ================================================================== 3.98 BILL — STOP hand, the belly pops, the bill tears, ✕
+      tl.fromTo('#s16-stop', { opacity: 1, x: 700, rotation: 25 }, { opacity: 1, x: 0, rotation: 0, duration: 0.14, ease: 'power4.in', immediateRender: false }, T.bill - 0.06);
+      tl.to('#s16-flash', { opacity: 0.8, duration: 0.03, yoyo: true, repeat: 1 }, T.bill + 0.08);
+      stl.to(st, { belly: 0.62, duration: 0.1, ease: 'power4.in' }, T.bill + 0.08);
+      FX.debris(tl, '#s16-deb', 260, 760, T.bill + 0.08, { n: 22, seed: 8, colors: ['#ffb02e', '#f07b00', '#5a2a00'], size: [10, 30], power: 1500, gravity: 2600, dur: 0.8 });
+      FX.shock(tl, '#s16-deb', 260, 760, T.bill + 0.08, { n: 3, color: 'rgba(255,176,46,.95)', size: 1000, dur: 0.5, width: 14 });
+      MK.shake(tl, '#s16-cam', T.bill + 0.08, { amp: 30, dur: 0.4, rot: 1.2 });
+      RF.tear(tl, '#s16-rc', T.bill + 0.14, { dx: 160, rot: 16, dur: 0.4, seed: 5, fall: 900 });
+      tl.set('#s16-x2', { opacity: 1 }, T.bill + 0.2);
+      RF.stamp(tl, '#s16-x2', T.bill + 0.2, { rot: 8, from: 3, dur: 0.12 });
+
+      // ================================================================== draw loop
+      const R = (() => { let s = 91; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+      const ZAP = []; { let x = 600, y = -40; ZAP.push([x, y]); while (y < 1120) { y += 70; x += (R() - 0.5) * 110; ZAP.push([x, y]); } ZAP[ZAP.length - 1] = [540, 1120]; }
+      let lastB = -1;
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        const w0 = T.commission + 0.25, wob = lt > w0 && lt < w0 + 0.32 ? -6 * Math.abs(Math.sin((lt - w0) * Math.PI / 0.08)) : 0;
+        gsap.set('#s16-zw', { rotation: Math.sin(lt * 9) * 14 * st.swing + wob + 35 * st.fall });
+        // the coin: up from the bottom, stops dead when the bolt hits
+        const cy = lerp(1800, 1120, st.coin);
+        gsap.set('#s16-coin', { x: 540, y: cy, rotation: lt * 400, opacity: st.coin > 0 && lt < T.commission + 0.02 ? 1 : 0 });
+        // the POS belly (one owner of its markup)
+        const b = Math.round(st.belly * 100) / 100; if (b !== lastB) { lastB = b; $('#s16-pp').innerHTML = RA.petpooja(900, { id: 's16pp', belly: b }); }
+        bgx.clearRect(0, 0, 1080, 1920);
+        fx.clearRect(0, 0, 1080, 1920);
+        if (st.zap > 0 && st.zap < 1) {
+          const a = st.zap < 0.3 ? 1 : (1 - st.zap) / 0.7 * (0.6 + 0.4 * Math.sin(lt * 80));
+          fx.save(); fx.lineJoin = 'round'; fx.strokeStyle = `rgba(255,255,255,${a})`; fx.lineWidth = 16; fx.shadowColor = '#ff4b5c'; fx.shadowBlur = 60; fx.beginPath(); ZAP.forEach(([x, y], k) => (k ? fx.lineTo(x, y) : fx.moveTo(x, y))); fx.stroke();
+          fx.strokeStyle = `rgba(255,75,92,${a})`; fx.lineWidth = 6; fx.stroke(); fx.restore();
+        }
+        if (lt > T.ko - 0.1 && lt < T.commission) RX.rings(bgx, 540, cy, lt, { n: 2, period: 0.4, r0: 100, r1: 220, color: '255,207,51', width: 4, a: 0.5 });
+        if (lt > T.bill + 0.08) RX.lines(fx, lt, { n: 14, dir: -1, a: 0.2 * Math.max(0, 1 - (lt - T.bill) * 2), seed: 4, y0: 400, y1: 1500 });
+      });
+      window.__timelines['s16'] = tl;
+    })();
+  </script>
+</template>

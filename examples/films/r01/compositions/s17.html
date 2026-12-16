@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #111; background: #ffd21f; }
+    #s17-grid { position: absolute; left: 0; top: 0; }
+    #s17-hd { position: absolute; left: 60px; top: 110px; font: 900 150px Inter, sans-serif; letter-spacing: -.07em; line-height: .88; z-index: 40; }
+    #s17-stage { position: absolute; inset: 0; perspective: 1600px; z-index: 20; }
+    #s17-hud { position: absolute; left: 600px; top: 470px; z-index: 40; opacity: 0; }
+    #s17-rec { display: flex; align-items: center; gap: 12px; font: 900 34px 'JetBrains Mono', monospace; }
+    #s17-rec i { width: 26px; height: 26px; border-radius: 13px; background: #e3261d; display: block; }
+    #s17-tm { font: 900 90px 'JetBrains Mono', monospace; letter-spacing: -.04em; }
+    #s17-trk { position: absolute; left: 60px; top: 1600px; width: 960px; height: 220px; z-index: 40; }
+    .s17-n { position: absolute; top: 40px; width: 120px; text-align: center; font: 800 24px Inter, sans-serif; }
+    .s17-n b { display: block; width: 70px; height: 70px; margin: 0 auto 10px; border-radius: 35px; background: #111; color: #ffd21f; display: grid; place-items: center; font: 900 30px Inter, sans-serif; }
+    #s17-bar { position: absolute; left: 60px; top: 74px; width: 840px; height: 10px; background: rgba(0,0,0,.2); }
+    #s17-fill { position: absolute; left: 60px; top: 74px; width: 840px; height: 10px; background: #111; transform-origin: 0 50%; }
+    .s17-flag { position: absolute; width: 120px; height: 150px; z-index: 60; opacity: 0; transform-origin: 10px 150px; }
+    .s17-tag { position: absolute; padding: 12px 22px; background: #e3261d; color: #fff; font: 900 38px Inter, sans-serif; border-radius: 14px; z-index: 60; opacity: 0; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1080" data-height="1920">
+    <canvas id="s17-grid" width="1080" height="1920"></canvas>
+    <div id="s17-hd">ASLI<br>TEST.</div>
+    <div id="s17-stage"></div>
+    <div id="s17-hud"><div id="s17-rec"><i></i>REC · TEST RUN</div><div id="s17-tm">00:00</div></div>
+    <div id="s17-trk"><i id="s17-bar"></i><i id="s17-fill"></i></div>
+    <svg class="s17-flag" id="s17-f1" viewBox="0 0 120 150"><rect x="6" y="0" width="8" height="150" fill="#111" /><path d="M14 6 L110 30 L14 60 Z" fill="#e3261d" /></svg>
+    <svg class="s17-flag" id="s17-f2" viewBox="0 0 120 150"><rect x="6" y="0" width="8" height="150" fill="#111" /><path d="M14 6 L110 30 L14 60 Z" fill="#e3261d" /></svg>
+    <div class="s17-tag" id="s17-t1">ATKE! login wall</div>
+    <div class="s17-tag" id="s17-t2">SURPRISE +₹75</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const stage = document.querySelector('#s17-stage');
+      // ---------- blueprint-ish grid that scrolls faster while testing
+      const gv = document.querySelector('#s17-grid'), gx = gv.getContext('2d'), st = { sp: 0.3, prog: 0, run: 0 };
+      let off = 0;
+      // ---------- "asli test": headline slams; the tester's phone rises
+      FX.extrude('#s17-hd', { depth: 12, color: '#b38f00', step: 2 });
+      tl.fromTo('#s17-hd', { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'power4.in' }, 0.5);
+      MK.shake(tl, '#s17-hd', 0.7, { amp: 14, dur: 0.3 });
+      // five real screens mounted in one phone — a speed-run flips through them
+      const SC = [APP.home({ cart: 0 }), APP.product({ k: 'milk', name: 'Fresh Toned Milk', size: '1 L', price: 60, mrp: 68 }), APP.cart(), APP.login({ title: 'Ruko! Account banao' }), APP.payment({ itemTotal: 110 })];
+      const { ph } = APP.phoneWith(stage, SC[0], { left: 90, top: 480, w: 480, h: 980, r: 72, b: 13, depth: 30 });
+      SC.slice(1).forEach((s, i) => { APP.mount(ph.scr, s, { z: 2 + i, w: ph.sw, h: ph.shh }); gsap.set(s, { opacity: 0 }); });
+      const pose = { rx: 14, ry: 30, y: 1300 };
+      stl.to(pose, { rx: 5, ry: 12, y: 0, duration: 0.6, ease: 'expo.out' }, 1.3);
+      // "apne phone se khud order karo": REC starts, timer runs, the track lights station by station
+      tl.fromTo('#s17-hud', { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 2.4);
+      tl.to('#s17-rec i', { opacity: 0.2, duration: 0.25, repeat: 11, yoyo: true }, 2.5);
+      FX.counter(tl, '#s17-tm', 0, 94, 2.6, 5.6, (v) => { const s = Math.round(v); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; });
+      const NM = ['Product', 'Cart', 'Login', 'Address', 'Payment'], trk = document.querySelector('#s17-trk'), N = NM.map((n, i) => { const d = document.createElement('div'); d.className = 's17-n'; d.style.left = (i * 210) + 'px'; d.innerHTML = `<b>${i + 1}</b>${n}`; trk.appendChild(d); return d; });
+      tl.fromTo(N, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.06, ease: 'back.out(2)' }, 2.6);
+      tl.fromTo('#s17-fill', { scaleX: 0 }, { scaleX: 0.5, duration: 2.6, ease: 'none' }, 2.9);
+      tl.to('#s17-fill', { scaleX: 1, duration: 1.0, ease: 'power2.in' }, 6.1);
+      // the speed-run: screens cut inside the phone (product → cart → LOGIN … → payment)
+      const cut = (i, t) => { tl.set(SC[i], { opacity: 1 }, t); tl.fromTo(SC[i], { y: 30 }, { y: 0, duration: 0.15, ease: 'power2.out' }, t); };
+      cut(1, 3.0); APP.tap(tl, APP.q(SC[1], 'cta'), 3.5); cut(2, 3.75); APP.tap(tl, APP.q(SC[2], 'cta'), 4.3); cut(3, 4.55);
+      stl.to(st, { sp: 2.2, duration: 0.3 }, 2.9);
+      [0, 1].forEach((i) => tl.fromTo(N[i].querySelector('b'), { backgroundColor: '#111111', color: '#ffd21f' }, { backgroundColor: '#1fbf5b', color: '#ffffff', duration: 0.1 }, 3.2 + i * 0.8));
+      // "kahan atke?": the run STALLS at login — red flag drops, the timer keeps bleeding
+      stl.to(st, { sp: 0, duration: 0.2 }, 5.6);
+      tl.fromTo(N[2].querySelector('b'), { backgroundColor: '#111111' }, { backgroundColor: '#e3261d', duration: 0.1 }, 5.7);
+      APP.type(tl, SC[3], 'email', 'ugh…', 5.0, 0.4);
+      tl.fromTo(APP.q(SC[3], 'err'), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 5.75);
+      MK.shake(tl, SC[3], 5.75, { amp: 12, dur: 0.35 });
+      gsap.set('#s17-f1', { left: 60 + 420 + 50 + 'px', top: '1470px' }); gsap.set('#s17-t1', { left: '430px', top: '1400px' });
+      tl.fromTo('#s17-f1', { opacity: 0, y: -600 }, { opacity: 1, y: 0, duration: 0.35, ease: 'bounce.out' }, 5.72);
+      MK.wiggle(tl, '#s17-f1', 6.07, 0.8, { props: { rotation: 8 }, freq: 3 });
+      tl.fromTo('#s17-t1', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(3)' }, 5.9);
+      // "kahan surprise mila?": jump to payment — the fees surprise; second flag
+      cut(4, 6.4);
+      ['f0', 'f1', 'f2'].forEach((f, i) => tl.fromTo(APP.q(SC[4], f), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 6.9 + i * 0.1));
+      ['total', 'grand'].forEach((k) => FX.counter(tl, APP.q(SC[4], k), 110, 185, 6.9, 0.6, (v) => '₹' + Math.round(v)));
+      tl.fromTo(N[4].querySelector('b'), { backgroundColor: '#111111' }, { backgroundColor: '#e3261d', duration: 0.1 }, 6.95);
+      gsap.set('#s17-f2', { left: 60 + 840 + 50 + 'px', top: '1470px' }); gsap.set('#s17-t2', { left: '640px', top: '1320px' });
+      tl.fromTo('#s17-f2', { opacity: 0, y: -600 }, { opacity: 1, y: 0, duration: 0.35, ease: 'bounce.out' }, 6.95);
+      MK.wiggle(tl, '#s17-f2', 7.3, 0.9, { props: { rotation: 8 }, freq: 3 });
+      tl.fromTo('#s17-t2', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(3)' }, 7.05);
+      MK.flash(tl, '#root', 6.98, { color: '#e3261d', peak: 0.25, dur: 0.2 });
+      // ---------- draw loop last
+      MK.drive(tl, 0, 8.5, (lt) => {
+        stl.seek(lt, true); off += 0; const o = lt * 40 + (lt > 2.9 ? Math.min(lt, 5.6) - 2.9 : 0) * 600;
+        gx.clearRect(0, 0, 1080, 1920); gx.strokeStyle = 'rgba(0,0,0,.08)'; gx.lineWidth = 2;
+        for (let x = 0; x < 1080; x += 60) { gx.beginPath(); gx.moveTo(x, 0); gx.lineTo(x, 1920); gx.stroke(); }
+        for (let y = -60; y < 1920; y += 60) { const yy = y + (o % 60); gx.beginPath(); gx.moveTo(0, yy); gx.lineTo(1080, yy); gx.stroke(); }
+        ph.setTilt(pose.rx + Math.sin(lt * 1.2), pose.ry + Math.sin(lt * 0.8) * 2, 0); gsap.set(ph.el, { y: pose.y + Math.sin(lt * 1.7) * 6 });
+      });
+      window.__timelines['s17'] = tl;
+    })();
+  </script>
+</template>

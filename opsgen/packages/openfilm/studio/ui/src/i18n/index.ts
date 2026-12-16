@@ -6,23 +6,41 @@
  * The language is the person's choice in Settings → General, kept in localStorage `openfilm.language`, or the
  * system's ("system", the default: the first of the browser's languages there is a table for, else English). It is
  * shown as `<html lang>`, which an app embedding Studio reads to match it.
+ *
+ * Only English is in the app's first script; another language's table (~150 KB each) is loaded when it is chosen,
+ * and the interface shows English for the moment it takes, then redraws in it.
  */
 import React from 'react';
 import { en } from './en.ts';
-import { es } from './es.ts';
-import { ja } from './ja.ts';
-import { ko } from './ko.ts';
-import { zhCN } from './zh-CN.ts';
 
 export const LANGUAGES = [
-  { code: 'en', name: 'English', words: en },
-  { code: 'zh-CN', name: '简体中文', words: zhCN },
-  { code: 'ja', name: '日本語', words: ja },
-  { code: 'ko', name: '한국어', words: ko },
-  { code: 'es', name: 'Español', words: es },
+  { code: 'en', name: 'English' },
+  { code: 'zh-CN', name: '简体中文' },
+  { code: 'ja', name: '日本語' },
+  { code: 'ko', name: '한국어' },
+  { code: 'es', name: 'Español' },
 ] as const;
 
 export type Language = (typeof LANGUAGES)[number]['code'];
+
+/** The tables loaded so far (English always), and how to load the others. */
+const TABLES = new Map<Language, unknown>([['en', en]]);
+const LOADERS: Record<Exclude<Language, 'en'>, () => Promise<unknown>> = {
+  'zh-CN': () => import('./zh-CN.ts').then((m) => m.zhCN),
+  ja: () => import('./ja.ts').then((m) => m.ja),
+  ko: () => import('./ko.ts').then((m) => m.ko),
+  es: () => import('./es.ts').then((m) => m.es),
+};
+const loading = new Map<Language, Promise<void>>();
+function load(language: Language): Promise<void> {
+  if (TABLES.has(language)) return Promise.resolve();
+  let p = loading.get(language);
+  if (!p) {
+    p = LOADERS[language as Exclude<Language, 'en'>]().then((t) => { TABLES.set(language, t); }, () => { loading.delete(language); });
+    loading.set(language, p);
+  }
+  return p;
+}
 export type LanguageChoice = Language | 'system';
 
 const KEY = 'openfilm.language';
@@ -49,7 +67,7 @@ export function phrasesUnder(path: string, language: Language = current()): stri
     else if (value && typeof value === 'object') for (const v of Object.values(value)) collect(v);
   };
   collect(node(en, path));
-  if (language !== 'en') collect(node(LANGUAGES.find((l) => l.code === language)?.words, path));
+  if (language !== 'en') collect(node(TABLES.get(language), path));
   return out;
 }
 
@@ -83,15 +101,19 @@ function current(): Language {
 
 /** The path in `language`'s table, else in English's, else the path itself. */
 export function lookup(path: string, language: Language = current()): string {
-  const words = LANGUAGES.find((l) => l.code === language)?.words;
+  const words = TABLES.get(language);
   return (words && language !== 'en' ? find(words, path) : null) ?? find(en, path) ?? path;
 }
 
 const listeners = new Set<() => void>();
 let shown: Language = current();
 
+/* a fresh object when a table arrives, so whoever draws with useT draws again in it */
+let revision = 0;
 function apply() {
-  shown = current();
+  const want = current();
+  if (!TABLES.has(want)) void load(want).then(() => { if (current() === want) { revision++; apply(); } });
+  shown = want;
   if (typeof document !== 'undefined') document.documentElement.lang = shown;
   for (const listener of listeners) listener();
 }
@@ -126,5 +148,6 @@ export function useLanguageChoice(): [LanguageChoice, (choice: LanguageChoice) =
 /** The translator for the language shown, steady until the language changes. */
 export function useT(): (path: string) => string {
   const language = useLanguage();
-  return React.useCallback((path: string) => lookup(path, language), [language]);
+  const rev = React.useSyncExternalStore(subscribe, () => revision, () => 0);
+  return React.useCallback((path: string) => lookup(path, language), [language, rev]);
 }

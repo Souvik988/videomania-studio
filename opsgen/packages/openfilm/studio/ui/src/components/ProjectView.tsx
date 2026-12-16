@@ -42,7 +42,7 @@ import { attrsOf, pasteAttrs, type AttrGroup, type CopiedAttrs } from '@/lib/cli
 import { cutPoints, nextCut } from '@/lib/timeline-nav';
 import { anyLocked, lockedEdits } from '@/lib/track-lock';
 import { placeMedia, type SourceRange } from '@/lib/media-place';
-import { BUILT_IN, TEXT_COMPONENT, builtInItem, cutTrack, cutsOf, defaultTextWords, fromLibrary, isLibraryClip, isTextClip, libraryItemOfClip, libraryBox, libraryDragItem, libraryUrl, nameOf, onCut, pageUrl, placedGroup, useLibraryIndex, withLook, withRootVars, type LibraryItem } from '@/lib/library';
+import { BUILT_IN, TEXT_COMPONENT, builtInItem, cutTrack, cutsOf, defaultTextWords, fromLibrary, isLibraryClip, isTextClip, libraryItemOfClip, libraryBox, libraryDragItem, libraryUrl, nameOf, onCut, pageUrl, placedGroup, prepareLibraryItem, useLibraryIndex, withLook, withRootVars, type LibraryItem } from '@/lib/library';
 import { LibraryDrawer, type LibraryActions, type SkillsRequest } from '@/components/library/LibraryDrawer';
 import type { CaptionsMake } from '@/components/library/CaptionsPane';
 import { LibraryTrial, type TemplatePreviewState } from '@/components/library/LibraryTrial';
@@ -99,7 +99,9 @@ import { cueClipId, cueEditOf, cueOf, cueStandIn, isCueClip, withCueBlocks, type
 
 import { useFilmSubtitles } from '@/lib/use-film-subtitles';
 import { DEFAULT_INSPECTOR, DOCK_GAP, DockPaneDivider, MIN_DOCK_H, MIN_INSPECTOR, MIN_STAGE_H, MIN_VIEWER, PaneDivider } from './PaneDivider';
-import { defaultWorkspace, workspaceChatWidth, workspaceGeometry, type WorkspaceLayout } from '@/lib/workspaces';
+import { defaultWorkspace, readWorkspaceLayout, workspaceChatWidth, workspaceGeometry, type WorkspaceLayout } from '@/lib/workspaces';
+/** The Edit page's own layout while another page shows (lib/edit-pages). */
+const EDIT_LAYOUT_KEY = 'opsgen.page.edit-layout.v1';
 import { useWorkspaceDraft, useWorkspaceLayouts } from '@/lib/use-workspaces';
 import { defaultDockTree, dockFrames, visibleDockPanels, type DockPanel } from '@/lib/workspace-dock';
 import { WorkspaceEditor, WorkspaceSeams } from './WorkspaceEditor';
@@ -122,6 +124,25 @@ import { useEditorTools } from './use-editor-tools';
 import { AudioMeters, METERS_W } from './AudioMeters';
 import { trackFlagStep, type SessionTimeline } from './OperationHistory';
 import { ProjectLayoutMenu } from './ProjectLayoutMenu';
+import { LeftRail } from './LeftRail';
+import { PageSwitcher, StructurePage, useEditPage } from './EditPages';
+import { AudioMixer } from './AudioMixer';
+import { ColorScopes } from './ColorScopes';
+import { BinPanel, type BinTab } from './BinPanel';
+import { ToolColumn } from './ToolColumn';
+import { BranchBar } from './BranchBar';
+import { ProjectPage } from './ProjectPage';
+import { SemanticEditor } from './SemanticEditor';
+import { SourceMonitor } from './SourceMonitor';
+import { KeyframePanel } from './KeyframePanel';
+import { JobPanel } from './JobPanel';
+import { AgentChat } from './AgentChat';
+import { Starfall } from './Starfall';
+import { SceneStrip } from './SceneStrip';
+import { Mascot } from './Mascot';
+import { transcriptWords } from '@/lib/transcript-cut';
+import { railShow } from '@/lib/left-rail';
+import { EDIT_PAGES, pageLayout, setEditPage, type EditPage } from '@/lib/edit-pages';
 import { ProjectHistoryButton, ProjectHistoryControls } from './ProjectHistoryControls';
 import { useProjectHistory } from './use-project-history';
 import { historyMoved } from '@/lib/project-history';
@@ -2054,6 +2075,27 @@ export function ProjectView({ projectId, onProject, onLeave }: {
     };
     return { actions, applyDrop, lookTargets };
   }, [language, selectedClips, editModel, projectId, addMedia, timelineTracks, edit, filmClipOf, editBlocks, editClips, playTextMotion, askTransition, t, toast, insertTemplate]);
+  React.useEffect(() => {
+    const addPreset = async (event: Event) => {
+      const { id, project, seconds, reply } = (event as CustomEvent<{
+        id: string; project: string; seconds: number; reply: (error?: string) => void;
+      }>).detail;
+      if (project !== projectId) return;
+      const item = builtInItem(`${BUILT_IN}/${id}`);
+      if (!item) { reply('Preset is unavailable in this project.'); return; }
+      try {
+        if (!await prepareLibraryItem(item.id)) { reply('This preset could not be fetched.'); return; }
+        pause();
+        const targetMs = Math.max(0, Math.min(seconds * 1000, player.current.duration * 1000));
+        seek(targetMs);
+        timeRef.current = targetMs;
+        library.actions.add(item);
+        reply();
+      } catch (error) { reply(error instanceof Error ? error.message : String(error)); }
+    };
+    window.addEventListener('opsgen:apply-preset', addPreset);
+    return () => window.removeEventListener('opsgen:apply-preset', addPreset);
+  }, [projectId, library, pause, seek]);
   /* clips (and files) kept to use again in any project (lib/saved, studio/server/saved.mjs): the timeline's, the
      picture's and the media pane's "Add to Saved" */
   const saveThings = React.useCallback(async (what: Parameters<typeof api.save>[1], n: number) => {
@@ -2755,6 +2797,82 @@ export function ProjectView({ projectId, onProject, onLeave }: {
     updateWorkspace(next); applyHostWorkspace(next);
   };
   const resetWorkspace = () => applyWorkspace(defaultWorkspace(workspaceMode));
+  /* the editor's pages (lib/edit-pages): each a layout over the Edit page's own, which is kept to come back to */
+  const editPage = useEditPage();
+  const [binOpen, setBinOpen] = React.useState(false);
+  const [binTab, setBinTab] = React.useState<BinTab>('media');
+  const [binQuery, setBinQuery] = React.useState('');
+  const [semanticOn, setSemanticOn] = React.useState(false);
+  /* Agent mode (the chat beside the film, the living background) or Editor mode; kept per viewer */
+  /* Editor unless the person chose Agent (on Create, or with the toggle): an existing project opens on its timeline */
+  const [agentMode, setAgentModeState] = React.useState(() => { try { return localStorage.getItem('opsgen.mode.v1') === 'agent'; } catch { return false; } });
+  const setAgentMode = (on: boolean) => { setAgentModeState(on); try { localStorage.setItem('opsgen.mode.v1', on ? 'agent' : 'editor'); } catch { /* */ } };
+  const [agentBusy, setAgentBusy] = React.useState(false);
+  /* Editor mode: the same chat behind Octo's button */
+  const [chatOpen, setChatOpen] = React.useState(false);
+  const [chatSeed, setChatSeed] = React.useState<{ text: string; n: number } | null>(null);
+  const ask = (text: string) => setChatSeed((s) => ({ text, n: (s?.n ?? 0) + 1 }));
+  const [kfOpen, setKfOpen] = React.useState(false);
+  const [sourceItem, setSourceItem] = React.useState<{ path: string; name: string; kind: 'video' | 'image' | 'audio' } | null>(null);
+  const semanticTracks = React.useMemo(() => captionRows.map((r) => ({ src: r.captions!.src, label: r.captions!.label ?? r.badge ?? 'Captions' })), [captionRows]);
+  const wordsOf = React.useCallback((src: string) => { const v = cuesOf(src); return v ? transcriptWords(v) : []; }, [cuesOf]);
+  const pageWas = React.useRef<EditPage>('edit');
+  const editLayoutRef = React.useRef<WorkspaceLayout | null>(null);
+  React.useEffect(() => {
+    const was = pageWas.current;
+    pageWas.current = editPage;
+    if (was === editPage || canvasOpen) return;
+    if (was === 'edit') {
+      editLayoutRef.current = workspaceLayout;
+      /* kept aside so a reload on another page comes back to the Edit page's own layout, not that page's */
+      try { localStorage.setItem(EDIT_LAYOUT_KEY, JSON.stringify(workspaceLayout)); } catch { /* a convenience */ }
+    }
+    applyWorkspace(pageLayout(editPage, editLayoutRef.current ?? workspaceLayout));
+    if (editPage === 'edit') { editLayoutRef.current = null; try { localStorage.removeItem(EDIT_LAYOUT_KEY); } catch { /* */ } }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editPage]);
+  /* Agent mode folds the editor away (timeline, inspector, layers, library) for people who do not edit; Editor
+     brings the person's own layout back exactly (kept aside while in Agent mode) */
+  const MODE_LAYOUT_KEY = 'opsgen.mode.editor-layout.v1';
+  React.useEffect(() => {
+    if (canvasOpen) return;
+    try {
+      if (agentMode) {
+        if (!localStorage.getItem(MODE_LAYOUT_KEY)) localStorage.setItem(MODE_LAYOUT_KEY, JSON.stringify(workspaceLayout));
+        if (workspaceLayout.timeline || workspaceLayout.inspector || workspaceLayout.layers || workspaceLayout.assets)
+          applyWorkspace({ ...workspaceLayout, timeline: false, inspector: false, layers: false, assets: false });
+      } else {
+        const raw = localStorage.getItem(MODE_LAYOUT_KEY);
+        localStorage.removeItem(MODE_LAYOUT_KEY);
+        const kept = raw ? readWorkspaceLayout(JSON.parse(raw)) : null;
+        if (kept && kept.mode === workspaceMode) applyWorkspace(kept);
+      }
+    } catch { /* a convenience */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [agentMode]);
+  /* opened on the Edit page after leaving it on another: its own layout back */
+  React.useEffect(() => {
+    if (canvasOpen) return;
+    try {
+      const raw = localStorage.getItem(EDIT_LAYOUT_KEY);
+      if (!raw) return;
+      localStorage.removeItem(EDIT_LAYOUT_KEY);
+      const kept = readWorkspaceLayout(JSON.parse(raw));
+      if (kept && kept.mode === workspaceMode) applyWorkspace(kept);
+    } catch { /* a convenience */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  React.useEffect(() => {
+    const key = (event: KeyboardEvent) => {
+      if (!event.shiftKey || event.ctrlKey || event.metaKey || event.altKey || isTypingTarget(event.target)) return;
+      const n = /^Digit([1-6])$/.exec(event.code);
+      if (!n) return;
+      event.preventDefault();
+      setEditPage(EDIT_PAGES[Number(n[1]) - 1]!);
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, []);
   const beginLayoutEdit = () => layoutDraft.begin({ ...workspaceLayout, tree: workspaceLayout.tree ?? defaultDockTree({ ...workspaceLayout, chatWidth:hostPanel?.width || workspaceLayout.chatWidth, inspectorWidth:inspectorShownWidth, layersWidth:layersShown ? layersShownWidth : layersWidth }, timelineShownHeight) });
   const cancelLayoutEdit = () => { layoutDraft.close(); applyHostWorkspace(storedWorkspace); };
   const finishLayoutEdit = () => { const next = layoutDraft.draft; if (!next) return; layoutDraft.close(); commitWorkspace(next); applyHostWorkspace(next); };
@@ -2775,7 +2893,7 @@ export function ProjectView({ projectId, onProject, onLeave }: {
   const editDock = dockOf(editPrefs);
   const canvasDock = dockOf(canvasPrefs);
   const dockGeometry = canvasOpen ? canvasDock : editDock;
-  const chatWidth = dockGeometry.inset[workspacePrefs.chatSide];
+  const chatWidth = dockGeometry.inset[workspacePrefs.chatSide] - (workspacePrefs.chatSide === 'left' ? dockGeometry.rail.width : 0);
   const chatLibraryRect = chatBounds ?? { left: workspacePrefs.chatSide === 'right' ? workspaceViewport.width - chatWidth : 0,
     top: HOST_PANEL_TOP, width: chatWidth, height: workspaceViewport.height - HOST_PANEL_TOP };
   const independentLibrary = workspacePrefs.libraryDock !== 'chat' || !hostAssets;
@@ -4557,6 +4675,13 @@ export function ProjectView({ projectId, onProject, onLeave }: {
             <div className={studioHost?.tabs ? tabStyles.system : 'pointer-events-auto relative flex min-w-0 items-center'}><AppMenu onSettings={setSettingsOpen} /></div>
             {studioHost?.tabs ? <ProjectTabs current={projectTitle} onProjects={() => setProjectsOpen(true)} onRenameCurrent={startRename} onCoverCurrent={coverFromFrame} /> : null}
             <div className="pointer-events-auto relative flex min-w-0 items-center gap-1">
+              {!canvasOpen ? (
+                <div className="oc oc-seg" role="tablist" aria-label="Mode" data-mode-switch="">
+                  <button type="button" role="tab" aria-pressed={agentMode} onClick={() => setAgentMode(true)}>Agent</button>
+                  <button type="button" role="tab" aria-pressed={!agentMode} onClick={() => setAgentMode(false)}>Editor</button>
+                </div>
+              ) : null}
+              {!canvasOpen ? <BranchBar history={history} /> : null}
               <UpdateButton />
               <WebUpdateButton />
               {!studioHost && <Tooltip label={t('desktop.title')} side="bottom">
@@ -4568,7 +4693,13 @@ export function ProjectView({ projectId, onProject, onLeave }: {
               </Tooltip>}
             </div>
             <div className="min-w-0 flex-1" />
+            {!canvasOpen && studioHost?.tabs ? (
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <div className="pointer-events-auto"><PageSwitcher disabled={Boolean(layoutDraft.draft)} /></div>
+              </div>
+            ) : null}
             <div className="pointer-events-auto flex min-w-0 items-center justify-end gap-1">
+              {!canvasOpen && !studioHost?.tabs ? <PageSwitcher disabled={Boolean(layoutDraft.draft)} /> : null}
               {/* the edit's own: its panes, its versions, its export (the canvas has its own bars) */}
               <ProjectLayoutMenu className={TOP_BTN}
                 value={workspaceLayout} onChange={applyWorkspace} onReset={resetWorkspace}
@@ -4599,11 +4730,69 @@ export function ProjectView({ projectId, onProject, onLeave }: {
             <div aria-hidden className="shrink-0 self-stretch" style={{ width: 'var(--titlebar-right-x)' }} />
           </div>
 
+          {!canvasOpen ? <JobPanel projectId={projectId} /> : null}
+          {!canvasOpen && !editFree && dockGeometry.rail.width ? (
+            <LeftRail left={dockGeometry.rail.left} libraryOpen={libraryOpen} onLibrary={openLibrary} hasChat={Boolean(hostPanel)}
+              binOpen={binOpen} onBin={setBinOpen}
+              panes={{ inspector: inspectorOpen, layers: layersPaneOpen, chat: Boolean(hostPanel?.open) }}
+              onPane={(pane, open) => pane === 'inspector' ? setInspectorOpen(open) : pane === 'layers' ? setLayersPaneOpen(open) : applyWorkspace({ ...workspaceLayout, chat: open })} />
+          ) : null}
           {/* the panes, edge to edge on the board of lines (--dock-line): a line under the top bar, and one beside the
               app's own panel (lib/host.ts `panel`), which sits left of this, under the top bar: room left for it */}
           <section ref={dockColRef} inert={canvasOpen} aria-hidden={canvasOpen} className="relative flex min-h-0 min-w-0 flex-col bg-[var(--dock-line)]"
             style={{ gridArea: 'main', paddingTop: DOCK_GAP, ...(editFree ? null : insetStyle(editDock)), ...(canvasOpen ? { visibility: 'hidden', opacity: 0 } : null) }}>
-            <div ref={viewerRowRef} className="relative flex min-h-0 min-w-0 flex-1 flex-row" style={{ order: editPrefs.timelineEdge === 'top' ? 2 : 0 }}>
+            <div ref={viewerRowRef} data-agent-mode={agentMode && !canvasOpen ? '' : undefined} className="relative isolate flex min-h-0 min-w-0 flex-1 flex-row" style={{ order: editPrefs.timelineEdge === 'top' ? 2 : 0 }}>
+              {agentMode && !canvasOpen ? <Starfall busy={agentBusy} /> : null}
+              {agentMode && !canvasOpen && editPage !== 'project' ? (
+                <>
+                  <div className="absolute inset-y-1 left-1 z-[9] w-[420px] max-w-[46%] overflow-hidden rounded-[12px] border border-[var(--oc-border)]" style={{ boxShadow: 'var(--oc-shadow-overlay)' }}>
+                    <AgentChat projectId={projectId} onBusy={setAgentBusy} seed={chatSeed} />
+                  </div>
+                  <div className="absolute bottom-1 right-1 z-[8] max-w-[calc(54%-12px)] rounded-[12px] border border-[var(--oc-border)] bg-[var(--oc-bg)]/90" style={{ left: 'calc(min(420px, 46%) + 10px)' }}>
+                    <SceneStrip projectId={projectId} tracks={shownTracks} timeMs={timeMs} onSeek={(ms) => seek(ms)} onAsk={ask} />
+                  </div>
+                </>
+              ) : null}
+              {!agentMode && !canvasOpen && chatOpen ? (
+                <div className="absolute inset-y-1 right-1 z-[9] w-[380px] max-w-[45%] overflow-hidden rounded-[12px] border border-[var(--oc-border)]" style={{ boxShadow: 'var(--oc-shadow-overlay)' }}>
+                  <AgentChat projectId={projectId} onBusy={setAgentBusy} seed={chatSeed} onClose={() => setChatOpen(false)} />
+                </div>
+              ) : null}
+              {!agentMode && !canvasOpen && !chatOpen ? (
+                <button type="button" data-octo-button="" aria-label="Ask Octo" title="Ask Octo to edit" onClick={() => setChatOpen(true)}
+                  className="absolute bottom-3 right-3 z-[9] flex items-center gap-2 rounded-[12px] border border-[rgba(255,106,61,.4)] bg-[var(--oc-card)] py-1 pl-1 pr-3 text-[12.5px] font-medium transition-transform hover:-translate-y-0.5" style={{ boxShadow: '0 0 24px -8px rgba(255,59,48,.6)' }}>
+                  <Mascot mood={agentBusy ? 'cut' : 'idle'} size={32} /> Ask Octo
+                </button>
+              ) : null}
+              {editPage === 'audio' && !canvasOpen ? (
+                <AudioMixer tracks={shownTracks} levels={tools.levels} playing={playing} timeMs={timeMs} edit={editOps}
+                  solo={tools.timeline.solo.tracks} onSolo={(i) => tools.timeline.solo.onToggle(i, false)} />
+              ) : null}
+              {editPage === 'color' && !canvasOpen ? <ColorScopes projectId={projectId} tracks={shownTracks} timeMs={timeMs} playing={playing} /> : null}
+              {binOpen && !canvasOpen ? (
+                <div className="absolute inset-y-1 left-1 z-[7] w-[440px] max-w-[60%]">
+                  <BinPanel tab={binTab} onTab={setBinTab} onClose={() => setBinOpen(false)} listing={listing} tracks={shownTracks}
+                    markers={tools.markers} onSeek={(ms) => seek(ms)} onSelect={(b) => setSelectedKeys([b.clipId ?? b.id])} totalMs={totalMs} projectId={projectId} query={binQuery} onSource={setSourceItem} />
+                </div>
+              ) : null}
+              {editPage === 'project' && !canvasOpen ? (
+                <ProjectPage projectId={projectId} projectTitle={title ?? ''} tracks={shownTracks} versions={history.state?.versions.length ?? 0}
+                  onEdit={() => setEditPage('edit')}
+                  onExport={() => { setEditPage('edit'); if (totalMs > 0 && !previewError) setExportOpen(true); }}
+                  onOpenBin={(tab, q) => { setEditPage('edit'); setBinTab(tab); setBinQuery(q); setBinOpen(true); }}
+                  onOpenLibrary={(cat) => { setEditPage('edit'); railShow(cat); openLibrary(true); }}
+                  interchange={() => ({ name: title || 'film', fps: projectFps, width: film.film?.stage?.w ?? 1920, height: film.film?.stage?.h ?? 1080, root: loaded?.project.path ?? '', tracks: shownTracks })} />
+              ) : null}
+              {sourceItem && !canvasOpen && editPage !== 'project' ? <SourceMonitor key={sourceItem.path} {...sourceItem} timeMs={timeMs} edit={editOps} fps={projectFps} onClose={() => setSourceItem(null)} /> : null}
+              {kfOpen && !canvasOpen && editPage !== 'project' ? (() => {
+                const picked = shownTracks.flatMap((tr) => tr.blocks.map((b) => ({ b, tr }))).find(({ b }) => selectedKeys.includes(b.clipId ?? b.id));
+                const clip = picked && picked.tr.docIndex != null ? film.film?.tracks[picked.tr.docIndex]?.clips.find((c) => c.id === picked.b.clipId) : undefined;
+                return <KeyframePanel block={picked?.b ?? null} style={clip?.style ?? ''} keyframes={film.film?.keyframes ?? {}} timeMs={timeMs} onSeek={(ms) => seek(ms)} onClose={() => setKfOpen(false)} />;
+              })() : null}
+              {editPage === 'structure' && !canvasOpen ? (
+                <StructurePage projectId={projectId} tracks={shownTracks} totalMs={totalMs} timeMs={timeMs} onSeek={(ms) => seek(ms)}
+                  onSelect={(b) => setSelectedKeys([b.clipId ?? b.id])} />
+              ) : null}
               {layersShown ? (
                 <>
                   <div ref={layersPaneRef} className={`${PANE} shrink-0 bg-[var(--bg-panel)]`} data-workspace-layers style={{ width: layersShownWidth, order: editPrefs.layersSide === 'left' ? 10 : 70, ...freeStyle('layers') }}>
@@ -4922,7 +5111,11 @@ export function ProjectView({ projectId, onProject, onLeave }: {
             {timelineOpen && value ? (
               <div className={`${PANE} shrink-0 bg-[var(--bg-panel)]`} data-workspace-timeline style={{ height: timelineShownHeight, order: editPrefs.timelineEdge === 'top' ? 0 : 2, ...freeStyle('timeline') }}
                 onPointerDownCapture={() => { dismissLibraryPreview.current(); if (pickedMedia) pickMedia(null); }}>
-                <div className="absolute inset-0 flex min-h-0 min-w-0 flex-col" data-timeline-scope="main" style={{ right: METERS_W }}>
+                <div className="absolute inset-y-0 left-0 z-[2] flex"><ToolColumn commands={timelineCommands}
+                  onLibrary={(cat) => { railShow(cat); openLibrary(true); }} onMarker={() => tools.timeline.onAddMarker()}
+                  semantic={semanticOn} onSemantic={setSemanticOn} keyframes={kfOpen} onKeyframes={setKfOpen} /></div>
+                {semanticOn ? <div className="absolute inset-y-0 z-[3]" style={{ left: 36, right: METERS_W }}><SemanticEditor tracks={semanticTracks} wordsOf={wordsOf} timeMs={timeMs} onSeek={(ms) => seek(ms)} onCut={cutRanges} /></div> : null}
+                <div className="absolute inset-0 flex min-h-0 min-w-0 flex-col" data-timeline-scope="main" style={{ right: METERS_W, left: 36 }}>
                   <Timeline
                     blockMenuExtra={timelineMenuExtra}
                     chat={timelineChat}

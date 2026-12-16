@@ -1,0 +1,111 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 59.94,
+  "duration": 19.31,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 7,
+  "cuts_per_sec": 0.363,
+  "asl": 2.738,
+  "p10": 1.228,
+  "p50": 2.135,
+  "p90": 4.724,
+  "first_cut": 2.135
+ },
+ "energy": {
+  "mean": 0.253,
+  "events_per_sec": 0.311,
+  "event_gap_p50": 1.301,
+  "curve": [
+   0.087,
+   0.251,
+   0.269,
+   0.315,
+   0.25,
+   0.122,
+   0.157,
+   0.284,
+   0.34,
+   0.247,
+   0.256,
+   0.554,
+   0.333,
+   0.129,
+   1.0,
+   0.372,
+   0.025,
+   0.015,
+   0.059,
+   0.0
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 10,
+  "spikes_per_10s": 5.18
+ },
+ "frame": {
+  "graphic_density": 0.0981,
+  "face_share": 0.103,
+  "luma": 0.845,
+  "contrast": 0.098,
+  "saturation": 0.028,
+  "ground": "light",
+  "palette": [
+   {
+    "hex": "#fdfdfd",
+    "share": 0.658
+   },
+   {
+    "hex": "#d2d1cf",
+    "share": 0.157
+   },
+   {
+    "hex": "#9e9795",
+    "share": 0.075
+   },
+   {
+    "hex": "#232229",
+    "share": 0.056
+   },
+   {
+    "hex": "#645d61",
+    "share": 0.055
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.087,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -16.5,
+   "lra": 2.0,
+   "true_peak": 1.9
+  },
+  "hits_per_10s": 14.0,
+  "silence_share": 0.0,
+  "bpm": 117.0,
+  "dynamics_db": 9.0
+ },
+ "id": "rf-07",
+ "name": "Silver 3D AI icons",
+ "family": "ui-3d",
+ "tags": [
+  "graphic-heavy",
+  "light-ground",
+  "muted"
+ ],
+ "source": "07_futuristic-ai-motion-graphics-animation-created-in_628604060534847487.mp4",
+ "notes": "Silver/greyscale 3D icons and light UI (phone, robot, clipboard, ChatGPT mark); big serif plus italic words ('AI is EVERYWHERE', 'ART'); one hero object per beat on soft circles; news-clipping card; creator pill bottom-left. Build: monochrome 3D objects, serif+italic type, one idea per beat.",
+ "family_measured": "kinetic-graphics",
+ "look": [
+  "silver",
+  "icons",
+  "ai"
+ ]
+}

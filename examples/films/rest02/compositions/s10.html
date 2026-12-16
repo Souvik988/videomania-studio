@@ -1,0 +1,256 @@
+<template>
+  <!-- s10 · 65.70–70.58 · "Aur yahi app... ghar pe bhi. Android aur iPhone pe, aapke naam se."
+       · 0.02 AUR YAHI APP — the Tadka House phone (the same welcome screen from table 5) drops in spinning a full turn
+         in 3D and lands with a shock; "AUR · YAHI · APP" slams one word per beat.
+       · 1.06 GHAR PE BHI — a PORTAL rips open from the phone's screen: a circle grows out of it and the restaurant
+         becomes a cosy living room on a rainy night (plate_home, real rain on the window, the lamp flickers); the screen
+         itself irises into the HOME ordering screen; a "🛵 Order on the way!" toast pops; Souvik slides in on his
+         ottoman, feet up, phone in hand: "Ghar pe Tadka 😋".
+       · 2.06 ANDROID / 2.78 IPHONE — the living room folds away; the one phone SPLITS into two: a Play-Store-style
+         listing slams in from the left on "Android", an App-Store-style listing from the right on "iPhone"; chips land
+         above each; the finger hits Install → progress fills → Open, then GET → Open.
+       · 3.62 AAPKE NAAM SE — both phones whip off; a giant app icon crashes in from the camera; a 3D ring "AAPKA NAAM ·
+         AAPKA APP" orbits it; the name under it is a slot machine (Sharma Dhaba → Biryani Mahal → … ) that clunks onto
+         "Tadka House"; a crown drops on the icon; the developer line "Zomato" gets struck and "Tadka House ✓" stamps
+         in; Souvik points straight at you: "Aapka naam! 😎". -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #2a0710; font-family: Inter, sans-serif; color: #fff; }
+    #s10-bg { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 52%, rgba(255,120,80,.28), rgba(0,0,0,0) 70%), repeating-conic-gradient(from 0deg at 50% 52%, rgba(255,179,71,.06) 0 6deg, rgba(0,0,0,0) 6deg 12deg); }
+    #s10-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #s10-home { position: absolute; inset: 0; z-index: 4; overflow: hidden; }
+    #s10-home img { position: absolute; left: -100px; top: 0; width: 1280px; height: 1920px; transform-origin: 640px 900px; }
+    #s10-home:after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(10,4,6,.55), rgba(10,4,6,0) 28%, rgba(10,4,6,0) 70%, rgba(10,4,6,.5)); }
+    #s10-bgfx, #s10-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s10-bgfx { z-index: 6; } #s10-fx { z-index: 88; }
+    #s10-ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 7; pointer-events: none; }
+    #s10-p0, #s10-pa, #s10-pi { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+    #s10-toast { position: absolute; left: 250px; top: 430px; z-index: 58; opacity: 0; padding: 18px 26px; border-radius: 26px; background: rgba(255,255,255,.96); color: #1a1a1a; font: 900 34px Inter; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.45); display: flex; align-items: center; gap: 14px; }
+    #s10-toast small { display: block; font: 700 20px Inter; color: #777; }
+    #s10-relax { position: absolute; left: 520px; top: 1270px; height: 640px; z-index: 60; opacity: 0; transform-origin: 50% 100%; }
+    #s10-relax img { display: block; height: 100%; filter: drop-shadow(0 26px 26px rgba(0,0,0,.55)); }
+    .s10-chip { position: absolute; top: 520px; z-index: 62; opacity: 0; height: 86px; padding: 0 30px; border-radius: 43px; display: flex; align-items: center; gap: 12px; font: 900 40px Inter; letter-spacing: .02em; white-space: nowrap; box-shadow: 0 18px 34px rgba(0,0,0,.45); }
+    #s10-ca { left: 60px; background: #0b8043; color: #fff; }
+    #s10-ci { left: 600px; background: #fff; color: #111; }
+    #s10-icon { position: absolute; left: 330px; top: 590px; width: 420px; height: 420px; border-radius: 96px; z-index: 64; opacity: 0; background: linear-gradient(160deg, #fff3e0, #ffd9a8 60%, #f4b770); box-shadow: 0 50px 90px rgba(0,0,0,.6), inset 0 -16px 0 rgba(0,0,0,.08), inset 0 6px 0 rgba(255,255,255,.7); display: flex; align-items: center; justify-content: center; }
+    #s10-icon .gl { position: absolute; inset: 0; border-radius: 96px; overflow: hidden; }
+    #s10-icon .gl i { position: absolute; top: -40%; left: -60%; width: 40%; height: 180%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); transform: rotate(20deg); }
+    #s10-crown { position: absolute; left: 600px; top: 470px; z-index: 66; opacity: 0; font-size: 170px; line-height: 1; filter: drop-shadow(0 18px 20px rgba(0,0,0,.5)); transform-origin: 50% 100%; }
+    #s10-orb { position: absolute; inset: 0; z-index: 65; pointer-events: none; }
+    #s10-slot { position: absolute; left: 90px; top: 1090px; width: 900px; height: 150px; z-index: 64; opacity: 0; border-radius: 34px; overflow: hidden; background: linear-gradient(#120306, #3a0a12 30%, #3a0a12 70%, #120306); box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 0 0 4px #ffb347; }
+    #s10-reel { position: absolute; left: 0; top: 0; width: 100%; }
+    #s10-reel div { height: 150px; display: flex; align-items: center; justify-content: center; font: 900 92px Inter; letter-spacing: -.03em; color: #fff3e0; white-space: nowrap; }
+    #s10-reel div.win { color: #ffcf33; }
+    #s10-slot:after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.6)); }
+    #s10-dev { position: absolute; left: 150px; top: 1290px; z-index: 64; opacity: 0; height: 90px; padding: 0 30px; border-radius: 45px; background: #fff; color: #222; display: flex; align-items: center; gap: 16px; font: 800 36px Inter; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.45); }
+    #s10-dev s { position: relative; text-decoration: none; color: #888; }
+    #s10-dev s i { position: absolute; left: -6px; right: -6px; top: 50%; height: 7px; margin-top: -3px; background: #e53935; border-radius: 4px; transform-origin: 0 50%; transform: scaleX(0); }
+    #s10-dev b { font: 900 38px Inter; color: #127a3e; opacity: 0; display: inline-block; }
+    #s10-mas { position: absolute; left: -10px; top: 1380px; height: 560px; z-index: 74; opacity: 0; transform-origin: 50% 100%; }
+    #s10-mas img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(0,0,0,.55)); }
+    .s10-bub { position: absolute; z-index: 76; padding: 18px 28px; border-radius: 30px; background: #fff; color: #2a1408; font: 900 44px Inter; white-space: nowrap; box-shadow: 0 16px 30px rgba(0,0,0,.4); opacity: 0; transform-origin: 30% 100%; }
+    .s10-bub:after { content: ''; position: absolute; left: 60px; bottom: -22px; border: 14px solid transparent; border-top: 16px solid #fff; }
+    #s10-deb { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+    #s10-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 92; pointer-events: none; }
+    #s10-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s10-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div id="s10-bg"></div>
+    <div id="s10-cam">
+      <div id="s10-home"><img src="assets/gen3/plate_home.png" /></div>
+      <canvas id="s10-bgfx" width="1080" height="1920"></canvas>
+      <canvas id="s10-ring" width="1080" height="1920"></canvas>
+      <div id="s10-p0"></div>
+      <div id="s10-pa"></div>
+      <div id="s10-pi"></div>
+      <div id="s10-toast"><span style="font-size:52px">🛵</span><div>Order on the way!<small>Tadka House · 28 min</small></div></div>
+      <div id="s10-relax"><img src="assets/gen3/m-relax.png" /></div>
+      <div class="s10-bub" id="s10-b0" style="left:470px;top:1150px">Ghar pe Tadka 😋</div>
+      <div class="s10-chip" id="s10-ca"><span style="font-size:46px">🤖</span>ANDROID</div>
+      <div class="s10-chip" id="s10-ci"><span style="font-size:46px">🍎</span>iPHONE</div>
+      <div id="s10-orb"></div>
+      <div id="s10-icon"><div class="gl"><i></i></div><span id="s10-mk"></span></div>
+      <div id="s10-crown">👑</div>
+      <div id="s10-slot"><div id="s10-reel"></div></div>
+      <div id="s10-dev">Developer: <s>Zomato<i></i></s><b>Tadka House ✓</b></div>
+      <div id="s10-mas"><img src="assets/gen2/m-point.png" /></div>
+      <div class="s10-bub" id="s10-b1" style="left:330px;top:1420px">Aapka naam! 😎</div>
+      <div id="s10-deb"></div>
+    </div>
+    <div id="s10-hd"></div>
+    <canvas id="s10-fx" width="1080" height="1920"></canvas>
+    <div id="s10-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q);
+      const DUR = 4.88;
+      const T = { aur: 0.02, yahi: 0.22, app: 0.54, ghar: 1.06, pe: 1.26, bhi: 1.42, android: 2.06, aur2: 2.58, iphone: 2.78, pe2: 3.18, aapke: 3.62, naam: 3.98, se: 4.22 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s10-bgfx').getContext('2d'), rgx = $('#s10-ring').getContext('2d'), fx = $('#s10-fx').getContext('2d');
+      const st = { spin: 1, portal: 0, homeOn: 1, zoom: 1, orbit: 0, orbOn: 0, reel: 0, rain: 0 };
+
+      // ================================================================== build: the table-5 phone, two store phones
+      const PB = 14;
+      const { ph: p0, s: wel } = APP.phoneWith($('#s10-p0'), RB.welcome(), { left: 290, top: 560, w: 500, h: 1040, r: 74, b: PB, depth: 32, color: '#3a0a12' });
+      const K0 = p0.sw / 390, pg0 = (sx, sy) => [290 + PB + sx * K0, 560 + PB + sy * K0];
+      const home = RB.home(); APP.mount(p0.scr, home, { z: 5, w: p0.sw, h: p0.shh }); gsap.set(home, { clipPath: 'circle(0px at 195px 420px)' });
+      const PW = 470, PH = 978, PAL = 40, PIL = 570, PTOP = 640;
+      const { ph: pa, s: sa } = APP.phoneWith($('#s10-pa'), RB.store('android'), { left: PAL, top: PTOP, w: PW, h: PH, r: 70, b: PB, depth: 30, color: '#1d3b2a' });
+      const { ph: pi, s: si } = APP.phoneWith($('#s10-pi'), RB.store('ios'), { left: PIL, top: PTOP, w: PW, h: PH, r: 70, b: PB, depth: 30, color: '#d9dbe0' });
+      const KA = pa.sw / 390, pgA = (sx, sy) => [PAL + PB + sx * KA, PTOP + PB + sy * KA], pgI = (sx, sy) => [PIL + PB + sx * KA, PTOP + PB + sy * KA];
+      const AQ = (k) => RB.q(sa, k), IQ = (k) => RB.q(si, k), HQ = (k) => RB.q(home, k);
+      gsap.set([p0.el, pa.el, pi.el], { opacity: 0 });
+      gsap.set('#s10-home', { clipPath: 'circle(0px at 540px 1060px)' });
+      $('#s10-mk').innerHTML = RA.mark(300);
+      // the slot reel: fast names, lands on Tadka House (last)
+      const NAMES = ['Sharma Dhaba', 'Biryani Mahal', 'Udupi Cafe', 'Punjabi Tadka', 'Momo Point', 'Chai Sutta', 'Kebab Corner', 'Tadka House'];
+      $('#s10-reel').innerHTML = NAMES.map((n, i) => `<div class="${i === NAMES.length - 1 ? 'win' : ''}">${n}</div>`).join('');
+      const orb = FX.orbit($('#s10-orb'), 'AAPKA NAAM · AAPKA APP · ', { cx: 540, cy: 820, r: 380, size: 58, color: '#ffcf33', tilt: 16 });
+      const finger = RB.finger($('#s10-cam'));
+
+      // ================================================================== headlines
+      const H = (text, size, color, dark) => { const w = RX.word($('#s10-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const out = (w, t, seed) => RX.blast(tl, w.spans, t, { power: 700, seed, dur: 0.35, up: 140 });
+      const H1 = H('AUR YAHI APP 📱', 104, '#fff3e0', '#4a0a16');
+      [[0, 3, T.aur], [4, 8, T.yahi], [9, 14, T.app]].forEach(([a, b, t], k) => RX.slamLetters(tl, H1.spans.slice(a, b), t, { stagger: 0.03, seed: 3 + k, from: 3, rot: 30, dur: 0.12 }));
+      out(H1, T.ghar - 0.06, 7);
+      const H2 = H('GHAR PE BHI 🏠', 110, '#ffcf8a', '#3a1a04');
+      [[0, 4, T.ghar], [5, 7, T.pe], [8, 13, T.bhi]].forEach(([a, b, t], k) => RX.slamLetters(tl, H2.spans.slice(a, b), t, { stagger: 0.03, seed: 11 + k, from: 3, rot: 30, dur: 0.12 }));
+      out(H2, T.android - 0.08, 14);
+      const H3 = H('ANDROID + IPHONE 📲', 88, '#fff', '#0b3a20');
+      [[0, 7, T.android], [8, 9, T.aur2], [10, 18, T.iphone]].forEach(([a, b, t], k) => RX.slamLetters(tl, H3.spans.slice(a, b), t, { stagger: 0.025, seed: 21 + k, from: 3, rot: 30, dur: 0.12 }));
+      out(H3, T.aapke - 0.08, 24);
+      const H4 = H('AAPKE NAAM SE 👑', 96, '#ffcf33', '#3a2600');
+      [[0, 5, T.aapke], [6, 10, T.naam], [11, 15, T.se]].forEach(([a, b, t], k) => RX.slamLetters(tl, H4.spans.slice(a, b), t, { stagger: 0.03, seed: 31 + k, from: 3, rot: 30, dur: 0.12 }));
+
+      // ================================================================== 0.02 AUR YAHI APP — phone drops in with a full 3D turn
+      tl.fromTo(p0.el, { opacity: 1, y: -1300, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: 'power3.in', immediateRender: false }, T.aur);
+      stl.fromTo(st, { spin: 1 }, { spin: 0, duration: 0.5, ease: 'power2.out' }, T.aur);
+      FX.shock(tl, '#s10-deb', 540, 1100, T.aur + 0.42, { n: 3, color: 'rgba(255,179,71,.9)', size: 1000, dur: 0.5, width: 12 });
+      MK.shake(tl, '#s10-cam', T.aur + 0.42, { amp: 16, dur: 0.28, rot: 0.6 });
+      FX.debris(tl, '#s10-deb', 540, 1600, T.aur + 0.42, { n: 16, seed: 3, colors: ['#ffb347', '#ffd9a8', '#c8102e'], size: [8, 20], power: 900, gravity: 2400, dur: 0.8 });
+      // the logo on the welcome screen glints, the table plate shines on "APP"
+      tl.fromTo(RB.q(wel, 'logo'), { scale: 1 }, { scale: 1.2, duration: 0.1, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, T.app);
+      RF.sparks(tl, '#s10-deb', ...pg0(195, 220), T.app, { n: 8, seed: 5, r: 160, size: 28 });
+      // ================================================================== 1.06 GHAR PE BHI — portal from the screen to the living room
+      stl.fromTo(st, { portal: 0 }, { portal: 1, duration: 0.45, ease: 'power3.inOut' }, T.ghar - 0.04);
+      stl.fromTo(st, { rain: 0 }, { rain: 1, duration: 0.3 }, T.ghar + 0.2);
+      tl.fromTo(home, { clipPath: 'circle(0px at 195px 420px)' }, { clipPath: 'circle(900px at 195px 420px)', duration: 0.4, ease: 'power3.inOut', immediateRender: false }, T.ghar + 0.02);
+      tl.to(p0.el, { x: -170, y: -40, scale: 0.86, duration: 0.45, ease: 'power3.inOut' }, T.pe - 0.05);
+      tl.to('#s10-flash', { opacity: 0.55, duration: 0.05, yoyo: true, repeat: 1 }, T.ghar);
+      tl.fromTo('#s10-toast', { opacity: 0, y: -60, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'back.out(2.2)', immediateRender: false }, T.bhi + 0.1);
+      tl.to('#s10-toast', { opacity: 0, y: -80, duration: 0.18 }, T.android - 0.15);
+      tl.fromTo(HQ('zero'), { scale: 1 }, { scale: 1.25, duration: 0.1, yoyo: true, repeat: 1, transformOrigin: '50% 50%', immediateRender: false }, T.bhi + 0.25);
+      tl.fromTo('#s10-relax', { opacity: 1, x: 700, rotation: 8 }, { opacity: 1, x: 0, rotation: 0, duration: 0.35, ease: 'back.out(1.4)', immediateRender: false }, T.pe);
+      tl.fromTo('#s10-relax', { rotation: 0 }, { rotation: -2.5, duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, T.bhi + 0.15);
+      tl.fromTo('#s10-b0', { opacity: 0, scale: 0.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.22, ease: 'back.out(2.6)', immediateRender: false }, T.bhi);
+      tl.to(['#s10-b0', '#s10-relax'], { x: 800, duration: 0.3, ease: 'power3.in' }, T.android - 0.22);
+      // ================================================================== 2.06 ANDROID / 2.78 IPHONE — the phone splits into two stores
+      stl.to(st, { homeOn: 0, zoom: 1.25, duration: 0.3, ease: 'power3.in' }, T.android - 0.2);
+      stl.to(st, { rain: 0, duration: 0.2 }, T.android - 0.2);
+      tl.to(p0.el, { scale: 0.3, opacity: 0, y: 200, duration: 0.2, ease: 'power3.in' }, T.android - 0.18);
+      tl.to('#s10-flash', { opacity: 0.8, duration: 0.04, yoyo: true, repeat: 1 }, T.android - 0.02);
+      tl.fromTo(pa.el, { opacity: 1, x: -800, rotation: -25 }, { opacity: 1, x: 0, rotation: 0, duration: 0.22, ease: 'power4.out', immediateRender: false }, T.android);
+      tl.fromTo(pi.el, { opacity: 1, x: 800, rotation: 25 }, { opacity: 1, x: 0, rotation: 0, duration: 0.22, ease: 'power4.out', immediateRender: false }, T.iphone);
+      tl.fromTo('#s10-ca', { opacity: 1, y: -300, scale: 1.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: 'power4.in', immediateRender: false }, T.android + 0.06);
+      tl.fromTo('#s10-ci', { opacity: 1, y: -300, scale: 1.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: 'power4.in', immediateRender: false }, T.iphone + 0.06);
+      [[T.android, 275, 'rgba(61,220,132,.9)'], [T.iphone, 805, 'rgba(10,132,255,.9)']].forEach(([t, x, c], k) => {
+        FX.shock(tl, '#s10-deb', x, 1130, t + 0.1, { n: 2, color: c, size: 700, dur: 0.45, width: 10 });
+        MK.shake(tl, '#s10-cam', t + 0.12, { amp: 12, dur: 0.22, rot: 0.4 });
+      });
+      // install → progress → Open (one drive per label, one tween per bar)
+      const GA = pgA(195, 284), GI = pgI(195, 282);
+      const IA = T.android + 0.34, II = T.iphone + 0.24;
+      RB.tap(tl, AQ('get'), IA, { color: 'rgba(255,255,255,.7)' });
+      RB.tap(tl, IQ('get'), II, { color: 'rgba(255,255,255,.7)' });
+      tl.fromTo(AQ('prog'), { width: '0%' }, { width: '100%', duration: 0.5, ease: 'power1.inOut', immediateRender: false }, IA + 0.04);
+      tl.fromTo(IQ('prog'), { width: '0%' }, { width: '100%', duration: 0.45, ease: 'power1.inOut', immediateRender: false }, II + 0.04);
+      MK.drive(tl, 0, DUR, (lt) => { AQ('gett').textContent = lt < IA + 0.04 ? 'Install' : lt < IA + 0.54 ? 'Installing… ' + Math.round(clamp((lt - IA - 0.04) / 0.5) * 100) + '%' : 'Open ✓'; });
+      MK.drive(tl, 0, DUR, (lt) => { IQ('gett').textContent = lt < II + 0.04 ? 'GET' : lt < II + 0.49 ? '◌ ' + Math.round(clamp((lt - II - 0.04) / 0.45) * 100) + '%' : 'OPEN ✓'; });
+      RF.sparks(tl, '#s10-deb', ...GA, IA + 0.55, { n: 7, seed: 9, r: 140, size: 24, col: '#3ddc84' });
+      RF.sparks(tl, '#s10-deb', ...GI, II + 0.5, { n: 7, seed: 10, r: 140, size: 24, col: '#7fb8ff' });
+      tl.fromTo(AQ('icon'), { scale: 1 }, { scale: 1.18, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, IA + 0.55);
+      tl.fromTo(IQ('icon'), { scale: 1 }, { scale: 1.18, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, II + 0.5);
+      // ================================================================== 3.62 AAPKE NAAM SE — icon crash, orbit, slot machine, crown
+      tl.to(pa.el, { x: -900, rotation: -30, duration: 0.25, ease: 'power3.in' }, T.aapke - 0.14);
+      tl.to(pi.el, { x: 900, rotation: 30, duration: 0.25, ease: 'power3.in' }, T.aapke - 0.14);
+      tl.to(['#s10-ca', '#s10-ci'], { y: -500, opacity: 0, duration: 0.2, ease: 'power3.in' }, T.aapke - 0.14);
+      tl.fromTo('#s10-icon', { opacity: 1, scale: 4.5, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: 'power4.in', immediateRender: false }, T.aapke);
+      tl.fromTo('#s10-icon .gl i', { x: 0 }, { x: 900, duration: 0.5, ease: 'power2.inOut', immediateRender: false }, T.aapke + 0.3);
+      FX.shock(tl, '#s10-deb', 540, 800, T.aapke + 0.2, { n: 3, color: 'rgba(255,207,51,.95)', size: 1100, dur: 0.5, width: 14 });
+      MK.shake(tl, '#s10-cam', T.aapke + 0.2, { amp: 18, dur: 0.3, rot: 0.7 });
+      FX.debris(tl, '#s10-deb', 540, 1010, T.aapke + 0.2, { n: 18, seed: 13, colors: ['#ffcf33', '#ffd9a8', '#fff'], size: [8, 22], power: 1100, gravity: 2400, dur: 0.9 });
+      stl.fromTo(st, { orbOn: 0 }, { orbOn: 1, duration: 0.2 }, T.aapke + 0.18);
+      stl.fromTo(st, { orbit: 0 }, { orbit: 1.3, duration: DUR - T.aapke, ease: 'none' }, T.aapke + 0.18);
+      tl.fromTo('#s10-slot', { opacity: 1, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.16, ease: 'back.out(2)', immediateRender: false }, T.aapke + 0.2);
+      stl.fromTo(st, { reel: 0 }, { reel: 1, duration: T.se + 0.06 - (T.aapke + 0.24), ease: 'power3.out' }, T.aapke + 0.24);
+      tl.fromTo('#s10-slot', { scale: 1 }, { scale: 1.08, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, T.se + 0.06);
+      RF.sparks(tl, '#s10-deb', 540, 1165, T.se + 0.06, { n: 10, seed: 17, r: 260, size: 30 });
+      tl.fromTo('#s10-crown', { opacity: 1, y: -700, rotation: -30 }, { opacity: 1, y: 0, rotation: 12, duration: 0.2, ease: 'power4.in', immediateRender: false }, T.naam + 0.06);
+      tl.fromTo('#s10-crown', { scaleY: 1 }, { scaleY: 0.8, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, T.naam + 0.26);
+      RF.sparks(tl, '#s10-deb', 680, 560, T.naam + 0.26, { n: 9, seed: 19, r: 180, size: 30 });
+      tl.fromTo('#s10-dev', { opacity: 1, x: -900 }, { opacity: 1, x: 0, duration: 0.18, ease: 'power4.out', immediateRender: false }, T.naam + 0.04);
+      tl.fromTo('#s10-dev s i', { scaleX: 0 }, { scaleX: 1, duration: 0.12, ease: 'power2.in', immediateRender: false }, T.se);
+      tl.fromTo('#s10-dev b', { opacity: 0, scale: 2.2, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.14, ease: 'power4.in', immediateRender: false }, T.se + 0.14);
+      tl.fromTo('#s10-mas', { opacity: 1, y: 600 }, { opacity: 1, y: 0, duration: 0.28, ease: 'back.out(1.5)', immediateRender: false }, T.se + 0.02);
+      tl.fromTo('#s10-b1', { opacity: 0, scale: 0.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.22, ease: 'back.out(2.6)', immediateRender: false }, T.se + 0.24);
+      RF.confetti(tl, '#s10-deb', 540, 700, T.se + 0.1, { n: 40, seed: 23 });
+
+      // ================================================================== finger (one owner)
+      const KEY = [[T.android + 0.1, 600, 1900, 0], [IA, ...GA, 1], [IA + 0.12, ...GA, 1], [II - 0.04, ...GI, 1], [II + 0.12, ...GI, 1], [II + 0.4, 1000, 1950, 0]];
+      const PRESS = [IA, II];
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt <= 0) return;
+        let x = 0, y = 0, on = 0;
+        if (lt >= KEY[0][0] && lt < KEY[KEY.length - 1][0]) for (let i = 1; i < KEY.length; i++) if (lt < KEY[i][0]) { const p = gsap.parseEase('power2.inOut')(clamp((lt - KEY[i - 1][0]) / (KEY[i][0] - KEY[i - 1][0]))); x = lerp(KEY[i - 1][1], KEY[i][1], p); y = lerp(KEY[i - 1][2], KEY[i][2], p); on = lerp(KEY[i - 1][3], KEY[i][3], p); break; }
+        const press = PRESS.some((t) => Math.abs(lt - t) < 0.05);
+        gsap.set(finger, { x, y: y + (press ? 6 : 0), scale: press ? 0.86 : 1, opacity: on });
+      });
+
+      // ================================================================== draw loop
+      
+      const DROPS = Array.from({ length: 110 }, (_, i) => ({ x: 490 + ((i * 97.3) % 590), y: (i * 131.7) % 1080, v: 1500 + ((i * 53) % 700), l: 26 + ((i * 17) % 34) }));
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        p0.setTilt(Math.sin(lt * 1.3) * 3, st.spin * 360 + Math.sin(lt * 0.9) * 5, 0);
+        pa.setTilt(Math.sin(lt * 1.2) * 3, 8 + Math.sin(lt * 0.8) * 4, 0);
+        pi.setTilt(Math.sin(lt * 1.1) * 3, -8 + Math.sin(lt * 0.85) * 4, 0);
+        // the portal: a circle grown out of the phone's screen, the room behind it
+        const rr = st.portal * 1500;
+        gsap.set('#s10-home', { clipPath: `circle(${rr.toFixed(1)}px at 540px 1000px)`, opacity: st.homeOn });
+        gsap.set('#s10-home img', { scale: st.zoom * (1.04 + 0.03 * clamp(lt / DUR)) });
+        bgx.clearRect(0, 0, 1080, 1920);
+        const room = st.portal * st.homeOn;
+        if (room > 0.01) {
+          // rain on the window, lamp flicker
+          bgx.save(); bgx.beginPath(); bgx.arc(540, 1000, rr, 0, Math.PI * 2); bgx.clip();
+          bgx.strokeStyle = `rgba(190,215,255,${0.45 * st.rain * st.homeOn})`; bgx.lineWidth = 2;
+          bgx.beginPath();
+          DROPS.forEach((d) => { const y = (d.y + lt * d.v) % 1080; bgx.moveTo(d.x, y); bgx.lineTo(d.x - 4, y + d.l); });
+          bgx.stroke();
+          const fl = 0.75 + 0.25 * Math.sin(lt * 23) * Math.sin(lt * 7.3);
+          const g = bgx.createRadialGradient(250, 640, 10, 250, 640, 360); g.addColorStop(0, `rgba(255,190,110,${0.35 * fl * room})`); g.addColorStop(1, 'rgba(255,190,110,0)');
+          bgx.fillStyle = g; bgx.fillRect(0, 280, 620, 720);
+          bgx.restore();
+        }
+        // the portal's glowing rim
+        rgx.clearRect(0, 0, 1080, 1920);
+        if (st.portal > 0.01 && st.portal < 0.99) {
+          rgx.save(); rgx.strokeStyle = 'rgba(255,207,51,.95)'; rgx.lineWidth = 16; rgx.shadowColor = '#ffb347'; rgx.shadowBlur = 50;
+          rgx.beginPath(); rgx.arc(540, 1000, rr, 0, Math.PI * 2); rgx.stroke(); rgx.restore();
+        }
+        if (lt > T.aapke + 0.2) RX.rings(rgx, 540, 800, lt, { n: 3, period: 0.9, r0: 230, r1: 620, color: '255,207,51', width: 6, a: 0.35 });
+        // the slot reel (lands on the last name)
+        const rows = NAMES.length - 1, e = st.reel;
+        gsap.set('#s10-reel', { y: -150 * rows * e });
+        gsap.set('#s10-reel', { filter: `blur(${(e > 0 && e < 0.96 ? (1 - e) * 6 : 0).toFixed(2)}px)` });
+        if (st.orbOn > 0) orb.draw(st.orbit * 220, 16, st.orbOn); else orb.draw(0, 16, 0);
+        fx.clearRect(0, 0, 1080, 1920);
+        if (lt > T.ghar - 0.05 && lt < T.android - 0.1) RX.lines(fx, lt, { n: 14, dir: 1, a: 0.18 * clamp((lt - T.ghar + 0.05) / 0.2), seed: 7, y0: 0, y1: 1920 });
+      });
+      window.__timelines['s10'] = tl;
+    })();
+  </script>
+</template>

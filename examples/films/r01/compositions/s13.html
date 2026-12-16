@@ -1,0 +1,101 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #fff; background: #07070a; }
+    #s13-grid { position: absolute; left: 0; top: 0; }
+    #s13-stage { position: absolute; inset: 0; }
+    .s13-w { position: absolute; left: 270px; top: 380px; width: 540px; height: 1130px; border-radius: 70px; background: #0b0b0e; padding: 16px; box-sizing: border-box; box-shadow: 0 0 0 3px #4a4a55, 0 50px 110px rgba(0,0,0,.7); }
+    .s13-sc { position: relative; width: 100%; height: 100%; border-radius: 56px; overflow: hidden; background: #fff; }
+    .s13-lb { position: absolute; left: 0; right: 0; top: -120px; text-align: center; font: 900 64px Inter, sans-serif; letter-spacing: -.03em; color: #fff; }
+    .s13-lb b { color: #e3261d; }
+    #s13-hud { position: absolute; left: 60px; top: 110px; right: 60px; display: flex; justify-content: space-between; align-items: center; font: 800 34px 'JetBrains Mono', monospace; z-index: 50; }
+    #s13-dots { display: flex; gap: 14px; }
+    #s13-dots i { width: 22px; height: 22px; border-radius: 50%; background: #2a2a30; display: block; }
+    #s13-q { position: absolute; left: 60px; top: 1620px; display: flex; align-items: center; gap: 18px; padding: 18px 30px; border-radius: 22px; background: #e3261d; font: 900 48px Inter, sans-serif; z-index: 50; opacity: 0; }
+    #s13-mag { position: absolute; left: 0; top: 0; width: 170px; height: 170px; object-fit: contain; z-index: 60; opacity: 0; filter: drop-shadow(0 20px 20px rgba(0,0,0,.6)); }
+    #s13-ghost { position: absolute; left: 0; top: 0; padding: 12px 22px; border: 4px dashed #ff6b62; border-radius: 16px; color: #ff6b62; font: 900 38px Inter, sans-serif; z-index: 55; opacity: 0; white-space: nowrap; }
+    #s13-tot { position: absolute; left: 60px; top: 1620px; right: 60px; height: 150px; border-radius: 28px; background: #fff; color: #111; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; box-sizing: border-box; font: 900 52px Inter, sans-serif; z-index: 52; opacity: 0; }
+    #s13-tv { color: #e3261d; font: 900 84px Inter, sans-serif; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+    <canvas id="s13-grid" width="1080" height="1920"></canvas>
+    <div id="s13-stage"></div>
+    <div id="s13-hud"><span id="s13-n">SCREEN 1 / 5</span><div id="s13-dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div id="s13-q">🔍 Delivery charge kahan hai?</div>
+    <div id="s13-ghost">₹ delivery = ?</div>
+    <img id="s13-mag" src="assets/obj/magnifier.png" />
+    <div id="s13-tot"><span>Total</span><span id="s13-tv">₹110</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const stage = document.querySelector('#s13-stage');
+      // ---------- floor grid that streams toward camera (speed follows the dolly)
+      const gv = document.querySelector('#s13-grid'), gx = gv.getContext('2d');
+      const drawGrid = (z) => { gx.clearRect(0, 0, 1080, 1920); gx.strokeStyle = 'rgba(227,38,29,.35)'; gx.lineWidth = 2;
+        for (let i = -12; i <= 12; i++) { gx.beginPath(); gx.moveTo(540 + i * 40, 1180); gx.lineTo(540 + i * 420, 1920); gx.stroke(); }
+        for (let j = 0; j < 14; j++) { const d = ((j * 120 + z * 0.6) % 1680) / 1680, y = 1180 + Math.pow(d, 2.2) * 740; gx.globalAlpha = d; gx.beginPath(); gx.moveTo(0, y); gx.lineTo(1080, y); gx.stroke(); } gx.globalAlpha = 1;
+        const g = gx.createLinearGradient(0, 900, 0, 1300); g.addColorStop(0, 'rgba(7,7,10,1)'); g.addColorStop(1, 'rgba(7,7,10,0)'); gx.fillStyle = g; gx.fillRect(0, 900, 1080, 400); };
+      // ---------- five REAL screens, each a different design, in a corridor at real depths
+      const LBL = ['1 · CART', '2 · <b>LOGIN?!</b>', '3 · ADDRESS', '4 · SLOT', '5 · <b>PAYMENT</b>'];
+      const SC = [APP.cart(), APP.login({ title: 'Ruko! Pehle account banao', steps: 4 }), APP.address(), APP.slot(), APP.payment({ itemTotal: 110 })];
+      const cam = MK.camera('#s13-stage', { perspective: 1150 });
+      const W = SC.map((s, i) => {
+        const w = document.createElement('div'); w.className = 's13-w'; w.id = 's13-w' + i;
+        w.innerHTML = `<div class="s13-lb">${LBL[i]}</div><div class="s13-sc"></div>`; stage.appendChild(w);
+        APP.mount(w.querySelector('.s13-sc'), s, { w: 508, h: 1098 });
+        cam.layer('#s13-w' + i, -i * 900); return w;
+      });
+      // ---------- camera dolly: quick hops, each screen does one real action as we pass
+      const z = { v: 0, shake: 0 };
+      stl.to(z, { v: 120, duration: 1.3, ease: 'power2.out' }, 0.1);
+      [1.55, 2.4, 3.2, 3.9].forEach((t, k) => stl.to(z, { v: 120 + 900 * (k + 1), duration: 0.62, ease: 'power3.inOut' }, t));
+      stl.to(z, { shake: 1, duration: 0.05 }, 4.55); stl.to(z, { shake: 0, duration: 0.6 }, 4.6);
+      // 1 cart: "price dekh chuka hai" — the price pulses, stepper ticks
+      const c0 = SC[0];
+      tl.fromTo(APP.q(c0, 'itot'), { scale: 1 }, { scale: 1.35, color: '#0c9b52', duration: 0.18, yoyo: true, repeat: 1, transformOrigin: '100% 50%' }, 0.9);
+      APP.tap(tl, APP.q(c0, 'cta'), 1.4);
+      tl.fromTo(APP.q(c0, 'feev'), { opacity: 1 }, { opacity: 0.25, duration: 0.2, yoyo: true, repeat: 3 }, 0.6);
+      // 2 login wall: email types, password errors, red shake
+      APP.type(tl, SC[1], 'email', 'riya@gm', 1.9, 0.35);
+      APP.type(tl, SC[1], 'pass', '••••••', 2.15, 0.25, { mask: true });
+      tl.fromTo(APP.q(SC[1], 'err'), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.35);
+      MK.shake(tl, SC[1], 2.35, { amp: 14, dur: 0.3 });
+      // 3 address: pin drops, keyboard typing
+      tl.fromTo(APP.q(SC[2], 'pin'), { y: -120 }, { y: 0, duration: 0.4, ease: 'bounce.out' }, 2.55);
+      APP.type(tl, SC[2], 'flat', 'B-12, 3rd floor', 2.75, 0.4);
+      // 4 slot: a slot gets picked
+      APP.tap(tl, APP.q(SC[3], 't0'), 3.55, { color: 'rgba(91,61,245,.3)' });
+      tl.fromTo(APP.q(SC[3], 't0'), { borderColor: 'rgba(91,61,245,0)' }, { borderColor: 'rgba(91,61,245,1)', duration: 0.1 }, 3.58);
+      // the hunt: a ghost "₹ delivery = ?" tag + magnifier search every screen and find nothing
+      tl.fromTo('#s13-q', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(2)' }, 1.7);
+      tl.fromTo('#s13-mag', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.75);
+      tl.fromTo('#s13-ghost', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.8);
+      MK.drive(tl, 1.75, 2.75, (lt) => { const x = 560 + Math.sin(lt * 5.2) * 230, y = 860 + Math.cos(lt * 3.7) * 300; gsap.set('#s13-mag', { x: x - 85, y: y - 85, rotation: Math.sin(lt * 6) * 14 }); gsap.set('#s13-ghost', { x: x - 240 + Math.sin(lt * 9) * 8, y: y + 110 }); });
+      tl.to(['#s13-mag', '#s13-ghost'], { opacity: 0, duration: 0.2 }, 4.45);
+      tl.to('#s13-q', { opacity: 0, y: 60, duration: 0.25 }, 4.4);
+      // 5 payment — "aakhri screen": the fees finally drop in, red, one by one; the total jumps
+      const P = SC[4];
+      ['f0', 'f1', 'f2'].forEach((f, i) => { tl.fromTo(APP.q(P, f), { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.18, ease: 'back.out(3)' }, 4.55 + i * 0.22); });
+      FX.counter(tl, APP.q(P, 'total'), 110, 185, 4.6, 0.9, (v) => '₹' + Math.round(v));
+      FX.counter(tl, APP.q(P, 'grand'), 110, 185, 4.6, 0.9, (v) => '₹' + Math.round(v));
+      FX.counter(tl, APP.q(P, 'paytot'), 110, 185, 4.6, 0.9, (v) => Math.round(v));
+      tl.fromTo('#s13-tot', { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(2)' }, 4.6);
+      FX.counter(tl, '#s13-tv', 110, 185, 4.65, 0.9, (v) => '₹' + Math.round(v));
+      FX.shock(tl, stage, 540, 1000, 4.6, { n: 2, color: 'rgba(227,38,29,.8)', size: 1300, dur: 0.6 });
+      MK.flash(tl, '#root', 4.6, { color: '#e3261d', peak: 0.25, dur: 0.25 });
+      // HUD: screen counter + dots follow the dolly
+      const dots = [...document.querySelectorAll('#s13-dots i')], num = document.querySelector('#s13-n');
+      // draw loop last (state already applied on any seek)
+      MK.drive(tl, 0, 5.7, (lt) => {
+        stl.seek(lt, true);
+        cam.state.z = z.v; cam.state.hx = MK.noise(lt * 0.7, 21) * 6 + MK.noise(lt * 30, 4) * 18 * z.shake; cam.state.hy = MK.noise(lt * 0.7, 26) * 6 + MK.noise(lt * 30, 9) * 18 * z.shake; cam.apply();
+        W.forEach((w, i) => { const d = -i * 900 + z.v; w.style.opacity = String(Math.max(0, Math.min(1, (700 - d) / 300))); });
+        drawGrid(z.v);
+        const n = Math.min(5, Math.max(1, Math.round((z.v - 120) / 900) + 1));
+        if (num.textContent !== `SCREEN ${n} / 5`) num.textContent = `SCREEN ${n} / 5`;
+        dots.forEach((d, i) => { d.style.background = i < n ? (i === 4 ? '#e3261d' : '#fff') : '#2a2a30'; });
+      });
+      window.__timelines['s13'] = tl;
+    })();
+  </script>
+</template>

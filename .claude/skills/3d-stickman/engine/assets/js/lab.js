@@ -1,0 +1,11 @@
+(function(){ const S=FILM.shot; FILM.nocap=1; const C=(l,d=0.75,fov=40,dx=0.1,dy=0.1)=>()=>NG.keys([{t:0,p:[l[0]+dx,l[1]+dy,l[2]+d],l,fov}],0);
+const post=()=>({focus:0.75,ap:0.05});
+S(0,1,{tod:'noon',cam:C([0.34,1.45,0.42]),post,act:(t)=>{const a=ST.stand('vicky',0,0,0,0,t,{}); const m=PR.mbox('a',0); ST.own(a,m,[0.36,1.5,0.42],[0,-0.1,0],0.27); ST.grab(a,'R',m,'cup');}});
+S(1,2,{tod:'noon',cam:C([0.2,1.2,0.44]),post,act:(t)=>{const b=ST.stand('papa',0,0,0,0,t,{}); const p=PR.paper('lab',0.42,0.52,(c,w,h)=>{c.fillStyle='#f0e9d8';c.fillRect(0,0,w,h);c.fillStyle='#222';c.font=NG.F(92);c.textAlign='center';c.fillText('NAUKRI',w/2,104);}); ST.own(b,p,[0.16,1.36,0.44],[-0.1,0,0.05],0.8); ST.grab(b,'R',p,'pinch',{u:0.2});}});
+S(2,3,{tod:'noon',cam:C([0.12,1.45,0.42],0.75),post,act:(t)=>{const k=ST.stand('kabir',0,0,0,0,t,{}); const ph=PR.phone('k',0x16181f).paint('market',0.1,{}); ST.own(k,ph,[0.1,1.5,0.5],[-0.1,0,0],0.3); ST.grab(k,'L',ph,'pinch',{}); ST.poke(k,'R',ST.px(ph,282,787),[-0.5,0.3,-0.8]);}});
+S(3,4,{tod:'noon',cam:C([0,1.2,0.5],0.95),post,act:(t)=>{const a=ST.stand('malhotra',0,0,0,0,t,{}); const m=PR.dabba('a',0); ST.own(a,m,[0,1.2,0.5],[0,0,0],1.1); ST.grab(a,'L',m,'side'); ST.grab(a,'R',m,'side');}});
+S(4,5,{tod:'noon',cam:C([0.2,1.25,0.45]),post,act:(t)=>{const b=ST.stand('sharma',0,0,0,0,t,{}); const ph=PR.phone('s',0x16181f).paint('home',1,{}); ST.own(b,ph,[0.26,1.3,0.45],[0,0,0],0.28); ST.grab(b,'R',ph,'pinch',{tilt:0.3});}});
+S(5,6,{tod:'noon',cam:C([0,1.1,0.5],0.9,40,-0.5,0.2),post,act:(t)=>{const c=ST.stand('gupta',0,0,0,0,t,{}); const q=PR.parcel('p'); ST.own(c,q,[0,1.1,0.5],[0,0,0],[0.3,0.2,0.24]); ST.grab(c,'L',q,'cup',{c:[-0.2,-0.5,0.1],f:[0.3,0,1]}); ST.grab(c,'R',q,'side',{});}});
+S(6,7,{tod:'noon',cam:C([0,1.0,0.4],0.8,42,0.3,0.35),post,act:(t)=>{const c=ST.stand('raju',0,0,0,0,t,{}); ST.palm(c,'L',[-0.2,0.95,0.4]); ST.palm(c,'R',[0.2,0.95,0.4]); const q=PR.parcel('tb'); PR.put(q,[0,0.85,0.45],[0,0,0],[0.9,0.2,0.4]);}});
+S(7,8,{tod:'noon',cam:C([-0.15,1.5,-0.5],-0.8,44,0.1,0.1),post,act:(t)=>{const k=ST.stand('kabir',0,0,0,Math.PI*0,t,{}); const ph=PR.phone('k',0x16181f).paint('market',0.4,{}); PR.put(ph,[0.0,1.42,0.46],[0.15,Math.PI,0],0.3); ST.grab(k,'L',ph,'pinch',{}); }});
+})();

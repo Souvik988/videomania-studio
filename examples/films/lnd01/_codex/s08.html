@@ -1,0 +1,874 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f5f1e8;
+      color: #101a3a;
+      font-family: Inter, sans-serif;
+    }
+    #s08-paper {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(0deg, transparent 0 79px, #101a3a0c 80px 81px);
+    }
+    #s08-folio {
+      position: absolute;
+      left: 118px;
+      top: 248px;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 7px;
+      color: #284bee;
+    }
+    #s08-rule {
+      position: absolute;
+      left: 118px;
+      top: 298px;
+      width: 840px;
+      height: 3px;
+      background: #101a3a;
+      transform-origin: left;
+    }
+    #s08-title {
+      position: absolute;
+      left: 112px;
+      top: 340px;
+      width: 870px;
+      font-size: 98px;
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -5px;
+      text-shadow: 0 5px #d7d2c7;
+    }
+    #s08-title span {
+      display: inline-block;
+    }
+    #s08-sub {
+      position: absolute;
+      left: 118px;
+      top: 560px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    #s08-stage {
+      position: absolute;
+      inset: 0;
+      perspective: 1500px;
+    }
+    #s08-camera {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform-origin: 540px 950px;
+    }
+    #s08-shadow {
+      position: absolute;
+      left: 130px;
+      top: 1205px;
+      width: 820px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, #101a3a40, #101a3a00 70%);
+    }
+    #s08-monitor {
+      position: absolute;
+      left: 90px;
+      top: 650px;
+      width: 900px;
+      height: 620px;
+      transform-style: preserve-3d;
+      transform-origin: 50% 55%;
+    }
+    .s08-shell {
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      background: #111a30;
+      border: 3px solid #62708c;
+    }
+    #s08-back {
+      transform: translateZ(-36px);
+      background: #17213e;
+    }
+    #s08-side-a {
+      transform: translateZ(-26px);
+      background: #263456;
+    }
+    #s08-side-b {
+      transform: translateZ(-15px);
+      background: #394767;
+    }
+    #s08-side-c {
+      transform: translateZ(-7px);
+      background: #768198;
+    }
+    #s08-front {
+      box-shadow: 0 35px 80px #101a3a38;
+    }
+    #s08-screen {
+      position: absolute;
+      left: 17px;
+      top: 17px;
+      width: 866px;
+      height: 562px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #fffaf2;
+    }
+    #s08-chin {
+      position: absolute;
+      bottom: 11px;
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+      letter-spacing: 6px;
+      color: #d5dbee;
+    }
+    #s08-stand {
+      position: absolute;
+      left: 400px;
+      top: 615px;
+      width: 100px;
+      height: 115px;
+      background: linear-gradient(90deg, #8591a9, #d6dbe5, #566581);
+      transform: translateZ(-20px);
+    }
+    #s08-foot {
+      position: absolute;
+      left: 280px;
+      top: 710px;
+      width: 340px;
+      height: 34px;
+      border-radius: 50%;
+      background: #25314c;
+      box-shadow: 0 10px 0 #a6afbf;
+    }
+    #s08-sidebar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 155px;
+      background: #284bee;
+      color: #f5f1e8;
+      padding: 32px 18px;
+    }
+    #s08-brand {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+    .s08-nav {
+      margin-top: 28px;
+      font-size: 19px;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+    .s08-nav-active {
+      padding: 15px 12px;
+      margin-left: -8px;
+      margin-right: -8px;
+      background: #ffffff30;
+      border-radius: 12px;
+      opacity: 1;
+    }
+    #s08-main {
+      position: absolute;
+      left: 178px;
+      top: 31px;
+      width: 660px;
+    }
+    #s08-desk-title {
+      font-size: 36px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+    #s08-demo {
+      position: absolute;
+      right: 0;
+      top: 4px;
+      padding: 7px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #284bee;
+      border: 1px solid #b8c2e8;
+      border-radius: 8px;
+    }
+    #s08-services {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .s08-service {
+      padding: 13px 16px;
+      background: #e6ebff;
+      border-radius: 11px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #284bee;
+    }
+    .s08-service:first-child {
+      background: #284bee;
+      color: #f5f1e8;
+    }
+    #s08-catalog {
+      position: absolute;
+      left: 0;
+      top: 138px;
+      width: 370px;
+    }
+    #s08-catalog-label {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+    .s08-item {
+      position: absolute;
+      top: 42px;
+      width: 170px;
+      height: 198px;
+      border: 2px solid #d4d7df;
+      border-radius: 15px;
+      background: #f7f4ed;
+    }
+    #s08-shirt-card {
+      left: 0;
+    }
+    #s08-bag-card {
+      left: 186px;
+    }
+    .s08-atlas {
+      background-image: url('assets/gen/laundry-props.png');
+      background-size: 200% 200%;
+      background-repeat: no-repeat;
+    }
+    .s08-shirt {
+      background-position: 0% 100%;
+    }
+    .s08-bag {
+      background-position: 100% 100%;
+    }
+    .s08-register {
+      background-position: 100% 0%;
+    }
+    .s08-item-image {
+      position: absolute;
+      left: 14px;
+      top: 4px;
+      width: 140px;
+      height: 140px;
+    }
+    .s08-item-name {
+      position: absolute;
+      left: 16px;
+      bottom: 27px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .s08-item-price {
+      position: absolute;
+      right: 16px;
+      bottom: 28px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #284bee;
+    }
+    #s08-order {
+      position: absolute;
+      right: 0;
+      top: 137px;
+      width: 275px;
+      height: 300px;
+      padding: 20px;
+      background: #ffffff;
+      border: 2px solid #d9dbe1;
+      border-radius: 16px;
+      box-shadow: 0 10px 20px #101a3a0a;
+    }
+    #s08-order-number {
+      font-size: 22px;
+      font-weight: 900;
+    }
+    #s08-order-line {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+      font-size: 21px;
+      font-weight: 700;
+    }
+    #s08-order-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 2px dashed #d9dbe1;
+      font-size: 22px;
+      font-weight: 900;
+    }
+    #s08-print-button {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 22px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      background: #ff6554;
+      border-radius: 12px;
+      font-size: 23px;
+      font-weight: 800;
+      color: #101a3a;
+      box-shadow: 0 5px 0 #cd3c32;
+    }
+    #s08-live {
+      position: absolute;
+      left: 0;
+      top: 420px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #276448;
+    }
+    #s08-live i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 8px;
+      background: #2c9b66;
+      border-radius: 50%;
+    }
+    #s08-cursor {
+      position: absolute;
+      left: 380px;
+      top: 300px;
+      width: 55px;
+      height: 70px;
+      z-index: 20;
+      filter: drop-shadow(0 4px 3px #101a3a40);
+    }
+    #s08-click-ring {
+      position: absolute;
+      left: 253px;
+      top: 250px;
+      width: 80px;
+      height: 80px;
+      border: 4px solid #ff6554;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    #s08-printer-rig {
+      position: absolute;
+      left: 612px;
+      top: 1070px;
+      width: 300px;
+      height: 250px;
+      transform-origin: 50% 100%;
+    }
+    #s08-printer {
+      position: absolute;
+      left: 0;
+      top: 105px;
+      width: 300px;
+      height: 150px;
+      border-radius: 30px 30px 18px 18px;
+      background: linear-gradient(120deg, #344162, #101a3a);
+      border: 3px solid #566383;
+      box-shadow: 0 20px 0 #0a1027;
+      z-index: 5;
+    }
+    #s08-printer-slot {
+      position: absolute;
+      left: 30px;
+      top: 18px;
+      width: 240px;
+      height: 14px;
+      border-radius: 7px;
+      background: #03081b;
+    }
+    #s08-printer-led {
+      position: absolute;
+      right: 28px;
+      top: 65px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #9be2bf;
+      box-shadow: 0 0 18px #9be2bf;
+    }
+    #s08-printer-word {
+      position: absolute;
+      left: 28px;
+      top: 58px;
+      font-size: 23px;
+      color: #f5f1e8;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    #s08-invoice {
+      position: absolute;
+      left: 47px;
+      top: -65px;
+      width: 206px;
+      height: 240px;
+      padding: 22px 16px;
+      background: #fffdf7;
+      color: #101a3a;
+      box-shadow: 0 5px 20px #101a3a25;
+      transform-origin: 50% 100%;
+      z-index: 3;
+      clip-path: polygon(0 0,100% 0,100% 96%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0 96%);
+    }
+    #s08-invoice b {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    #s08-invoice small {
+      display: block;
+      font-size: 17px;
+      margin-top: 8px;
+      border-top: 1px dashed #65708a;
+      padding-top: 8px;
+    }
+    .s08-barcode {
+      height: 35px;
+      width: 100%;
+      margin-top: 15px;
+      background: repeating-linear-gradient(90deg,#101a3a 0 3px,transparent 3px 5px,#101a3a 5px 6px,transparent 6px 10px,#101a3a 10px 14px,transparent 14px 16px);
+    }
+    #s08-garment {
+      position: absolute;
+      left: 144px;
+      top: 1000px;
+      width: 420px;
+      height: 420px;
+      filter: drop-shadow(0 20px 20px #101a3a20);
+    }
+    #s08-tag-rig {
+      position: absolute;
+      left: 394px;
+      top: 1100px;
+      width: 180px;
+      height: 220px;
+      transform-origin: 40px 0;
+      z-index: 9;
+    }
+    #s08-tag-string {
+      position: absolute;
+      left: 0;
+      top: -70px;
+      width: 90px;
+      height: 95px;
+    }
+    #s08-tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 180px;
+      height: 200px;
+      padding: 22px 16px;
+      background: #fffdf7;
+      color: #101a3a;
+      box-shadow: 0 12px 20px #101a3a28;
+      clip-path: polygon(0 16%,20% 0,80% 0,100% 16%,100% 100%,0 100%);
+      font-size: 24px;
+      font-weight: 900;
+    }
+    #s08-tag-hole {
+      width: 12px;
+      height: 12px;
+      border: 3px solid #101a3a;
+      border-radius: 50%;
+      margin: -7px auto 12px;
+    }
+    #s08-tag small {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 7px;
+    }
+    #s08-flow {
+      position: absolute;
+      left: 100px;
+      top: 700px;
+      width: 880px;
+      height: 570px;
+      padding: 38px 32px;
+      border-radius: 28px;
+      background: #101a3a;
+      color: #f5f1e8;
+      box-shadow: 0 20px 0 #050c23, 0 50px 65px #101a3a40;
+    }
+    #s08-flow-title {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+    #s08-flow-sub {
+      font-size: 22px;
+      color: #c2cce4;
+      margin-top: 11px;
+    }
+    #s08-stage-rail {
+      position: absolute;
+      left: 60px;
+      top: 225px;
+      width: 760px;
+      height: 12px;
+      background: #3b4662;
+      border-radius: 6px;
+    }
+    #s08-stage-progress {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      background: #9be2bf;
+      transform-origin: left;
+    }
+    .s08-step {
+      position: absolute;
+      top: 160px;
+      width: 220px;
+      height: 225px;
+      text-align: center;
+    }
+    #s08-wash {
+      left: 45px;
+    }
+    #s08-press {
+      left: 330px;
+    }
+    #s08-ready {
+      left: 615px;
+    }
+    .s08-step-icon {
+      width: 132px;
+      height: 132px;
+      border-radius: 35px;
+      margin: 0 auto;
+      padding: 26px;
+      background: #284bee;
+      border: 3px solid #798fff;
+      box-shadow: 0 10px 0 #172e94;
+    }
+    .s08-step-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+    .s08-step-name {
+      margin-top: 25px;
+      font-size: 29px;
+      font-weight: 900;
+    }
+    #s08-ready .s08-step-icon {
+      background: #9be2bf;
+      color: #101a3a;
+      border-color: #c8f5dc;
+      box-shadow: 0 10px 0 #509b79;
+    }
+    #s08-traveler {
+      position: absolute;
+      left: 71px;
+      top: 406px;
+      width: 168px;
+      height: 82px;
+      display: grid;
+      place-items: center;
+      background: #fffaf2;
+      color: #101a3a;
+      border-radius: 13px;
+      font-size: 26px;
+      font-weight: 900;
+      box-shadow: 0 8px 0 #8a97b3;
+    }
+    #s08-checkmark {
+      position: absolute;
+      right: 42px;
+      top: 40px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #9be2bf;
+      color: #101a3a;
+      font-size: 35px;
+      text-align: center;
+      line-height: 50px;
+      font-weight: 900;
+    }
+    #s08-ledger-rig {
+      position: absolute;
+      left: 240px;
+      top: 750px;
+      width: 600px;
+      height: 600px;
+      transform-style: preserve-3d;
+    }
+    #s08-ledger {
+      position: absolute;
+      inset: 0;
+      filter: drop-shadow(0 22px 25px #101a3a35);
+    }
+    .s08-ledger-half {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    #s08-ledger-left {
+      clip-path: polygon(0 0,50% 0,47% 22%,53% 38%,46% 54%,52% 73%,48% 100%,0 100%);
+    }
+    #s08-ledger-right {
+      clip-path: polygon(50% 0,100% 0,100% 100%,48% 100%,52% 73%,46% 54%,53% 38%,47% 22%);
+    }
+    #s08-crack {
+      position: absolute;
+      inset: 0;
+      width: 600px;
+      height: 600px;
+    }
+    #s08-band {
+      position: absolute;
+      left: 175px;
+      top: 1030px;
+      width: 730px;
+      text-align: center;
+      font-size: 190px;
+      line-height: 1;
+      letter-spacing: -12px;
+      font-weight: 900;
+      color: #284bee;
+      text-shadow: 0 8px #172e94, 0 16px #0c1c66;
+      z-index: 80;
+    }
+    #s08-proof {
+      position: absolute;
+      left: 150px;
+      top: 1308px;
+      width: 780px;
+      text-align: center;
+      font-size: 35px;
+      font-weight: 800;
+      color: #101a3a;
+      z-index: 82;
+    }
+    .s08-paper-fragment {
+      position: absolute;
+      left: 520px;
+      top: 1070px;
+      width: 32px;
+      height: 52px;
+      background: #e9d8b8;
+      border: 1px solid #bd9b65;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+    <div id="s08-paper" data-layout-ignore></div>
+    <div id="s08-folio">01 / COUNTER SYSTEM</div>
+    <div id="s08-rule" data-layout-ignore></div>
+    <div id="s08-title"><span>Shuruaat.</span><br><span>Aapki dukaan se.</span></div>
+    <div id="s08-sub">One garment. One identity.</div>
+    <div id="s08-stage">
+      <div id="s08-camera">
+        <div id="s08-shadow" data-layout-ignore></div>
+        <div id="s08-monitor">
+          <div id="s08-back" class="s08-shell" data-layout-ignore></div>
+          <div id="s08-side-a" class="s08-shell" data-layout-ignore></div>
+          <div id="s08-side-b" class="s08-shell" data-layout-ignore></div>
+          <div id="s08-side-c" class="s08-shell" data-layout-ignore></div>
+          <div id="s08-front" class="s08-shell">
+            <div id="s08-screen">
+              <aside id="s08-sidebar">
+                <div id="s08-brand">DHULAI</div>
+                <div class="s08-nav s08-nav-active">Counter</div>
+                <div class="s08-nav">Orders</div>
+                <div class="s08-nav">Customers</div>
+                <div class="s08-nav">Reports</div>
+              </aside>
+              <div id="s08-main">
+                <div id="s08-desk-title">Counter desk</div>
+                <div id="s08-demo">DEMO</div>
+                <div id="s08-services">
+                  <div class="s08-service">Wash & Fold</div>
+                  <div class="s08-service">Steam Press</div>
+                  <div class="s08-service">Dry Clean</div>
+                </div>
+                <div id="s08-catalog">
+                  <div id="s08-catalog-label">Add a garment</div>
+                  <div id="s08-shirt-card" class="s08-item">
+                    <div class="s08-item-image s08-atlas s08-shirt"></div>
+                    <div class="s08-item-name">Shirts</div>
+                    <div class="s08-item-price">₹49</div>
+                  </div>
+                  <div id="s08-bag-card" class="s08-item">
+                    <div class="s08-item-image s08-atlas s08-bag"></div>
+                    <div class="s08-item-name">Bag</div>
+                    <div class="s08-item-price">₹99</div>
+                  </div>
+                </div>
+                <div id="s08-order">
+                  <div id="s08-order-number">Order #2048</div>
+                  <div id="s08-order-line"><span>Shirts</span><b id="s08-count">0</b></div>
+                  <div id="s08-order-total"><span>Total</span><b id="s08-amount">₹0</b></div>
+                  <div id="s08-print-button">Print tags ↗</div>
+                </div>
+                <div id="s08-live"><i></i>Counter connected</div>
+              </div>
+              <svg id="s08-cursor" viewBox="0 0 55 70" aria-hidden="true"><path d="M4 3L48 36L29 40L38 60L27 65L18 44L4 58Z" fill="#101a3a" stroke="#fffaf2" stroke-width="4"/></svg>
+              <div id="s08-click-ring" data-layout-ignore></div>
+            </div>
+            <div id="s08-chin">DHULAI COUNTER</div>
+          </div>
+          <div id="s08-stand" data-layout-ignore></div>
+          <div id="s08-foot" data-layout-ignore></div>
+        </div>
+        <div id="s08-garment" class="s08-atlas s08-shirt"></div>
+        <div id="s08-printer-rig">
+          <div id="s08-invoice"><b>DHULAI</b><span>#2048</span><small>6 GARMENTS</small><small>PAID · ₹294</small><div class="s08-barcode" data-layout-ignore></div></div>
+          <div id="s08-printer"><div id="s08-printer-slot"></div><div id="s08-printer-led"></div><div id="s08-printer-word">PRINT</div></div>
+        </div>
+        <div id="s08-tag-rig">
+          <svg id="s08-tag-string" viewBox="0 0 90 95"><path id="s08-string-path" d="M60 90C10 55 20 5 45 5C80 5 86 67 60 90" stroke="#101a3a" fill="none" stroke-width="4"/></svg>
+          <div id="s08-tag"><div id="s08-tag-hole"></div>#2048<small>SHIRT · 01</small><div class="s08-barcode" data-layout-ignore></div></div>
+        </div>
+        <div id="s08-flow">
+          <div id="s08-flow-title">Every garment. Accounted for.</div>
+          <div id="s08-flow-sub">Order #2048 / 6 garments</div>
+          <div id="s08-stage-rail" data-layout-ignore><div id="s08-stage-progress"></div></div>
+          <div id="s08-wash" class="s08-step"><div class="s08-step-icon"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="5"><rect x="8" y="5" width="64" height="70" rx="7"/><path d="M8 21H72"/><circle id="s08-drum" cx="40" cy="47" r="19"/><path d="M22 46Q40 35 58 46"/></svg></div><div class="s08-step-name">WASH</div></div>
+          <div id="s08-press" class="s08-step"><div class="s08-step-icon"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="5"><path d="M8 58Q15 26 50 26H62L73 58Z"/><path d="M21 26L28 12H55L62 26M9 67H72"/><path id="s08-steam" d="M20 7V0M40 7V0M60 7V0"/></svg></div><div class="s08-step-name">PRESS</div></div>
+          <div id="s08-ready" class="s08-step"><div class="s08-step-icon"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="6"><path d="M22 37L36 51L61 22"/><circle cx="40" cy="40" r="32"/></svg></div><div class="s08-step-name">READY</div></div>
+          <div id="s08-traveler">#2048</div>
+          <div id="s08-checkmark">✓</div>
+        </div>
+        <div id="s08-ledger-rig">
+          <div id="s08-ledger" class="s08-atlas s08-register"></div>
+          <div id="s08-ledger-left" class="s08-atlas s08-register s08-ledger-half"></div>
+          <div id="s08-ledger-right" class="s08-atlas s08-register s08-ledger-half"></div>
+          <svg id="s08-crack" viewBox="0 0 600 600"><path id="s08-crack-line" d="M300 100L282 210L318 275L276 350L312 430L288 540" fill="none" stroke="#ff6554" stroke-width="9" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <div id="s08-band">BAND.</div>
+    <div id="s08-proof">Ab sab screen pe.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const dur = 11.30;
+      const q = (id) => document.getElementById('s08-' + id);
+      const state = { count: 0, total: 0 };
+      const camera = { x: 0, y: 0, z: 0, rx: 0, ry: 0 };
+      const applyCamera = () => {
+        q('camera').style.transform = `translate3d(${camera.x}px,${camera.y}px,${camera.z}px) rotateX(${camera.rx}deg) rotateY(${camera.ry}deg)`;
+      };
+      applyCamera();
+      const timing = {
+        counter: 1.48,
+        pos: 2.00,
+        garment: 2.70,
+        tag: 3.40,
+        invoice: 4.02,
+        wash: 4.84,
+        press: 5.96,
+        ready: 6.88,
+        screen: 7.72,
+        register: 9.62,
+        band: 10.68
+      };
+      const hidden = [
+        'garment', 'printer-rig', 'tag-rig', 'flow',
+        'ledger-rig', 'band', 'proof', 'click-ring',
+        'checkmark', 'invoice', 'cursor'
+      ];
+      hidden.forEach((id) => gsap.set(q(id), { opacity: 0 }));
+      tl.fromTo('#s08-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: 'power4.out' }, 0);
+      tl.fromTo('#s08-title span', { y: 100, rotationX: -60, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, duration: 0.48, stagger: 0.10, ease: 'back.out(1.4)', transformPerspective: 900 }, 0.03);
+      tl.fromTo('#s08-folio', { x: -90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'expo.out' }, 0.12);
+      tl.fromTo('#s08-sub', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 0.55);
+      tl.fromTo('#s08-monitor', { y: 600, rotationX: 45, rotationY: -18, opacity: 0 }, { y: 0, rotationX: -5, rotationY: 8, opacity: 1, duration: 0.72, ease: 'power4.out' }, 0.15);
+      tl.fromTo('#s08-shadow', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.75, ease: 'power3.out' }, 0.15);
+      tl.to('#s08-monitor', { rotationX: 0, rotationY: 0, duration: 0.60, ease: 'power2.inOut' }, timing.counter);
+      tl.to(camera, { z: 80, y: -30, duration: 0.6, ease: 'power3.out', onUpdate: applyCamera }, timing.counter);
+      tl.fromTo('#s08-cursor', { x: 220, y: 100, opacity: 0 }, { x: -90, y: -20, opacity: 1, duration: 0.45, ease: 'power3.out', immediateRender: false }, timing.pos);
+      tl.fromTo('#s08-shirt-card', { scale: 1 }, { scale: 0.92, borderColor: '#284bee', duration: 0.08, ease: 'power1.in', immediateRender: false }, timing.garment);
+      tl.to('#s08-shirt-card', { scale: 1, duration: 0.37, ease: 'back.out(3)' }, timing.garment + 0.08);
+      tl.to('#s08-cursor', { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.in' }, timing.garment);
+      tl.fromTo('#s08-click-ring', { opacity: 1, scale: 0.2 }, { opacity: 0, scale: 2.2, duration: 0.52, ease: 'power2.out', immediateRender: false }, timing.garment);
+      tl.to(state, { count: 6, total: 294, duration: 0.45, ease: 'power2.out', onUpdate: () => {
+        q('count').textContent = String(Math.round(state.count));
+        q('amount').textContent = '₹' + Math.round(state.total);
+      } }, timing.garment + 0.05);
+      tl.to('#s08-monitor', { scale: 0.76, y: -170, duration: 0.60, ease: 'power3.inOut' }, timing.tag - 0.45);
+      tl.to('#s08-cursor', { x: 355, y: 120, duration: 0.34, ease: 'power2.inOut' }, timing.tag - 0.38);
+      tl.to('#s08-print-button', { scale: 0.9, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.in' }, timing.tag);
+      tl.to('#s08-cursor', { opacity: 0, duration: 0.10 }, timing.tag + 0.20);
+      tl.fromTo('#s08-garment', { y: 500, rotation: -18, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.55, ease: 'back.out(1.2)', immediateRender: false }, timing.tag - 0.25);
+      tl.fromTo('#s08-printer-rig', { y: 400, rotation: 14, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.42, ease: 'back.out(1.8)', immediateRender: false }, timing.tag - 0.10);
+      tl.fromTo('#s08-tag-rig', { x: 340, y: -40, rotation: 75, opacity: 0 }, { x: 0, y: 0, rotation: -10, opacity: 1, duration: 0.55, ease: 'power3.out', immediateRender: false }, timing.tag + 0.10);
+      tl.to('#s08-tag-rig', { rotation: 12, duration: 0.18, ease: 'sine.inOut' }, timing.tag + 0.65);
+      tl.to('#s08-tag-rig', { rotation: -4, duration: 0.20, ease: 'sine.inOut' }, timing.tag + 0.83);
+      tl.to('#s08-tag-rig', { rotation: 0, duration: 0.24, ease: 'sine.out' }, timing.tag + 1.03);
+      const stringPath = q('string-path');
+      const stringLength = stringPath.getTotalLength();
+      stringPath.style.strokeDasharray = String(stringLength);
+      stringPath.style.strokeDashoffset = String(stringLength);
+      tl.to(stringPath, { strokeDashoffset: 0, duration: 0.40, ease: 'power2.out' }, timing.tag + 0.18);
+      tl.fromTo('#s08-invoice', { y: 150, scaleY: 0.30, rotationX: -55, opacity: 0 }, { y: 0, scaleY: 1, rotationX: 0, opacity: 1, duration: 0.60, ease: 'power2.out', immediateRender: false }, timing.invoice);
+      tl.fromTo('#s08-printer-led', { opacity: 0.2 }, { opacity: 1, duration: 0.08, repeat: 5, yoyo: true, ease: 'none', immediateRender: false }, timing.invoice);
+      tl.to('#s08-monitor', { x: -1100, rotationY: 35, duration: 0.48, ease: 'power3.in' }, timing.wash - 0.35);
+      tl.to(['#s08-garment', '#s08-tag-rig'], { x: -900, rotation: -25, duration: 0.45, ease: 'power3.in' }, timing.wash - 0.23);
+      tl.to('#s08-printer-rig', { x: 800, rotation: 15, duration: 0.42, ease: 'power3.in' }, timing.wash - 0.15);
+      tl.to('#s08-sub', { opacity: 0, duration: 0.15 }, timing.wash - 0.10);
+      tl.to(camera, { z: 0, y: 0, duration: 0.44, ease: 'power2.inOut', onUpdate: applyCamera }, timing.wash - 0.12);
+      tl.fromTo('#s08-flow', { y: 220, rotationX: -35, scale: 0.85, opacity: 0 }, { y: 0, rotationX: 0, scale: 1, opacity: 1, duration: 0.50, ease: 'back.out(1.3)', immediateRender: false }, timing.wash);
+      tl.fromTo('.s08-step-icon', { scale: 0, rotationY: -75 }, { scale: 1, rotationY: 0, duration: 0.48, stagger: 0.13, ease: 'back.out(2)', immediateRender: false }, timing.wash + 0.10);
+      tl.fromTo('#s08-stage-progress', { scaleX: 0 }, { scaleX: 0.04, duration: 0.1, ease: 'none', immediateRender: false }, timing.wash);
+      tl.fromTo('#s08-wash .s08-step-icon', { rotation: 0 }, { rotation: 8, duration: 0.08, repeat: 5, yoyo: true, ease: 'sine.inOut', immediateRender: false }, timing.wash + 0.50);
+      tl.to('#s08-traveler', { x: 285, y: -32, duration: 0.28, ease: 'power2.in' }, timing.press - 0.26);
+      tl.to('#s08-traveler', { y: 0, duration: 0.22, ease: 'bounce.out' }, timing.press + 0.02);
+      tl.to('#s08-stage-progress', { scaleX: 0.5, duration: 0.5, ease: 'power2.out' }, timing.press - 0.25);
+      tl.to('#s08-press .s08-step-icon', { scaleY: 0.88, duration: 0.10, ease: 'power1.in' }, timing.press);
+      tl.to('#s08-press .s08-step-icon', { scaleY: 1, duration: 0.35, ease: 'elastic.out(1,0.4)' }, timing.press + 0.10);
+      tl.fromTo('#s08-steam', { y: 8, opacity: 0 }, { y: -7, opacity: 1, duration: 0.28, repeat: 1, yoyo: true, ease: 'power1.out', immediateRender: false }, timing.press + 0.05);
+      tl.to('#s08-traveler', { x: 570, y: -35, duration: 0.28, ease: 'power2.in' }, timing.ready - 0.25);
+      tl.to('#s08-traveler', { y: 0, duration: 0.22, ease: 'bounce.out' }, timing.ready + 0.03);
+      tl.to('#s08-stage-progress', { scaleX: 1, duration: 0.5, ease: 'power2.out' }, timing.ready - 0.25);
+      tl.fromTo('#s08-checkmark', { scale: 3, rotation: -30, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.3, ease: 'back.out(1.2)', immediateRender: false }, timing.ready + 0.12);
+      tl.to('#s08-ready', { y: -16, duration: 0.17, repeat: 1, yoyo: true, ease: 'power2.out' }, timing.ready + 0.18);
+      tl.to(camera, { z: 70, rx: -2, ry: -3, duration: 0.65, ease: 'power2.inOut', onUpdate: applyCamera }, timing.screen);
+      tl.fromTo('#s08-proof', { y: 60, rotationX: -65, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, duration: 0.45, ease: 'back.out(2)', immediateRender: false }, timing.screen);
+      tl.to('#s08-flow', { y: -800, rotationX: 35, opacity: 0, duration: 0.45, ease: 'power3.in' }, timing.register - 0.40);
+      tl.to('#s08-proof', { opacity: 0, duration: 0.15 }, timing.register - 0.35);
+      tl.to('#s08-title', { y: -70, scale: 0.9, duration: 0.4, ease: 'power2.out' }, timing.register - 0.3);
+      tl.to(camera, { z: 0, rx: 0, ry: 0, y: 0, duration: 0.40, ease: 'power2.inOut', onUpdate: applyCamera }, timing.register - 0.35);
+      tl.fromTo('#s08-ledger-rig', { y: -900, rotationX: 60, rotation: -15, opacity: 0 }, { y: 0, rotationX: 0, rotation: 0, opacity: 1, duration: 0.42, ease: 'bounce.out', immediateRender: false }, timing.register);
+      const crack = q('crack-line');
+      const crackLength = crack.getTotalLength();
+      crack.style.strokeDasharray = String(crackLength);
+      crack.style.strokeDashoffset = String(crackLength);
+      tl.to(crack, { strokeDashoffset: 0, duration: 0.20, ease: 'power2.in' }, timing.band - 0.20);
+      tl.set('#s08-ledger', { opacity: 0 }, timing.band);
+      tl.set('.s08-ledger-half', { opacity: 1 }, timing.band);
+      tl.set('#s08-crack', { opacity: 0 }, timing.band);
+      tl.to('#s08-ledger-left', { x: -400, y: 200, rotation: -30, opacity: 0, duration: 0.55, ease: 'power2.in' }, timing.band);
+      tl.to('#s08-ledger-right', { x: 400, y: 240, rotation: 38, opacity: 0, duration: 0.55, ease: 'power2.in' }, timing.band);
+      tl.fromTo('#s08-band', { scale: 2.4, rotationX: 25, opacity: 0 }, { scale: 1, rotationX: 0, opacity: 1, duration: 0.22, ease: 'power4.out', immediateRender: false }, timing.band);
+      tl.fromTo('#s08-stage', { x: 0, y: 0 }, { x: 9, y: 12, duration: 0.045, repeat: 5, yoyo: true, ease: 'none', immediateRender: false }, timing.band);
+      for (let i = 0; i < 18; i++) {
+        const piece = document.createElement('div');
+        piece.id = 's08-piece-' + i;
+        piece.className = 's08-paper-fragment';
+        piece.setAttribute('data-layout-ignore', '');
+        q('camera').appendChild(piece);
+        const angle = i * 2.399963;
+        const reach = 170 + (i % 5) * 45;
+        tl.fromTo(piece, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 1 }, { x: Math.cos(angle) * reach, y: Math.sin(angle) * reach + 130, rotation: 90 + i * 38, scale: 0.25, opacity: 0, duration: 0.5 + (i % 3) * 0.05, ease: 'power2.out', immediateRender: false }, timing.band + (i % 3) * 0.018);
+      }
+      tl.to('#s08-paper', { y: -80, duration: dur, ease: 'none' }, 0);
+      window.__timelines['s08'] = tl;
+    })();
+  </script>
+</template>

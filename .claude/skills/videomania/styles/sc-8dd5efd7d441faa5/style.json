@@ -1,0 +1,108 @@
+{
+ "format": {
+  "w": 360,
+  "h": 640,
+  "fps": 25.0,
+  "duration": 22.04,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 7,
+  "cuts_per_sec": 0.318,
+  "asl": 3.646,
+  "p10": 0.62,
+  "p50": 4.379,
+  "p90": 5.94,
+  "first_cut": 5.88
+ },
+ "energy": {
+  "mean": 0.142,
+  "events_per_sec": 0.181,
+  "event_gap_p50": 4.72,
+  "curve": [
+   0.589,
+   0.098,
+   0.224,
+   0.081,
+   0.092,
+   0.098,
+   0.218,
+   0.246,
+   0.068,
+   0.075,
+   0.04,
+   0.079,
+   0.034,
+   0.123,
+   0.082,
+   0.016,
+   0.068,
+   0.141,
+   0.098,
+   0.152,
+   0.093,
+   0.548,
+   0.0
+  ],
+  "flashes": 4,
+  "flashes_per_10s": 1.81,
+  "spikes": 4,
+  "spikes_per_10s": 1.81
+ },
+ "frame": {
+  "graphic_density": 0.0731,
+  "face_share": 0.873,
+  "luma": 0.243,
+  "contrast": 0.096,
+  "saturation": 0.414,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#6d381b",
+    "share": 0.313
+   },
+   {
+    "hex": "#302d2c",
+    "share": 0.273
+   },
+   {
+    "hex": "#0d0f10",
+    "share": 0.268
+   },
+   {
+    "hex": "#edcc80",
+    "share": 0.077
+   },
+   {
+    "hex": "#9d7555",
+    "share": 0.069
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.589,
+  "flash_in_first_s": true,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -14.2,
+   "lra": 1.9,
+   "true_peak": -1.2
+  },
+  "hits_per_10s": 13.2,
+  "silence_share": 0.0,
+  "bpm": 94.0,
+  "dynamics_db": 5.8
+ },
+ "id": "sc-8dd5efd7d441faa5",
+ "name": "Visual hook technique",
+ "family": "talking-head",
+ "tags": [
+  "talking-head",
+  "dark-ground"
+ ],
+ "source": "ref1.mp4",
+ "notes": "Reference: https://instagram.com/reel/DBCab2vtUbK",
+ "source_url": "https://instagram.com/reel/DBCab2vtUbK"
+}

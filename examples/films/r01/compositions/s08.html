@@ -1,0 +1,71 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #111; background: #efebe3; }
+    #s08-ecg { position: absolute; left: 0; top: 0; z-index: 5; }
+    #s08-hd { position: absolute; left: 60px; top: 120px; font: 900 120px Inter, sans-serif; letter-spacing: -.06em; line-height: .9; z-index: 30; }
+    #s08-hd b { color: #e3261d; }
+    #s08-ht { position: absolute; left: 340px; top: 520px; width: 400px; height: 370px; z-index: 20; }
+    #s08-hl, #s08-hr { position: absolute; left: 0; top: 0; width: 400px; height: 370px; }
+    #s08-box { position: absolute; left: 290px; top: 1040px; width: 500px; height: 520px; z-index: 40; opacity: 0; perspective: 900px; }
+    #s08-base { position: absolute; left: 50px; top: 220px; width: 400px; height: 260px; border-radius: 30px; background: linear-gradient(#b3122f, #7a0d20); box-shadow: 0 40px 60px rgba(0,0,0,.35); }
+    #s08-cush { position: absolute; left: 80px; top: 240px; width: 340px; height: 120px; border-radius: 20px; background: linear-gradient(#f5e9d8, #d9c7ac); }
+    #s08-ring { position: absolute; left: 155px; top: 90px; width: 190px; height: 200px; }
+    #s08-lid { position: absolute; left: 50px; top: 120px; width: 400px; height: 110px; border-radius: 30px 30px 10px 10px; background: linear-gradient(#d11a3a, #9a1028); transform-origin: 50% 100%; box-shadow: 0 -10px 30px rgba(0,0,0,.2); }
+    #s08-card { position: absolute; left: 60px; top: 400px; width: 380px; padding: 18px; border-radius: 18px; background: #fff; text-align: center; font: 900 42px Inter, sans-serif; box-shadow: 0 20px 40px rgba(0,0,0,.25); opacity: 0; }
+    #s08-card small { display: block; font: 700 22px Inter, sans-serif; color: #888; margin-top: 4px; }
+    #s08-pp { position: absolute; left: 0; top: 0; width: 170px; height: 330px; z-index: 35; }
+    #s08-q { position: absolute; left: 0; top: 0; font: 900 90px Inter, sans-serif; color: #e3261d; z-index: 50; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+    <canvas id="s08-ecg" width="1080" height="1920"></canvas>
+    <div id="s08-hd"><span id="s08-h1">NIYAT <b>THI.</b></span></div>
+    <div id="s08-ht"><svg id="s08-hl" viewBox="0 0 400 370"><path d="M200 360 C120 300 20 230 20 120 A90 90 0 0 1 200 70 L215 140 L185 200 L215 260 L200 360 Z" fill="#e3261d" /></svg><svg id="s08-hr" viewBox="0 0 400 370"><path d="M200 70 A90 90 0 0 1 380 120 C380 230 280 300 200 360 L215 260 L185 200 L215 140 Z" fill="#c41f17" /></svg></div>
+    <svg id="s08-pp" viewBox="0 0 170 330"><circle cx="85" cy="50" r="44" fill="#2a4bff" /><rect x="25" y="110" width="120" height="220" rx="40" fill="#2a4bff" /></svg>
+    <div id="s08-box"><div id="s08-base"></div><div id="s08-cush"></div>
+      <svg id="s08-ring" viewBox="0 0 190 200"><circle cx="95" cy="130" r="58" fill="none" stroke="#e0b44c" stroke-width="18" /><path d="M95 20 L130 60 L95 92 L60 60 Z" fill="#bfe8ff" stroke="#fff" stroke-width="4" /></svg>
+      <div id="s08-lid"></div><div id="s08-card">Create account?<small>…aur hamesha ke liye login</small></div></div>
+    <div id="s08-q">?!</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const root = document.querySelector('#s08-ht').parentNode;
+      // ---------- ECG line across the screen; it beats with the heart, then flatlines
+      const ev = document.querySelector('#s08-ecg'), ex = ev.getContext('2d'), st = { beat: 1, flat: 0, crack: 0, orb: 0 };
+      const ecg = (lt) => { ex.clearRect(0, 0, 1080, 1920); ex.strokeStyle = `rgba(227,38,29,${0.5 + st.flat * 0.3})`; ex.lineWidth = 6; ex.lineJoin = 'round'; ex.beginPath();
+        for (let x = 0; x <= 1080; x += 6) { const ph = ((x / 360) - lt * 1.6) % 1, p = (ph + 1) % 1; let y = 0; if (p > 0.4 && p < 0.44) y = -120; else if (p >= 0.44 && p < 0.48) y = 90; else if (p >= 0.48 && p < 0.52) y = -30; y *= st.beat * (1 - st.flat); x === 0 ? ex.moveTo(x, 1010 + y) : ex.lineTo(x, 1010 + y); } ex.stroke(); };
+      // ---------- "customer ki niyat thi": the shopper walks in; a big heart beats
+      tl.fromTo('#s08-pp', { x: -200, y: 1240 }, { x: 110, y: 1240, duration: 0.9, ease: 'power2.out' }, 0.9);
+      MK.drive(tl, 0.9, 0.9, (lt) => gsap.set('#s08-pp', { rotation: Math.sin(lt * 14) * 4 }));
+      tl.fromTo('#s08-ht', { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(2)' }, 1.2);
+      tl.fromTo('#s08-hd', { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, 1.75);
+      // ---------- "lekin aapne khareedne se pehle": a ring box RISES from below, wobbling
+      tl.fromTo('#s08-box', { opacity: 0, y: 700 }, { opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.4)' }, 3.1);
+      MK.wiggle(tl, '#s08-box', 3.6, 0.9, { props: { rotation: 3 }, freq: 3 });
+      tl.to('#s08-pp', { x: 70, duration: 0.3, ease: 'power2.out' }, 3.4);
+      // ---------- "relationship maang liya": the lid flips on its hinge, the ring sparkles, the card rises
+      tl.fromTo('#s08-lid', { rotationX: 0 }, { rotationX: -115, duration: 0.45, ease: 'back.out(1.6)' }, 4.5);
+      tl.fromTo('#s08-ring', { scale: 0.6, y: 60 }, { scale: 1, y: 0, duration: 0.4, ease: 'back.out(2)' }, 4.6);
+      FX.shock(tl, '#s08-box', 250, 250, 4.65, { n: 3, color: 'rgba(224,180,76,.8)', size: 700, width: 6, dur: 0.6 });
+      tl.fromTo('#s08-card', { opacity: 0, y: 40 }, { opacity: 1, y: -330, duration: 0.45, ease: 'back.out(1.8)' }, 4.8);
+      stl.to(st, { orb: 1, duration: 0.4 }, 4.6);
+      const orb = FX.orbit(root, 'RELATIONSHIP? · RELATIONSHIP? · ', { cx: 540, cy: 1300, r: 380, size: 46, color: '#e3261d', tilt: 14, ry: 0.4 });
+      // the shopper recoils; the heart CRACKS in two; the line flatlines
+      tl.to('#s08-pp', { x: -60, y: 1180, rotation: -18, duration: 0.25, ease: 'power3.out' }, 5.25);
+      tl.fromTo('#s08-q', { opacity: 0, scale: 0.3, x: 110, y: 1100 }, { opacity: 1, scale: 1, x: 110, y: 1100, duration: 0.2, ease: 'back.out(3)' }, 5.3);
+      stl.to(st, { beat: 0.2, flat: 1, duration: 0.5 }, 5.3);
+      tl.to('#s08-hl', { x: -70, rotation: -16, duration: 0.4, ease: 'back.out(2)' }, 5.35);
+      tl.to('#s08-hr', { x: 70, rotation: 16, duration: 0.4, ease: 'back.out(2)' }, 5.35);
+      tl.to('#s08-ht', { filter: 'grayscale(.7)', duration: 0.4 }, 5.4);
+      MK.shake(tl, '#s08-ht', 5.35, { amp: 16, dur: 0.35 });
+      // ---------- draw loop last (heartbeat scale computed from time)
+      MK.drive(tl, 0, 6.7, (lt) => {
+        stl.seek(lt, true); ecg(lt);
+        const b = Math.pow(Math.max(0, Math.sin(lt * 7)), 8) * 0.12 * st.beat * (1 - st.flat);
+        gsap.set(['#s08-hl', '#s08-hr'], { scale: 1 + b, transformOrigin: '50% 60%' });
+        orb.draw(lt * 70, 14, st.orb, 540, 1300);
+      });
+      window.__timelines['s08'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,139 @@
+<template>
+  <!-- s11 · 46.62–51.40 · "Dukaan unki, order aapke app se. Unke vendor app mein order aaya... accept."
+       Style: DIAGONAL SPLIT-SCREEN → THE ORDER FLIES ACROSS → DIVE INTO THE PARTNER APP → ACCEPT.
+       · 0.12 "DUKAAN UNKI": the frame slices diagonally; top half = the partner's shop (Fresh Fold) with its own sign.
+       · 1.16 "ORDER AAPKE APP SE": bottom half = your customer app; a finger taps "Fresh Fold" in the list; an order
+         packet launches out of the phone, arcs across the split line with sparks and DIVES into the partner shop.
+       · 2.50 "UNKE VENDOR APP MEIN": the split tears apart (halves fly up/down); the partner's phone (Partner app,
+         dark green) swings in large.
+       · 3.34 "ORDER AAYA…": the NEW ORDER card slams in from the top, the phone buzzes, a timer ring counts down.
+       · 4.30 "ACCEPT": a thumb taps Accept → green flood "Order accepted ✓", +₹486 coin pops, confetti. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #06120c; font-family: Inter, sans-serif; }
+    #k-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #k-top { position: absolute; inset: 0; z-index: 3; clip-path: polygon(0 0, 100% 0, 100% 42%, 0 58%); background: linear-gradient(180deg, #ffb070, #ff7e6b 60%, #3a2a45); }
+    #k-bot { position: absolute; inset: 0; z-index: 2; clip-path: polygon(0 58%, 100% 42%, 100% 100%, 0 100%); background: radial-gradient(ellipse at 50% 80%, #0f6f78, #07303a 60%, #041a20); }
+    #k-cut { position: absolute; left: -100px; top: 940px; width: 1280px; height: 12px; z-index: 6; background: #fff; transform: rotate(-8.5deg); box-shadow: 0 0 30px #fff, 0 0 80px #14c8c0; }
+    #k-phw { position: absolute; inset: 0; perspective: 2000px; }
+    #k-vph { position: absolute; inset: 0; z-index: 8; perspective: 2200px; }
+    #k-l1, #k-l2 { position: absolute; z-index: 9; }
+    #k-l1 { left: 0; width: 1080px; top: 110px; text-align: center; }
+    #k-l2 { left: 0; width: 1080px; top: 1085px; text-align: center; }
+    #k-head { position: absolute; left: 0; width: 1080px; top: 120px; z-index: 20; text-align: center; }
+    #k-ocv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 15; pointer-events: none; }
+    #k-coin { position: absolute; left: 720px; top: 900px; z-index: 30; width: 230px; height: 230px; opacity: 0; }
+    #k-coin img { width: 100%; height: 100%; object-fit: contain; }
+    #k-coin b { position: absolute; left: -40px; top: 220px; width: 320px; text-align: center; font: 900 60px Inter; color: #7dffb0; text-shadow: 0 6px 0 #0b5a30; white-space: nowrap; }
+    #k-ring { position: absolute; left: 780px; top: 560px; width: 180px; height: 180px; z-index: 12; opacity: 0; }
+    #k-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+    <div id="k-cam">
+      <div id="k-top"><div id="k-l1"></div></div>
+      <div id="k-bot"><div id="k-phw"></div><div id="k-l2"></div></div>
+      <div id="k-cut"></div>
+      <div id="k-vph"></div>
+      <svg id="k-ring" viewBox="0 0 180 180"><circle cx="90" cy="90" r="78" fill="rgba(13,27,36,.85)" stroke="#2a3a34" stroke-width="12"/><circle id="k-rp" cx="90" cy="90" r="78" fill="none" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round" stroke-dasharray="490" transform="rotate(-90 90 90)"/><text id="k-rt" x="90" y="104" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="#fff">0:45</text></svg>
+      <canvas id="k-ocv" width="1080" height="1920"></canvas>
+      <div id="k-coin"><img src="assets/gen/coin.png" /><b>+₹486</b></div>
+      <div id="k-head"></div>
+    </div>
+    <div id="k-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#k-cam');
+      const DUR = 4.78;
+      const T = { dukaan: 0.12, unki: 0.44, order: 1.16, aapke: 1.44, app: 1.86, se: 2.08, unke: 2.5, vendor: 2.7, app2: 3.02, mein: 3.26, order2: 3.34, aaya: 3.6, accept: 4.3 };
+      const { clamp, lerp, R, E } = L;
+      const oc = $('#k-ocv').getContext('2d');
+      const TAP = T.order + 0.12, LAUNCH = TAP + 0.18, HIT = T.se + 0.1, TEAR = T.unke - 0.08, CARD = T.order2 - 0.06;
+
+      // ---------------------------------------------------------------- top: the partner's shop
+      const shop = L.shop($('#k-top'), { left: 250, top: 160, w: 580, h: 640, c: '#ff5a4e', name: 'FRESH FOLD', fs: 56, z: 2 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        shop.setSign(lt > T.dukaan ? 1 : 0); shop.setShutter(1);
+        const hit = Math.exp(-Math.max(0, lt - HIT) * 9) * (lt > HIT ? 1 : 0);
+        gsap.set(shop.el, { y: lerp(-700, 0, E('back.out(1.3)')(clamp((lt - T.dukaan + 0.1) / 0.4))), scale: 1 + hit * 0.08, rotation: hit * 3 * Math.sin(lt * 40) });
+      });
+      // ---------------------------------------------------------------- bottom: the customer app
+      const PH = { left: 330, top: 1190, w: 400, h: 820 };
+      const { ph, s: home } = APP.phoneWith($('#k-phw'), LA.home(), { ...PH, r: 64, b: 12, depth: 26 });
+      const rows = [...home.querySelectorAll('.la-lr')], ff = rows[1];
+      const K = ph.sw / 390;
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - T.order + 0.25) / 0.35);
+        gsap.set(ph.el, { y: lerp(900, 0, E('back.out(1.4)')(q)) - (lt > LAUNCH ? Math.exp(-(lt - LAUNCH) * 8) * 30 : 0) });
+        ph.setTilt(4, lerp(-20, -4, q), lerp(8, 2, q));
+        if (ff) { const on = lt > TAP; ff.style.boxShadow = on ? '0 0 0 3px #14c8c0, 0 10px 24px rgba(20,200,192,.35)' : ''; gsap.set(ff, { scale: on && lt < TAP + 0.12 ? 0.96 : 1 }); }
+      });
+      const f = FX.finger(root.querySelector('#k-cam'), { size: 170, z: 40 });
+      const fp = () => { const p = LA.at(ff, home); return [PH.left + 12 + p.cx * K, PH.top + 12 + p.cy * K]; };
+      { const [x, y] = fp(); FX.press(tl, f, x, y, TAP, { dur: 0.14, hold: 0.06, from: [x + 220, y + 420], out: [x + 260, y + 560] }); }
+      // labels on each half
+      const l1 = L.word($('#k-l1'), 'DUKAAN UNKI', { size: 96, color: '#ffffff', dark: '#7a2a1a', n: 10, step: 1.5 });
+      const l2 = L.word($('#k-l2'), 'ORDER AAPKE APP SE', { size: 70, color: '#3fe3d9', dark: '#03252b', n: 9, step: 1.4 });
+      l1.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: -80, rotationX: 90, transformPerspective: 600 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, T.dukaan + i * 0.025));
+      l2.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: 80, rotationX: -90, transformPerspective: 600 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, T.order + i * 0.02));
+
+      // ---------------------------------------------------------------- the tear: halves fly apart, partner phone swings in
+      MK.drive(tl, 0, DUR, (lt) => {
+        const t = E('power3.in')(clamp((lt - TEAR) / 0.3)), cut = clamp((lt - T.dukaan) / 0.3);
+        gsap.set('#k-top', { y: -t * 1100, rotation: -t * 6 });
+        gsap.set('#k-bot', { y: t * 1100, rotation: t * 6 });
+        gsap.set('#k-cut', { scaleX: cut * (1 - t), opacity: 1 - t });
+      });
+      const V = { left: 200, top: 300, w: 680, h: 1400 };
+      const { ph: vp, s: vq } = APP.phoneWith($('#k-vph'), LA.vQueue({ shop: 'Fresh Fold' }), { ...V, r: 96, b: 18, depth: 40, color: '#1f2b24' });
+      const VK = vp.sw / 390, inc = LA.q(vq, 'inc'), acc = LA.q(vq, 'acc'), okv = LA.q(vq, 'okv'), timer = LA.q(vq, 'timer');
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - TEAR - 0.1) / 0.45);
+        const buzz = lt > CARD && lt < T.accept - 0.05 && Math.floor(lt * 5) % 2 === 0 ? Math.sin(lt * 110) * 8 : 0;
+        gsap.set(vp.el, { opacity: q > 0 ? 1 : 0, y: lerp(1400, 0, E('back.out(1.2)')(q)), x: buzz });
+        vp.setTilt(lerp(30, 3, E('power3.out')(q)), lerp(40, 0, E('power3.out')(q)) + Math.sin(lt * 1.4) * 2, lerp(-14, 0, q) + buzz * 0.2);
+        // the NEW ORDER card slams in
+        const c = clamp((lt - CARD) / 0.22);
+        if (inc) gsap.set(inc, { opacity: c, y: lerp(-420, 0, E('back.out(1.6)')(c)), scale: 1 + 0.04 * Math.exp(-Math.max(0, lt - CARD - 0.22) * 6) });
+        if (timer) timer.textContent = '0:' + String(Math.max(0, 45 - Math.floor(Math.max(0, lt - CARD) * 4))).padStart(2, '0');
+        if (acc) gsap.set(acc, { scale: lt > T.accept && lt < T.accept + 0.12 ? 0.92 : 1 + 0.04 * Math.sin(lt * 10) * (lt > CARD + 0.3 && lt < T.accept ? 1 : 0) });
+        if (okv) okv.style.opacity = String(clamp((lt - T.accept - 0.08) / 0.12));
+        // timer ring outside the phone
+        const r = clamp((lt - CARD - 0.1) / 0.2) * (1 - clamp((lt - T.accept) / 0.15));
+        gsap.set('#k-ring', { opacity: r, scale: lerp(0.3, 1, E('back.out(3)')(r)) });
+        $('#k-rp').setAttribute('stroke-dashoffset', String(490 * clamp((lt - CARD) / 8)));
+        $('#k-rt').textContent = timer ? timer.textContent : '0:45';
+      });
+      const f2 = FX.finger(root.querySelector('#k-cam'), { size: 230, z: 41 });
+      const ap = () => { const p = LA.at(acc, vq); return [V.left + 18 + p.cx * VK, V.top + 18 + p.cy * VK]; };
+      { const [x, y] = ap(); FX.press(tl, f2, x, y, T.accept - 0.04, { dur: 0.14, hold: 0.08, from: [x + 200, y + 500], out: [x + 260, y + 640] }); }
+      MK.drive(tl, 0, DUR, (lt) => {
+        const c = clamp((lt - T.accept - 0.15) / 0.2);
+        gsap.set('#k-coin', { opacity: c, y: lerp(200, 0, E('back.out(2.4)')(c)) - Math.max(0, lt - T.accept - 0.35) * 60, rotationY: lt * 400, scale: lerp(0.3, 1, E('back.out(2.4)')(c)) });
+      });
+      const h = L.word($('#k-head'), 'ORDER AAYA!', { size: 118, color: '#7dffb0', dark: '#0b5a30', n: 12, step: 1.6 });
+      h.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, scale: 2.4, y: -60 }, { opacity: 1, scale: 1, y: 0, duration: 0.2, ease: 'power4.in', immediateRender: false }, T.aaya - 0.05 + i * 0.02));
+      MK.drive(tl, 0, DUR, (lt) => gsap.set('#k-head', { opacity: lt > TEAR ? 1 : 0 }));
+
+      // ---------------------------------------------------------------- canvas: packet flight with sparks, tear sparks
+      MK.drive(tl, 0, DUR, (lt) => {
+        oc.clearRect(0, 0, 1080, 1920);
+        const k = clamp((lt - LAUNCH) / (HIT - LAUNCH));
+        if (k > 0 && k < 1) {
+          const e = E('power2.inOut')(k), x0 = 540, y0 = 1380, x1 = 540, y1 = 640, cx = 980;
+          const x = (1 - e) ** 2 * x0 + 2 * (1 - e) * e * cx + e * e * x1, y = (1 - e) ** 2 * y0 + 2 * (1 - e) * e * 1000 + e * e * y1;
+          for (let j = 0; j < 14; j++) { const ee = Math.max(0, e - j * 0.02), xx = (1 - ee) ** 2 * x0 + 2 * (1 - ee) * ee * cx + ee * ee * x1, yy = (1 - ee) ** 2 * y0 + 2 * (1 - ee) * ee * 1000 + ee * ee * y1; oc.fillStyle = `rgba(63,227,217,${0.5 * (1 - j / 14)})`; oc.beginPath(); oc.arc(xx, yy, 26 * (1 - j / 14), 0, 6.283); oc.fill(); }
+          oc.save(); oc.translate(x, y); oc.rotate(e * 6); oc.fillStyle = '#fff'; oc.fillRect(-40, -28, 80, 56); oc.strokeStyle = '#14c8c0'; oc.lineWidth = 5; oc.beginPath(); oc.moveTo(-40, -28); oc.lineTo(0, 6); oc.lineTo(40, -28); oc.stroke(); oc.restore();
+        }
+        if (lt > HIT && lt < HIT + 0.6) { const p = (lt - HIT) / 0.6; L.ring(oc, 540, 640, p, { r: 500, col: '63,227,217', w: 14 }); for (let i = 0; i < 20; i++) { const q = R(70 + i), a = q() * 6.283, d = p * (200 + q() * 300); oc.fillStyle = `rgba(255,255,255,${1 - p})`; oc.beginPath(); oc.arc(540 + Math.cos(a) * d, 640 + Math.sin(a) * d, 5, 0, 6.283); oc.fill(); } }
+        if (lt > T.accept + 0.1) { const p = clamp((lt - T.accept - 0.1) / 0.6); L.ring(oc, 540, 1000, p, { r: 1100, col: '125,255,176', w: 16 }); }
+      });
+      FX.kick(tl, cam, HIT, { s: 1.04, r: 1, dur: 0.35 });
+      FX.kick(tl, cam, CARD + 0.2, { s: 1.05, r: -1.2, dur: 0.4 });
+      FX.kick(tl, cam, T.accept + 0.1, { s: 1.06, r: 1.4, dur: 0.45 });
+      tl.fromTo('#k-flash', { opacity: 0.4 }, { opacity: 0, duration: 0.12, immediateRender: false }, T.accept + 0.08);
+      FX.confetti(tl, root, 540, 900, T.accept + 0.15, { n: 60, seed: 3, colors: ['#7dffb0', '#16c46b', '#ffd23f', '#ffffff'], power: 1400, dur: 0.6 });
+      window.__timelines['s11'] = tl;
+    })();
+  </script>
+</template>

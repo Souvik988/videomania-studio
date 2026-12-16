@@ -1,0 +1,175 @@
+<template>
+  <!-- s04 · 12.55–16.30 · THE DROP · "Aur aapke shehar mein... wo beech wali seat, abhi khaali hai."
+       Style: NIGHT-CITY CINEMA (miniature town plate, one spotlight, the hero prop).
+       · 0.00 "AUR AAPKE SHEHAR MEIN…": the camera tilts down from the stars onto a sleeping Indian town; window lights pop on
+         street by street; "AAPKE SHEHAR MEIN" letters fall in like glowing windows and hang over the town.
+       · 1.49 "WO": CLEAN THE FRAME: the letters sink away, the town dims to near black, a single spotlight snaps on over the
+         empty plaza in the middle of town.
+       · 1.70 "BEECH": the red velvet throne FALLS out of the sky through the spotlight with a motion trail …
+       · 2.00 "WALI": … and LANDS on the plaza: squash + bounce, white flash, triple shockwave, a dust ring rolls out over
+         the rooftops, stone debris, camera kick, every window in town flickers from the impact.
+       · 2.21 "SEAT": "BEECH WALI" + a giant extruded gold "SEAT" slam at the top; "AAPKE SHEHAR KI SEAT ✦" orbits the
+         throne in 3D, passing behind its back.
+       · 2.80 "ABHI KHAALI HAI": a red neon "KHAALI" sign stutters on under the seat; a dashed ghost silhouette flickers in
+         the seat and vanishes (nobody is sitting there… yet); the spotlight breathes; slow camera push. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #03040c; font-family: Inter, sans-serif; }
+    #d-cam { position: absolute; inset: 0; transform-origin: 540px 1060px; }
+    #d-sky { position: absolute; left: 0; top: -1400px; width: 1080px; height: 1500px; background: linear-gradient(180deg, #000208 0%, #050b26 60%, #0b1638 100%); }
+    #d-world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 1060px; }
+    #d-plate { position: absolute; left: -100px; top: 130px; width: 1280px; height: 1920px; background: url('assets/gen/plate.jpg') center/cover; }
+    #d-dim { position: absolute; inset: 0; background: radial-gradient(ellipse 360px 300px at 530px 1190px, rgba(0,0,0,0) 0%, rgba(2,3,10,.96) 100%); opacity: 0; }
+    #d-cone { position: absolute; left: 530px; top: -100px; width: 1000px; height: 1390px; margin-left: -500px; background: conic-gradient(from 180deg at 50% 0%, rgba(255,236,190,0) 0deg, rgba(255,236,190,0) 165deg, rgba(255,236,190,.16) 173deg, rgba(255,236,190,.26) 180deg, rgba(255,236,190,.16) 187deg, rgba(255,236,190,0) 195deg); opacity: 0; mix-blend-mode: screen; }
+    #d-pool { position: absolute; left: 230px; top: 1110px; width: 600px; height: 190px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,226,160,.55), rgba(255,226,160,0) 70%); opacity: 0; mix-blend-mode: screen; }
+    #d-words { position: absolute; left: 0; right: 0; top: 260px; z-index: 40; text-align: center; white-space: nowrap; }
+    #d-words .ln { display: block; font: 900 128px/1.05 Inter, sans-serif; letter-spacing: -.03em; color: #ffe7a8; text-shadow: 0 0 22px rgba(255,190,90,.75), 0 8px 0 rgba(90,40,0,.6); }
+    #d-words .ln.s { font-size: 84px; color: #fff; }
+    #d-title { position: absolute; left: 0; right: 0; top: 120px; z-index: 60; text-align: center; white-space: nowrap; }
+    #d-t1 { display: block; font: 900 92px/1 Inter, sans-serif; color: #fff; letter-spacing: .02em; opacity: 0; text-shadow: 0 8px 0 rgba(0,0,0,.6); }
+    #d-t2 { display: block; margin-top: 10px; opacity: 0; }
+    #d-ghost { position: absolute; left: 395px; top: 760px; width: 280px; height: 420px; z-index: 52; opacity: 0; }
+    #d-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 58; pointer-events: none; }
+    #d-fx { position: absolute; inset: 0; z-index: 70; pointer-events: none; }
+    #d-flash { position: absolute; inset: 0; z-index: 200; background: #fff8e8; opacity: 0; pointer-events: none; }
+    #d-vig { position: absolute; inset: 0; z-index: 90; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%); }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+    <div id="d-cam">
+      <div id="d-world">
+        <div id="d-sky"></div>
+        <div id="d-plate"></div>
+        <div id="d-dim"></div>
+        <div id="d-pool"></div>
+        <div id="d-cone"></div>
+        <div id="d-seathost" style="position:absolute;inset:0;z-index:50"></div>
+        <svg id="d-ghost" viewBox="0 0 280 420"><g fill="none" stroke="#bfe3ff" stroke-width="7" stroke-dasharray="16 12" stroke-linecap="round"><circle cx="140" cy="70" r="52"/><path d="M60 330 Q60 160 140 150 Q220 160 220 330"/><path d="M60 330 L40 410 M220 330 L240 410"/></g><text x="140" y="96" text-anchor="middle" font-family="Inter" font-weight="900" font-size="72" fill="#bfe3ff">?</text></svg>
+      </div>
+      <div id="d-words"><span class="ln s" id="d-w1">AAPKE</span><span class="ln" id="d-w2">SHEHAR MEIN…</span></div>
+      <canvas id="d-cv" width="1080" height="1920"></canvas>
+      <div id="d-title"><span id="d-t1">BEECH WALI</span><span id="d-t2"></span></div>
+      <div id="d-fx"></div>
+    </div>
+    <div id="d-vig"></div>
+    <div id="d-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#d-cam'), fxl = $('#d-fx');
+      const DUR = 3.75;
+      const T = { aur: 0.141, aapke: 0.323, shehar: 0.614, mein: 0.905, wo: 1.486, beech: 1.705, wali: 1.995, seat: 2.214, abhi: 2.795, khaali: 3.05, hai: 3.377 };
+      const { clamp, lerp, R } = U5, E = (n) => gsap.parseEase(n);
+      const c = $('#d-cv').getContext('2d');
+      const PX = 530, PY = 1200; // plaza contact point
+      const CLEAR = T.wo - 0.06, FALL = T.beech - 0.05, LAND = T.wali, TITLE = T.seat - 0.02, NEON = T.khaali - 0.05;
+
+      // ---------------------------------------------------------------- the throne + the neon sign + the orbit
+      const seat = U5.seat($('#d-seathost'), { left: PX - 205, top: PY - 690, w: 410, h: 690, z: 50 });
+      const neon = U5.neon($('#d-seathost'), 'KHAALI', { left: 0, top: 1300, color: '#ff3d4f', size: 104, z: 56 });
+      neon.style.left = '0px'; neon.style.width = 'auto';
+      const orb = FX.orbit($('#d-seathost'), 'AAPKE SHEHAR KI SEAT ✦ ', { cx: PX, cy: PY - 290, r: 360, size: 56, color: '#ffd76a', tilt: 74, ry: 0.32 });
+      FX.block($('#d-t2'), 'SEAT', { size: 260, color: '#ffc94a', dark: '#7a3b00', n: 18, step: 2 });
+
+      // ---------------------------------------------------------------- camera: tilt down from the stars, impact kicks, push
+      MK.drive(tl, 0, DUR, (lt) => {
+        const d = E('power3.out')(clamp(lt / 1.3));
+        const push = E('power1.inOut')(clamp((lt - LAND) / (DUR - LAND)));
+        gsap.set('#d-world', { y: lerp(1300, 0, d), scale: lerp(1.25, 1, d) * (1 + push * 0.08), rotation: lerp(-3, 0, d) + Math.sin(lt * 0.9) * 0.4 });
+        // clear the frame: dim the town, spotlight on
+        const cl = E('power2.inOut')(clamp((lt - CLEAR) / 0.3));
+        gsap.set('#d-dim', { opacity: cl * 0.95 });
+        const sp = lt < CLEAR ? 0 : (lt < CLEAR + 0.1 ? 0.3 : 1);
+        const br = 0.85 + 0.15 * Math.sin(lt * 5);
+        gsap.set('#d-cone', { opacity: sp * br });
+        gsap.set('#d-pool', { opacity: sp * br * (lt > LAND ? 1 : 0.7) });
+        gsap.set('#d-plate', { filter: `brightness(${lerp(0.8, 0.55, cl)}) saturate(${lerp(1.15, 0.8, cl)})` });
+      });
+
+      // ---------------------------------------------------------------- "AAPKE SHEHAR MEIN" — glowing letters fall in, then sink
+      const w1 = FX.split($('#d-w1')), w2 = FX.split($('#d-w2'));
+      FX.fallLetters(tl, w1, T.aapke - 0.05, { from: -700, stagger: 0.03, dur: 0.4, rot: 25, seed: 4 });
+      FX.fallLetters(tl, w2, T.shehar - 0.05, { from: -800, stagger: 0.03, dur: 0.45, rot: 30, seed: 8 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const s = E('power3.in')(clamp((lt - CLEAR) / 0.3));
+        gsap.set('#d-words', { opacity: 1 - s, y: s * 260, scale: 1 - s * 0.3, filter: `blur(${s * 10}px)` });
+        // the "mein…" ellipsis breathes
+        if (lt > T.mein && lt < CLEAR) gsap.set('#d-w2', { scale: 1 + Math.sin((lt - T.mein) * 8) * 0.02 });
+      });
+
+      // ---------------------------------------------------------------- the throne falls and lands
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < FALL) { gsap.set(seat.el, { opacity: 0 }); seat.glow.style.opacity = 0; return; }
+        const f = clamp((lt - FALL) / (LAND - FALL));
+        let y = lerp(-1700, 0, f * f), sx = 1, sy = 1, r = lerp(-8, 0, f);
+        if (lt >= LAND) {
+          const q = lt - LAND;
+          y = -Math.abs(Math.sin(q * 9)) * 90 * Math.exp(-q * 5.5);
+          sy = 1 - 0.24 * Math.exp(-q * 11) * Math.cos(q * 26); sx = 1 + (1 - sy) * 0.8;
+          r = Math.sin(q * 6) * 2.5 * Math.exp(-q * 2.5);
+        } else { sy = 1.12; sx = 0.92; }
+        // after the title: a slow showcase turn (scaleX breathes like a turntable)
+        const turn = lt > TITLE + 0.3 ? Math.sin((lt - TITLE - 0.3) * 1.6) * 0.06 : 0;
+        gsap.set(seat.el, { opacity: 1, y, scaleX: sx * (1 - Math.abs(turn)), scaleY: sy, rotation: r, filter: lt < LAND ? `blur(${(1 - f) * 8}px)` : 'none' });
+        seat.glow.style.opacity = String(lt > LAND ? clamp((lt - LAND) / 0.4) * (0.7 + 0.3 * Math.sin(lt * 4)) : 0);
+        seat.shadow.style.opacity = String(lt > LAND - 0.15 ? 1 : f);
+      });
+      tl.fromTo('#d-flash', { opacity: 0.95 }, { opacity: 0, duration: 0.35, immediateRender: false }, LAND);
+      FX.shock(tl, root, PX, PY, LAND, { n: 3, color: 'rgba(255,226,160,.9)', size: 1800, dur: 0.8, width: 16 });
+      FX.debris(tl, fxl, PX, PY - 20, LAND, { n: 36, seed: 15, colors: ['#8d7a66', '#b59c7e', '#5c4c3d', '#e6d2b0'], size: [10, 40], power: 1500, gravity: 2800, dur: 1.5 });
+      FX.debris(tl, fxl, PX, PY - 20, LAND + 0.02, { n: 20, seed: 29, colors: ['#ffc94a', '#ffffff'], size: [6, 16], power: 1800, gravity: 1800, dur: 1.2 });
+      FX.kick(tl, cam, LAND, { s: 1.09, r: 2.2, dur: 0.6 });
+      MK.shake(tl, cam, LAND, { amp: 26, dur: 0.45, freq: 30, rot: 1.6, seed: 4 });
+
+      // ---------------------------------------------------------------- title: BEECH WALI + SEAT
+      tl.fromTo('#d-t1', { opacity: 0, y: -120, scale: 1.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'power4.in', immediateRender: false }, T.beech + 0.25);
+      FX.slam(tl, $('#d-t2'), TITLE, { from: 3.4, dur: 0.24, shakeHost: cam, amp: 24 });
+      MK.drive(tl, TITLE + 0.3, DUR, (lt) => { if (lt <= 0) return; gsap.set('#d-t2', { rotation: Math.sin(lt * 3) * 1.2, scale: 1 + Math.sin(lt * 6) * 0.012 }); });
+      MK.drive(tl, 0, DUR, (lt) => orb.draw(lt * 1.7, 74, lt > TITLE + 0.1 ? clamp((lt - TITLE - 0.1) / 0.25) : 0));
+
+      // ---------------------------------------------------------------- KHAALI neon + ghost silhouette
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < NEON) { neon.style.opacity = 0; return; }
+        const b = neon.flick(lt, NEON);
+        neon.set(b, lt);
+        const w = neon.offsetWidth || 520; neon.style.left = `${PX - w / 2}px`;
+        gsap.set(neon, { rotation: Math.sin((lt - NEON) * 3) * 2, transformOrigin: '50% 0%' });
+        // ghost: flickers in the seat between khaali and the end, then fades
+        const g = lt > T.khaali + 0.15 ? (R(Math.floor(lt * 14) + 77)() > 0.35 ? 0.85 : 0.15) * clamp(1 - (lt - T.hai - 0.2) / 0.3) : 0;
+        gsap.set('#d-ghost', { opacity: g, y: Math.sin(lt * 3) * 6 });
+      });
+
+      // ---------------------------------------------------------------- canvas: stars, window lights, dust ring, sparks, grain
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        const d = E('power3.out')(clamp(lt / 1.3)), oy = lerp(1300, 0, d);
+        // stars (only while the sky is in frame)
+        if (oy > 200) for (let i = 0; i < 80; i++) { const r = R(10 + i), x = r() * 1080, y = r() * 1300 - 1300 + oy, tw = 0.4 + 0.6 * Math.abs(Math.sin(lt * (1 + r() * 3) + i)); if (y < -10 || y > 1920) continue; c.fillStyle = `rgba(255,255,255,${(tw * 0.8).toFixed(2)})`; c.fillRect(x, y, 2 + r() * 2, 2 + r() * 2); }
+        // window lights pop on street by street (before the frame clears)
+        const cl = clamp((lt - CLEAR) / 0.3);
+        const imp = lt > LAND ? Math.exp(-(lt - LAND) * 3) : 0;
+        for (let i = 0; i < 90; i++) {
+          const r = R(500 + i), x = 40 + r() * 1000, y = 500 + r() * 1350, on = clamp((lt - r() * 1.2) / 0.1);
+          if (Math.hypot(x - PX, (y - PY) * 1.6) < 260) continue;
+          let a = on * (1 - cl * 0.85);
+          if (imp > 0.05) a = a + (R(i + Math.floor(lt * 24) * 3)() > 0.5 ? imp : -imp * 0.5);
+          a = clamp(a);
+          if (a <= 0) continue;
+          c.fillStyle = `rgba(255,${(190 + r() * 50) | 0},110,${(a * 0.7).toFixed(2)})`; c.shadowColor = 'rgba(255,190,90,.9)'; c.shadowBlur = 14;
+          c.fillRect(x, y + oy, 8 + r() * 8, 10 + r() * 8);
+        }
+        c.shadowBlur = 0;
+        // dust ring after the landing
+        if (lt > LAND && lt < LAND + 1.4) {
+          const q = (lt - LAND) / 1.4;
+          for (let i = 0; i < 60; i++) { const r = R(1500 + i), a = (i / 60) * 6.283 + r() * 0.1, d2 = 80 + E('power2.out')(q) * (520 + r() * 220); c.fillStyle = `rgba(210,190,160,${(0.35 * (1 - q)).toFixed(3)})`; c.beginPath(); c.ellipse(PX + Math.cos(a) * d2, PY + Math.sin(a) * d2 * 0.32, 30 + q * 60, 16 + q * 30, 0, 0, 6.283); c.fill(); }
+        }
+        // motion trail while falling
+        if (lt > FALL && lt < LAND) { const f = (lt - FALL) / (LAND - FALL); for (let k = 1; k < 6; k++) { c.fillStyle = `rgba(200,20,40,${(0.12 * (1 - k / 6)).toFixed(3)})`; const y = lerp(-1700, 0, f * f) - k * 120 * f; c.fillRect(PX - 200, PY - 760 + y, 400, 120); } }
+        // spark motes in the spotlight
+        if (lt > CLEAR) for (let i = 0; i < 26; i++) { const r = R(2600 + i), ph = (lt * (0.15 + r() * 0.2) + r()) % 1; c.fillStyle = `rgba(255,236,190,${(0.5 * Math.sin(ph * Math.PI)).toFixed(2)})`; c.beginPath(); c.arc(PX - 250 + r() * 500 + Math.sin(ph * 8 + i) * 20, 100 + ph * 1000, 2 + r() * 3, 0, 6.283); c.fill(); }
+        FX.grain(c, 1080, 1920, Math.floor(lt * 24) + 91, 0.05, 500);
+      });
+      window.__timelines['s04'] = tl;
+    })();
+  </script>
+</template>

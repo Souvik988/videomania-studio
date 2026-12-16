@@ -13,6 +13,7 @@
  * whose name is pointed at this machine (DNS rebinding) gets nothing, not even /api/health.
  */
 import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { timeline } from '../../src/agent-edit.mjs';
 import { createReadStream, existsSync, mkdirSync, openSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -54,6 +55,7 @@ import { installedFonts } from './fonts.mjs';
 import { addTextFont, isFontFile, projectFonts, resolveIn } from './project-fonts.mjs';
 import { FILM_PAGE, PageFrameError, closePageFrames, compoundSound, filmPoster, pageFacts, pageFrame, warmFilmPoster } from './pageframes.mjs';
 import { COVER_FRAME_W, CoverError, clearCover, readCover, readCoverBody, setCover, setCoverFromFile } from './cover.mjs';
+import { presetPage } from './preset-browser.mjs';
 import { BUILT_IN, fetchItem, libraryFavorites, libraryFileFetched, libraryIndex, libraryVoices, notHere, refreshCommunity, setLibraryFavorites } from './library.mjs';
 import { SavedError, TEXT_COMPONENT, TEXT_OWN_FONTS, bundlePoster, libraryPath, libraryRel, libraryRoot as savedLibrary, listLibrary, bringClip, saveClip, saveFile, saveGroup, takeSaved } from './saved.mjs';
 import { FILM_FILE, clipKind, isPage } from '../../src/film-doc.mjs';
@@ -67,6 +69,10 @@ import { localModelsRoute } from './local-models.mjs';
 import { captionRoutes, writeSubtitleStyle } from './captions.mjs';
 import { projectSettingsRoute, readProjectSettings } from './project-settings.mjs';
 import { markersRoute } from './markers.mjs';
+import { contextRoute } from './context.mjs';
+import { createRoute, jobsRoute, referencesRoute } from './create.mjs';
+import { scriptRoute } from './script.mjs';
+import { chatRoute } from './chat.mjs';
 import { CANVAS_FILE, agentCanvasRoute, canvasRoute, canvasWriteRoute, readCanvas } from './canvas.mjs';
 import { copyBoardInto, projectTemplatesRoute, templatesRoute } from './canvas-templates.mjs';
 import { canvasMadeRoute } from './canvas-history.mjs';
@@ -120,7 +126,11 @@ export function desktopInstaller(os, arch, base = DESKTOP_FILES) {
  * @param {{ port?: number, key?: string, openBrowser?: (url: string) => void, advertise?: boolean, onQuit?: () => void, stays?: boolean, editorDir?: string, working?: () => string[], askAgent?: import('./get.mjs').AskAgent }} [options]
  */
 export async function startStudio({ port = 4747, key, openBrowser = systemBrowser, advertise = false, onQuit, stays = false, editorDir = EDITOR_DIR, working = () => [], askAgent } = {}) {
-  void refreshCommunity();
+  /* what Studio asks the network for as it starts, kept so a close waits for it: on Windows, a process that exits
+     while a fetch is still under way can end in a libuv assertion (async.c) instead of exit 0 */
+  /** @type {Promise<unknown>[]} */
+  const booting = [];
+  booting.push(Promise.resolve(refreshCommunity()).catch(() => {}));
   let COOKIE = cookieName(port);
   let FRAMED = framedCookieName(port);
   /** The key from either session cookie. */
@@ -431,6 +441,9 @@ export async function startStudio({ port = 4747, key, openBrowser = systemBrowse
         await refreshCommunity();
         return json(res, 200, libraryIndex());
       }
+      if (parts[1] === 'presets' && parts.length === 2 && req.method === 'GET') {
+        return json(res, 200, presetPage(url.searchParams));
+      }
       if (parts[1] === 'voices' && parts.length === 2 && req.method === 'GET') return json(res, 200, libraryVoices());
       if (parts[1] === 'file' && parts.length === 2 && req.method === 'GET') return sendMedia(req, res, await libraryFileFetched(url.searchParams.get('path')), { check: true });
       /* which of these things still need fetching before they go in (a sound, an emoji, a template's music): { ids } */
@@ -503,6 +516,11 @@ export async function startStudio({ port = 4747, key, openBrowser = systemBrowse
     }
     /* the example films (examples.mjs): none when the index cannot be read */
     if (parts[0] === 'examples' && parts.length === 1 && req.method === 'GET') return json(res, 200, { examples: await listExamples() });
+    /* OpsGen Create (create.mjs): demo references, and the production jobs */
+    if (await referencesRoute(req, res, parts, url, (q, r, f) => sendMedia(q, r, f))) return;
+    /* the script writer (script.mjs): its chat, over the person's script workspace */
+    if (await scriptRoute(req, res, parts)) return;
+    if (await jobsRoute(req, res, parts)) return;
     /* a poster or preview beside an index read from this computer (examples.mjs exampleFile) */
     if (parts[0] === 'examples' && parts[1] === 'file' && parts.length > 2 && req.method === 'GET') {
       return sendMedia(req, res, exampleFile(parts.slice(2).map(decodeURIComponent).join('/')), { keep: true });
@@ -713,8 +731,61 @@ export async function startStudio({ port = 4747, key, openBrowser = systemBrowse
     /* ── end subtitles ── */
     /* the editor's settings of the project: its frame rate, its tracks' names (see project-settings.mjs) */
     if (await projectSettingsRoute(req, res, project.path, rest)) return;
+    /* the mic in the Agent Lens composer: a short recording -> its words, on this computer, by the command
+       `vm openfilm setup` names in <home>/.opsgen/dictate.json (none: 501, and the editor sends the recording itself) */
+    if (rest === 'dictate' && req.method === 'POST') {
+      let command;
+      try { command = JSON.parse(readFileSync(join((await import('node:os')).homedir(), '.opsgen', 'dictate.json'), 'utf8')).command; } catch { command = null; }
+      if (!Array.isArray(command) || !command.length) return json(res, 501, { error: 'no dictation set up (vm openfilm setup)' });
+      const { tmpdir } = await import('node:os');
+      const { execFile } = await import('node:child_process');
+      const file = join(tmpdir(), `opsgen-dictate-${randomBytes(6).toString('hex')}.webm`);
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      writeFileSync(file, Buffer.concat(chunks));
+      try {
+        const out = await new Promise((done, fail) => execFile(command[0], [...command.slice(1), file], { timeout: 180_000, windowsHide: true, maxBuffer: 1 << 20 },
+          (err, stdout, stderr) => (err ? fail(new Error(String(stderr || err.message).slice(-300))) : done(stdout))));
+        return json(res, 200, JSON.parse(String(out).trim().split(String.fromCharCode(10)).pop()?.trim() || '{}'));
+      } catch (e) {
+        return json(res, 500, { error: /** @type {Error} */ (e).message });
+      } finally {
+        rmSync(file, { force: true });
+      }
+    }
+    /* the timeline as the agent reads it (`opsgen tl`): the Agent Lens panel shows what the agent sees */
+    if (rest === 'lens' && req.method === 'GET') {
+      const filmDir = dirname(project.path);
+      const readArtifact = (rel) => {
+        if (basename(project.path) !== 'openfilm') return null;
+        try { return JSON.parse(readFileSync(join(filmDir, rel), 'utf8')); } catch { return null; }
+      };
+      let bound = null;
+      try { bound = JSON.parse(readFileSync(join(project.path, '.film/production/snapshot.json'), 'utf8')); }
+      catch { /* ordinary or legacy Studio project */ }
+      const state = bound || readArtifact('vm.json');
+      const owners = { hear: 'director', scout: 'director', plan: 'director', build: 'editor', fx: 'colorist', sound: 'sound', qa: 'qa', deliver: 'editor' };
+      const line = Object.entries(owners).flatMap(([stage, role]) => {
+        const step = state?.line?.[stage];
+        return step ? [{ stage, role: step.owner || role, status: step.status, ts: step.at, detail: step.detail || '' }] : [];
+      });
+      const report = bound?.scout || readArtifact('storyboard/scout.json');
+      const research = report && { niche: report.niche?.[0], reason: report.pick?.why,
+        references: (report.learned || []).map(({ url, platform, family, view_count }) => ({ url, platform, family, views: view_count })) };
+      const isFootage = state?.run_inputs?.clip || state?.run_inputs?.reels || bound?.footage;
+      const direction = isFootage ? null : bound?.scenes || readArtifact('storyboard/scenes.json');
+      const scenes = (direction?.scenes || []).map(({ id, first, end, line, camera, composition, footage }) =>
+        ({ id, start: first / direction.fps, end: end / direction.fps, line, camera: composition ? 'EffectCraft' : footage ? 'footage' : camera }));
+      return json(res, 200, { text: timeline(project.path), line, research, scenes, ...(url.searchParams.get('json') ? { tl: timeline(project.path, true) } : {}) });
+    }
     /* its markers (markers.mjs): Studio's own, beside film.html */
     if (await markersRoute(req, res, project.path, rest)) return;
+    /* its context and briefs for the agents (context.mjs) */
+    if (await contextRoute(req, res, project.path, rest)) return;
+    /* a production from prompt + voice + reference (create.mjs) */
+    if (await createRoute(req, res, project, rest)) return;
+    /* the browser's Agent chat: the person's own Claude Code on this project (chat.mjs) */
+    if (await chatRoute(req, res, project, rest)) return;
     /* its canvas (canvas.mjs): Studio's own board beside the edit */
     if (await canvasRoute(req, res, project.path, rest)) return;
     if (await canvasWriteRoute(req, res, rest, askAgent, project.path)) return;
@@ -1265,9 +1336,9 @@ export async function startStudio({ port = 4747, key, openBrowser = systemBrowse
   });
   await listenLocal(editor, port);
   /* the examples index is asked for as Studio starts, so the Examples tab has GitHub's newest when it opens */
-  void listExamples().catch(() => {});
+  booting.push(listExamples().catch(() => {}));
   /* and what each service offers (OpsGen's models are its service's to say), so Settings → Services opens with them */
-  void freshProviders().catch(() => {});
+  booting.push(freshProviders().catch(() => {}));
   const address = /** @type {import('node:net').AddressInfo} */ (editor.address());
   origin = `http://127.0.0.1:${address.port}`;
   COOKIE = cookieName(address.port);
@@ -1299,6 +1370,8 @@ export async function startStudio({ port = 4747, key, openBrowser = systemBrowse
     close() { return closing ??= shutDown(); },
   };
   async function shutDown() {
+    /* the start's requests settle first (3 s at most): see `booting` */
+    await Promise.race([Promise.allSettled(booting), new Promise((done) => setTimeout(done, 3000).unref())]);
     /* the file is ours unless a later Studio has written its own (with the same key: it is the machine's) */
     if (advertise && advertised()?.pid === process.pid) rmSync(runFile(), { force: true });
     /* a running export stops, and cleans up after itself while the rest closes: its half-made files go before Studio */

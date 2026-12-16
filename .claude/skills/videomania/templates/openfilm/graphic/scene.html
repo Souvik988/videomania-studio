@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  A graphic-explainer scene (vm graphic): one beat of the director's plan as an editable OpsGen page.
+  Modes: title (a label box), counter (a number counting up), chart (bars growing), object (a picture in a dashed ring),
+  swipe (an arc sweep with a sparkle), payoff (stacked words + a picture), words (kinetic words).
+  Edit in Studio: every word is its own element (#w1, #w2...: change its text), the colours are props (--accent, --ink,
+  --box, --serif-ink), the number is #num's data-to. The words appear at their spoken time (data-at, seconds into the
+  scene). The picture is #art. Pure function of t: the same t always draws the same picture.
+-->
+<style>
+  :root { --accent: #e9a541; --ink: #141414; --box: #2a22b0; --serif-ink: #2b2b2b; --paper: transparent; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+  #stage { position: absolute; inset: 0; font-family: 'Arial Black', 'Inter', sans-serif; color: var(--ink); }
+  .w { display: inline-block; opacity: 0; margin: 0 0.14em; will-change: transform, opacity; }
+  .w.em { color: var(--accent); }
+  .serif { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; color: var(--serif-ink); }
+  #line { position: absolute; left: 7%; right: 7%; text-align: center; line-height: 1.05; }
+  #box { position: absolute; left: 8%; right: 8%; top: 34%; padding: 5% 4%; border-radius: 5vmin; background: var(--box);
+         color: #fff; text-align: center; font-size: 13vmin; line-height: 1.02; transform-origin: 50% 50%; }
+  #orb { position: absolute; width: 14vmin; height: 14vmin; border-radius: 50%; right: 9%; top: 29%;
+         background: radial-gradient(circle at 35% 30%, #f4ffb0, #b8e34a 55%, #6f9a14); box-shadow: 0 2vmin 4vmin rgba(0,0,0,.25); }
+  #num { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-size: 26vmin; color: var(--accent);
+         text-shadow: 0 0 6vmin rgba(255, 170, 60, .55); font-variant-numeric: tabular-nums; }
+  #ring { position: absolute; left: 50%; top: 52%; width: 62vmin; height: 62vmin; margin: -31vmin 0 0 -31vmin; border-radius: 50%;
+          border: 0.7vmin dashed #222; opacity: .8; }
+  #art { position: absolute; left: 50%; top: 52%; width: 54vmin; height: 54vmin; margin: -27vmin 0 0 -27vmin; object-fit: contain; }
+  .bar { position: absolute; bottom: 38%; width: 9vmin; border-radius: 1vmin 1vmin 0 0; }
+  #arc, #star { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script type="application/json" id="scene">{"mode": "words", "dur": 2, "words": [{"text": "Hello", "at": 0}], "number": null, "img": null, "seed": 1}</script>
+<script>
+  const S = JSON.parse(document.getElementById('scene').textContent);
+  const stage = document.getElementById('stage');
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const back = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const rnd = (() => { let s = S.seed || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  const el = (tag, attrs = {}, parent = stage) => { const e = document.createElement(tag); Object.assign(e, attrs); parent.appendChild(e); return e; };
+
+  // the words, each its own element: Studio edits #w3's text; data-at is its spoken time in this scene
+  function wordsInto(parent, cls = '') {
+    S.words.forEach((w, i) => {
+      const s = el('span', { id: `w${i + 1}`, className: `w ${cls} ${w.em ? 'em' : ''}`, textContent: w.text }, parent);
+      s.dataset.at = w.at;
+    });
+  }
+  let line, box, num, art, ring, bars = [], arcPath, star;
+  if (S.mode === 'title') {
+    box = el('div', { id: 'box' }); wordsInto(box); el('div', { id: 'orb' });
+  } else if (S.mode === 'counter') {
+    num = el('div', { id: 'num', textContent: '0' }); num.dataset.to = S.number;
+    line = el('div', { id: 'line' }); line.style.top = '62%'; line.style.fontSize = '8vmin'; wordsInto(line, 'serif');
+  } else if (S.mode === 'chart') {
+    line = el('div', { id: 'line' }); line.style.top = '16%'; line.style.textAlign = 'left'; line.style.fontSize = '9vmin'; wordsInto(line, 'serif');
+    const colors = ['#2fa7b6', '#5a4bd6', '#c0479a', '#e0503a'];
+    for (let i = 0; i < 4; i++) {
+      const b = el('div', { className: 'bar', id: `bar${i + 1}` });
+      b.style.left = `${28 + i * 12}%`; b.style.background = colors[i]; b.dataset.h = String(10 + rnd() * 22 * (i === 1 ? 1.4 : 1));
+      bars.push(b);
+    }
+  } else if (S.mode === 'object' || S.mode === 'payoff') {
+    if (S.mode === 'object') ring = el('div', { id: 'ring' });
+    if (S.img) { art = el('img', { id: 'art', src: S.img, alt: '' }); if (S.mode === 'payoff') { art.style.top = '66%'; } }
+    line = el('div', { id: 'line' }); line.style.top = S.mode === 'payoff' ? '14%' : '10%'; line.style.fontSize = S.mode === 'payoff' ? '12vmin' : '9vmin';
+    wordsInto(line, S.mode === 'object' ? '' : '');
+    if (S.mode === 'payoff') { const last = line.lastElementChild; if (last) { last.classList.add('em'); last.style.display = 'block'; last.style.fontSize = '1.25em'; last.style.textTransform = 'uppercase'; } }
+  } else if (S.mode === 'swipe') {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.id = 'arc'; stage.appendChild(svg);
+    arcPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    arcPath.setAttribute('d', 'M -5 95 Q 40 40 105 30'); arcPath.setAttribute('fill', 'none'); arcPath.setAttribute('stroke', '#cfcfcf');
+    arcPath.setAttribute('stroke-width', '7'); arcPath.setAttribute('stroke-linecap', 'round'); svg.appendChild(arcPath);
+    star = el('div', { id: 'star', innerHTML: '<svg viewBox="0 0 100 100" style="position:absolute;left:12%;top:12%;width:22vmin;height:22vmin"><path d="M50 0 C55 40 60 45 100 50 C60 55 55 60 50 100 C45 60 40 55 0 50 C40 45 45 40 50 0Z" fill="#5b2a6e"/></svg>' });
+    line = el('div', { id: 'line' }); line.style.top = '46%'; line.style.fontSize = '10vmin'; wordsInto(line, 'serif');
+  } else {
+    line = el('div', { id: 'line' }); line.style.top = '40%'; line.style.fontSize = '12vmin'; wordsInto(line);
+  }
+
+  window.film = {
+    frameReadsOverrides: true,
+    duration: S.dur,
+    ready: document.fonts ? document.fonts.ready : undefined,
+    frame(t) {
+      for (const s of stage.querySelectorAll('.w')) {        // each word pops in at its spoken time
+        const at = parseFloat(s.dataset.at || '0');
+        const k = at <= 0.001 && S.first ? 1 : clamp((t - at) / 0.22);   // the film's first word is there on frame 0
+        s.style.opacity = String(k);
+        s.style.transform = `translateY(${(1 - easeOut(k)) * 0.35}em) scale(${1.18 - 0.18 * easeOut(k)})`;
+      }
+      if (box) {
+        // the opening scene punches in from 1.25x, already on screen at frame 0 (the hook is never an empty frame)
+        if (S.first) { const k = easeOut(t / 0.35); box.style.transform = `scale(${1.25 - 0.25 * k}) rotate(${(1 - k) * -3}deg)`; box.style.opacity = '1'; }
+        else { const k = back(t / 0.4); box.style.transform = `scale(${0.4 + 0.6 * k})`; box.style.opacity = String(clamp(t / 0.12)); }
+      }
+      const orb = document.getElementById('orb');
+      if (orb) orb.style.transform = `translateY(${Math.sin(t * 2.4) * 1.2}vmin) scale(${back((t - 0.2) / 0.4)})`;
+      if (num) {
+        const to = parseFloat(num.dataset.to || '0'), v = Math.round(to * easeOut(t / 0.8));
+        num.textContent = v.toLocaleString('en-US');
+        num.style.transform = `scale(${t < 0.8 ? 0.85 + 0.15 * easeOut(t / 0.8) : Math.max(1, 1.12 - (t - 0.8) * 0.6)})`;
+      }
+      bars.forEach((b, i) => { b.style.height = `${parseFloat(b.dataset.h) * easeOut((t - 0.12 * i) / 0.5)}%`; });
+      if (ring) { ring.style.transform = `rotate(${t * 18}deg) scale(${back(t / 0.5)})`; }
+      if (art) { const k = back((t - 0.1) / 0.5); art.style.transform = `scale(${0.3 + 0.7 * k}) translateY(${Math.sin(t * 2) * 1}%)`; art.style.opacity = String(clamp((t - 0.05) / 0.15)); }
+      if (arcPath) { const L = 140; arcPath.setAttribute('stroke-dasharray', String(L)); arcPath.setAttribute('stroke-dashoffset', String(L * (1 - easeOut(t / 0.6)))); }
+      if (star) { star.style.transform = `rotate(${t * 40}deg) scale(${back(t / 0.45)})`; star.style.transformOrigin = '23% 23%'; }
+    },
+  };
+  if (!window.filmHost) { const t0 = performance.now(); const loop = () => { window.film.frame((performance.now() - t0) / 1000 % S.dur); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>

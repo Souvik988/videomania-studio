@@ -1,0 +1,106 @@
+{
+ "format": {
+  "w": 360,
+  "h": 640,
+  "fps": 24.0,
+  "duration": 20.0,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 0,
+  "cuts_per_sec": 0.0,
+  "asl": 20.0,
+  "p10": 20.0,
+  "p50": 20.0,
+  "p90": 20.0,
+  "first_cut": null
+ },
+ "energy": {
+  "mean": 0.06,
+  "events_per_sec": 0.35,
+  "event_gap_p50": 2.375,
+  "curve": [
+   0.022,
+   0.054,
+   0.114,
+   0.034,
+   0.059,
+   0.089,
+   0.122,
+   0.049,
+   0.026,
+   0.013,
+   0.064,
+   0.054,
+   0.117,
+   0.031,
+   0.06,
+   0.087,
+   0.119,
+   0.049,
+   0.026,
+   0.012
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 0,
+  "spikes_per_10s": 0.0
+ },
+ "frame": {
+  "graphic_density": 0.0322,
+  "face_share": 0.0,
+  "luma": 0.103,
+  "contrast": 0.011,
+  "saturation": 0.029,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#0e0e0e",
+    "share": 0.917
+   },
+   {
+    "hex": "#cacfcd",
+    "share": 0.033
+   },
+   {
+    "hex": "#324c5a",
+    "share": 0.023
+   },
+   {
+    "hex": "#888e8d",
+    "share": 0.016
+   },
+   {
+    "hex": "#6ac1d3",
+    "share": 0.011
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.022,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -20.9,
+   "lra": 6.8,
+   "true_peak": -7.2
+  },
+  "hits_per_10s": 15.5,
+  "silence_share": 0.239,
+  "bpm": 125.0,
+  "dynamics_db": 34.4
+ },
+ "id": "sc-reel-mix-15-04",
+ "name": "Viral reel animation",
+ "family": "cinematic-edit",
+ "tags": [
+  "dark-ground",
+  "slow-cut",
+  "muted"
+ ],
+ "source": "ref4.mp4",
+ "notes": "Scouted for reel-mix-15 from https://www.youtube.com/shorts/3Gf_8827t7o",
+ "source_url": "https://www.youtube.com/shorts/3Gf_8827t7o"
+}

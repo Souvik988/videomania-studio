@@ -1,0 +1,384 @@
+/*
+ * OpsGen in the Opscode design system (skill: opscode-design). Loaded after globals.css: it remaps Studio's own theme
+ * variables to Opscode's tokens (cool paper light, graphite dark, hairlines, small radii, ink primary, no hue on
+ * chrome) and adds the system's pieces under `oc-` names: buttons, tabs, segmented, cards, rows, tags, kbd, the pixel
+ * loader and pixel progress, pixel meters, the signal box (ember/red with the pixel field) and the notch pixel wave
+ * canvas (lib/opscode-fx). Signals are the only warm colour: ember = live/working, red = needs you/failed, green = ok.
+ */
+
+:root,
+[data-theme='light'] {
+  --oc-bg: hsl(0 0% 100%);
+  --oc-sidebar: hsl(0 0% 100%);
+  --oc-card: hsl(0 0% 100%);
+  --oc-pop: hsl(0 0% 100%);
+  --oc-secondary: hsl(214 16% 95%);
+  --oc-accent: hsl(214 18% 93%);
+  --oc-border: hsl(214 16% 89%);
+  --oc-input: hsl(214 16% 86%);
+  --oc-fg: hsl(213 18% 10%);
+  --oc-fg-hsl: 213 18% 10%;
+  --oc-muted: hsl(214 9% 42%);
+  --oc-subtle: hsl(214 9% 52%);
+  --oc-ink: #000;
+  --oc-on-ink: #fff;
+  --oc-success: hsl(145 63% 34%);
+  --oc-warning: hsl(35 92% 42%);
+  --oc-danger: hsl(0 72% 50%);
+  --oc-ember: #ff6a3d;
+  --oc-ember-text: #c2410c;
+  --oc-red: #ff3b30;
+  --oc-red-text: #d92d20;
+  --oc-e-wash: rgba(255, 106, 61, 0.07);
+  --oc-r-wash: linear-gradient(180deg, rgba(255, 59, 48, 0.07), transparent 75%);
+  --oc-shadow-frame: 0 1px 2px #00000008;
+  --oc-shadow-overlay: 0 12px 32px -8px #00000029, 0 2px 6px #00000014;
+
+  /* Studio's variables, Opscode values */
+  --bg-app: hsl(214 16% 96%);
+  --bg-titlebar: hsl(0 0% 100%);
+  --bg-panel: hsl(0 0% 100%);
+  --bg-raised: hsl(0 0% 100%);
+  --bg-viewer: hsl(214 16% 97%);
+  --dock-line: hsl(214 16% 89%);
+  --bg-field: hsl(214 16% 95%);
+  --bg-hover: hsl(214 18% 93%);
+  --bg-pressed: hsl(214 16% 88%);
+  --bg-selected: hsl(214 18% 90%);
+  --text: hsl(213 18% 10%);
+  --text-muted: hsl(214 9% 42%);
+  --text-faint: hsl(214 9% 52%);
+  --border: hsl(214 16% 89%);
+  --border-strong: hsl(214 16% 82%);
+  --primary: #000;
+  --primary-hover: #1a1a1a;
+  --on-primary: #fff;
+  --accent: #000;
+  --accent-soft: hsl(214 18% 92%);
+  --on-accent: #fff;
+  --switch-on: hsl(145 63% 34%);
+  --bg-picked: hsl(214 18% 91%);
+  --text-selection: hsl(214 30% 80% / 0.6);
+  --ok: hsl(145 63% 34%);
+  --warn: hsl(35 92% 42%);
+  --err: hsl(0 72% 50%);
+  --shadow-sm: 0 1px 2px #00000008;
+  --shadow-lg: 0 12px 32px -8px #00000029, 0 2px 6px #00000014;
+  --tl-playhead: #000;
+  --tl-select: #000;
+  --tl-lane: hsl(214 16% 97%);
+  /* clip kinds: graphite steps, a breath of hue so kinds stay apart (no decoration colour) */
+  --clip-video: hsl(214 10% 46%);
+  --clip-image: hsl(200 9% 44%);
+  --clip-page: hsl(240 6% 48%);
+  --clip-text: hsl(24 10% 44%);
+  --clip-sticker: hsl(150 7% 40%);
+  --clip-filter: hsl(250 6% 46%);
+  --clip-effect: hsl(320 5% 44%);
+  --clip-audio: hsl(180 8% 36%);
+  --radius-lg: 12px;
+}
+
+[data-theme='dark'] {
+  --oc-bg: hsl(240 2.7% 7.3%);
+  --oc-sidebar: hsl(240 5.3% 3.7%);
+  --oc-card: hsl(240 1.9% 10.4%);
+  --oc-pop: hsl(210 3.6% 11%);
+  --oc-secondary: hsl(240 2.8% 14.1%);
+  --oc-accent: hsl(240 2.9% 13.7%);
+  --oc-border: hsl(220 4.1% 14.3%);
+  --oc-input: hsl(240 3.2% 18.6%);
+  --oc-fg: hsl(220 5.7% 89.6%);
+  --oc-fg-hsl: 220 5.7% 89.6%;
+  --oc-muted: hsl(240 1% 58.8%);
+  --oc-subtle: hsl(240 1% 54.5%);
+  --oc-ink: hsl(220 5.7% 89.6%);
+  --oc-on-ink: hsl(240 2.7% 7.3%);
+  --oc-success: hsl(145 60% 53%);
+  --oc-warning: hsl(34 87% 56%);
+  --oc-danger: hsl(357 70% 64%);
+  --oc-ember-text: #ffb48a;
+  --oc-red-text: #ff6b60;
+  --oc-e-wash: rgba(255, 106, 61, 0.12);
+  --oc-r-wash: linear-gradient(180deg, rgba(255, 59, 48, 0.12), transparent 75%);
+  --oc-shadow-frame: 0 0.5px 1px 1px #0000004d;
+  --oc-shadow-overlay: 0 4px 40px #0000001a, 0 3px 20px #00000020, 0 3px 12px #00000020, 0 2px 8px #00000020;
+
+  --bg-app: hsl(240 5.3% 3.7%);
+  --bg-titlebar: hsl(240 5.3% 3.7%);
+  --bg-panel: hsl(240 2.7% 7.3%);
+  --bg-raised: hsl(240 1.9% 10.4%);
+  --bg-viewer: hsl(240 4% 5.5%);
+  --dock-line: hsl(240 5.3% 3.7%);
+  --bg-field: hsl(240 4% 9.8%);
+  --bg-hover: hsl(240 2.9% 13.7%);
+  --bg-pressed: hsl(240 2.8% 16%);
+  --bg-selected: hsl(240 2.8% 16.5%);
+  --text: hsl(220 5.7% 89.6%);
+  --text-muted: hsl(240 1% 58.8%);
+  --text-faint: hsl(240 1% 50%);
+  --border: hsl(220 4.1% 14.3%);
+  --border-strong: hsl(240 3.2% 18.6%);
+  --primary: hsl(220 5.7% 89.6%);
+  --primary-hover: hsl(0 0% 100%);
+  --on-primary: hsl(240 2.7% 7.3%);
+  --accent: hsl(220 5.7% 89.6%);
+  --accent-soft: hsl(240 2.8% 16%);
+  --on-accent: hsl(240 2.7% 7.3%);
+  --switch-on: hsl(145 60% 45%);
+  --bg-picked: hsl(240 2.8% 16%);
+  --text-selection: hsl(240 3% 40% / 0.5);
+  --ok: hsl(145 60% 53%);
+  --warn: hsl(34 87% 56%);
+  --err: hsl(357 70% 64%);
+  --shadow-sm: 0 0.5px 1px 1px #0000004d;
+  --shadow-lg: 0 4px 40px #0000001a, 0 3px 20px #00000020, 0 3px 12px #00000020, 0 2px 8px #00000020;
+  --tl-playhead: hsl(220 5.7% 89.6%);
+  --tl-select: hsl(220 5.7% 89.6%);
+  --tl-lane: hsl(240 3% 9%);
+  --clip-video: hsl(214 8% 26%);
+  --clip-image: hsl(200 7% 25%);
+  --clip-page: hsl(240 5% 27%);
+  --clip-text: hsl(24 8% 25%);
+  --clip-sticker: hsl(150 6% 23%);
+  --clip-filter: hsl(250 5% 26%);
+  --clip-effect: hsl(320 4% 25%);
+  --clip-audio: hsl(180 7% 21%);
+}
+
+/* ───────── pieces ───────── */
+.oc { font-size: 13px; line-height: 20px; color: var(--oc-fg); font-variant-numeric: tabular-nums; }
+.oc .mono, .oc-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.oc-panel { background: var(--oc-bg); border: 0.5px solid var(--oc-border); border-radius: 12px; box-shadow: var(--oc-shadow-frame); }
+.oc-head { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-bottom: 1px solid var(--oc-border); font-size: 12.5px; font-weight: 500; }
+.oc-head .oc-title { font-weight: 600; color: var(--oc-fg); }
+.oc-title-xl { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 28px; }
+.oc-sub { font-size: 12px; color: var(--oc-muted); }
+.oc-section { font-size: 12px; font-weight: 500; color: var(--oc-muted); margin: 0 0 8px 2px; }
+
+.oc-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 6px;
+  font-size: 13px; font-weight: 500; border: 1px solid var(--oc-input); background: transparent; color: var(--oc-fg);
+  transition: background-color .075s, color .075s, transform .16s cubic-bezier(.23,1,.32,1); white-space: nowrap; }
+.oc-btn:hover { background: var(--oc-accent); }
+.oc-btn:active { transform: scale(.96); }
+.oc-btn.sm { height: 26px; padding: 0 9px; font-size: 12px; }
+.oc-btn.pri { background: var(--oc-ink); color: var(--oc-on-ink); border-color: transparent; }
+.oc-btn.ghost { border-color: transparent; color: var(--oc-muted); }
+.oc-btn.ghost:hover { color: var(--oc-fg); }
+.oc-btn:disabled { opacity: .4; pointer-events: none; }
+.oc-ib { position: relative; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; color: var(--oc-muted); transition: background-color .075s, color .075s; }
+.oc-ib:hover { background: var(--oc-accent); color: var(--oc-fg); }
+.oc-ib[aria-pressed='true'] { background: var(--oc-ink); color: var(--oc-on-ink); }
+
+.oc-tabs { display: flex; align-items: center; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.oc-tab { position: relative; height: 26px; padding: 0 9px; border-radius: 6px; font-size: 12.5px; font-weight: 500; color: var(--oc-muted); white-space: nowrap; transition: background-color .075s, color .075s; }
+.oc-tab:hover { color: var(--oc-fg); background: var(--oc-accent); }
+.oc-tab[aria-selected='true'], .oc-tab[aria-pressed='true'] { background: var(--oc-ink); color: var(--oc-on-ink); }
+.oc-tab .n { margin-left: 5px; font-size: 11.5px; opacity: .7; font-variant-numeric: tabular-nums; }
+
+.oc-seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: 8px; background: var(--oc-secondary); }
+.oc-seg button { position: relative; height: 24px; padding: 0 10px; border-radius: 6px; font-size: 12px; color: var(--oc-muted); }
+.oc-seg button[aria-pressed='true'] { background: var(--oc-card); color: var(--oc-fg); box-shadow: 0 0 0 1px var(--oc-border); }
+[data-theme='light'] .oc-seg button[aria-pressed='true'], :root:not([data-theme='dark']) .oc-seg button[aria-pressed='true'] { background: #000; color: #fff; box-shadow: none; }
+
+.oc-input { height: 30px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--oc-input); background: transparent; font-size: 13px; color: var(--oc-fg); outline: none; width: 100%; }
+.oc-input:focus { border-color: var(--oc-subtle); box-shadow: 0 0 0 2px hsl(var(--oc-fg-hsl) / .08); }
+.oc-input::placeholder { color: var(--oc-subtle); }
+.oc-textarea { min-height: 88px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--oc-input); background: transparent; font-size: 14px; line-height: 22px; color: var(--oc-fg); outline: none; width: 100%; resize: vertical; }
+.oc-textarea:focus { border-color: var(--oc-subtle); }
+
+.oc-card { background: var(--oc-card); border: 1px solid var(--oc-border); border-radius: 10px; }
+.oc-row { position: relative; display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 5px 8px; border-radius: 8px; font-size: 13px; transition: background-color .16s; cursor: default; }
+.oc-row:hover { background: var(--oc-accent); }
+.oc-row[aria-selected='true'] { background: var(--oc-ink); color: var(--oc-on-ink); }
+.oc-row[aria-selected='true'] * { color: inherit !important; }
+.oc-row .meta { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--oc-muted); font-variant-numeric: tabular-nums; }
+.oc-tile { width: 30px; height: 30px; flex: none; border-radius: 8px; background: var(--oc-card); box-shadow: inset 0 0 0 1px var(--oc-border); display: grid; place-items: center; color: var(--oc-muted); overflow: hidden; }
+.oc-tag { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--oc-border); font-size: 11.5px; font-weight: 500; color: var(--oc-muted); }
+.oc-tag.ok { color: var(--oc-success); }
+.oc-tag.emb { color: var(--oc-ember-text); border-color: rgba(255,106,61,.35); }
+.oc-tag.bad { color: var(--oc-red-text); border-color: rgba(255,59,48,.35); }
+.oc-kbd { font: 11px var(--font-sans); padding: 0 5px; border: 1px solid var(--oc-border); border-radius: 4px; background: var(--oc-secondary); color: var(--oc-muted); }
+.oc-dot { width: 7px; height: 7px; border-radius: 9999px; background: var(--oc-subtle); flex: none; }
+.oc-dot.ok { background: var(--oc-success); } .oc-dot.bad { background: var(--oc-red); } .oc-dot.live { background: var(--oc-ember); border-radius: 1.5px; }
+.oc-empty { border: 1px dashed var(--oc-input); border-radius: 10px; padding: 24px; text-align: center; font-size: 12.5px; color: var(--oc-muted); }
+.oc-empty b { display: block; font-size: 13px; font-weight: 500; color: var(--oc-fg); margin-bottom: 2px; }
+.oc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--min, 150px), 1fr)); gap: 8px; }
+.oc-thumb { position: relative; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: var(--oc-secondary); box-shadow: inset 0 0 0 1px var(--oc-border); }
+.oc-thumb img, .oc-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.oc-cap { margin-top: 4px; font-size: 12px; color: var(--oc-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* pixel loader: 3x3 cells, one lit runs round (no round spinners) */
+.oc-px { display: inline-grid; grid-template-columns: repeat(3, var(--c, 4px)); gap: 1px; }
+.oc-px i { width: var(--c, 4px); height: var(--c, 4px); border-radius: 1px; background: rgba(255,106,61,.16); animation: oc-pxrun .96s steps(1) infinite; }
+[data-theme='dark'] .oc-px i { background: rgba(255,106,61,.14); }
+.oc-px i:nth-child(1){animation-delay:0s}.oc-px i:nth-child(2){animation-delay:.12s}.oc-px i:nth-child(3){animation-delay:.24s}
+.oc-px i:nth-child(6){animation-delay:.36s}.oc-px i:nth-child(9){animation-delay:.48s}.oc-px i:nth-child(8){animation-delay:.6s}
+.oc-px i:nth-child(7){animation-delay:.72s}.oc-px i:nth-child(4){animation-delay:.84s}.oc-px i:nth-child(5){animation:none}
+@keyframes oc-pxrun { 0%, 12% { background: #ff6a3d; box-shadow: 0 0 calc(var(--c, 4px) * 1.4) rgba(255,106,61,.8); } 12.5%, 100% { } }
+
+/* pixel progress and pixel meters */
+.oc-pxbar { display: flex; gap: 2px; }
+.oc-pxbar i { flex: 1; height: 8px; border-radius: 1.5px; background: hsl(var(--oc-fg-hsl) / .08); }
+.oc-pxbar i.on { background: var(--oc-ember); }
+[data-theme='dark'] .oc-pxbar i { background: rgba(255,106,61,.12); }
+[data-theme='dark'] .oc-pxbar i.on { background: #ff6a3d; box-shadow: 0 0 6px rgba(255,106,61,.55); }
+.oc-pxbar i.now { background: var(--oc-ember); animation: oc-blink .8s steps(2) infinite; }
+@keyframes oc-blink { 50% { opacity: .25; } }
+.oc-vmeter { display: flex; flex-direction: column-reverse; gap: 2px; width: 6px; }
+.oc-vmeter i { height: 4px; border-radius: 1px; background: hsl(var(--oc-fg-hsl) / .08); }
+.oc-vmeter i.on { background: hsl(var(--oc-fg-hsl) / .7); }
+.oc-vmeter i.hot { background: #ff6a3d; }
+.oc-vmeter i.clip { background: #ff3b30; }
+
+/* signal box: ember (live) or red (needs you / failed), with scan line and the pixel field (lib/opscode-fx) */
+.sig-box { position: relative; isolation: isolate; overflow: hidden; border: 1px solid rgba(255,106,61,.38); border-radius: 12px; background: linear-gradient(180deg, var(--oc-e-wash), transparent 75%), var(--oc-card); }
+.sig-box.red { border-color: rgba(255,59,48,.42); background: var(--oc-r-wash), var(--oc-card); }
+.sig-box::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 2px; pointer-events: none; background: linear-gradient(90deg, transparent, #ff6a3d 35%, #ffb48a 50%, #ff6a3d 65%, transparent) no-repeat; background-size: 45% 100%; animation: oc-sigscan 2.6s linear infinite; }
+.sig-box.red::before { background-image: linear-gradient(90deg, transparent, #ff3b30 45%, #ff8a80 50%, #ff3b30 55%, transparent); }
+[data-theme='dark'] .sig-box { box-shadow: 0 0 30px -12px rgba(255,106,61,.45); }
+[data-theme='dark'] .sig-box.red { box-shadow: 0 0 30px -12px rgba(255,59,48,.5); }
+@keyframes oc-sigscan { from { background-position: -50% 0; } to { background-position: 150% 0; } }
+.sig-box .sig-k { font-size: 11.5px; font-weight: 500; color: var(--oc-ember-text); }
+.sig-box.red .sig-k { color: var(--oc-red-text); }
+canvas.sigfx, canvas.pxfx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; border-radius: inherit; }
+.pxh { isolation: isolate; }
+@media (prefers-reduced-motion: reduce) { .sig-box::before { animation: none; } canvas.pxfx { display: none; } .oc-px i { animation: none; } }
+
+/* light mode: hovered compact controls go pure black with white inside (the notch) */
+:root:not([data-theme='dark']) .oc-btn:not(.pri):hover, :root:not([data-theme='dark']) .oc-tab:hover,
+:root:not([data-theme='dark']) .oc-ib:hover, :root:not([data-theme='dark']) [data-edit-page]:hover,
+:root:not([data-theme='dark']) [data-studio-left-rail] button:hover { background: #000 !important; color: #fff !important; }
+:root:not([data-theme='dark']) [data-studio-left-rail] button:hover * { color: #fff !important; }
+
+/* the page switcher and the left rail in the system's terms */
+[data-edit-page] { position: relative; }
+[data-edit-page][aria-pressed='true'] { background: var(--oc-ink) !important; color: var(--oc-on-ink) !important; }
+[data-edit-page][aria-pressed='true']::after { display: none; }
+[data-studio-left-rail] button { position: relative; border-radius: 8px !important; }
+[data-studio-left-rail] button[aria-pressed='true'] { background: var(--oc-ink) !important; color: var(--oc-on-ink) !important; }
+[data-studio-left-rail] button[aria-pressed='true'] * { color: inherit !important; }
+
+/* the timeline's tool column (components/ToolColumn) */
+.oc-tools { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; width: 36px; border-right: 1px solid var(--oc-border); background: var(--oc-bg); }
+.oc-tools .oc-ib { width: 28px; height: 28px; }
+.oc-tools hr { width: 18px; border: 0; border-top: 1px solid var(--oc-border); margin: 3px 0; }
+
+/* mixer strips */
+.oc-strip { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; flex: none; padding: 8px 6px; border: 1px solid var(--oc-border); border-radius: 10px; background: var(--oc-card); }
+.oc-strip.main { border-color: var(--oc-input); }
+.oc-strip .name { width: 100%; height: 22px; display: grid; place-items: center; border-radius: 6px; background: var(--oc-secondary); font-size: 11.5px; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.oc-strip.main .name { background: var(--oc-ink); color: var(--oc-on-ink); }
+.oc-strip .slot { width: 100%; height: 20px; border-radius: 4px; border: 1px dashed var(--oc-input); font-size: 10.5px; color: var(--oc-subtle); display: grid; place-items: center; }
+.oc-fader { -webkit-appearance: slider-vertical; writing-mode: vertical-lr; direction: rtl; width: 22px; height: 132px; accent-color: var(--oc-ink); }
+.oc-knob { width: 30px; height: 30px; border-radius: 9999px; border: 1px solid var(--oc-input); position: relative; background: var(--oc-secondary); }
+.oc-knob::after { content: ""; position: absolute; left: 50%; top: 3px; width: 2px; height: 10px; margin-left: -1px; border-radius: 1px; background: var(--oc-fg); transform-origin: 50% 12px; transform: rotate(var(--a, 0deg)); }
+
+/* ═════════ pixel motion (lib/opscode-motion): every part answers in its own way ═════════ */
+/* sections rise in one after another */
+.oc-stagger > * { animation: oc-rise .42s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i, 0) * 35ms); }
+.oc-stagger > *:nth-child(1){--i:0}.oc-stagger > *:nth-child(2){--i:1}.oc-stagger > *:nth-child(3){--i:2}.oc-stagger > *:nth-child(4){--i:3}
+.oc-stagger > *:nth-child(5){--i:4}.oc-stagger > *:nth-child(6){--i:5}.oc-stagger > *:nth-child(7){--i:6}.oc-stagger > *:nth-child(8){--i:7}
+.oc-stagger > *:nth-child(9){--i:8}.oc-stagger > *:nth-child(10){--i:9}.oc-stagger > *:nth-child(n+11){--i:10}
+@keyframes oc-rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+/* a pressed control pops with the open spring; selected tabs and segments land with a step */
+.oc-btn:active, .oc-tab:active, .oc-ib:active, .oc-seg button:active, [data-edit-page]:active { transform: scale(.93); transition: transform .14s cubic-bezier(.23,1,.32,1); }
+.oc-tab[aria-selected='true'], .oc-seg button[aria-pressed='true'], [data-edit-page][aria-pressed='true'], .oc-ib[aria-pressed='true'] { animation: oc-land .42s cubic-bezier(.32,1.22,.42,1); }
+@keyframes oc-land { 0% { transform: scale(.86); } 60% { transform: scale(1.04); } 100% { transform: none; } }
+
+/* rows: a pixel caret grows in steps at the left on hover */
+.oc-row::before { content: ""; position: absolute; left: 2px; top: 50%; width: 3px; height: 0; translate: 0 -50%; border-radius: 1px; background: var(--oc-ember); transition: height .22s steps(4); }
+.oc-row:hover::before { height: 12px; }
+.oc-row[aria-selected='true']::before { height: 16px; background: currentColor; }
+
+/* the page switcher: a row of pixels under the page you are on, filling in steps */
+[data-edit-page]::before { content: ""; position: absolute; left: 8px; right: 8px; bottom: 2px; height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 5px); transform: scaleX(0); transform-origin: left; transition: transform .3s steps(6); opacity: .9; }
+[data-edit-page][aria-pressed='true']::before { transform: scaleX(1); }
+
+/* the rail: a lit pixel beside the open item, blinking twice as it opens */
+[data-studio-left-rail] button[aria-pressed='true']::after { content: ""; position: absolute; left: -3px; top: 50%; width: 3px; height: 10px; translate: 0 -50%; background: var(--oc-ember); border-radius: 1px; animation: oc-blink2 .5s steps(2) 2; }
+@keyframes oc-blink2 { 50% { opacity: 0; } }
+
+/* stepped equalizer bars: something is playing or working */
+.oc-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.oc-bars i { width: 3px; height: 100%; background: var(--oc-ember); border-radius: 1px; transform-origin: bottom; animation: oc-eq 0.9s steps(5) infinite; }
+.oc-bars i:nth-child(2) { animation-delay: -.3s; } .oc-bars i:nth-child(3) { animation-delay: -.6s; } .oc-bars i:nth-child(4) { animation-delay: -.15s; }
+@keyframes oc-eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+
+/* bars that grow in steps when they appear (meters, counts, the store's ranks) */
+.oc-grow { transform-origin: left; animation: oc-growx .5s steps(8) both; }
+@keyframes oc-growx { from { transform: scaleX(0); } to { transform: none; } }
+.oc-vmeter i.on, .oc-vmeter i.hot, .oc-vmeter i.clip { animation: oc-cell .12s steps(2); }
+@keyframes oc-cell { from { opacity: .3; } }
+
+/* a scan line sweeps a panel when its content changes (scopes, source monitor) */
+.oc-scan { position: relative; overflow: hidden; }
+.oc-scan::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 30%; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255,106,61,.16), transparent); transform: translateX(-120%); animation: oc-sweep 1.1s cubic-bezier(.22,1,.36,1) 1; }
+.oc-scan[data-busy='true']::after { animation: oc-sweep 1.1s linear infinite; }
+@keyframes oc-sweep { to { transform: translateX(420%); } }
+
+/* switch: the thumb jumps in two steps, the track lights */
+[role='switch'] span { transition: transform .18s steps(3) !important; }
+
+/* inputs: an ember pixel underline types in on focus */
+.oc-input, .oc-textarea { background-image: linear-gradient(90deg, var(--oc-ember) 0 0); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .35s steps(10), border-color .15s; }
+.oc-input:focus, .oc-textarea:focus { background-size: 100% 1px; }
+
+/* cards lift a hairline and their corner pixel lights on hover */
+.oc-pick { position: relative; }
+.oc-pick::after { content: ""; position: absolute; right: 6px; top: 6px; width: 4px; height: 4px; border-radius: 1px; background: var(--oc-ember); opacity: 0; transition: opacity .1s steps(2); }
+.oc-pick:hover::after { opacity: 1; animation: oc-blink .8s steps(2) infinite; }
+
+/* tags and dots pop in */
+.oc-tag, .oc-dot { animation: oc-pop .42s cubic-bezier(.32,1.22,.42,1) both; }
+@keyframes oc-pop { from { transform: scale(.4); opacity: 0; } }
+.oc-dot.live { animation: oc-blink .96s steps(2) infinite; box-shadow: 0 0 6px rgba(255,106,61,.7); }
+
+/* empty states breathe a dashed pixel border */
+.oc-empty { background-image: repeating-linear-gradient(90deg, transparent 0 6px, hsl(var(--oc-fg-hsl) / .05) 6px 7px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-stagger > *, .oc-tab, .oc-seg button, [data-edit-page], .oc-ib, .oc-tag, .oc-dot, .oc-grow, .oc-bars i, .oc-vmeter i { animation: none !important; }
+  .oc-scan::after { display: none; }
+}
+
+/* Agent mode: the viewer row's own backgrounds give way to the living starfall behind it (components/Starfall);
+   the film stage keeps its picture */
+[data-agent-mode] { --bg-viewer: transparent; background: var(--oc-sidebar); }
+[data-agent-mode] > *:not([data-starfall]):not([data-agent-chat]) { background-color: transparent; }
+
+/* the Create composer ("viewfinder"): a camera frame — pixel corner brackets, a REC strip with the film's length read
+   from the prompt, and an ember signal that runs round the border (faster and brighter while focused or working) */
+@property --oc-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.oc-forge { position: relative; isolation: isolate; border-radius: 14px; background: var(--oc-card); box-shadow: var(--oc-shadow-frame); }
+.oc-forge::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: 15px; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--oc-ang), var(--oc-border) 0 62%, rgba(255,106,61,.0) 66%, #ff6a3d 78%, #ffb48a 80%, #ff3b30 82%, rgba(255,59,48,0) 86%, var(--oc-border) 90%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: oc-orbit 2.4s linear infinite paused; opacity: .7; transition: opacity .3s; }
+.oc-forge:focus-within::before, .oc-forge.hot::before { opacity: 1; animation-play-state: running; }
+.oc-forge::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(120% 70% at 50% 0%, rgba(255,106,61,.09), transparent 60%); }
+.oc-forge:focus-within::after, .oc-forge.hot::after { opacity: 1; }
+@keyframes oc-orbit { to { --oc-ang: 360deg; } }
+.oc-forge .vf { position: absolute; width: 12px; height: 12px; pointer-events: none; color: hsl(var(--oc-fg-hsl) / .35); transition: color .3s, transform .3s; }
+.oc-forge:focus-within .vf, .oc-forge.hot .vf { color: #ff6a3d; }
+.oc-forge .vf i { position: absolute; background: currentColor; border-radius: 0; }
+.oc-forge .vf i:first-child { width: 12px; height: 2px; } .oc-forge .vf i:last-child { width: 2px; height: 12px; }
+.oc-forge .vf.tl { left: 8px; top: 8px; } .oc-forge .vf.tr { right: 8px; top: 8px; transform: scaleX(-1); }
+.oc-forge .vf.bl { left: 8px; bottom: 8px; transform: scaleY(-1); } .oc-forge .vf.br { right: 8px; bottom: 8px; transform: scale(-1); }
+.oc-forge:focus-within .vf.tl { transform: translate(-2px,-2px); } .oc-forge:focus-within .vf.tr { transform: scaleX(-1) translate(-2px,-2px); }
+.oc-forge:focus-within .vf.bl { transform: scaleY(-1) translate(-2px,-2px); } .oc-forge:focus-within .vf.br { transform: scale(-1) translate(-2px,-2px); }
+.oc-rec { display: flex; align-items: center; gap: 8px; padding: 6px 26px 0; font: 500 10.5px/16px var(--oc-mono, ui-monospace, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--oc-muted); }
+.oc-rec .dot { width: 6px; height: 6px; background: #ff6a3d; box-shadow: 0 0 8px rgba(255,106,61,.8); animation: oc-blink2 1.1s steps(2) infinite; }
+.oc-rec .lvl { display: inline-flex; gap: 1px; align-items: flex-end; height: 9px; }
+.oc-rec .lvl i { width: 2px; background: #ff6a3d; animation: oc-eq .9s ease-in-out infinite; transform-origin: bottom; height: 100%; }
+.oc-rec .lvl i:nth-child(2) { animation-delay: .15s } .oc-rec .lvl i:nth-child(3) { animation-delay: .3s } .oc-rec .lvl i:nth-child(4) { animation-delay: .45s }
+.oc-caret { display: inline-block; width: 7px; height: 15px; margin-left: 1px; vertical-align: -2px; background: #ff6a3d; animation: oc-blink2 .9s steps(2) infinite; }
+.oc-peek { position: absolute; right: 26px; top: -84px; z-index: 2; pointer-events: none; transition: transform .35s cubic-bezier(.3,1.6,.5,1); transform: translateY(8px); }
+.oc-forge:focus-within .oc-peek, .oc-forge.hot .oc-peek { transform: translateY(-2px); }
+.oc-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--oc-border); background: var(--oc-card); font-size: 12px; color: var(--oc-muted); transition: color .2s, border-color .2s, transform .2s; }
+.oc-chip:hover { color: var(--oc-fg); border-color: rgba(255,106,61,.5); transform: translateY(-1px); }
+.oc-chip .sq { width: 6px; height: 6px; background: currentColor; opacity: .6; }
+.oc-chip:hover .sq { background: #ff6a3d; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .oc-forge::before, .oc-rec .dot, .oc-rec .lvl i, .oc-caret { animation: none; } }

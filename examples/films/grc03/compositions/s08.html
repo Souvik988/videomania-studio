@@ -1,0 +1,82 @@
+<template>
+  <!-- s08 · 32.48–36.62 · "Do. Aapki dukaanein. Clone mein dukaandar ka P-O-S hi nahi."
+       STYLE: FLAT INK STICKMAN inside a LIT, PAINTED 3D KIRANA (cut-out people standing in real perspective with real shadows).
+       · 0.22 "DO": a giant painted 2 drops on the counter, jars jump · 0.98 "AAPKI DUKAANEIN": it flips away, the shopkeeper pops up, waves,
+         two more shopkeepers pop out left and right, shutters of the set behind them light up
+       · 2.07 "CLONE MEIN": the clone phone slides down the counter like a beer glass and stops in front of him
+       · 2.63 "DUKAANDAR KA": he swipes the app looking for his side of it, page after page: only customer pages
+       · 3.29 "P-O-S": he turns to bill on his POS machine: spotlight · 3.59 "HI NAHI": it pops out of existence, leaving a dashed
+         outline; his hand slaps the empty counter; the customer stares -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1d5c50; }
+    #s08-gl, #s08-ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+    <canvas id="s08-gl" width="1080" height="1920"></canvas>
+    <canvas id="s08-ui" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s08', 4.14, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K; const ui = c('#s08-ui');
+      const T = { do: 0.22, aapki: 0.98, duk: 1.28, clone: 2.07, dar: 2.63, ka: 3.13, pos: 3.29, hi: 3.59, nahi: 3.75 };
+      const st = T3.stage(q('#s08-gl'), { fov: 34, bg: 0x123a33, exposure: 1.08, vig: 0.42, grain: 0.02, sat: 1.1 }); const S = st.scene;
+      S.add(new THREE.HemisphereLight(0xffe9c4, 0x3a2a1a, 1.5)); const sun = T3.sun(S, 0xffd9a0, 2.6, [-5, 11, 9], 10, 2048); const spot = new THREE.SpotLight(0xfff3d0, 0, 30, 0.24, 0.5, 1.2); T3.at(spot, 2.6, 13, 6); S.add(spot, spot.target); T3.at(spot.target, 2.0, 3, 2.2);
+
+      // ------------------------------------------------------------ the painted set: wall, side flats, counter, floor
+      const wall = T3.plane(12.2, 18.3, new THREE.MeshLambertMaterial({ map: T3.tex('stick-wall') })); T3.at(wall, 0, 6.1, -3.2); wall.receiveShadow = true; S.add(wall);
+      [-1, 1].forEach((s) => { const w = T3.plane(9, 18, T3.pbr(s < 0 ? 0x2f8a78 : 0x2a7d6d, { r: 1, bump: T3.noiseTex(6, 100, [3, 6]), bs: 1.2 })); w.rotation.y = s * -1.25; T3.at(w, s * 7, 6, 0.4); w.receiveShadow = true; S.add(w); });
+      const wood = T3.ctex(1024, 256, (x) => { x.fillStyle = '#a85f2c'; x.fillRect(0, 0, 1024, 256); const r = R(3); for (let i = 0; i < 90; i++) { x.strokeStyle = `rgba(${r() > 0.5 ? '60,24,8' : '220,150,90'},${0.1 + r() * 0.25})`; x.lineWidth = 1 + r() * 4; const y = r() * 256; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(300, y + r() * 24 - 12, 700, y + r() * 24 - 12, 1024, y); x.stroke(); } for (let k = 1; k < 4; k++) { x.fillStyle = 'rgba(40,14,4,.55)'; x.fillRect(0, k * 64, 1024, 4); } });
+      const top = T3.box(12, 0.4, 3, 0.1, T3.pbr(0xffffff, { map: wood.tex, r: 0.45, cc: 0.4 })); T3.at(top, 0, 2.9, 2); S.add(top); const front = T3.box(11.6, 3, 2.6, 0.04, T3.pbr(0xffffff, { map: wood.tex, r: 0.7 })); T3.at(front, 0, 1.3, 2); S.add(front); for (let k = 0; k < 5; k++) S.add(T3.at(T3.box(1.9, 1.9, 0.1, 0.06, T3.pbr(0x8a4a20, { r: 0.6 })), -4.6 + k * 2.3, 1.3, 3.33));
+      const fl = T3.plane(30, 20, T3.pbr(0xc98f5c, { r: 1 })); fl.rotation.x = -Math.PI / 2; T3.at(fl, 0, -0.2, 4); S.add(fl);
+      // jars with lids
+      const jars = [[-4.4, 0xf2b61f], [-3.5, 0xe8552e], [4.5, 0x6fb84a]].map(([x, col], i) => { const g = new THREE.Group(); g.add(T3.at(T3.cyl(0.36, 0.36, 0.85, T3.pbr(0xd8f0ea, { r: 0.08, tr: true, op: 0.42, cc: 1 })), 0, 0.43, 0)); const r = R(i + 4); for (let k = 0; k < 22; k++) g.add(T3.at(T3.ball(0.11, T3.pbr(col, { r: 0.5 }), 10), (r() - 0.5) * 0.46, 0.12 + r() * 0.5, (r() - 0.5) * 0.46)); g.add(T3.at(T3.cyl(0.38, 0.38, 0.14, T3.pbr(0xc8202a, { r: 0.4 })), 0, 0.92, 0)); T3.at(g, x, 3.1, 2.5); S.add(g); return g; });
+      const bulb = new THREE.Group(); bulb.add(T3.at(T3.cyl(0.025, 0.025, 6, T3.pbr(0x1a1410)), 0, 3.6, 0)); bulb.add(T3.at(T3.mesh(new THREE.ConeGeometry(0.7, 0.5, 24, 1, true), T3.pbr(0x2a6a5c, { r: 0.4, ds: true })), 0, 0.6, 0)); bulb.add(T3.at(T3.ball(0.24, T3.glow(0xfff0b8, 1.8), 16), 0, 0.3, 0)); T3.at(bulb, 1.2, 9.6, 1); S.add(bulb);
+
+      // ------------------------------------------------------------ people: live ink drawings on billboards
+      const me = STK.board({ w: 900, h: 900, size: 5.4 }); T3.at(me.m, 0, 1.15, 0.2); S.add(me.m); const ma = STK.board({ w: 700, h: 800, size: 4.6 }); S.add(ma.m); const mb = STK.board({ w: 700, h: 800, size: 4.6 }); S.add(mb.m); const cu = STK.board({ w: 800, h: 900, size: 5.2 }); S.add(cu.m);
+
+      // ------------------------------------------------------------ the 2, the phone, the POS + its ghost
+      const two = T3.text('2', { size: 4.2, depth: 1.2, bevel: 0.12, mat: T3.toon(0xffd23f), side: T3.toon(0xe0781a) }); two.chars.forEach((h) => T3.outline(h.mesh, 0.07, 0x231a17)); S.add(two);
+      const pages = [{ i: 0 }, { i: 0, wipe: 0.0, name: 'Cart' }, { i: 0, name: 'Offers' }, { i: 0, name: 'Profile' }]; const ph = CLONE.phone({ i: 0, toon: true }); T3.outline(ph.body, 0.025, 0x231a17); ph.g.scale.setScalar(1.25); S.add(ph.g);
+      const posT = T3.ctex(420, 300, (x) => { x.fillStyle = '#0f2a22'; x.fillRect(0, 0, 420, 300); x.fillStyle = '#37e08b'; x.fillRect(0, 0, 420, 56); x.fillStyle = '#06261a'; x.font = '900 34px Inter,Arial'; x.fillText('DUKAAN POS', 22, 40); [['Doodh', '24'], ['Bread', '12'], ['Ande', '60']].forEach(([a, b], i) => { x.fillStyle = '#d9ffe9'; x.font = '700 38px Inter,Arial'; x.fillText(a, 22, 118 + i * 58); x.textAlign = 'right'; x.fillText(b, 396, 118 + i * 58); x.textAlign = 'left'; }); });
+      const pos = new THREE.Group(); const sh = T3.toon(0x3a4152); const base = T3.box(2.1, 0.5, 1.4, 0.1, sh); T3.at(base, 0, 0.25, 0); T3.outline(base, 0.04, 0x231a17); pos.add(base); const scr = new THREE.Group(); const sb = T3.box(2, 1.5, 0.16, 0.08, sh); T3.outline(sb, 0.04, 0x231a17); scr.add(sb); scr.add(T3.at(T3.plane(1.82, 1.3, new THREE.MeshBasicMaterial({ map: posT.tex, toneMapped: false })), 0, 0, 0.09)); T3.at(scr, 0, 1.25, 0.1); scr.rotation.x = -0.22; pos.add(scr); const rc = T3.sheet(0.7, 1.1, 1, 10, T3.toon(0xfff9ec, { ds: true })); T3.at(rc, 0.6, 0.9, -0.5); pos.add(rc); const keys = []; for (let k = 0; k < 12; k++) { const b = T3.box(0.22, 0.08, 0.18, 0.03, T3.toon(k === 11 ? 0x37e08b : 0xe9ecf2)); T3.at(b, -0.72 + (k % 6) * 0.29, 0.54, 0.26 + Math.floor(k / 6) * 0.26); pos.add(b); keys.push(b); } T3.at(pos, 2.1, 3.1, 2.2); S.add(pos);
+      const ghost = new THREE.Group(); const gm = new THREE.LineDashedMaterial({ color: 0xfff3d0, dashSize: 0.16, gapSize: 0.1, toneMapped: false }); [[2.1, 0.5, 1.4, 0, 0.25, 0, 0], [2, 1.5, 0.16, 0, 1.25, 0.1, -0.22]].forEach(([w, h, d, x, y, z, rx]) => { const l = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d)), gm); l.computeLineDistances(); T3.at(l, x, y, z); l.rotation.x = rx; ghost.add(l); }); T3.at(ghost, 2.1, 3.1, 2.2); S.add(ghost);
+      const puff = []; { const r = R(8); for (let i = 0; i < 26; i++) { const p = T3.ball(0.3, T3.toon(0xfff6e2), 12); T3.outline(p, 0.03, 0x231a17); p.k = [r(), r(), r()]; S.add(p); puff.push(p); } }
+
+      return (lt) => {
+        const drop = K(lt, T.do - 0.16, T.do + 0.02, 'power3.in'), land = lt - T.do - 0.02, off = K(lt, T.aapki - 0.18, T.aapki + 0.04, 'power2.in');
+        two.visible = drop > 0 && off < 1; const sq = land > 0 ? Math.exp(-land * 8) * Math.cos(land * 28) * 0.28 : -0.14; two.position.set(off * 3, lerp(14, 3.1, drop) + Math.sin(off * 3.14) * 2 + off * 4, 2.2 + off * 9); two.scale.set(1 + sq * 0.6, 1 - sq, 1); two.rotation.set(off * -4, Math.sin(lt * 3) * 0.25, off * 2);
+        jars.forEach((j, i) => { const d = land - i * 0.02; const hop = d > 0 && d < 0.4 ? Math.sin((d / 0.4) * Math.PI) * 0.7 : 0; const d2 = lt - T.nahi - 0.03; const hop2 = d2 > 0 && d2 < 0.32 ? Math.sin((d2 / 0.32) * Math.PI) * 0.35 : 0; j.position.y = 3.1 + hop + hop2; j.rotation.z = (hop * 0.4 + hop2 * 0.4) * (i % 2 ? 1 : -1); }); bulb.rotation.z = Math.sin(lt * 2.4) * 0.08 + (land > 0 ? Math.sin(land * 9) * 0.3 * Math.exp(-land * 2) : 0);
+
+        // ---- shopkeepers
+        const up = E('back.out(1.8)')(K(lt, T.aapki - 0.08, T.aapki + 0.18)), ua = E('back.out(1.9)')(K(lt, T.duk - 0.04, T.duk + 0.2)), ub = E('back.out(1.9)')(K(lt, T.duk + 0.06, T.duk + 0.3)), side = K(lt, T.clone - 0.12, T.clone + 0.16, 'power2.in');
+        const swipe = lt > T.dar - 0.06 && lt < T.pos - 0.08, look = lt > T.pos - 0.1, gone = lt > T.hi, wave = Math.sin(lt * 16) * 30; const slap = K(lt, T.hi + 0.02, T.nahi + 0.03, 'power3.in');
+        const pose = lt < T.clone ? { aR: [150, -520 + wave * 0.5], aL: [-120, -240], face: { b: 'up', e: 'happy', m: 'smile' } } : lt < T.dar - 0.06 ? { aR: [110, -230], aL: [-110, -230], face: { b: 'one', e: 'dot', m: 'line', look: -0.8 } } : swipe ? { aR: [60 + Math.sin(lt * 26) * 40, -240], aL: [-120, -220], face: { b: 'flat', e: 'squint', m: 'line' }, tilt: 0.04 } : !gone ? { aR: [190, -270], aL: [-110, -220], face: { b: 'up', e: 'dot', m: 'smile', look: 1 }, tilt: 0.06 } : { aR: [210, lerp(-430, -200, slap)], aL: [-150, lerp(-240, -420, K(lt, T.nahi, T.nahi + 0.12))], face: { b: 'sad', e: 'wide', m: lt > T.nahi ? 'shout' : 'o', look: 0.9 }, sweat: (lt * 1.4) % 1, tilt: 0.05 + Math.sin(lt * 40) * 0.01 };
+        me.m.visible = up > 0; me.m.position.y = lerp(-5, 1.15, up) + Math.abs(Math.sin(lt * 5)) * 0.05; me.set({ out: '#f7f2e4', out2: '#e2d9c2', kurta: true, mou: true, hair: 'grey', bR: -20, ...pose });
+        [[ma, -2.45, ua, '#e8684a', 'side', 0.5], [mb, 2.55, ub, '#4b8fd8', 'bun', 1.1]].forEach(([b, x, u, out, hair, p]) => { const v = u > 0 && side < 1; b.m.visible = v; if (!v) return; b.m.position.set(x + Math.sign(x) * side * 4.5, lerp(-4.4, 1.2, u), -0.6); b.set({ out, hair, aR: [150, -500 + Math.sin(lt * 14 + p) * 26], aL: [-120, -230], face: { b: 'up', e: 'happy', m: 'smile' } }); });
+        // ---- customer walks in from the front-left and stares
+        const ci = E('power3.out')(K(lt, T.clone, T.clone + 0.4)); cu.m.visible = false; cu.m.position.set(lerp(-8, -2.95, ci), -0.2 + Math.abs(Math.sin(ci * 12)) * 0.16, 4.1); if (ci < 0) cu.set({ out: '#5a53d8', hair: 'side', hc: '#1c1410', aL: [-100, -210], aR: lt > T.nahi ? [130, -440] : [110, -210], face: { b: lt > T.nahi ? 'one' : 'flat', e: lt > T.nahi ? 'wide' : 'dot', m: lt > T.nahi ? 'o' : 'line', look: 1 } });
+
+        // ---- phone slides in like a beer glass, pages swipe, only customer pages inside
+        const sl = E('power3.out')(K(lt, T.clone - 0.04, T.clone + 0.42)); ph.g.visible = sl > 0; ph.g.position.set(lerp(-9, -1.75, sl), 4.35 - K(lt, T.pos - 0.1, T.pos + 0.1) * 0.0, 2.9); ph.g.rotation.set(-0.08, 0.1 + (1 - sl) * 2, -(1 - sl) * 0.5 + (sl < 1 ? 0 : Math.sin(lt * 4) * 0.02)); const pg = !swipe ? 0 : Math.min(3, Math.floor((lt - T.dar + 0.06) / 0.17)); ph.set(pages[pg]);
+        // ---- POS: there… and then not
+        const pk = E('back.out(1.8)')(K(lt, T.pos - 0.2, T.pos - 0.02)); pos.visible = pk > 0 && !gone; pos.scale.setScalar(Math.max(0.01, pk)); keys.forEach((k, i) => { k.position.y = 0.54 - (Math.floor(lt * 18) % 12 === i ? 0.05 : 0); }); ghost.visible = gone; const gp = lt - T.hi; ghost.scale.setScalar(gone ? 1 + Math.exp(-gp * 9) * Math.sin(gp * 40) * 0.12 : 1); gm.color.setScalar(0.75 + 0.25 * Math.sin(lt * 18)); gm.dashSize = 0.16;
+        spot.intensity = K(lt, T.pos - 0.16, T.pos) * 1100; sun.intensity = lerp(2.6, 1.5, K(lt, T.pos - 0.16, T.pos));
+        puff.forEach((p) => { const [a, b, e] = p.k; p.visible = gp > 0 && gp < 0.42; if (!p.visible) return; const an = a * 6.283; p.position.set(2.1 + Math.cos(an) * (0.4 + b * 4.5 * gp), 4.1 + Math.sin(an) * (0.3 + e * 4 * gp) + gp * 1.5, 2.6 + (b - 0.4) * 3 * gp); p.scale.setScalar(Math.max(0.01, (0.9 + e) * (1 - gp / 0.42))); });
+
+        const CAM = [{ t: 0, p: [-2.2, 6.4, 17], l: [0, 4.8, 0], fov: 34 }, { t: T.do + 0.1, p: [-0.6, 5.2, 14.5], l: [0, 4.8, 0], fov: 34, ease: 'power3.out' }, { t: T.aapki, p: [0.4, 5.3, 15], l: [0, 4.9, 0], fov: 34 }, { t: T.duk + 0.3, p: [0.8, 5.6, 19.5], l: [0, 4.7, 0], fov: 34, ease: 'power3.inOut' }, { t: T.clone + 0.45, p: [-1.6, 5.4, 15.4], l: [-0.3, 4.6, 0], fov: 34, ease: 'power3.inOut' }, { t: T.ka, p: [-0.8, 5.2, 13.8], l: [-0.2, 4.7, 0], fov: 34 }, { t: T.pos + 0.12, p: [1.6, 5.4, 14.8], l: [0.9, 4.8, 0], fov: 34, ease: 'power3.inOut' }, { t: 4.14, p: [2.2, 5.3, 13.2], l: [0.95, 4.8, 0], fov: 34 }];
+        const sh2 = [[T.do + 0.02, 0.5], [T.clone + 0.1, 0.08], [T.hi, 0.18], [T.nahi + 0.03, 0.34]].reduce((p, [t, k]) => { const s = T3.shake(lt, t, k, 0.36); return p.map((v, i) => v + s[i]); }, [0, 0, 0]); T3.cam(st.cam, CAM, lt, sh2); st.render(lt);
+
+        // ================================================================ ink lettering pinned to the set
+        ui.setTransform(1, 0, 0, 1, 0, 0); ui.clearRect(0, 0, 1080, 1920);
+        if (lt > T.aapki - 0.04 && lt < T.clone) { const ex = K(lt, T.clone - 0.14, T.clone, 'power2.in'); D2.comic(ui, lt < T.duk - 0.05 ? 'AAPKI' : 'AAPKI DUKAANEIN', 540, 290 - ex * 500, lt < T.duk - 0.05 ? 170 : 116, { fill: '#ffe14a', line: '#231a17', dropCol: '#231a17', s: E('back.out(2.4)')(clamp((lt - (lt < T.duk - 0.05 ? T.aapki : T.duk) + 0.06) / 0.2)), rot: -0.03, maxW: 960 }); }
+        if (lt > T.pos - 0.05) { const g = gone; D2.comic(ui, 'POS', 540, 300, 230, { fill: g ? '#fbfbf9' : '#37e08b', line: '#231a17', dropCol: '#231a17', s: g ? 1 : E('back.out(2.6)')(clamp((lt - T.pos + 0.05) / 0.2)), rot: 0.03, drop: g ? 0 : 0.1 }); if (g) { D2.wob(ui, [[230, 330], [520, 210], [850, 120]], K(lt, T.hi, T.hi + 0.13), { col: '#e8352b', w: 34, amp: 4, boil: 0 }); if (lt > T.nahi - 0.04) D2.comic(ui, 'HAI HI NAHI!', 540, 470, 118, { fill: '#e8352b', line: '#fff', dropCol: '#231a17', s: E('back.out(2.6)')(clamp((lt - T.nahi + 0.04) / 0.18)), rot: -0.04, maxW: 900 }); } }
+        if (gone) { // the outline of what should have been there
+          const gk = 1 + Math.exp(-gp * 9) * Math.sin(gp * 40) * 0.12; ui.save(); ui.strokeStyle = '#fff6dc'; ui.shadowColor = 'rgba(0,0,0,.6)'; ui.shadowBlur = 14; ui.lineWidth = 9; ui.lineCap = 'round'; ui.setLineDash([26, 22]); ui.lineDashOffset = -lt * 90;
+          [[[-1.05, 0], [1.05, 0], [1.05, 0.5], [-1.05, 0.5]], [[-1, 0.52], [1, 0.52], [1, 2], [-1, 2]]].forEach((sq4) => { ui.beginPath(); sq4.forEach(([u, v], i) => { const w = st.project([2.1 + u * gk, 3.1 + v * gk, 2.75]); i ? ui.lineTo(w[0], w[1]) : ui.moveTo(w[0], w[1]); }); ui.closePath(); ui.stroke(); }); ui.restore();
+        }
+        if (gone) { const p = st.project([2.1, 4.1, 2.3]); ui.save(); ui.translate(clamp(p[0], 160, 900), p[1]); D2.comic(ui, '?', 0, 0, 150, { fill: '#ffe14a', line: '#231a17', dropCol: '#231a17', rot: Math.sin(lt * 10) * 0.12, s: E('back.out(3)')(clamp((lt - T.hi - 0.1) / 0.2)) }); ui.restore(); }
+      };
+    });
+  </script>
+</template>

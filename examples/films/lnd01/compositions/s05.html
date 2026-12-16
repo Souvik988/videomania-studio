@@ -1,0 +1,121 @@
+<template>
+  <!-- s05 · 19.92–22.80 · "...sau dukaanein, sau alag register."
+       Style: ISO TOWN · COUNT-UP · PAPER CHAOS.
+       · 0.00 the camera cranes down onto an empty iso ground grid that draws itself in, the grid slowly yaws.
+       · 0.40 "SAU DUKAANEIN": 100 little laundry shops pop up in a diagonal wave (back.out), each with its own awning
+         colour and lit window; a giant odometer counts 000 → 100 above; every pop is a tiny dust puff.
+       · 1.29 "SAU ALAG REGISTER": over every shop a paper register pops up, every one a different spine colour,
+         bobbing out of sync; "ALAG" letters jitter in four colours.
+       · 2.18 "REGISTER": all 100 registers fling up towards the camera at once, pages flapping, spinning, growing as they
+         come — a paper storm that wipes the frame for the cut. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 55%, #142046 0%, #0a1430 50%, #050912 100%); font-family: Inter, sans-serif; }
+    #e-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #e-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #e-top { position: absolute; left: 0; width: 1080px; top: 190px; text-align: center; z-index: 20; }
+    #e-num { display: inline-block; font: 900 260px/1 'JB Mono', monospace; color: #ffd23f; letter-spacing: -.04em; text-shadow: 0 10px 0 #7a5200, 0 22px 0 #3a2600, 0 40px 60px rgba(0,0,0,.6); opacity: 0; }
+    #e-lab { position: absolute; left: 0; width: 1080px; top: 470px; text-align: center; z-index: 20; opacity: 0; }
+    #e-lab span { display: inline-block; padding: 14px 36px; border-radius: 18px; background: #fff; color: #0a1430; font: 900 70px Inter; letter-spacing: -.02em; white-space: nowrap; box-shadow: 0 10px 0 #9fb0c8; }
+    #e-alag { position: absolute; left: 0; width: 1080px; top: 470px; text-align: center; z-index: 21; opacity: 0; white-space: nowrap; font: 900 86px Inter; letter-spacing: -.03em; color: #fff; }
+    #e-alag b { display: inline-block; }
+    #e-ocv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 40; pointer-events: none; }
+    #e-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+    <div id="e-cam">
+      <canvas id="e-cv" width="1080" height="1920"></canvas>
+      <div id="e-top"><span id="e-num">000</span></div>
+      <div id="e-lab"><span>DUKAANEIN</span></div>
+      <div id="e-alag"></div>
+    </div>
+    <canvas id="e-ocv" width="1080" height="1920"></canvas>
+    <div id="e-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#e-cam');
+      const DUR = 2.88;
+      const T = { sau: 0.4, dukaanein: 0.84, sau2: 1.29, alag: 1.73, register: 2.18 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#e-cv').getContext('2d'), oc = $('#e-ocv').getContext('2d');
+      const town = L.isoTown(100, 10, 23);
+      const SPINES = ['#c4261d', '#1747ff', '#0a8f5a', '#ff8a3d', '#8a3cff', '#e0457b', '#0a6f78', '#b8860b'];
+      // pop order: diagonal wave from the front corner, a little shuffled
+      town.forEach((s) => { s.tp = T.sau - 0.12 + ((18 - (s.gx + s.gy)) / 18) * 0.62 + s.r * 0.08; s.tb = T.sau2 - 0.05 + s.r * 0.4; s.sp = SPINES[(s.i * 7) % SPINES.length]; });
+      const popped = (lt) => town.filter((s) => lt > s.tp).length;
+
+      // ---------------------------------------------------------------- the town
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        const rot = lerp(-0.18, 0.2, E('sine.inOut')(clamp(lt / DUR)));
+        const unit = lerp(30, 50, E('power3.out')(clamp(lt / 0.9))) + lt * 2;
+        const cy = lerp(1160, 1060, E('power2.out')(clamp(lt / 1)));
+        const pr = L.isoP({ cx: 540, cy, unit, rot, cols: 10 });
+        // ground plate + grid that draws in
+        const g = clamp(lt / 0.45);
+        const corners = [[-1, -1], [10, -1], [10, 10], [-1, 10]].map(([x, y]) => pr.P(x - 0.5 + 0.5, y - 0.5 + 0.5));
+        c.fillStyle = 'rgba(20,200,192,.06)'; c.beginPath(); corners.forEach((p, j) => (j ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(63,227,217,.28)'; c.lineWidth = 2;
+        for (let k = 0; k <= 11; k++) {
+          const a = pr.P(-1 + k - 0.5 + 0.5, -1), b = pr.P(-1 + k, -1 + 11 * g);
+          c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+          const d = pr.P(-1, -1 + k), e = pr.P(-1 + 11 * g, -1 + k);
+          c.beginPath(); c.moveTo(d[0], d[1]); c.lineTo(e[0], e[1]); c.stroke();
+        }
+        // shops, painter-sorted by depth
+        const order = town.slice().sort((a, b) => pr.D(a.gx, a.gy) - pr.D(b.gx, b.gy));
+        const tops = {};
+        order.forEach((s) => {
+          const q = lt - s.tp, k = q <= 0 ? 0 : E('back.out(2.2)')(clamp(q / 0.28));
+          const glow = lt > T.register ? 0 : 0.4 * Math.exp(-Math.max(0, q) * 5) * (q > 0 ? 1 : 0);
+          const top = L.isoShop(c, pr, s, { k, glow, lit: k });
+          if (top) tops[s.i] = top;
+          // dust puff on landing
+          if (q > 0 && q < 0.35) { const p = q / 0.35, b = pr.P(s.gx, s.gy); c.fillStyle = `rgba(200,220,255,${0.35 * (1 - p)})`; c.beginPath(); c.ellipse(b[0], b[1], 20 + p * 34, 8 + p * 12, 0, 0, 6.283); c.fill(); }
+        });
+        // registers over every shop (on the same canvas until the fling, then on the overlay)
+        oc.clearRect(0, 0, 1080, 1920);
+        town.forEach((s) => {
+          const tp = tops[s.i]; if (!tp) return;
+          const q = lt - s.tb; if (q <= 0) return;
+          const k = E('back.out(3)')(clamp(q / 0.22)), bob = Math.sin(lt * 7 + s.r * 9) * 5;
+          const f = lt - T.register - s.r * 0.12;
+          if (f <= 0) { L.book(c, tp.x, tp.y - 26 - k * 22 + bob, 0.62 * k, Math.sin(lt * 4 + s.i) * 0.2, s.sp, 0); return; }
+          // the fling: towards the camera, spinning, pages flapping
+          const qq = R(900 + s.i), ang = -Math.PI / 2 + (qq() - 0.5) * 2.6, sp = 700 + qq() * 1600;
+          const x = tp.x + Math.cos(ang) * sp * f, y = tp.y - 48 + Math.sin(ang) * sp * f + 900 * f * f * 0.4;
+          L.book(oc, x, y, 0.62 + f * (2.6 + qq() * 3), (qq() - 0.5) * 12 * f, s.sp, Math.abs(Math.sin(f * 22 + s.i)));
+        });
+        if (lt > T.register) FX.grain(oc, 1080, 1920, Math.floor(lt * 24), 0.08, 500);
+      });
+
+      // ---------------------------------------------------------------- the odometer + labels
+      MK.drive(tl, 0, DUR, (lt) => {
+        const n = popped(lt), on = clamp((lt - T.sau + 0.15) / 0.15);
+        $('#e-num').textContent = String(n).padStart(3, '0');
+        const lastPop = Math.max(0, ...town.filter((s) => s.tp < lt).map((s) => s.tp));
+        const fl = clamp((lt - T.register) / 0.3);
+        gsap.set('#e-num', { opacity: on, scale: lerp(0.4, 1, E('back.out(2)')(on)) * (1 + 0.06 * Math.exp(-(lt - lastPop) * 18)) * (n === 100 ? 1 + 0.08 * Math.exp(-(lt - lastPop) * 4) : 1) * (1 + fl * 0.6), y: -fl * 300, rotation: fl * -10 });
+        $('#e-num').style.color = n === 100 ? '#ffffff' : '#ffd23f';
+        const l = clamp((lt - T.dukaanein) / 0.18), lg = clamp((lt - T.sau2 + 0.05) / 0.15);
+        gsap.set('#e-lab', { opacity: l * (1 - lg), y: lerp(80, 0, E('back.out(2.4)')(l)) - lg * 60, rotation: -2 });
+      });
+      // "SAU ALAG REGISTER" — ALAG letters each a different colour, jittering
+      const ACOL = ['#ff5a4e', '#ffd23f', '#14c8c0', '#8a6cff'];
+      $('#e-alag').innerHTML = 'SAU <b>A</b><b>L</b><b>A</b><b>G</b> REGISTER';
+      const ab = [...$('#e-alag').querySelectorAll('b')]; ab.forEach((b, i) => { b.style.color = ACOL[i]; b.style.textShadow = `0 8px 0 rgba(0,0,0,.45)`; });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - T.sau2 + 0.05) / 0.2), fl = clamp((lt - T.register - 0.1) / 0.3);
+        gsap.set('#e-alag', { opacity: q * (1 - fl), scale: lerp(1.8, 1, E('power4.out')(q)), y: -fl * 120 });
+        ab.forEach((b, i) => { const j = lt > T.alag - 0.05 ? 1 : 0; gsap.set(b, { y: j * Math.sin(lt * 31 + i * 2) * 10, rotation: j * Math.sin(lt * 23 + i) * 12, scale: 1 + j * 0.15 * Math.abs(Math.sin(lt * 17 + i)) }); });
+      });
+      FX.kick(tl, cam, T.sau + 0.1, { s: 1.03, r: -0.6, dur: 0.35 });
+      FX.kick(tl, cam, T.sau2, { s: 1.04, r: 0.8, dur: 0.35 });
+      FX.kick(tl, cam, T.register, { s: 1.1, r: -2.4, dur: 0.6 });
+      MK.shake(tl, cam, T.register + 0.05, { amp: 18, dur: 0.5, rot: 1.2 });
+      tl.fromTo('#e-flash', { opacity: 0.35 }, { opacity: 0, duration: 0.12, immediateRender: false }, T.register);
+      window.__timelines['s05'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,169 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 77.65,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 18,
+  "cuts_per_sec": 0.232,
+  "asl": 4.308,
+  "p10": 1.957,
+  "p50": 4.117,
+  "p90": 6.37,
+  "first_cut": 5.0
+ },
+ "energy": {
+  "mean": 0.16,
+  "events_per_sec": 0.322,
+  "event_gap_p50": 2.4,
+  "curve": [
+   0.155,
+   0.241,
+   0.031,
+   0.221,
+   0.055,
+   0.077,
+   0.077,
+   0.051,
+   0.12,
+   0.169,
+   0.139,
+   0.027,
+   0.073,
+   0.09,
+   0.04,
+   0.148,
+   0.343,
+   0.173,
+   0.046,
+   0.531,
+   0.548,
+   0.073,
+   0.042,
+   0.016,
+   0.228,
+   0.076,
+   0.022,
+   0.485,
+   0.124,
+   0.47,
+   0.237,
+   0.015,
+   0.134,
+   0.535,
+   0.288,
+   0.048,
+   0.326,
+   0.133,
+   0.052,
+   0.084,
+   0.192,
+   0.072,
+   0.036,
+   0.103,
+   0.115,
+   0.159,
+   0.011,
+   0.012,
+   0.078,
+   0.188,
+   0.16,
+   0.064,
+   0.108,
+   0.094,
+   0.158,
+   0.063,
+   0.141,
+   0.035,
+   0.004,
+   0.003,
+   0.003,
+   0.382,
+   0.134,
+   0.117,
+   0.088,
+   0.014,
+   0.697,
+   0.091,
+   0.146,
+   0.322,
+   0.246,
+   0.109,
+   0.046,
+   0.381,
+   0.172,
+   0.141,
+   0.78,
+   0.066
+  ],
+  "flashes": 5,
+  "flashes_per_10s": 0.64,
+  "spikes": 15,
+  "spikes_per_10s": 1.93
+ },
+ "frame": {
+  "graphic_density": 0.0788,
+  "face_share": 0.064,
+  "luma": 0.419,
+  "contrast": 0.327,
+  "saturation": 0.07,
+  "ground": "mid",
+  "palette": [
+   {
+    "hex": "#141212",
+    "share": 0.54
+   },
+   {
+    "hex": "#f6f5f4",
+    "share": 0.287
+   },
+   {
+    "hex": "#cec0c2",
+    "share": 0.088
+   },
+   {
+    "hex": "#7c7071",
+    "share": 0.054
+   },
+   {
+    "hex": "#c00b12",
+    "share": 0.031
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.155,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -26.0,
+   "lra": 3.9,
+   "true_peak": -3.3
+  },
+  "hits_per_10s": 7.6,
+  "silence_share": 0.006,
+  "bpm": 144.0,
+  "dynamics_db": 10.3
+ },
+ "id": "rf-02",
+ "name": "Black and red UI story",
+ "family": "kinetic-collage",
+ "tags": [
+  "graphic-heavy",
+  "slow-cut",
+  "muted"
+ ],
+ "source": "02_creative-motion-graphics-video-designed-for-instag_1008454541576181955.mp4",
+ "notes": "Black ground, red accent only. Story told with UI mockups (phone with feed, falling chart card), money, a red-duotone statue in an ornate frame, thin circle and grid lines. Type mixes italic serif and bold sans, blur-in. Build: duotone red objects, one UI card per beat, mixed serif/sans lines.",
+ "family_measured": "kinetic-graphics",
+ "look": [
+  "dark",
+  "ui-mockup",
+  "red-accent"
+ ]
+}

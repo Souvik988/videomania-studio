@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:'Poppins ExtraBold';src:url('assets/fonts/Poppins-ExtraBold.ttf');font-weight:900}body{margin:0;background:#000;font-family:'Poppins ExtraBold'}</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script>window.__hf={buildReady:{}};window.__timelines={}</script>
+<script src="assets/js/grc-fx.js"></script><script src="assets/js/three.bundle.js"></script><script src="assets/js/font-poppins.js"></script><script src="assets/js/g3-core.js"></script>
+<script src="assets/js/ng-core.js"></script><script src="assets/js/ng-cast.js"></script><script src="assets/js/ng-roster.js"></script></head><body>.<canvas id="o" width="1080" height="1920"></canvas>
+<script>
+const cv=document.getElementById('o'),cx=cv.getContext('2d');
+const sets=[['vicky','papa','malhotra'],['sharma','gupta','verma'],['rekha','priya','kabir'],['dadi','raju','chai'],['guard','guddi','pagdi'],['gym','aunty','office'],['chintu','teen','dada']];
+let floor;
+const draw=(t)=>{ if(!floor){floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),NG.mat(0xb79c7c));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;NG.scene.add(floor);const w=new THREE.Mesh(new THREE.BoxGeometry(30,8,.3),NG.mat(0x4f9aa0,{dirt:1}));w.position.set(0,4,-2);w.receiveShadow=true;NG.scene.add(w);}
+ const i=Math.floor(t)%10, row=sets[i]; Object.values(NG.made).forEach(p=>p.show(false)); NG.tod(t>=20?'gold':t>=10?'noon':'morning'); NG.shadow([0,1,0],4);
+ const fr=t%1; const ex=['calm','happy','laugh','shock','smug','sad','shout','angry'][Math.floor(fr*10)%8];
+ row.forEach((n,k)=>{const p=NG.P(n);p.show(true).at((k-1)*.78,0,0,(1-k)*.25+ (fr>.79?1.2:0)); if(fr>.69&&fr<.79) p.gait(.15+k*.2,{run:1}); else {p.body({lean:[.02,0,0]});p.stand();p.hand('R',[.3*p.arms.R.s,p.SHY-.1,.28],{pt:[0,1,.1],pm:[0,0,1],curl:.15,spread:.6});p.rest('L');} p.cloth(t); p.act(5,[[0,ex]],{noBlink:1});});
+ const close=fr>.89; NG.keys([{t:0,p:close?[0,1.5,2.6]:[0,1.25,4.6],l:close?[0,1.42,0]:[0,.92,0],fov:close?34:38}],t,{hand:0});
+ cx.drawImage(NG.render(t,{focus:NG.dist([0,1.2,0]),ap:.5}),0,0); };
+window.SHOOT={ready:document.fonts.load("900 40px 'Poppins ExtraBold'").then(()=>1),grab:(t,q,w)=>{try{draw(t)}catch(e){console.log('DRAW '+e.message+' '+(e.stack||'').split('\n').slice(1,4).join('|'))}let c=cv;if(w<1){c=document.createElement('canvas');c.width=1080*w;c.height=1920*w;c.getContext('2d').drawImage(cv,0,0,c.width,c.height)}return c.toDataURL('image/jpeg',q).split(',')[1]}};
+</script></body></html>

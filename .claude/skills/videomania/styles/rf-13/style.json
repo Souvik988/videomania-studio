@@ -1,0 +1,94 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 4.0,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 3,
+  "cuts_per_sec": 0.75,
+  "asl": 1.322,
+  "p10": 1.08,
+  "p50": 1.133,
+  "p90": 1.64,
+  "first_cut": 1.767
+ },
+ "energy": {
+  "mean": 0.174,
+  "events_per_sec": 0.5,
+  "event_gap_p50": 0.8,
+  "curve": [
+   0.038,
+   0.055,
+   0.375,
+   0.23
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 0,
+  "spikes_per_10s": 0.0
+ },
+ "frame": {
+  "graphic_density": 0.0189,
+  "face_share": 0.0,
+  "luma": 0.046,
+  "contrast": 0.064,
+  "saturation": 0.088,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#000000",
+    "share": 0.838
+   },
+   {
+    "hex": "#191013",
+    "share": 0.08
+   },
+   {
+    "hex": "#da2963",
+    "share": 0.029
+   },
+   {
+    "hex": "#4f2634",
+    "share": 0.029
+   },
+   {
+    "hex": "#f6eaf1",
+    "share": 0.024
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.038,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": true
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -10.0,
+   "lra": 0.8,
+   "true_peak": 2.8
+  },
+  "hits_per_10s": 12.8,
+  "silence_share": 0.0,
+  "bpm": 110.0,
+  "dynamics_db": 8.7
+ },
+ "id": "rf-13",
+ "name": "Minimal orb, one line",
+ "family": "dark-neon",
+ "tags": [
+  "dark-ground",
+  "muted"
+ ],
+ "source": "13_dynamic-2d-motion-desgin-video_701717185719045734.mp4",
+ "notes": "Extreme restraint: black, small white sans, 'Don't be perfect.' swaps word by word, one glowing pink orb and hollow circles drifting; the key word goes bold. Build: almost nothing on screen, one orb, weight change on the key word.",
+ "family_measured": "cinematic-edit",
+ "look": [
+  "minimal",
+  "orb",
+  "restraint"
+ ]
+}

@@ -1,0 +1,196 @@
+<template>
+  <!-- s07 · 44.12–51.70 · "Waiter chahiye? Bas ek tap. Staff ke floor map pe table paanch chamakta hai... aur waiter,
+       kuch hi second mein wahan."
+       · 0.04 WAITER CHAHIYE? — Riya waves and waves (motion arcs, sweat), a "⏳ 5 min se…" chip ticks; nobody comes.
+       · 1.08 BAS EK TAP — the phone shoulders in and shoves her into the corner; the giant CALL WAITER button breathes
+         (three rings). At TAP the finger slams it: the button squashes, a white flash, three rings blast out of the phone
+         into the room, the brass bell POPS out of the screen ringing, "Waiter aa raha hai…".
+       · 2.10 — a signal bolt leaves the phone and the world WHIP-PANS right onto the staff tablet.
+       · 2.36 STAFF KE FLOOR MAP — the tablet rises off the counter (rotationX 60 → 6), the live floor map of 8 tables.
+       · 3.72 TABLE PAANCH CHAMAKTA HAI — the camera pushes in on table 5, it turns red and THROBS, radar pings ripple
+         from it, the alert banner drops "Table 5 · Waiter bulaya" with a running seconds counter.
+       · 5.48 AUR WAITER — the waiter dot sprints the aisle on the map (trail), while the real waiter mascot DASHES across
+         the frame with ghost copies and speed lines.
+       · 6.24 KUCH HI SECOND — a giant "⏱ 8 SEC" slams; the counter freezes at 8s and flips green.
+       · 7.00 WAHAN — skid stop with dust next to Riya; "Ji, boliye! 🙏"; table 5 turns green. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f141b; font-family: Inter, sans-serif; color: #fff; }
+    #s07-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(127,231,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(127,231,255,.05) 1px, transparent 1px); background-size: 60px 60px; }
+    #s07-glow { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 50%, rgba(255,90,60,.22), rgba(0,0,0,0) 70%); }
+    #s07-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #s07-w1, #s07-w2 { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s07-ph { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+    #s07-tab { position: absolute; inset: 0; z-index: 50; pointer-events: none; perspective: 2200px; }
+    #s07-bell { position: absolute; left: 0; top: 0; width: 220px; margin: -110px 0 0 -110px; z-index: 60; opacity: 0; filter: drop-shadow(0 20px 20px rgba(0,0,0,.5)); }
+    #s07-riya { position: absolute; left: 290px; top: 880px; height: 960px; z-index: 30; opacity: 0; transform-origin: 50% 100%; }
+    #s07-riya img, #s07-wtr img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(0,0,0,.5)); }
+    #s07-wait { position: absolute; left: 330px; top: 760px; z-index: 32; opacity: 0; padding: 16px 30px; border-radius: 40px; background: #2a1414; border: 4px solid #ff3b47; color: #fff; font: 900 46px Inter; white-space: nowrap; }
+    #s07-wtr { position: absolute; left: 500px; top: 1330px; height: 540px; z-index: 70; opacity: 0; transform-origin: 50% 100%; }
+    #s07-ghosts { position: absolute; inset: 0; z-index: 66; pointer-events: none; }
+    .s07-bub { position: absolute; z-index: 75; padding: 18px 28px; border-radius: 30px; background: #fff; color: #2a1408; font: 900 42px Inter; white-space: nowrap; box-shadow: 0 16px 30px rgba(0,0,0,.4); opacity: 0; transform-origin: 20% 100%; }
+    .s07-bub:after { content: ''; position: absolute; left: 60px; bottom: -22px; border: 14px solid transparent; border-top: 16px solid #fff; }
+    #s07-sec { position: absolute; left: 600px; top: 1360px; z-index: 78; opacity: 0; padding: 20px 40px; border-radius: 40px; background: linear-gradient(180deg, #1c232b, #0d1014); border: 5px solid #3ddc84; color: #3ddc84; font: 900 96px 'JB Mono', monospace; white-space: nowrap; box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 40px rgba(61,220,132,.4); }
+    #s07-deb { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+    #s07-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 92; pointer-events: none; }
+    #s07-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s07-bgfx, #s07-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s07-bgfx { z-index: 2; } #s07-fx { z-index: 88; }
+    #s07-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+    <div id="s07-grid"></div><div id="s07-glow"></div>
+    <div id="s07-cam">
+      <canvas id="s07-bgfx" width="1080" height="1920"></canvas>
+      <div id="s07-w1"><div id="s07-ph"></div><img id="s07-bell" src="assets/gen2/bell.png" /></div>
+      <div id="s07-w2"><div id="s07-tab"></div></div>
+      <div id="s07-wait">⏳ 5 min se…</div>
+      <div id="s07-riya"><img src="assets/gen3/g-riya-call.png" /></div>
+      <div id="s07-ghosts"></div>
+      <div id="s07-wtr"><img src="assets/gen3/m-waiter.png" /></div>
+      <div class="s07-bub" id="s07-b0" style="left:560px;top:1200px">Ji, boliye! 🙏</div>
+      <div id="s07-sec">⏱ 8 SEC</div>
+      <div id="s07-deb"></div>
+    </div>
+    <div id="s07-hd"></div>
+    <canvas id="s07-fx" width="1080" height="1920"></canvas>
+    <div id="s07-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q), $$ = (q) => Array.from(document.querySelectorAll(q));
+      const DUR = 7.58;
+      const T = { waiter: 0.04, chahiye: 0.36, bas: 1.08, ek: 1.48, tap: 1.72, staff: 2.36, ke: 2.76, floor: 2.92, map: 3.24, pe: 3.48, table: 3.72, paanch: 4.12, chamakta: 4.52, hai: 5.00, aur: 5.48, waiter2: 5.64, kuch: 6.24, hi: 6.40, second: 6.52, mein: 6.80, wahan: 7.00 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s07-bgfx').getContext('2d'), fx = $('#s07-fx').getContext('2d');
+      const st = { pan: 0, wave: 0, rings: 0, ping: 0, run: 0, dash: 0, speed: 0, secs: 0, bolt: 0 };
+
+      // ================================================================== build: phone (service) + tablet (floor map)
+      const PL = 290, PT = 560, PB = 14;
+      const { ph, s: svc } = APP.phoneWith($('#s07-ph'), RB.service(), { left: PL, top: PT, w: 500, h: 1040, r: 74, b: PB, depth: 32, color: '#7a1424' });
+      const K = ph.sw / 390, pg = (sx, sy) => [PL + PB + sx * K, PT + PB + sy * K];
+      const SQ = (k) => RB.q(svc, k);
+      gsap.set(ph.el, { opacity: 0 });
+      const TX = 60, TY = 640, TW = 960, TH = 680, TB = 18;
+      const { d: tab, s: flr } = RB.deviceWith($('#s07-tab'), RB.floor(), 1180, { left: TX, top: TY, w: TW, h: TH, r: 44, b: TB, depth: 26, color: '#20252d', kind: 'tablet' });
+      const FK = tab.sw / 1180, fp = (mx, my) => [TX + TB + mx * FK, TY + TB + my * FK];
+      const FQ = (k) => RB.q(flr, k);
+      // table 5 starts as "Eating"; it turns CALLING on cue
+      gsap.set(FQ('tb-5'), { background: '#1d2433', borderColor: '#5b8cff' }); FQ('tl-5').textContent = 'Eating'; FQ('tl-5').style.color = '#5b8cff';
+      const T5 = fp(205, 599);
+      const finger = RB.finger($('#s07-w1'));
+      // waiter dot path on the map (map-local coords; map top = 74)
+      const PATH = [[560, 660], [330, 660], [330, 525]];
+      const ghost = RX.ghost($('#s07-ghosts'), 'assets/gen3/m-waiter.png', 6, { w: 485, op: 0.4 });
+
+      // ================================================================== headlines
+      const H = (text, size, color, dark) => { const w = RX.word($('#s07-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const show = (w, t, out, seed) => { RX.slamLetters(tl, w.spans, t, { stagger: 0.025, seed, from: 3, rot: 30, dur: 0.12 }); if (out) RX.blast(tl, w.spans, out, { power: 700, seed: seed + 1, dur: 0.35, up: 140 }); };
+      show(H('WAITER CHAHIYE? 🙋‍♀️', 82, '#fff', '#c8102e'), T.waiter, T.bas - 0.06, 7);
+      show(H('BAS EK TAP 👆', 124, '#ffd21f', '#5a0010'), T.bas, T.staff - 0.06, 17);
+      show(H('STAFF FLOOR MAP 🗺️', 86, '#7fe7ff', '#03171c'), T.staff, T.paanch - 0.06, 27);
+      show(H('TABLE 5 CHAMAKTA ✨', 84, '#ff4b5c', '#3a0006'), T.paanch, T.aur - 0.06, 37);
+      show(H('KUCH HI SECOND ⚡', 90, '#3ddc84', '#06301a'), T.aur, 0, 47);
+
+      // ================================================================== 0.04 WAITER CHAHIYE — Riya waving, nobody comes
+      tl.fromTo('#s07-riya', { opacity: 1, y: 900 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.3)', immediateRender: false }, 0);
+      stl.fromTo(st, { wave: 0 }, { wave: 1, duration: 0.2 }, T.waiter);
+      stl.to(st, { wave: 0, duration: 0.2 }, T.bas);
+      tl.fromTo('#s07-riya', { rotation: 0 }, { rotation: 3, duration: 0.16, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, T.chahiye - 0.2);
+      tl.fromTo('#s07-wait', { opacity: 0, scale: 0.3, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.24, ease: 'back.out(2.6)', immediateRender: false }, T.chahiye);
+      MK.drive(tl, T.chahiye, 0.7, (lt) => { $('#s07-wait').textContent = lt < 0.25 ? '⏳ 5 min se…' : lt < 0.5 ? '⏳ 7 min se…' : '⏳ 10 min se… 😤'; });
+      tl.to('#s07-wait', { opacity: 0, y: -60, duration: 0.15 }, T.bas - 0.05);
+      // ================================================================== 1.08 BAS EK TAP — phone shoulders in, the button
+      tl.fromTo(ph.el, { opacity: 1, x: 900, rotation: 14 }, { opacity: 1, x: 0, rotation: 0, duration: 0.28, ease: 'power3.out', immediateRender: false }, T.bas - 0.12);
+      tl.to('#s07-riya', { x: -360, y: 330, scale: 0.6, duration: 0.3, ease: 'power3.out' }, T.bas - 0.06);
+      [0, 1, 2].forEach((i) => tl.fromTo(SQ('ring-' + i), { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.9, duration: 0.7, ease: 'power2.out', repeat: 1, immediateRender: false }, T.bas + i * 0.2));
+      tl.fromTo(SQ('call'), { scale: 1 }, { scale: 1.06, duration: 0.2, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, T.bas + 0.1);
+      const [cx, cy] = pg(195, 350);
+      tl.fromTo(finger, { opacity: 1, x: cx + 300, y: cy + 500 }, { opacity: 1, x: cx, y: cy, duration: 0.22, ease: 'power3.out', immediateRender: false }, T.ek);
+      tl.to(finger, { scale: 0.85, duration: 0.05, yoyo: true, repeat: 1 }, T.tap - 0.04);
+      tl.to(finger, { opacity: 0, x: cx + 260, y: cy + 400, duration: 0.2 }, T.tap + 0.2);
+      tl.fromTo(SQ('call'), { scale: 1 }, { scale: 0.86, duration: 0.05, yoyo: true, repeat: 1, immediateRender: false }, T.tap - 0.02);
+      tl.fromTo(SQ('call'), { background: 'radial-gradient(circle at 40% 35%,#ffffff,#ffe3dc)' }, { background: 'radial-gradient(circle at 40% 35%,#ffffff,#ffffff)', duration: 0.05, yoyo: true, repeat: 1, immediateRender: false }, T.tap);
+      stl.fromTo(st, { rings: 0 }, { rings: 1, duration: 0.6, ease: 'power2.out' }, T.tap);
+      FX.shock(tl, '#s07-deb', cx, cy, T.tap, { n: 3, color: 'rgba(255,255,255,.9)', size: 1300, dur: 0.6, width: 14 });
+      MK.shake(tl, '#s07-cam', T.tap, { amp: 18, dur: 0.3, rot: 0.6 });
+      tl.fromTo('#s07-bell', { opacity: 1, x: cx, y: cy, scale: 0.2 }, { opacity: 1, x: cx + 230, y: cy - 330, scale: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, T.tap + 0.02);
+      tl.fromTo('#s07-bell', { rotation: 0 }, { rotation: 18, duration: 0.05, yoyo: true, repeat: 7, immediateRender: false }, T.tap + 0.2);
+      tl.to(SQ('status'), { opacity: 1, duration: 0.2 }, T.tap + 0.18);
+      // ================================================================== 2.10 signal bolt + whip pan to the staff tablet
+      stl.fromTo(st, { bolt: 0 }, { bolt: 1, duration: 0.25, ease: 'power2.in' }, T.tap + 0.3);
+      stl.to(st, { bolt: 0, duration: 0.1 }, T.staff);
+      stl.fromTo(st, { pan: 0 }, { pan: 1, duration: 0.36, ease: 'power3.inOut' }, T.staff - 0.22);
+      tl.to('#s07-riya', { x: -1000, duration: 0.3, ease: 'power3.in' }, T.staff - 0.22);
+      tl.fromTo(tab.el, { rotationX: 62, y: 260, scale: 0.86 }, { rotationX: 6, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.2)', immediateRender: false }, T.staff);
+      tl.to(tab.el, { rotationX: 0, rotationY: -4, duration: 1.2, ease: 'sine.inOut' }, T.staff + 0.55);
+      // ================================================================== 3.72 TABLE PAANCH CHAMAKTA — push in, red throb, pings, alert
+      tl.set('#s07-cam', { transformOrigin: `${T5[0]}px ${T5[1]}px` }, T.table - 0.1);
+      tl.fromTo('#s07-cam', { scale: 1 }, { scale: 1.32, duration: 0.45, ease: 'power3.inOut', immediateRender: false }, T.table - 0.1);
+      tl.to('#s07-cam', { scale: 1, duration: 0.4, ease: 'power3.inOut' }, T.aur - 0.2);
+      tl.to(FQ('tb-5'), { background: '#3a1414', borderColor: '#ff3b47', duration: 0.1 }, T.table);
+      MK.drive(tl, 0, DUR, (lt) => { const s = lt >= T.wahan ? ['ATTENDED ✓', '#3ddc84'] : lt >= T.table ? ['CALLING', '#ff3b47'] : ['Eating', '#5b8cff']; FQ('tl-5').textContent = s[0]; FQ('tl-5').style.color = s[1]; });
+      tl.fromTo(FQ('tb-5'), { scale: 1, boxShadow: '0 0 0 0 rgba(255,59,71,0)' }, { scale: 1.12, boxShadow: '0 0 0 14px rgba(255,59,71,.5), 0 0 80px rgba(255,59,71,1)', duration: 0.22, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, T.paanch);
+      stl.fromTo(st, { ping: 0 }, { ping: 1, duration: 0.2 }, T.table);
+      stl.to(st, { ping: 0, duration: 0.3 }, T.wahan);
+      tl.to(FQ('alert'), { y: 0, duration: 0.3, ease: 'back.out(1.8)' }, T.pe);
+      tl.fromTo('#s07-flash', { opacity: 0 }, { opacity: 0.35, duration: 0.04, immediateRender: false }, T.chamakta);
+      tl.to('#s07-flash', { opacity: 0, duration: 0.25 }, T.chamakta + 0.04);
+      FX.shock(tl, '#s07-deb', T5[0], T5[1], T.chamakta, { n: 3, color: 'rgba(255,59,71,.9)', size: 700, dur: 0.55, width: 10 });
+      // ================================================================== 5.48 AUR WAITER — dot sprints the aisle, the mascot dashes
+      stl.fromTo(st, { run: 0 }, { run: 1, duration: 1.3, ease: 'power2.inOut' }, T.aur);
+      stl.fromTo(st, { dash: 0 }, { dash: 1, duration: 1.45, ease: 'power3.out' }, T.aur + 0.05);
+      stl.fromTo(st, { speed: 0 }, { speed: 1, duration: 0.15 }, T.aur);
+      stl.to(st, { speed: 0, duration: 0.2 }, T.wahan);
+      stl.fromTo(st, { secs: 0 }, { secs: 8, duration: T.wahan - T.pe, ease: 'none' }, T.pe);
+      tl.set('#s07-wtr', { opacity: 1 }, T.aur);
+      // ================================================================== 6.24 KUCH HI SECOND — the 8 SEC slam
+      tl.fromTo('#s07-sec', { opacity: 0, scale: 3, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.16, ease: 'power4.in', immediateRender: false }, T.second);
+      FX.shock(tl, '#s07-deb', 820, 1440, T.second + 0.16, { n: 2, color: 'rgba(61,220,132,.9)', size: 700, dur: 0.45, width: 10 });
+      MK.shake(tl, '#s07-cam', T.second + 0.16, { amp: 14, dur: 0.25, rot: 0.5 });
+      tl.to('#s07-sec', { x: 0, y: -520, scale: 0.7, duration: 0.3, ease: 'power3.inOut' }, T.wahan - 0.1);
+      // ================================================================== 7.00 WAHAN — skid, Riya, "Ji, boliye"
+      tl.fromTo('#s07-riya', { x: -1000, y: 330, scale: 0.6 }, { x: -330, y: 330, scale: 0.6, duration: 0.25, ease: 'back.out(1.4)', immediateRender: false }, T.mein - 0.1);
+      FX.debris(tl, '#s07-deb', 560, 1850, T.wahan, { n: 14, seed: 6, colors: ['rgba(200,200,210,.7)', 'rgba(160,160,170,.6)'], size: [16, 40], power: 500, gravity: 900, dur: 0.6 });
+      tl.fromTo('#s07-b0', { opacity: 0, scale: 0.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.22, ease: 'back.out(2.6)', immediateRender: false }, T.wahan + 0.08);
+      tl.to(FQ('tb-5'), { background: '#1d2a22', borderColor: '#3ddc84', duration: 0.1 }, T.wahan);
+      tl.to(FQ('alert'), { background: '#1fa860', duration: 0.1 }, T.wahan);
+
+      // ================================================================== draw loop
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        // world pan: phone world out left, tablet world in from right (blurred by speed)
+        const v = Math.sin(st.pan * Math.PI), bl = v > 0.02 ? `blur(${(v * 14).toFixed(1)}px)` : 'none';
+        gsap.set('#s07-w1', { x: -st.pan * 1150, filter: bl }); gsap.set('#s07-w2', { x: (1 - st.pan) * 1150, filter: bl });
+        ph.setTilt(Math.sin(lt * 1.3) * 3, -4 + Math.sin(lt * 0.9) * 5, 0);
+        // the waiter dot on the map
+        const pth = RX.path(PATH, st.run); gsap.set(FQ('wtr'), { left: pth.x + 'px', top: pth.y + 'px', scale: st.run > 0 && st.run < 1 ? 1.25 : 1 });
+        FQ('secs').textContent = st.secs >= 7.99 ? '✓ 8s' : Math.floor(st.secs) + 's';
+        // the mascot dash: from off right to the skid spot, ghosts behind
+        if (lt >= T.aur) {
+          const e = st.dash, x = lerp(1150, 0, e), bob = Math.abs(Math.sin(lt * 22)) * 26 * (1 - e);
+          gsap.set('#s07-wtr', { x, y: -bob, rotation: e < 0.95 ? -8 : 0, scaleX: 1 });
+          const pts = []; for (let i = 1; i <= 6; i++) { const e2 = Math.max(0, e - i * 0.06); pts.push({ x: 500 + lerp(1150, 0, e2), y: 1330 - Math.abs(Math.sin((lt - i * 0.03) * 22)) * 26 * (1 - e2), r: -8 }); }
+          ghost(pts, e > 0.02 && e < 0.97);
+        } else { gsap.set('#s07-wtr', { opacity: 0 }); ghost([], false); }
+        // ---------------- background canvas: wave arcs (Riya), ring blasts
+        bgx.clearRect(0, 0, 1080, 1920);
+        if (st.wave > 0) { bgx.save(); bgx.lineCap = 'round'; for (let k = 0; k < 3; k++) { const a = 0.6 * st.wave * (0.5 + 0.5 * Math.sin(lt * 12 - k)); bgx.strokeStyle = `rgba(255,210,31,${a.toFixed(3)})`; bgx.lineWidth = 12; bgx.beginPath(); bgx.arc(420, 960, 110 + k * 50, Math.PI * 1.05, Math.PI * 1.45); bgx.stroke(); bgx.beginPath(); bgx.arc(420, 960, 110 + k * 50, Math.PI * 1.55, Math.PI * 1.95); bgx.stroke(); } bgx.restore(); }
+        fx.clearRect(0, 0, 1080, 1920);
+        if (st.rings > 0 && st.rings < 1) { for (let k = 0; k < 3; k++) { const q = clamp(st.rings * 1.4 - k * 0.2); if (q <= 0 || q >= 1) continue; fx.strokeStyle = `rgba(255,90,60,${(0.9 * (1 - q)).toFixed(3)})`; fx.lineWidth = 26 * (1 - q); fx.beginPath(); fx.arc(cx, cy, 120 + q * 1100, 0, Math.PI * 2); fx.stroke(); } }
+        // the signal bolt: phone → off right (zig-zag lightning)
+        if (st.bolt > 0) {
+          const R = RX.rng(1 + Math.floor(lt * 30)); fx.save(); fx.strokeStyle = '#ffd21f'; fx.shadowColor = '#ffd21f'; fx.shadowBlur = 30; fx.lineWidth = 10; fx.beginPath();
+          const x0 = cx, y0 = cy, x1 = lerp(cx, 1200, st.bolt), y1 = lerp(cy, 700, st.bolt); fx.moveTo(x0, y0);
+          for (let i = 1; i <= 8; i++) { const q = i / 8; fx.lineTo(lerp(x0, x1, q) + (R() - 0.5) * 60, lerp(y0, y1, q) + (R() - 0.5) * 60); }
+          fx.stroke(); fx.restore();
+        }
+        // radar pings from table 5
+        if (st.ping > 0) RX.rings(fx, T5[0], T5[1], lt, { n: 3, period: 0.8, r0: 60, r1: 330, color: '255,59,71', width: 8, a: 0.85 * st.ping });
+        // speed lines for the dash
+        if (st.speed > 0) RX.lines(fx, lt, { n: 36, dir: -1, a: 0.55 * st.speed, seed: 7, y0: 1300, y1: 1900 });
+      });
+      window.__timelines['s07'] = tl;
+    })();
+  </script>
+</template>

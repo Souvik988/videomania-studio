@@ -37,6 +37,11 @@ export type MediaFile = { path: string; kind: 'video' | 'image' | 'audio' | 'pag
 export type MotionBlur = { enabled: boolean; samples: number; shutter: number };
 export type ProjectSettings = { fps?: number; trackNames?: { name: string; index: number; clips: string[] }[]; trackHeights?: { height: number; index: number; clips: string[] }[]; motionBlur?: MotionBlur };
 export type Listing = { files: MediaFile[]; folders: string[]; pages: { path: string; size: number; mtime: number }[] };
+/** A demo reference video (studio/server/create.mjs). */
+export type Reference = { id: string; title: string; name: string; tags: string[]; kind?: 'film' | 'style'; style?: string; family?: string; duration: number; w: number; h: number; size: number; mtime: number; poster: string; video: string };
+export type JobStage = { id: string; label: string; state: 'pending' | 'running' | 'done' | 'skipped' | 'failed'; detail?: string; started?: number; ended?: number };
+export type Job = { id: string; project: string; state: 'queued' | 'running' | 'done' | 'failed' | 'cancelled' | 'interrupted'; stages: JobStage[]; error?: string; created: number;
+  input: { prompt?: string; voice?: string | null; reference?: unknown; assets?: string[] }; result?: { render?: string | null; qa?: { issues: string[]; duration: number; w: number; h: number }; blueprint?: string; videoMd?: string } };
 export type Op =
   | { op: 'set'; clip: string; field: string; value?: unknown }
   | { op: 'move'; clip: string; at: number; track?: number; newTrack?: number; newTrackAttrs?: Track['attrs'] }
@@ -191,6 +196,17 @@ export const api = {
   ),
   /** its markers (`.film/markers.json`, lib/markers): the whole list, read and written */
   markers: (id: string) => call<{ markers: unknown }>(`${p(id)}/markers`).then((r) => r.markers),
+  /** OpsGen Create (studio/server/create.mjs): demo references, a production job, its state */
+  references: () => call<{ references: Reference[] }>('references').then((r) => r.references),
+  create: (id: string, body: { prompt: string; voice?: string | null; reference?: { id: string } | { path: string } | { url: string } | null; assets?: string[]; seconds?: number | null }) =>
+    call<{ job: Job }>(`${p(id)}/create`, { method: 'POST', json: body }).then((r) => r.job),
+  jobs: (id: string) => call<{ jobs: Job[] }>(`${p(id)}/jobs`).then((r) => r.jobs),
+  job: (jobId: string) => call<{ job: Job }>(`jobs/${encodeURIComponent(jobId)}`).then((r) => r.job),
+  cancelJob: (jobId: string) => call<{ job: Job }>(`jobs/${encodeURIComponent(jobId)}/cancel`, { method: 'POST', json: {} }).then((r) => r.job),
+  retryJob: (jobId: string) => call<{ job: Job }>(`jobs/${encodeURIComponent(jobId)}/retry`, { method: 'POST', json: {} }).then((r) => r.job),
+  /** the project's context and briefs for its agents (studio/server/context.mjs) */
+  context: (id: string) => call<{ context: unknown }>(`${p(id)}/context`).then((r) => r.context),
+  putContext: (id: string, context: unknown) => call<{ context: unknown }>(`${p(id)}/context`, { method: 'PUT', json: { context } }).then((r) => r.context),
   putMarkers: (id: string, markers: unknown[]) => call<{ markers: unknown }>(`${p(id)}/markers`, { method: 'PUT', json: { markers } }).then((r) => r.markers),
   /** its canvas (`.film/canvas.json`, components/canvas): the whole board, read and written */
   canvas: (id: string, board = 'main') => call<{ nodes: unknown; edges: unknown }>(`${p(id)}/canvas${board === 'main' ? '' : `/${encodeURIComponent(board)}`}`),

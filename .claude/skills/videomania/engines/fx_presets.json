@@ -697,5 +697,1861 @@
     "gain_db": -2
    }
   ]
+ },
+ {
+  "id": "atlas_reveal",
+  "family": "transition",
+  "dur": 0.48,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "A held outgoing frame reveals the moving shot through its light and geometry.",
+  "avoid": "uncut shots",
+  "sfx": [
+   {
+    "id": "swish-medium",
+    "at": "start",
+    "gain_db": -7
+   }
+  ]
+ },
+ {
+  "id": "ax_gauss_blur",
+  "family": "camera",
+  "dur": 0.5,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Defocus the whole frame: a breath, a pause, a dream, an unreadable truth.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-slow-hard",
+    "at": "peak",
+    "gain_db": -10
+   }
+  ]
+ },
+ {
+  "id": "ax_directional_blur",
+  "family": "camera",
+  "dur": 0.35,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Motion streak along one direction: speed, travel, a whip.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-fast-hard",
+    "at": "peak",
+    "gain_db": -4
+   }
+  ]
+ },
+ {
+  "id": "ax_zoom_blur",
+  "family": "camera",
+  "dur": 0.4,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Radial speed blur out of the centre: instantly, arrival, impact.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-fast-hard",
+    "at": "start",
+    "gain_db": -3
+   }
+  ]
+ },
+ {
+  "id": "ax_spin_blur",
+  "family": "camera",
+  "dur": 0.4,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Rotational blur: dizziness, a spin, the world turning.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-medium-hard",
+    "at": "peak",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_lens_bokeh",
+  "family": "camera",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Camera lens defocus with bright bokeh discs: cinematic softness, a night city.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "shimmer-short-soft",
+    "at": "peak",
+    "gain_db": -10
+   }
+  ]
+ },
+ {
+  "id": "ax_tilt_shift",
+  "family": "camera",
+  "dur": 1.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Miniature world: sharp band, soft top and bottom.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_rack_focus",
+  "family": "camera",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Focus travels from one plane to the other: shift attention from background to subject.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_defocus_breath",
+  "family": "camera",
+  "dur": 0.7,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "The lens breathes out of focus and back: a thought, a memory beginning.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_sharpen",
+  "family": "texture",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Crisp detail: a product, a texture, a 4K claim.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_channel_blur",
+  "family": "distort",
+  "dur": 0.4,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Colour channels blur apart: a dreamy chromatic smear.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_beauty_smooth",
+  "family": "texture",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Edge-aware skin smoothing: beauty, a portrait, a soft glamour beat.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_glow",
+  "family": "light",
+  "dur": 0.5,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Highlights glow: magic, perfect, a win, a neon sign.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "shimmer-short-soft",
+    "at": "start",
+    "gain_db": -8
+   }
+  ]
+ },
+ {
+  "id": "ax_bloom_soft",
+  "family": "light",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Diffused dreamy bloom over the whole picture: warm memories, romance.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_glow_darks",
+  "family": "light",
+  "dur": 1.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Shadows bleed and glow darkly: dread, horror, a noir beat.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_god_rays",
+  "family": "light",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Volumetric light rays from a bright source: divine, hope, a revelation.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "shimmer-short-soft",
+    "at": "peak",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_lens_flare",
+  "family": "light",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "An optical lens flare with ghosts: premium, cinematic, sun, a product hero.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "shimmer-short-soft",
+    "at": "peak",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_light_sweep",
+  "family": "light",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "A shine band glides across: a logo, chrome, 'premium', a reveal.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "shimmer-short-soft",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_anamorphic_streak",
+  "family": "light",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Horizontal blue streaks from the brights: sci-fi, night, anamorphic cinema.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "shimmer-short-soft",
+    "at": "peak",
+    "gain_db": -8
+   }
+  ]
+ },
+ {
+  "id": "ax_star_glint",
+  "family": "light",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Star-shaped glints on sparkling highlights: jewellery, magic, a twinkle.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "sting-bright-short",
+    "at": "start",
+    "gain_db": -8
+   }
+  ]
+ },
+ {
+  "id": "ax_exposure_flash",
+  "family": "light",
+  "dur": 0.25,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Overexposure flash: a camera snap, an impact, a new world.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "cinematic-drum-big",
+    "at": "start",
+    "gain_db": -3
+   }
+  ]
+ },
+ {
+  "id": "ax_light_leak_gl",
+  "family": "light",
+  "dur": 1.4,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Organic warm light leaking through the film: nostalgia, a summer, the ending.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-slow-hard",
+    "at": "peak",
+    "gain_db": -9
+   }
+  ]
+ },
+ {
+  "id": "ax_halation",
+  "family": "light",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Red film halation around highlights: real 35 mm film.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_neon_edges",
+  "family": "light",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Edges turn into neon lines over a dark frame: cyber, night club, energy.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-power-up",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_spotlight",
+  "family": "light",
+  "dur": 1.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Stage spotlight on the subject, the rest falls dark: attention, a confession.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_bokeh_lights",
+  "family": "light",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Out-of-focus fairy lights float in front: warmth, celebration, a festive night.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_sparkles",
+  "family": "light",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Twinkling sparkles on the bright parts: glamour, magic dust, clean, new.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "sting-bright-short",
+    "at": "start",
+    "gain_db": -8
+   }
+  ]
+ },
+ {
+  "id": "ax_light_flicker",
+  "family": "light",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Unstable flickering light: a failing bulb, horror, an old projector.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_lightning_bolt",
+  "family": "light",
+  "dur": 0.35,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "An electric bolt strikes the frame: power, shock, a zap.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-glitch-clear",
+    "at": "start",
+    "gain_db": -2
+   }
+  ]
+ },
+ {
+  "id": "ax_wave_warp",
+  "family": "distort",
+  "dur": 0.7,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Heat-haze wobble: a dream, confusion, under water.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-slow-hard",
+    "at": "peak",
+    "gain_db": -8
+   }
+  ]
+ },
+ {
+  "id": "ax_ripple",
+  "family": "distort",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Concentric ripples like a drop on water: an idea lands, a shock spreads.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "boom-hit-soft",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_twirl",
+  "family": "distort",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "The picture twists like a whirlpool: confusion, a portal, hypnosis.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-medium-hard",
+    "at": "peak",
+    "gain_db": -5
+   }
+  ]
+ },
+ {
+  "id": "ax_bulge",
+  "family": "distort",
+  "dur": 0.4,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "A fisheye bubble pushes toward the viewer (negative amount pinches): YOU, direct address.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "move-zoom-in",
+    "at": "peak",
+    "gain_db": -3
+   }
+  ]
+ },
+ {
+  "id": "ax_turbulence",
+  "family": "distort",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Turbulent liquid displacement: chaos, smoke, melting reality.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-slow-hard",
+    "at": "peak",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_heat_haze",
+  "family": "distort",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Rising heat shimmer: a desert, an engine, tension building.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_kaleidoscope",
+  "family": "distort",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Kaleidoscope mirror segments: psychedelia, infinite options, a trip.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "shimmer-short-soft",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_polar_warp",
+  "family": "distort",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Rectangular world wrapped into polar coordinates: a tiny planet, a tunnel.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-medium-hard",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_mirror_fold",
+  "family": "distort",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Mirror the frame down the middle: symmetry, duality, a split personality.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_glass_refract",
+  "family": "distort",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Seen through rippled glass with specular highlights: frosted window, a distorted view.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_barrel",
+  "family": "distort",
+  "dur": 0.5,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Wide-angle barrel distortion: GoPro, extreme sports, a fish-eye punch.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_vortex_spin",
+  "family": "distort",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Spinning vortex sucking the frame in: a black hole, losing control.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-medium-hard",
+    "at": "peak",
+    "gain_db": -4
+   }
+  ]
+ },
+ {
+  "id": "ax_droste_zoom",
+  "family": "distort",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Infinite recursive zoom (the picture inside itself): a loop, an obsession.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-slow-hard",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_shear",
+  "family": "distort",
+  "dur": 0.35,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "The frame leans sideways: slant, off-balance, a stumble.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_luma_displace",
+  "family": "distort",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "The picture displaces by its own brightness: embossed liquid, a hallucination.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_rgb_drift",
+  "family": "glitch",
+  "dur": 0.4,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Colour channels drift apart and wander: a misregistered print, a nervous beat.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-glitch-subtle",
+    "at": "start",
+    "gain_db": -3
+   }
+  ]
+ },
+ {
+  "id": "ax_earthquake",
+  "family": "camera",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Violent high-frequency shake: an explosion, an earthquake, a heavy landing.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "cinematic-slam-big",
+    "at": "start",
+    "gain_db": 0
+   }
+  ]
+ },
+ {
+  "id": "ax_slit_stretch",
+  "family": "distort",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Pixels stretch from a line into streaks: a time freeze, an energy drain.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_strip_slide",
+  "family": "glitch",
+  "dur": 0.4,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Horizontal strips slide in opposite directions: a shredder, a reveal, a glitchy cut.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-fast-hard",
+    "at": "start",
+    "gain_db": -4
+   }
+  ]
+ },
+ {
+  "id": "ax_tile_scramble",
+  "family": "glitch",
+  "dur": 0.4,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Tiles shuffle like a broken puzzle: chaos, scrambled memory.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-scramble",
+    "at": "start",
+    "gain_db": -2
+   }
+  ]
+ },
+ {
+  "id": "ax_sphere_wrap",
+  "family": "distort",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "The picture wraps onto a spinning globe: the world, a planet, everything at once.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_grade",
+  "family": "color",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "A full lift/gamma/gain, temperature, contrast and saturation grade.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_teal_orange",
+  "family": "color",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Blockbuster teal shadows and orange skin: cinematic, action, travel.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_bleach_bypass",
+  "family": "color",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Bleach bypass: silvery, desaturated, high contrast; war, grit, tension.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_cross_process",
+  "family": "color",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Cross-processed film: yellow highlights, cyan shadows; a fashion shoot, 90s.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_day_for_night",
+  "family": "color",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Day turned into blue moonlit night: a secret, a mystery, sleep.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_duotone",
+  "family": "color",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Two-colour poster duotone: editorial, Vox style, a brand palette.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_tritone",
+  "family": "color",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Three-colour tone map: poster art, a dramatic grade.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_thermal",
+  "family": "color",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "False-colour thermal camera: surveillance, predator vision, data.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-power-up",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_infrared",
+  "family": "color",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Infrared film: pink foliage, surreal landscape.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_leave_color",
+  "family": "color",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Everything goes grey except one colour (HUE 0 red, .33 green, .6 blue): the one thing that matters.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_hue_cycle",
+  "family": "color",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Hue rotates through the rainbow: psychedelic, euphoric, a party.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_posterize",
+  "family": "color",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Colour bands reduce to a few levels: pop art, screen print.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_threshold",
+  "family": "color",
+  "dur": 0.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Hard black-and-white threshold: stark graphic, a stencil, a warning.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "sub_hit",
+    "at": "start",
+    "gain_db": -4
+   }
+  ]
+ },
+ {
+  "id": "ax_solarize",
+  "family": "color",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Solarised photograph: a surreal flip of the highlights, Man Ray.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_invert",
+  "family": "color",
+  "dur": 0.3,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Full negative: an upside-down idea, a shock.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "tear",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_mono_punch",
+  "family": "color",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Contrasty black and white with a controlled channel mix: a sober truth, a memory.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "sub_hit",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_sepia_vintage",
+  "family": "color",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Old sepia photograph: history, years ago, a grandparent.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_two_strip",
+  "family": "color",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Early two-strip Technicolor: red-cyan vintage cinema.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_night_vision",
+  "family": "color",
+  "dur": 1.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Green night-vision goggles: a covert op, surveillance at night.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-power-up",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_x_ray",
+  "family": "color",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "X-ray look: see inside, the hidden structure, analysis.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_color_wash",
+  "family": "color",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "A gradient colour wash over the frame: music video, dreamy pop.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_vibrance_pop",
+  "family": "color",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Colours surge without clipping skin: the answer, colour returns.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "shimmer-short-soft",
+    "at": "start",
+    "gain_db": -8
+   }
+  ]
+ },
+ {
+  "id": "ax_film_print",
+  "family": "color",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Film print emulation: soft highlight roll-off, faded blacks, warm grain.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_find_edges",
+  "family": "texture",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Only the outlines remain, like a pencil drawing: a blueprint, a plan.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_emboss",
+  "family": "texture",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Embossed relief like a coin or a stamp.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_cartoon",
+  "family": "texture",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Cel-shaded cartoon with ink lines: comic energy, animated world.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_halftone",
+  "family": "texture",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Print halftone dots: comic book, newspaper, pop art, Vox editorial.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_led_matrix",
+  "family": "texture",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "An LED billboard of glowing dots: a stadium screen, a retro display.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-power-up",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_mosaic",
+  "family": "texture",
+  "dur": 0.4,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Pixel blocks: entering a game, censorship, a digital world.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-glitch-clear",
+    "at": "peak",
+    "gain_db": -3
+   }
+  ]
+ },
+ {
+  "id": "ax_hex_mosaic",
+  "family": "texture",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Honeycomb mosaic: insect eye, a tech skin.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_crystallize",
+  "family": "texture",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Voronoi crystal facets: shattered glass, a gem, a stylised memory.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_ascii_glyphs",
+  "family": "texture",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "The picture rebuilt from text-like glyphs: hackers, terminal, matrix.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-scramble",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_crosshatch",
+  "family": "texture",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Pen crosshatching: an illustrated diary, an etching, an old manual.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_pencil_sketch",
+  "family": "texture",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Graphite pencil sketch on paper: a plan, a design, imagination.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_oil_paint",
+  "family": "texture",
+  "dur": 1.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Painterly oil brush strokes: art, a gallery, a dream painting.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_scanlines",
+  "family": "texture",
+  "dur": 1.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Monitor scanlines: inside a screen, broadcast, retro tech.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_crt_tube",
+  "family": "texture",
+  "dur": 1.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Curved CRT television with RGB phosphor mask: the 80s, an old broadcast.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-power-up",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_vhs_tape",
+  "family": "texture",
+  "dur": 1.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Worn VHS tape: chroma bleed, tracking noise; the past, a home video, a flashback.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-static",
+    "at": "start",
+    "gain_db": -8
+   }
+  ]
+ },
+ {
+  "id": "ax_glitch_blocks",
+  "family": "glitch",
+  "dur": 0.45,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Digital block glitch with torn colour: error, a lie, AI, hacking.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-glitch-clear",
+    "at": "start",
+    "gain_db": 0
+   }
+  ]
+ },
+ {
+  "id": "ax_datamosh",
+  "family": "glitch",
+  "dur": 0.9,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Datamosh: motion smears pixels of the previous image into the new one; a broken file, a fever.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-corrupt",
+    "at": "start",
+    "gain_db": -3
+   }
+  ]
+ },
+ {
+  "id": "ax_pixel_sort",
+  "family": "glitch",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Pixel-sorted streaks from the brights: glitch art, melting light.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_risograph",
+  "family": "texture",
+  "dur": 1.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Misregistered two-ink risograph print: zine, indie poster, editorial.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_zebra",
+  "family": "texture",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Zebra stripes on the highlights: a camera viewfinder, overexposure warning.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_watercolor",
+  "family": "texture",
+  "dur": 1.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Watercolour wash with bleeding edges and paper: a fairytale, a soft memory.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_film_grain",
+  "family": "texture",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Organic film grain: a documentary, real footage, analogue feel.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_dust_scratches",
+  "family": "texture",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Dust specks and vertical scratches on old film: an archive, history.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_film_damage",
+  "family": "texture",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Projected old-film look: weave, flicker, fade, grain and vignette.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_paper_texture",
+  "family": "texture",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Printed on paper: an editorial poster, a scrapbook, Vox style.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_vignette",
+  "family": "texture",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Darkened edges pull the eye to the centre.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_grunge_overlay",
+  "family": "texture",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Dirty grunge texture over the picture: punk, horror, rough.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_tile_grid",
+  "family": "distort",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "The frame repeats as a grid: many options, scale, mass production.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_mirror_tile",
+  "family": "distort",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Mirrored tiles drifting sideways: hypnotic loops, a pattern world.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_flys_eye",
+  "family": "distort",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Fly's-eye: many round copies of the picture, an insect's view, surveillance.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_split_panels",
+  "family": "camera",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "The shot splits into vertical panels offset in time-like steps: a comparison, a split screen.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-fast-medium",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_letterbox",
+  "family": "camera",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Cinema bars slide in: we are in a movie now, a serious beat.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_frame_inset",
+  "family": "camera",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "The shot shrinks into a framed photo over its own blurred copy: a memory card, evidence, a quote.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-fast-medium",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_speed_lines",
+  "family": "light",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Anime speed lines rushing to the centre: shock, intensity, a manga moment.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-fast-hard",
+    "at": "start",
+    "gain_db": -4
+   }
+  ]
+ },
+ {
+  "id": "ax_grid_overlay",
+  "family": "texture",
+  "dur": 1.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "A measuring grid over the picture: analysis, blueprint, data.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_embers",
+  "family": "light",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Glowing embers rise through the frame: fire, war, passion, aftermath.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_snowfall",
+  "family": "light",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Falling snow over the picture: winter, Christmas, quiet magic.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_rainfall",
+  "family": "texture",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Rain streaks: sadness, a storm, noir.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_caustics",
+  "family": "light",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Underwater light caustics dancing over everything: a pool, the sea, calm.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_fog_drift",
+  "family": "texture",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Drifting fog: mystery, a morning, an unknown place.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_aurora",
+  "family": "light",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Aurora curtains over the sky: wonder, the north, a calm awe.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_burn_edges",
+  "family": "light",
+  "dur": 0.9,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "The frame burns in from the edges: a chapter closing, a memory ending, film catching fire.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-slow-hard",
+    "at": "peak",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_echo_feedback",
+  "family": "time",
+  "dur": 0.9,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Bright trails linger after movement: speed, a dream, everything at once.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-medium-hard",
+    "at": "start",
+    "gain_db": -8
+   }
+  ]
+ },
+ {
+  "id": "ax_trails_zoom",
+  "family": "time",
+  "dur": 0.9,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Feedback tunnel: the last frames zoom outward behind the new one; a trip, a warp jump.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-slow-hard",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_time_rgb",
+  "family": "time",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Colour channels from different moments: moving parts split into RGB ghosts.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_motion_glow",
+  "family": "time",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Only what moves lights up: a sensor, an x-ray of motion, surveillance.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_strobe",
+  "family": "light",
+  "dur": 0.5,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Strobe light flashing: a club, panic, a raid. Keep under three flashes per second for comfort.",
+  "avoid": "photosensitive viewers: keep the rate low",
+  "sfx": []
+ },
+ {
+  "id": "ax_posterize_time",
+  "family": "time",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Choppy stepped motion (shoot on threes): stop-motion, a stutter, a dream.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_punch_in",
+  "family": "camera",
+  "dur": 0.4,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Snap zoom-in on the punch word, then settle.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "sub_hit",
+    "at": "start",
+    "gain_db": -2
+   }
+  ]
+ },
+ {
+  "id": "ax_pull_out",
+  "family": "camera",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Pull back to reveal more of the world (mirrored edges fill the frame).",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-slow-hard",
+    "at": "start",
+    "gain_db": -8
+   }
+  ]
+ },
+ {
+  "id": "ax_dutch_tilt",
+  "family": "camera",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "The horizon tilts: unease, something is wrong, a villain.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_handheld",
+  "family": "camera",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Organic handheld camera drift: documentary, UGC, intimacy, urgency.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_whip_pan",
+  "family": "camera",
+  "dur": 0.32,
+  "centre": "around",
+  "envelope": "swell",
+  "job": "Whip-pan across the cut: moving on, next, energy.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-fast-hard",
+    "at": "peak",
+    "gain_db": 0
+   }
+  ]
+ },
+ {
+  "id": "ax_crash_zoom",
+  "family": "camera",
+  "dur": 0.4,
+  "centre": "around",
+  "envelope": "swell",
+  "job": "Crash zoom through the cut into the next shot.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "move-zoom-in",
+    "at": "peak",
+    "gain_db": -2
+   },
+   {
+    "id": "boom-hit-soft",
+    "at": "peak",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_dolly_zoom",
+  "family": "camera",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Vertigo (dolly zoom): the background stretches while the subject holds; a realisation.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-slow-hard",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_barrel_roll",
+  "family": "camera",
+  "dur": 0.45,
+  "centre": "around",
+  "envelope": "swell",
+  "job": "A full barrel roll through the cut: a flip in the story, a twist.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-medium-hard",
+    "at": "peak",
+    "gain_db": -2
+   }
+  ]
+ },
+ {
+  "id": "ax_ken_burns",
+  "family": "camera",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Slow push and pan over a still: documentary, archive photos.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "ax_perspective_tilt",
+  "family": "camera",
+  "dur": 1.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "The picture tilts back like a card on a table: a 3D layout, a map, a document.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-fast-medium",
+    "at": "start",
+    "gain_db": -8
+   }
+  ]
+ },
+ {
+  "id": "ax_squash_bounce",
+  "family": "camera",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "The whole frame squashes and bounces like jelly: playful, cartoon, a pop.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "pop",
+    "at": "start",
+    "gain_db": -6
+   }
+  ]
+ },
+ {
+  "id": "ax_reality_tear",
+  "family": "hook",
+  "dur": 0.75,
+  "centre": "start",
+  "envelope": "slam",
+  "job": "Frame 0: space twists, bands tear and colour splits, then the film snaps into place.",
+  "avoid": "more than once per film",
+  "sfx": [
+   {
+    "id": "braam",
+    "at": "start",
+    "gain_db": 0
+   },
+   {
+    "id": "tear",
+    "at": "start",
+    "gain_db": -4
+   },
+   {
+    "id": "bass-sub-drop-short",
+    "at": "start",
+    "gain_db": -3
+   }
+  ]
+ },
+ {
+  "id": "ax_signal_lock",
+  "family": "hook",
+  "dur": 0.6,
+  "centre": "start",
+  "envelope": "slam",
+  "job": "Frame 0: a TV signal rolling and full of snow locks on to the picture.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-static",
+    "at": "start",
+    "gain_db": 0
+   },
+   {
+    "id": "cinematic-drum-big",
+    "at": "start",
+    "gain_db": -2
+   }
+  ]
+ },
+ {
+  "id": "ax_iris_punch",
+  "family": "hook",
+  "dur": 0.5,
+  "centre": "start",
+  "envelope": "slam",
+  "job": "Frame 0: a bright iris rips open on a zoomed picture: a reveal hook.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "cinematic-slam-big",
+    "at": "start",
+    "gain_db": 0
+   }
+  ]
+ },
+ {
+  "id": "inv_loop-tint-36",
+  "family": "time",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Invented: only what moves lights up + two-colour poster duotone.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "inv_melt-flare-75",
+  "family": "distort",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Invented: the picture wraps onto a spinning globe + underwater light caustics dancing over everything.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "inv_melt-tint-86",
+  "family": "distort",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Invented: the picture twists like a whirlpool + the picture rebuilt from text-like glyphs + false-colour thermal camera.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-medium-hard",
+    "at": "peak",
+    "gain_db": -5
+   }
+  ]
+ },
+ {
+  "id": "inv_neon-rain",
+  "family": "light",
+  "dur": 1.4,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Neon droplets streak down the frame while the picture cools to night blue: a cyber night, loneliness in a city.",
+  "avoid": "",
+  "sfx": []
+ },
+ {
+  "id": "inv_punch-chroma-21",
+  "family": "camera",
+  "dur": 1.2,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Invented: violent high-frequency shake + horizontal blue streaks from the brights + false-colour thermal camera.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "cinematic-slam-big",
+    "at": "start",
+    "gain_db": 0
+   }
+  ]
+ },
+ {
+  "id": "inv_punch-tone-85",
+  "family": "camera",
+  "dur": 3.0,
+  "centre": "around",
+  "envelope": "swell",
+  "job": "Invented: whip-pan across the cut + blockbuster teal shadows and orange skin.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-fast-hard",
+    "at": "peak",
+    "gain_db": 0
+   }
+  ]
+ },
+ {
+  "id": "inv_static-tone-67",
+  "family": "glitch",
+  "dur": 3.0,
+  "centre": "start",
+  "envelope": "hold",
+  "job": "Invented: datamosh + day turned into blue moonlit night.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "digital-corrupt",
+    "at": "start",
+    "gain_db": -3
+   }
+  ]
+ },
+ {
+  "id": "inv_twist-glow-47",
+  "family": "distort",
+  "dur": 2.0,
+  "centre": "start",
+  "envelope": "hit",
+  "job": "Invented: a fisheye bubble pushes toward the viewer (negative amount pinches) + anime speed lines rushing to the centre + aurora curtains over the sky.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "move-zoom-in",
+    "at": "peak",
+    "gain_db": -3
+   }
+  ]
+ },
+ {
+  "id": "inv_twist-print-97",
+  "family": "distort",
+  "dur": 0.8,
+  "centre": "start",
+  "envelope": "swell",
+  "job": "Invented: spinning vortex sucking the frame in + only the outlines remain, like a pencil drawing.",
+  "avoid": "",
+  "sfx": [
+   {
+    "id": "whoosh-medium-hard",
+    "at": "peak",
+    "gain_db": -4
+   }
+  ]
  }
 ]

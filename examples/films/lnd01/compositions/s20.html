@@ -1,0 +1,118 @@
+<template>
+  <!-- s20 · 98.72–101.75 · "Aur price? ... Sirf paanch hazaar rupaye mahina."
+       Style: THE CLEAN PRICE DROP — frame clears to black, one spotlight, one hero object, one action, then the number.
+       · 0.12 "AUR PRICE?": black. A spotlight snaps on. A laundry price tag on a hanger hook swings down on a string
+         from the top (pendulum, damped) — its face shows a big "?".
+       · 1.18 "SIRF": the tag spins 180° in 3D (flip) — the back face is the price side; a slot-machine odometer
+         ₹ 0,000 → ₹ 5,000 rolls in four reels, stopping left→right on "paanch" / "hazaar".
+       · 2.20 "RUPAYE": the number punches (scale + white flash ring), gold glints sweep the tag.
+       · 2.50 "MAHINA": a "/ MAHINA" stamp slams under the tag, coins pop out from behind. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; font-family: Inter, sans-serif; }
+    #w-cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+    #w-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #w-pend { position: absolute; left: 540px; top: -40px; width: 0; height: 0; z-index: 10; transform-origin: 0 0; }
+    #w-str { position: absolute; left: -3px; top: 0; width: 6px; height: 560px; background: linear-gradient(90deg, #8a8a8a, #ddd, #8a8a8a); }
+    #w-hook { position: absolute; left: -60px; top: 520px; width: 120px; height: 110px; border: 12px solid #c9ced8; border-bottom-color: transparent; border-radius: 60px 60px 0 0; box-sizing: border-box; }
+    #w-tagw { position: absolute; left: -400px; top: 600px; width: 800px; height: 560px; perspective: 2400px; }
+    #w-tag { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .w-f { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 40px 40px 60px 60px; clip-path: polygon(22% 0, 78% 0, 100% 18%, 100% 100%, 0 100%, 0 18%); box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+    .w-f .hole { position: absolute; left: 370px; top: 40px; width: 60px; height: 60px; border-radius: 50%; background: #000; box-shadow: inset 0 0 0 10px #b08a2a; }
+    #w-front { background: linear-gradient(160deg, #f6efe3, #d9cdb8); }
+    #w-front b { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font: 900 330px/1 Inter; color: #0d1b24; }
+    #w-back { background: linear-gradient(160deg, #ffe27a, #ffd23f 40%, #d99a00); transform: rotateY(180deg); }
+    #w-back .lb { position: absolute; left: 0; right: 0; top: 130px; text-align: center; font: 900 40px Inter; color: #5a3d00; letter-spacing: .3em; }
+    #w-od { position: absolute; left: 40px; right: 40px; top: 200px; height: 220px; display: flex; justify-content: center; align-items: center; gap: 6px; font: 900 190px/1 Inter; color: #1a1200; }
+    #w-od .rs { font-size: 150px; margin-right: 10px; }
+    #w-od .cm { width: 40px; text-align: center; }
+    .w-reel { position: relative; width: 112px; height: 210px; overflow: hidden; }
+    .w-reel div { position: absolute; left: 0; top: 0; width: 112px; text-align: center; }
+    .w-reel div span { display: block; height: 210px; line-height: 210px; }
+    #w-mah { position: absolute; left: 0; width: 1080px; top: 1300px; z-index: 12; text-align: center; opacity: 0; }
+    #w-mah span { display: inline-block; padding: 16px 46px; border: 12px solid #fff; border-radius: 26px; color: #fff; font: 900 110px Inter; transform: rotate(-6deg); white-space: nowrap; background: rgba(255,45,61,.9); box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+    #w-head { position: absolute; left: 0; width: 1080px; top: 140px; z-index: 30; text-align: center; }
+    #w-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s20" data-width="1080" data-height="1920">
+    <div id="w-cam">
+      <canvas id="w-cv" width="1080" height="1920"></canvas>
+      <div id="w-pend"><div id="w-str"></div><div id="w-hook"></div>
+        <div id="w-tagw"><div id="w-tag">
+          <div class="w-f" id="w-front"><i class="hole"></i><b>?</b></div>
+          <div class="w-f" id="w-back"><i class="hole"></i><div class="lb">SIRF</div><div id="w-od"></div></div>
+        </div></div>
+      </div>
+      <div id="w-mah"><span>/ MAHINA</span></div>
+      <div id="w-head"></div>
+    </div>
+    <div id="w-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#w-cam');
+      const DUR = 3.03;
+      const T = { aur: 0.12, price: 0.2, sirf: 1.18, paanch: 1.6, hazaar: 1.9, rupaye: 2.2, mahina: 2.5 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#w-cv').getContext('2d');
+      const SPOT = 0.08, FLIP = T.sirf - 0.08;
+
+      // ---------------------------------------------------------------- odometer: ₹ 5 , 0 0 0
+      const od = $('#w-od');
+      L.div(od, 'rs', '₹');
+      const TARGET = [5, 0, 0, 0], STOP = [T.paanch + 0.02, T.hazaar - 0.08, T.hazaar + 0.02, T.hazaar + 0.1];
+      const reels = TARGET.map((d, i) => { if (i === 1) L.div(od, 'cm', ','); const r = L.div(od, 'w-reel', ''); const strip = L.div(r, '', Array.from({ length: 31 }, (_, k) => `<span>${k % 10}</span>`).join('')); return { strip, d }; });
+      MK.drive(tl, 0, DUR, (lt) => {
+        reels.forEach((r, i) => { const start = FLIP + 0.1, stop = STOP[i];
+          const fin = 20 + r.d; // land on the 3rd lap
+          let pos; if (lt < start) pos = 0; else if (lt < stop) pos = ((lt - start) * 38) % 10; else { const k = E('back.out(2)')(clamp((lt - stop) / 0.18)); pos = lerp(Math.max(0, fin - 3), fin, k); }
+          gsap.set(r.strip, { y: -pos * 210, filter: lt > start && lt < stop ? 'blur(3px)' : 'none' }); });
+      });
+
+      // ---------------------------------------------------------------- pendulum + flip
+      MK.drive(tl, 0, DUR, (lt) => {
+        const drop = E('power2.out')(clamp((lt - SPOT) / 0.35));
+        const sw = lt < SPOT ? 0 : 22 * Math.exp(-(lt - SPOT) * 2.2) * Math.cos((lt - SPOT) * 7.5);
+        gsap.set('#w-pend', { y: lerp(-1400, 0, drop), rotation: sw * (lt < FLIP ? 1 : 0.4) });
+        const f = E('back.out(1.4)')(clamp((lt - FLIP) / 0.4));
+        gsap.set('#w-tag', { rotationY: f * 180 + Math.sin(lt * 2) * 6 * (1 - clamp((lt - FLIP) / 0.3)), rotationX: Math.sin(lt * 1.6) * 4 });
+        const punch = lt > T.rupaye ? Math.exp(-(lt - T.rupaye) * 7) : 0;
+        gsap.set('#w-tagw', { scale: 1 + punch * 0.1 + lerp(0, 0.06, f) });
+        const m = clamp((lt - T.mahina) / 0.12);
+        gsap.set('#w-mah', { opacity: m > 0 ? 1 : 0, scale: lerp(2.8, 1, E('power4.in')(m)) });
+      });
+
+      // ---------------------------------------------------------------- headline
+      const hp = L.word($('#w-head'), 'AUR PRICE?', { size: 130, color: '#ffffff', dark: '#3b22b8', n: 12, step: 1.6 });
+      hp.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: -80, rotationX: 90, transformPerspective: 600 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.2, ease: 'back.out(2.4)', immediateRender: false }, T.aur + i * 0.02));
+      hp.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: -50, duration: 0.08 }, FLIP - 0.04 + i * 0.004));
+      const hs = L.word($('#w-head'), 'SIRF', { size: 150, color: '#ffd23f', dark: '#5a3d00', n: 12, step: 1.6 });
+      hs.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: 0.14, ease: 'power4.in', immediateRender: false }, T.sirf + i * 0.02));
+
+      // ---------------------------------------------------------------- background: spotlight cone, dust, glints, coins
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.fillStyle = '#000'; c.fillRect(0, 0, 1080, 1920);
+        const on = lt > SPOT ? 1 - 0.25 * Math.exp(-(lt - SPOT) * 20) * (Math.floor(lt * 40) % 2) : 0;
+        if (on > 0) {
+          const g = c.createLinearGradient(540, 0, 540, 1700); g.addColorStop(0, `rgba(255,236,190,${0.32 * on})`); g.addColorStop(1, 'rgba(255,236,190,0)');
+          c.fillStyle = g; c.beginPath(); c.moveTo(440, -20); c.lineTo(640, -20); c.lineTo(1000, 1650); c.lineTo(80, 1650); c.closePath(); c.fill();
+          c.fillStyle = `rgba(255,236,190,${0.18 * on})`; c.beginPath(); c.ellipse(540, 1660, 470, 70, 0, 0, 6.283); c.fill();
+          for (let i = 0; i < 40; i++) { const q = R(600 + i), x = 200 + q() * 680, y = (q() * 1600 + lt * (20 + q() * 40)) % 1600; c.fillStyle = `rgba(255,240,200,${0.25 * q()})`; c.beginPath(); c.arc(x, y, 1 + q() * 3, 0, 6.283); c.fill(); }
+        }
+        // the money ring + coins on rupaye / mahina
+        L.ring(c, 540, 900, clamp((lt - T.rupaye) / 0.45), { r: 700, col: '255,210,63', w: 14 });
+        L.ring(c, 540, 1380, clamp((lt - T.mahina) / 0.4), { r: 560, col: '255,255,255', w: 10 });
+        if (lt > T.mahina) { const p = lt - T.mahina; for (let i = 0; i < 16; i++) { const q = R(700 + i), a = -Math.PI * (0.1 + q() * 0.8), v = 700 + q() * 600; const x = 540 + Math.cos(a) * v * p, y = 1100 + Math.sin(a) * v * p + 1400 * p * p; const sx = Math.abs(Math.cos(p * 12 + i)); c.fillStyle = '#ffd23f'; c.strokeStyle = '#a87d00'; c.lineWidth = 4; c.beginPath(); c.ellipse(x, y, 34 * sx + 4, 34, 0, 0, 6.283); c.fill(); c.stroke(); } }
+      });
+      // glint sweep across the gold face
+      const gl = L.div($('#w-back'), '', '', 'position:absolute;top:-20%;width:120px;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:rotate(20deg);left:-200px');
+      tl.fromTo(gl, { x: 0 }, { x: 1200, duration: 0.45, ease: 'power2.inOut', immediateRender: false }, T.rupaye);
+      FX.kick(tl, cam, SPOT + 0.35, { s: 1.03, r: -0.6, dur: 0.3 });
+      FX.kick(tl, cam, T.hazaar + 0.12, { s: 1.05, r: 1, dur: 0.35 });
+      FX.kick(tl, cam, T.mahina + 0.12, { s: 1.08, r: -1.6, dur: 0.45 });
+      MK.shake(tl, cam, T.mahina + 0.12, { amp: 12, dur: 0.25, rot: 0.6 });
+      tl.fromTo('#w-flash', { opacity: 0.6 }, { opacity: 0, duration: 0.12, immediateRender: false }, T.rupaye);
+      window.__timelines['s20'] = tl;
+    })();
+  </script>
+</template>

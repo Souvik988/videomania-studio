@@ -1,0 +1,157 @@
+<template>
+  <!-- s07 · 26.85–32.15 · "Aur aap? Aap bas... app chalate ho. Na stock. Na godown. Na rent."
+       Style: MASCOT THRONE ROOM (plum velvet, gold light, luxe).
+       · 0.10 "AUR AAP?": a spotlight SNAPS on; Souvik springs in from the right and points straight at the camera; a
+         huge gold "AAP?" slams behind him with a shockwave.
+       · 0.90 "AAP BAS…": poof (gold sparkle burst): he is now lounging on the velvet throne, legs crossed, scrolling his phone.
+       · 1.80 "APP CHALATE HO": a real owner phone floats out beside him (live orders screen), it bobs; "+₹20" pings rise off
+         it each beat; a gold "APP CHALATE HO" ribbon unfurls.
+       · 2.82 "NA STOCK": a stack of cartons drops in bottom-left → a red NA stamp SLAMS on it, the cartons burst apart.
+       · 3.59 "NA GODOWN": a godown slams in bottom-centre → stamp, it crumples down into the floor with dust.
+       · 4.42 "NA RENT": a rent slip flutters down bottom-right → stamp, it TEARS in two and the halves fly off. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #2a0f2e; font-family: Inter, sans-serif; }
+    #g-cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+    #g-room { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, #6a2a6e 0%, #2a0f2e 55%, #12051a 100%); }
+    #g-curt { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 40px, rgba(255,255,255,.03) 40px 80px); opacity: .7; }
+    #g-floor { position: absolute; left: 0; right: 0; top: 1180px; bottom: 0; background: linear-gradient(180deg, #3a1440, #12051a); }
+    #g-spot { position: absolute; left: 390px; top: -100px; width: 1000px; height: 1400px; margin-left: -500px; background: conic-gradient(from 180deg at 50% 0%, rgba(255,214,120,0) 0deg, rgba(255,214,120,0) 164deg, rgba(255,214,120,.18) 174deg, rgba(255,214,120,.28) 180deg, rgba(255,214,120,.18) 186deg, rgba(255,214,120,0) 196deg); opacity: 0; mix-blend-mode: screen; }
+    #g-aap { position: absolute; left: 0; width: 1080px; top: 130px; text-align: center; z-index: 5; opacity: 0; white-space: nowrap; }
+    #g-meh { position: absolute; z-index: 20; }
+    #g-phw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 30; }
+    #g-rib { position: absolute; left: 90px; top: 1060px; z-index: 35; padding: 14px 40px; background: linear-gradient(180deg, #ffd76a, #e9a91f); color: #3a1a00; font: 900 62px Inter; white-space: nowrap; border-radius: 12px; box-shadow: 0 10px 0 #7a4b00, 0 26px 40px rgba(0,0,0,.4); clip-path: inset(0 100% 0 0); }
+    .g-obj { position: absolute; z-index: 40; opacity: 0; transform-origin: 50% 100%; }
+    .g-obj img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 16px 14px rgba(0,0,0,.5)); }
+    .g-na { position: absolute; z-index: 50; opacity: 0; padding: 4px 26px; border: 12px solid #ff2d3d; color: #ff2d3d; border-radius: 18px; font: 900 96px/1 Inter; letter-spacing: .04em; white-space: nowrap; background: rgba(255,255,255,.9); box-shadow: 0 10px 0 rgba(90,0,8,.5); }
+    .g-lab { position: absolute; z-index: 45; opacity: 0; font: 900 44px Inter; color: #fff; letter-spacing: .1em; white-space: nowrap; text-align: center; width: 340px; text-shadow: 0 4px 0 rgba(0,0,0,.5); }
+    #g-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 60; pointer-events: none; }
+    #g-fx { position: absolute; inset: 0; z-index: 70; pointer-events: none; }
+    #g-flash { position: absolute; inset: 0; z-index: 200; background: #fff0c8; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+    <div id="g-cam">
+      <div id="g-room"></div><div id="g-curt"></div><div id="g-floor"></div><div id="g-spot"></div>
+      <div id="g-aap"></div>
+      <div id="g-meh"></div>
+      <div id="g-phw"></div>
+      <div id="g-rib">APP CHALATE HO 📱</div>
+      <div class="g-obj" id="g-o1" style="left:20px;top:1240px;width:340px;height:320px"><img src="assets/gen/box.png" style="position:absolute;left:0;top:110px;width:200px;height:200px"/><img src="assets/gen/box.png" style="position:absolute;left:140px;top:110px;width:200px;height:200px"/><img src="assets/gen/box.png" style="position:absolute;left:70px;top:0;width:200px;height:200px"/></div>
+      <div class="g-obj" id="g-o2" style="left:370px;top:1250px;width:340px;height:300px"><img src="assets/gen/gdn.png" /></div>
+      <div class="g-obj" id="g-o3" style="left:740px;top:1230px;width:320px;height:320px"><img id="g-r1" src="assets/gen/receipt.png" style="position:absolute;inset:0;clip-path:inset(0 50% 0 0)"/><img id="g-r2" src="assets/gen/receipt.png" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)"/></div>
+      <div class="g-na" id="g-n1" style="left:50px;top:1330px">NA</div>
+      <div class="g-na" id="g-n2" style="left:410px;top:1330px">NA</div>
+      <div class="g-na" id="g-n3" style="left:770px;top:1330px">NA</div>
+      <div class="g-lab" id="g-l1" style="left:20px;top:1580px">STOCK</div>
+      <div class="g-lab" id="g-l2" style="left:370px;top:1580px">GODOWN</div>
+      <div class="g-lab" id="g-l3" style="left:730px;top:1580px">RENT</div>
+      <canvas id="g-cv" width="1080" height="1920"></canvas>
+      <div id="g-fx"></div>
+    </div>
+    <div id="g-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#g-cam'), fxl = $('#g-fx');
+      const DUR = 5.3;
+      const T = { aur: 0.095, aap: 0.241, aap2: 0.895, bas: 1.15, app: 1.805, chalate: 1.95, ho: 2.314, na1: 2.823, stock: 2.968, na2: 3.586, godown: 3.695, na3: 4.423, rent: 4.568 };
+      const { clamp, lerp, R } = U5, E = (n) => gsap.parseEase(n);
+      const c = $('#g-cv').getContext('2d');
+      const POOF = T.aap2 - 0.05;
+
+      FX.block($('#g-aap'), 'AAP?', { size: 330, color: '#ffc94a', dark: '#7a3b00', n: 18, step: 2 });
+      const me = U5.mascot($('#g-meh'), ['ms-point', 'ms-throne'], { left: 140, top: 330, w: 620, h: 860, z: 20 });
+
+      // ---------------------------------------------------------------- spotlight + "AAP?" slam
+      MK.drive(tl, 0, DUR, (lt) => {
+        const on = lt < T.aur ? 0 : (lt < T.aur + 0.06 ? 0.4 : 1);
+        gsap.set('#g-spot', { opacity: on * (0.85 + 0.15 * Math.sin(lt * 5)), rotation: Math.sin(lt * 0.7) * 3 });
+        gsap.set('#g-room', { filter: `brightness(${lt < T.aur ? 0.4 : 1})` });
+        // the room slowly pushes in after the poof
+        gsap.set(cam, { scale: 1 + E('power1.inOut')(clamp((lt - POOF) / 2)) * 0.04 });
+      });
+      FX.slam(tl, $('#g-aap'), T.aap, { from: 3.4, dur: 0.24, shakeHost: cam, amp: 22 });
+      FX.shock(tl, root, 540, 300, T.aap + 0.24, { n: 2, color: 'rgba(255,201,74,.85)', size: 1300, dur: 0.6, width: 12 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < T.aap + 0.25) return;
+        const out = E('power2.in')(clamp((lt - (T.app - 0.1)) / 0.3));
+        gsap.set('#g-aap', { scale: 1 - out * 0.5 + Math.sin(lt * 6) * 0.01, y: -out * 120, opacity: 1 - out * 0.85, rotation: Math.sin(lt * 3) * 1.2 });
+      });
+
+      // ---------------------------------------------------------------- mascot: point at you → POOF → lounging on the throne
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < T.aur) { me.hide(); return; }
+        if (lt < POOF) {
+          const u = E('back.out(1.7)')(clamp((lt - T.aur) / 0.3));
+          gsap.set(me.el, { x: lerp(700, 120, u), y: 40, rotation: lerp(25, 0, u) + Math.sin(lt * 9) * 1.5 });
+          me.show('ms-point', clamp((lt - T.aur) / 0.3));
+        } else {
+          const k = clamp((lt - POOF) / 0.3);
+          gsap.set(me.el, { x: lerp(60, 0, E('power2.out')(k)), y: 0, rotation: Math.sin(lt * 1.6) * 1 });
+          me.show('ms-throne', k);
+        }
+      });
+      tl.fromTo('#g-flash', { opacity: 0.8 }, { opacity: 0, duration: 0.3, immediateRender: false }, POOF);
+      FX.confetti(tl, fxl, 450, 700, POOF, { n: 70, seed: 9, colors: ['#ffc94a', '#fff2c4', '#ff7a1a', '#ffffff'], power: 1300, gravity: 1500, dur: 1.6, spread: 2.4 });
+      FX.kick(tl, cam, POOF, { s: 1.04, r: -1, dur: 0.4 });
+
+      // ---------------------------------------------------------------- the owner phone floats out
+      const { ph } = APP.phoneWith($('#g-phw'), APP.oOrders(), { left: 700, top: 420, w: 330, h: 680, r: 50, b: 11, depth: 18 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const t0 = T.app - 0.1;
+        if (lt < t0) { gsap.set('#g-phw', { opacity: 0 }); return; }
+        const u = E('back.out(1.6)')(clamp((lt - t0) / 0.4));
+        gsap.set('#g-phw', { opacity: 1, x: lerp(400, 0, u), y: Math.sin(lt * 2.2) * 14, rotation: lerp(25, 8, u) + Math.sin(lt * 1.7) * 1.5, scale: lerp(0.4, 1, u), transformOrigin: '865px 760px' });
+        ph.setTilt(Math.sin(lt * 1.1) * 8, -12 + Math.sin(lt * 0.8) * 6);
+        const r = clamp((lt - T.chalate) / 0.35);
+        $('#g-rib').style.clipPath = `inset(0 ${(1 - E('power2.out')(r)) * 100}% 0 0)`;
+        gsap.set('#g-rib', { rotation: -3 + Math.sin(lt * 2) * 1 });
+      });
+
+      // ---------------------------------------------------------------- NA × 3: stock, godown, rent
+      const objs = [['#g-o1', '#g-n1', '#g-l1', T.na1 - 0.25, T.stock], ['#g-o2', '#g-n2', '#g-l2', T.na2 - 0.25, T.godown], ['#g-o3', '#g-n3', '#g-l3', T.na3 - 0.3, T.rent]];
+      objs.forEach(([o, n, l, t0, hit], i) => {
+        MK.drive(tl, 0, DUR, (lt) => {
+          if (lt < t0) { gsap.set(o, { opacity: 0 }); gsap.set(n, { opacity: 0 }); gsap.set(l, { opacity: 0 }); return; }
+          const q = lt - t0, f = clamp(q / 0.2);
+          let y = lerp(-900, 0, f * f), sy = 1, sx = 1, r = 0, op = 1;
+          if (i === 2 && q < 0.3) { y = lerp(-700, 0, clamp(q / 0.3)); r = Math.sin(q * 20) * 14; }
+          else if (q > 0.2) { const k = q - 0.2; y = -Math.abs(Math.sin(k * 12)) * 40 * Math.exp(-k * 8); sy = 1 - 0.14 * Math.exp(-k * 12); sx = 2 - sy; }
+          // after the stamp: destroy
+          if (lt > hit + 0.1) {
+            const d = clamp((lt - hit - 0.1) / 0.4);
+            if (i === 0) { sx = 1 + d * 0.4; sy = 1 - d; op = 1 - d; }
+            if (i === 1) { sy = 1 - E('power2.in')(d) * 0.95; sx = 1 + d * 0.25; op = 1 - clamp((d - 0.7) / 0.3); }
+            if (i === 2) { gsap.set('#g-r1', { x: -d * 260, y: d * 120, rotation: -d * 50, opacity: 1 - d }); gsap.set('#g-r2', { x: d * 260, y: d * 140, rotation: d * 60, opacity: 1 - d }); }
+          } else if (i === 2) { gsap.set(['#g-r1', '#g-r2'], { x: 0, y: 0, rotation: 0, opacity: 1 }); }
+          gsap.set(o, { opacity: op, y, scaleX: sx, scaleY: sy, rotation: r });
+          // stamp + label
+          const s = clamp((lt - hit) / 0.14);
+          gsap.set(n, { opacity: lt < hit ? 0 : 1, scale: lerp(3, 1, E('power4.in')(s)), rotation: -14 + i * 6 });
+          gsap.set(l, { opacity: clamp((lt - hit - 0.1) / 0.2), y: lerp(30, 0, clamp((lt - hit - 0.1) / 0.2)) });
+        });
+        FX.kick(tl, cam, hit + 0.14, { s: 1.035, r: i % 2 ? 1 : -1, dur: 0.35 });
+      });
+      FX.debris(tl, fxl, 190, 1400, T.stock + 0.12, { n: 26, seed: 3, colors: ['#c99a5b', '#a8783e', '#e7c08a'], size: [16, 50], power: 1300, gravity: 2600 });
+      FX.debris(tl, fxl, 540, 1450, T.godown + 0.2, { n: 22, seed: 6, colors: ['#5b7fb3', '#cfc6b4', '#8d8d92'], size: [14, 44], power: 1000, gravity: 2600 });
+      FX.debris(tl, fxl, 900, 1400, T.rent + 0.12, { n: 18, seed: 11, colors: ['#ffffff', '#f3e6cc', '#ff3d4f'], size: [10, 30], power: 900, gravity: 1400 });
+
+      // ---------------------------------------------------------------- canvas: +₹20 pings off the phone, dust, gold motes
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        if (lt > T.chalate) {
+          for (let k = 0; k < 8; k++) {
+            const st = T.chalate + k * 0.32; if (lt < st) continue;
+            const q = (lt - st) / 1.1; if (q > 1) continue;
+            c.save(); c.globalAlpha = 1 - q; c.font = '900 52px Inter'; c.textAlign = 'center'; c.fillStyle = '#3ddc84'; c.shadowColor = 'rgba(61,220,132,.8)'; c.shadowBlur = 18;
+            c.fillText('+₹20', 860 + (k % 2 ? 90 : -60) + Math.sin(q * 5 + k) * 20, 470 - q * 260); c.restore();
+          }
+        }
+        if (lt > T.godown + 0.2 && lt < T.godown + 1.2) { const q = (lt - T.godown - 0.2); for (let i = 0; i < 16; i++) { const r = R(40 + i); c.fillStyle = `rgba(200,180,150,${(0.4 * (1 - q)).toFixed(2)})`; c.beginPath(); c.arc(400 + r() * 280, 1520 - q * 60 - r() * 40, 20 + q * 50, 0, 6.283); c.fill(); } }
+        for (let i = 0; i < 30; i++) { const r = R(900 + i), ph = (lt * (0.1 + r() * 0.15) + r()) % 1; c.fillStyle = `rgba(255,214,120,${(0.45 * Math.sin(ph * Math.PI)).toFixed(2)})`; c.beginPath(); c.arc(100 + r() * 880, 1180 - ph * 1100, 2 + r() * 3, 0, 6.283); c.fill(); }
+        FX.grain(c, 1080, 1920, Math.floor(lt * 24) + 3, 0.05, 500);
+      });
+      window.__timelines['s07'] = tl;
+    })();
+  </script>
+</template>

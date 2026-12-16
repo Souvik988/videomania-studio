@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4e"/><stop offset="1" stop-color="#c5221f"/></linearGradient></defs>
+  <ellipse cx="256" cy="488" rx="70" ry="16" fill="rgba(0,0,0,.25)"/>
+  <path d="M256 478 C 210 400, 96 300, 96 196 A160 160 0 0 1 416 196 C 416 300, 302 400, 256 478 Z" fill="url(#p)"/>
+  <circle cx="256" cy="196" r="62" fill="#8a1410"/>
+  <ellipse cx="200" cy="120" rx="60" ry="26" fill="rgba(255,255,255,.35)" transform="rotate(-30 200 120)"/>
+</svg>

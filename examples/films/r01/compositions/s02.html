@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #fff; background: #e3261d; }
+    #s02-wall { position: absolute; left: 40px; top: 150px; width: 1000px; height: 1100px; perspective: 1400px; }
+    .s02-ad { position: absolute; width: 300px; height: 340px; border-radius: 26px; overflow: hidden; box-shadow: 0 24px 40px rgba(0,0,0,.35); }
+    .s02-ad img { position: absolute; left: 50%; top: 40px; height: 170px; transform: translateX(-50%); filter: drop-shadow(0 14px 14px rgba(0,0,0,.3)); }
+    .s02-ad b { position: absolute; left: 18px; bottom: 60px; font: 900 40px Inter, sans-serif; letter-spacing: -.03em; }
+    .s02-ad small { position: absolute; left: 18px; bottom: 22px; padding: 6px 12px; border-radius: 10px; background: #111; font: 800 20px Inter, sans-serif; color: #fff; }
+    .s02-ad i { position: absolute; right: 14px; top: 14px; padding: 4px 10px; border-radius: 8px; background: rgba(0,0,0,.55); font: 700 16px Inter, sans-serif; font-style: normal; color: #fff; }
+    #s02-sw { position: absolute; left: 340px; top: 1300px; width: 400px; height: 260px; border-radius: 40px; background: #111; box-shadow: 0 30px 60px rgba(0,0,0,.4); }
+    #s02-lev { position: absolute; left: 50px; top: 50px; width: 300px; height: 160px; border-radius: 80px; background: #1fbf5b; }
+    #s02-knob { position: absolute; left: 200px; top: 60px; width: 140px; height: 140px; border-radius: 70px; background: #fff; box-shadow: 0 10px 20px rgba(0,0,0,.35); }
+    #s02-swl { position: absolute; left: 0; right: 0; top: 1590px; text-align: center; font: 800 36px 'JetBrains Mono', monospace; letter-spacing: .1em; }
+    #s02-co { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font: 900 190px Inter, sans-serif; letter-spacing: -.06em; color: #111; opacity: 0; z-index: 40; }
+    #s02-pe { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font: 900 90px Inter, sans-serif; letter-spacing: -.04em; color: #fff; opacity: 0; z-index: 40; }
+    #s02-eye { position: absolute; left: 0; top: 0; width: 220px; height: 220px; object-fit: contain; z-index: 45; opacity: 0; }
+    #s02-scan { position: absolute; left: 0; top: 760px; width: 1080px; height: 230px; z-index: 42; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.65), rgba(255,255,255,0)); mix-blend-mode: overlay; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+    <div id="s02-wall"></div>
+    <div id="s02-sw"><div id="s02-lev"></div><div id="s02-knob"></div></div>
+    <div id="s02-swl">ADS · <span id="s02-on" style="color:#fff">ON ●</span><span id="s02-off" style="display:none">OFF ○</span></div>
+    <div id="s02-pe">PEHLE</div>
+    <div id="s02-co">CHECKOUT</div>
+    <div id="s02-scan"></div>
+    <img id="s02-eye" src="assets/obj/magnifier.png" />
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // ---------- a billboard wall of real-looking ads, each with a Codex packshot, bobbing
+      const AD = [['milk', '#ffd21f', '#111', 'DOODH ₹49'], ['juice', '#2a4bff', '#fff', '50% OFF'], ['bread', '#1fbf5b', '#fff', 'FREE BREAD'], ['can', '#111', '#fff', 'BUY 1 GET 1'], ['atta', '#ff7a00', '#fff', '₹99 ATTA'], ['eggs', '#efebe3', '#111', 'MEGA SALE']];
+      const wall = document.querySelector('#s02-wall'), R = MK.rng(202);
+      const E = AD.map(([k, bg, fg, txt], i) => {
+        const a = document.createElement('div'); a.className = 's02-ad';
+        a.innerHTML = `<img src="${APP.img(k)}"/><i>Sponsored</i><b>${txt}</b><small>Shop now →</small>`;
+        Object.assign(a.style, { left: (i % 3) * 335 + 'px', top: Math.floor(i / 3) * 380 + (i % 2) * 40 + 'px', background: bg, color: fg });
+        wall.appendChild(a); return a;
+      });
+      // frame 0: ads already live, glowing, bobbing — money going out
+      E.forEach((a, i) => tl.fromTo(a, { scale: 0.6, opacity: 0, rotationY: -60 }, { scale: 1, opacity: 1, rotationY: 0, duration: 0.25, ease: 'back.out(2)' }, i * 0.025));
+      MK.drive(tl, 0, 0.5, (lt) => E.forEach((a, i) => gsap.set(a, { y: Math.sin(lt * 7 + i) * 10, rotation: Math.sin(lt * 5 + i) * 2 })));
+      // ---------- "band karo": the switch flips OFF → the ads flicker out → they drop with gravity and spin
+      tl.to('#s02-knob', { x: -150, duration: 0.14, ease: 'back.in(2)' }, 0.18);
+      tl.to('#s02-lev', { backgroundColor: '#555', duration: 0.1 }, 0.3);
+      tl.set('#s02-on', { display: 'none' }, 0.3); tl.set('#s02-off', { display: 'inline' }, 0.3);
+      MK.squash(tl, '#s02-sw', 0.3, { amt: 0.1 });
+      E.forEach((a, i) => { [0.32, 0.36, 0.42].forEach((t, k) => tl.set(a, { opacity: k % 2 ? 1 : 0.25, filter: k % 2 ? 'none' : 'grayscale(1) brightness(.6)' }, t + i * 0.01)); tl.set(a, { filter: 'grayscale(1) brightness(.55)', opacity: 1 }, 0.47); });
+      E.forEach((a, i) => { const vx = (R() - 0.5) * 600, sp = (R() - 0.5) * 300, t0 = 0.55 + R() * 0.25;
+        MK.drive(tl, t0, 1.0, (lt) => gsap.set(a, { x: vx * lt, y: 10 + 300 * lt + 2400 * lt * lt, rotation: sp * lt, rotationX: lt * 60 })); });
+      tl.to(['#s02-sw', '#s02-swl'], { y: 500, opacity: 0, duration: 0.4, ease: 'power3.in' }, 0.9);
+      // ---------- "pehle checkout dekho": PEHLE drops, CHECKOUT slams as giant 3D type, an eye scans it
+      FX.extrude('#s02-co', { depth: 14, color: '#7a1410', step: 2 });
+      tl.fromTo('#s02-pe', { opacity: 0, y: -200 }, { opacity: 1, y: 0, duration: 0.25, ease: 'back.out(2)' }, 1.08);
+      tl.fromTo('#s02-co', { opacity: 0, scale: 3, z: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'power4.in' }, 1.35);
+      MK.shake(tl, '#s02-co', 1.55, { amp: 20, dur: 0.35 });
+      MK.flash(tl, '#root', 1.55, { color: '#fff', peak: 0.4, dur: 0.18 });
+      FX.shock(tl, '#root', 540, 870, 1.56, { n: 3, color: 'rgba(255,255,255,.8)', size: 1500, width: 8 });
+      tl.fromTo('#s02-eye', { opacity: 0, x: -200, y: 980 }, { opacity: 1, x: 80, y: 980, duration: 0.3, ease: 'expo.out' }, 1.75);
+      MK.drive(tl, 2.05, 0.85, (lt, p) => gsap.set('#s02-eye', { x: 80 + p * 780, y: 980 + Math.sin(p * Math.PI * 2) * 30, rotation: Math.sin(lt * 8) * 8 }));
+      tl.fromTo('#s02-scan', { opacity: 0, x: -1080 }, { opacity: 1, x: 1080, duration: 0.85, ease: 'none' }, 2.05);
+      window.__timelines['s02'] = tl;
+    })();
+  </script>
+</template>

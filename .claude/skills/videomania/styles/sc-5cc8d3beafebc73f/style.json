@@ -1,0 +1,107 @@
+{
+ "format": {
+  "w": 360,
+  "h": 640,
+  "fps": 29.92,
+  "duration": 20.02,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 0,
+  "cuts_per_sec": 0.0,
+  "asl": 20.019,
+  "p10": 20.019,
+  "p50": 20.019,
+  "p90": 20.019,
+  "first_cut": null
+ },
+ "energy": {
+  "mean": 0.071,
+  "events_per_sec": 0.45,
+  "event_gap_p50": 1.855,
+  "curve": [
+   0.006,
+   0.005,
+   0.126,
+   0.016,
+   0.006,
+   0.057,
+   0.178,
+   0.095,
+   0.199,
+   0.002,
+   0.069,
+   0.137,
+   0.076,
+   0.03,
+   0.184,
+   0.04,
+   0.056,
+   0.086,
+   0.111,
+   0.006,
+   0.0
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 1,
+  "spikes_per_10s": 0.5
+ },
+ "frame": {
+  "graphic_density": 0.0401,
+  "face_share": 0.15,
+  "luma": 0.258,
+  "contrast": 0.039,
+  "saturation": 0.063,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#000000",
+    "share": 0.7
+   },
+   {
+    "hex": "#fcfcfd",
+    "share": 0.183
+   },
+   {
+    "hex": "#4cb0e2",
+    "share": 0.06
+   },
+   {
+    "hex": "#b3b5b7",
+    "share": 0.037
+   },
+   {
+    "hex": "#5d4f49",
+    "share": 0.02
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.006,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -18.1,
+   "lra": 16.2,
+   "true_peak": -0.3
+  },
+  "hits_per_10s": 14.5,
+  "silence_share": 0.024,
+  "bpm": 188.0,
+  "dynamics_db": 28.5
+ },
+ "id": "sc-5cc8d3beafebc73f",
+ "name": "Video Editor Motion Graphics Show Reel",
+ "family": "cinematic-edit",
+ "tags": [
+  "dark-ground",
+  "slow-cut",
+  "muted"
+ ],
+ "source": "ref7.mp4",
+ "notes": "Reference: https://youtube.com/shorts/_VUKDYABisw",
+ "source_url": "https://youtube.com/shorts/_VUKDYABisw"
+}

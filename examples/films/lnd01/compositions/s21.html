@@ -1,0 +1,115 @@
+<template>
+  <!-- s21 · 101.75–107.05 · "Har gali mein laundry toh khul gayi. Ab sawaal ye hai... un sabka app... kiska hoga?"
+       Style: CALLBACK TO THE HOOK — the same night lane, now every shutter is open; then the signs tear off and fly up
+       as app icons; then the big question.
+       · 0.13 "HAR GALI MEIN LAUNDRY": the lane of shops (the film's opening shot) dollies sideways; on "khul gayi" every
+         shutter rolls up in a wave and every neon sign lights.
+       · 1.87 "AB SAWAAL YE HAI": FREEZE — the frame desaturates, a white frame line snaps around it, the camera pulls back.
+       · 3.15 "UN SABKA APP": each shop's sign peels off and flies up, rounding into an app icon (letter tile) that
+         floats in a grid of icons above the lane.
+       · 4.11 "KISKA HOGA?": all icons flip to blank grey with "?", a giant "KISKA?" slams with an orbit ring of "?",
+         the icons shiver. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #070a14; font-family: Inter, sans-serif; }
+    #x-cam { position: absolute; inset: 0; transform-origin: 540px 1100px; }
+    #x-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #x-lane { position: absolute; left: 0; top: 1060px; width: 3000px; height: 640px; z-index: 4; }
+    #x-ground { position: absolute; left: 0; top: 1660px; width: 1080px; height: 260px; z-index: 3; background: linear-gradient(180deg, #1b2030, #0a0d16); }
+    #x-icons { position: absolute; inset: 0; z-index: 12; }
+    .x-ic { position: absolute; width: 150px; height: 150px; border-radius: 40px; display: grid; place-items: center; font: 900 76px Inter; color: #fff; box-shadow: 0 16px 0 rgba(0,0,0,.25), 0 30px 40px rgba(0,0,0,.45); opacity: 0; transform-style: preserve-3d; }
+    .x-ic small { position: absolute; bottom: -42px; left: -30px; right: -30px; text-align: center; font: 800 22px Inter; color: #fff; white-space: nowrap; }
+    .x-ic .q { position: absolute; inset: 0; border-radius: 40px; background: #5b6270; display: grid; place-items: center; color: #fff; opacity: 0; }
+    #x-frame { position: absolute; left: 40px; top: 40px; right: 40px; bottom: 40px; border: 10px solid #fff; z-index: 20; opacity: 0; pointer-events: none; }
+    #x-head { position: absolute; left: 0; width: 1080px; top: 150px; z-index: 30; text-align: center; }
+    #x-ki { position: absolute; left: 0; width: 1080px; top: 985px; z-index: 31; text-align: center; }
+    #x-orb { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+    #x-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s21" data-width="1080" data-height="1920">
+    <div id="x-cam">
+      <canvas id="x-cv" width="1080" height="1920"></canvas>
+      <div id="x-ground"></div>
+      <div id="x-lane"></div>
+      <div id="x-icons"></div>
+      <div id="x-orb"></div>
+    </div>
+    <div id="x-frame"></div>
+    <div id="x-head"></div>
+    <div id="x-ki"></div>
+    <div id="x-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#x-cam');
+      const DUR = 5.3;
+      const T = { har: 0.13, gali: 0.27, mein: 0.53, laundry: 0.63, toh: 0.95, khul: 1.23, gayi: 1.33, ab: 1.87, sawaal: 1.99, ye: 2.39, hai: 2.53, un: 3.15, sabka: 3.29, app: 3.71, kiska: 4.11, hoga: 4.57 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#x-cv').getContext('2d');
+      const FREEZE = T.ab - 0.04;
+
+      // ---------------------------------------------------------------- the lane of shops (same as the hook)
+      const NAMES = ['FRESH FOLD', 'SPARKLE', 'PRESS PT', 'CLEAN BAY', 'STEAM&CO', 'FOLDUP', 'MEHTA', 'SHARMA'];
+      const COLS = ['#ff5a4e', '#6c3cff', '#ff4fa3', '#16c46b', '#ffd23f', '#a78bff', '#ff8a1f', '#14c8c0'];
+      const SHOPS = NAMES.map((n, i) => { const s = L.shop($('#x-lane'), { left: 40 + i * 360, top: 0, w: 330, h: 600, c: COLS[i], name: n, fs: n.length > 7 ? 34 : 44, z: 10 - i % 2 }); return { s, i, t: T.khul - 0.1 + i * 0.05 }; });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const frz = lt > FREEZE;
+        const dolly = frz ? lerp(0, -1400, E('power2.inOut')(clamp(FREEZE / 1.9))) : lerp(0, -1400, E('power2.inOut')(clamp(lt / 1.9)));
+        gsap.set('#x-lane', { x: dolly });
+        SHOPS.forEach(({ s, t }) => { const p = clamp((lt - t) / 0.25); s.setShutter(E('power2.out')(p)); s.setSign(p > 0.4 ? 1 : 0);
+          gsap.set(s.el, { y: p > 0 && p < 1 ? -Math.sin(p * Math.PI) * 14 : 0 }); });
+        // freeze grade + pull back
+        const f = clamp((lt - FREEZE) / 0.1), pull = E('power3.out')(clamp((lt - FREEZE) / 0.8));
+        root.querySelector('#x-cam').style.filter = frz && lt < T.un - 0.05 ? `grayscale(${f}) contrast(1.15)` : 'none';
+        gsap.set('#x-frame', { opacity: frz && lt < T.un - 0.05 ? 1 : 0, scale: lerp(1.1, 1, E('power4.out')(f)) });
+        gsap.set('#x-lane', { scale: frz ? lerp(1, 0.86, pull) : 1, transformOrigin: '540px 640px', y: frz ? lerp(0, 120, pull) : 0 });
+        // signs dim to bare walls once they peel off
+        SHOPS.forEach(({ s, i }) => { s.sign.style.opacity = lt > T.un + i * 0.05 ? '0' : '1'; });
+      });
+
+      // ---------------------------------------------------------------- signs peel into app icons
+      // visible shops after the dolly: compute screen x from the lane transform at FREEZE
+      const laneX = lerp(0, -1400, E('power2.inOut')(clamp(FREEZE / 1.9)));
+      const GRID = NAMES.map((n, i) => ({ x: 120 + (i % 4) * 230, y: 470 + Math.floor(i / 4) * 260 }));
+      const ICONS = NAMES.map((n, i) => L.div($('#x-icons'), 'x-ic', `${n[0]}<small>${n.split(' ')[0].replace('&CO', '')}</small><div class="q">?</div>`, `left:0;top:0;background:${COLS[i]}`));
+      MK.drive(tl, 0, DUR, (lt) => {
+        ICONS.forEach((ic, i) => { const t = T.un + i * 0.05, p = clamp((lt - t) / 0.4);
+          const sx = 540 + ((40 + i * 360 + 165 + laneX) - 540) * 0.86 - 75, sy = 1060 + 120 + 36 + (0 - 0) - 75;
+          const g = GRID[i], e = E('back.out(1.5)')(p);
+          ic.style.opacity = p > 0 ? '1' : '0';
+          const shiver = lt > T.kiska ? Math.sin(lt * 70 + i) * 4 : 0;
+          gsap.set(ic, { x: lerp(sx, g.x, e) + shiver, y: lerp(sy, g.y, e) - Math.sin(p * Math.PI) * 160 + Math.sin(lt * 2 + i) * 8, rotation: lerp(0, 360, E('power2.out')(p)) + shiver, scale: lerp(0.6, 1, e) });
+          const q = clamp((lt - T.kiska - i * 0.03) / 0.15); const qe = ic.querySelector('.q'); qe.style.opacity = String(q); gsap.set(ic, { rotationY: q * 180 > 90 ? 0 : q * 180 }); });
+      });
+
+      // ---------------------------------------------------------------- headlines + KISKA?
+      const HL = [['HAR GALI MEIN LAUNDRY', T.har, T.khul - 0.05, '#ffffff', '#3b22b8', 84], ['KHUL GAYI ✓', T.khul, FREEZE - 0.04, '#7fe0a8', '#0b3a22', 120], ['AB SAWAAL YE HAI…', T.ab, T.un - 0.06, '#ffffff', '#222', 92], ['UN SABKA APP', T.un, 99, '#ffd23f', '#5a2a00', 118]];
+      HL.forEach(([txt, a, z, col, dk, size]) => { const w = L.word($('#x-head'), txt, { size, color: col, dark: dk, n: 12, step: 1.6 });
+        w.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: 80, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: 'back.out(2.6)', immediateRender: false }, a + i * 0.014));
+        if (z < 99) w.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: -50, duration: 0.08 }, z - 0.04 + i * 0.003)); });
+      const ki = L.word($('#x-ki'), 'KISKA HOGA?', { size: 150, color: '#ff2d3d', dark: '#3a0008', n: 16, step: 1.7 });
+      ki.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, scale: 4, rotation: (i % 2 ? 30 : -30) }, { opacity: 1, scale: 1, rotation: 0, duration: 0.16, ease: 'power4.in', immediateRender: false }, T.kiska + 0.02 + i * 0.03));
+      MK.drive(tl, 0, DUR, (lt) => { gsap.set('#x-ki', { y: lt > T.kiska ? 600 * 0 + Math.sin(lt * 9) * 6 : 0, x: lt > T.hoga ? Math.sin(lt * 60) * 5 : 0 }); });
+      const orb = FX.orbit($('#x-orb'), '? ? ? ? ? ? ? ? ? ? ? ?', { cx: 540, cy: 1075, r: 470, size: 70, color: '#ffd23f', tilt: 70 });
+      MK.drive(tl, 0, DUR, (lt) => { const o = clamp((lt - T.kiska - 0.1) / 0.3); orb.draw(lt * 1.8, 70, o); });
+
+      // ---------------------------------------------------------------- night sky, lamps, question rain
+      MK.drive(tl, 0, DUR, (lt) => {
+        const g = c.createLinearGradient(0, 0, 0, 1700); g.addColorStop(0, '#05070f'); g.addColorStop(1, '#1b1440'); c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
+        for (let i = 0; i < 70; i++) { const q = R(900 + i); c.fillStyle = `rgba(255,255,255,${0.2 + 0.5 * Math.abs(Math.sin(lt * 2 + i))})`; c.fillRect(q() * 1080, q() * 900, 3, 3); }
+        c.fillStyle = 'rgba(255,240,200,.9)'; c.beginPath(); c.arc(880, 260, 70, 0, 6.283); c.fill(); c.fillStyle = '#05070f'; c.beginPath(); c.arc(910, 240, 64, 0, 6.283); c.fill();
+        // glow of the shops on the street
+        const op = clamp((lt - T.khul) / 0.4);
+        const rg = c.createRadialGradient(540, 1700, 0, 540, 1700, 700); rg.addColorStop(0, `rgba(255,210,63,${0.25 * op})`); rg.addColorStop(1, 'rgba(255,210,63,0)'); c.fillStyle = rg; c.fillRect(0, 1000, 1080, 920);
+        if (lt > T.kiska) { c.font = '900 64px Inter'; c.textAlign = 'center'; for (let i = 0; i < 26; i++) { const q = R(1000 + i), x = q() * 1080, y = ((lt - T.kiska) * (700 + q() * 600) + q() * 1920) % 1920; c.fillStyle = `rgba(255,${180 + Math.round(q() * 70)},63,${0.4 + q() * 0.5})`; c.save(); c.translate(x, y); c.rotate((q() - 0.5) * 0.8); c.fillText('?', 0, 0); c.restore(); } }
+      });
+      FX.kick(tl, cam, T.khul + 0.25, { s: 1.04, r: -0.8, dur: 0.35 });
+      FX.kick(tl, cam, FREEZE, { s: 1.06, r: 0, dur: 0.3 });
+      FX.kick(tl, cam, T.un + 0.3, { s: 1.04, r: 1, dur: 0.35 });
+      FX.kick(tl, cam, T.kiska + 0.3, { s: 1.08, r: -1.8, dur: 0.45 });
+      MK.shake(tl, cam, T.hoga, { amp: 10, dur: 0.4, rot: 0.6 });
+      tl.fromTo('#x-flash', { opacity: 0.7 }, { opacity: 0, duration: 0.12, immediateRender: false }, FREEZE);
+      window.__timelines['s21'] = tl;
+    })();
+  </script>
+</template>

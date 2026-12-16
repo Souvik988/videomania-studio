@@ -1,0 +1,109 @@
+<template>
+  <!-- s16 · 78.55–82.35 · "Website se Google pe aap... aur hostel, hotel ke bulk order bhi."
+       Style: LAPTOP SEARCH → #1 MEDAL → BULK ORDER CARDS STACK.
+       · 0.15 "WEBSITE SE": a laptop swings open (lid rotates up in 3D) with the Shotlin Laundry website glowing.
+       · 0.73 "GOOGLE PE": the screen whips to Google; "laundry near me" types itself; results drop in.
+       · 1.21 "AAP…": the top result is Shotlin Laundry — a gold "#1" medal slams onto it, the row glows, the others dim.
+       · 1.71 "AUR HOSTEL, HOTEL KE BULK ORDER BHI": the laptop slides up; two big order cards fly in (Boys Hostel ·
+         300 kg/month, Hotel Royal · 120 bedsheets/week) with stamps, and laundry bags rain into a growing pile. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eef3f6; font-family: Inter, sans-serif; }
+    #q-cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+    #q-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #q-lap { position: absolute; left: 40px; top: 420px; width: 1000px; height: 900px; perspective: 2200px; z-index: 5; }
+    #q-lid { position: absolute; left: 0; top: 0; width: 1000px; height: 666px; border-radius: 30px 30px 6px 6px; background: #15171c; transform-origin: 50% 100%; box-shadow: 0 30px 60px rgba(0,0,0,.3); }
+    #q-scr { position: absolute; left: 20px; top: 20px; width: 960px; height: 626px; overflow: hidden; border-radius: 12px; background: #fff; }
+    #q-base { position: absolute; left: -40px; top: 666px; width: 1080px; height: 44px; border-radius: 0 0 40px 40px; background: linear-gradient(180deg, #c9d0d6, #8a949c); box-shadow: 0 20px 30px rgba(0,0,0,.25); }
+    #q-site { position: absolute; inset: 0; background: linear-gradient(150deg, #0b2a3a, #0a6f78 60%, #14c8c0); color: #fff; }
+    #q-site .nav { height: 64px; display: flex; align-items: center; gap: 30px; padding: 0 34px; font: 800 18px Inter; }
+    #q-site .nav b { font: 900 26px Inter; margin-right: auto; }
+    #q-site h1 { margin: 80px 0 0 60px; font: 900 72px/1 Inter; letter-spacing: -.03em; }
+    #q-site p { margin: 20px 0 0 60px; font: 700 24px Inter; opacity: .85; }
+    #q-site .cta { position: absolute; left: 60px; top: 380px; padding: 18px 34px; border-radius: 40px; background: #ffd23f; color: #1a1200; font: 900 24px Inter; }
+    #q-site .shot { position: absolute; right: 50px; top: 120px; width: 300px; height: 420px; border-radius: 34px; background: #fff; box-shadow: 0 30px 50px rgba(0,0,0,.3); }
+    #q-g { position: absolute; inset: 0; opacity: 0; }
+    #q-medal { position: absolute; left: 780px; top: 640px; width: 220px; height: 220px; z-index: 12; opacity: 0; }
+    #q-medal .m { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffd23f 40%, #c98f00); box-shadow: 0 0 0 12px #a87d00, 0 20px 40px rgba(0,0,0,.35); display: grid; place-items: center; font: 900 90px Inter; color: #5a3d00; }
+    #q-medal i { position: absolute; top: 180px; width: 60px; height: 120px; background: #e8402f; z-index: -1; }
+    .q-card { position: absolute; left: 90px; width: 900px; height: 250px; z-index: 20; border-radius: 34px; background: #fff; box-shadow: 0 16px 0 #c6d0d6, 0 40px 60px rgba(0,0,0,.2); padding: 30px 36px; box-sizing: border-box; opacity: 0; }
+    .q-card .ic { position: absolute; left: 34px; top: 40px; width: 140px; height: 140px; border-radius: 34px; display: grid; place-items: center; font: 900 80px Inter; }
+    .q-card h4 { margin: 10px 0 0 180px; font: 900 52px Inter; color: #0d1b24; letter-spacing: -.02em; white-space: nowrap; }
+    .q-card p { margin: 10px 0 0 180px; font: 800 36px 'JB Mono', monospace; color: #0a6f78; white-space: nowrap; }
+    .q-card .st { position: absolute; right: 30px; top: 30px; padding: 6px 18px; border: 6px solid #e8402f; border-radius: 12px; color: #e8402f; font: 900 36px Inter; transform: rotate(10deg); }
+    #q-pile { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 18; pointer-events: none; }
+    .q-bag { position: absolute; width: 220px; height: 230px; opacity: 0; }
+    .q-bag img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 12px rgba(0,0,0,.25)); }
+    #q-head { position: absolute; left: 0; width: 1080px; top: 150px; z-index: 30; text-align: center; }
+    #q-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
+    <div id="q-cam">
+      <canvas id="q-cv" width="1080" height="1920"></canvas>
+      <div id="q-lap"><div id="q-base"></div><div id="q-lid"><div id="q-scr">
+        <div id="q-site"><div class="nav"><b>💧 Shotlin Laundry</b><span>Services</span><span>Pricing</span><span>Track</span></div><h1>Kapde dhulwao,<br/>ghar baithe.</h1><p>Pickup · Wash · Press · Drop — Sector 12</p><div class="cta">Book a pickup →</div><div class="shot"></div></div>
+        <div id="q-g"></div>
+      </div></div></div>
+      <div id="q-medal"><i style="left:40px;transform:rotate(14deg)"></i><i style="left:120px;transform:rotate(-14deg)"></i><div class="m">#1</div></div>
+      <div class="q-card" id="q-c1" style="top:820px"><div class="ic" style="background:#e9e3ff">🏫</div><h4>Boys Hostel · Block C</h4><p>300 kg / month</p><div class="st">BULK</div></div>
+      <div class="q-card" id="q-c2" style="top:1120px"><div class="ic" style="background:#ffe9d6">🏨</div><h4>Hotel Royal</h4><p>120 bedsheets / week</p><div class="st">BULK</div></div>
+      <div id="q-pile"></div>
+      <div id="q-head"></div>
+    </div>
+    <div id="q-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#q-cam');
+      const DUR = 3.8;
+      const T = { website: 0.15, se: 0.65, google: 0.73, pe: 1.07, aap: 1.21, aur: 1.71, hostel: 1.89, hotel: 2.39, ke: 2.75, bulk: 2.91, order: 3.17, bhi: 3.45 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#q-cv').getContext('2d');
+      const G = T.google - 0.08, UP = T.aur - 0.08;
+
+      // Google screen scaled into the laptop
+      const g = LA.google({ q: 'laundry near me' }); const GK = 960 / 1200; g.style.transformOrigin = '0 0'; g.style.transform = `scale(${GK})`; $('#q-g').appendChild(g);
+      const qEl = LA.q(g, 'q'), full = 'laundry near me';
+      MK.drive(tl, 0, DUR, (lt) => {
+        // laptop: lid opens, then slides up and shrinks for the bulk orders
+        const o = E('back.out(1.2)')(clamp((lt - T.website + 0.12) / 0.45));
+        const up = E('power3.inOut')(clamp((lt - UP) / 0.4));
+        gsap.set('#q-lid', { rotationX: lerp(-95, 0, o) });
+        gsap.set('#q-lap', { y: lerp(300, 0, E('power3.out')(clamp(lt / 0.5))) - up * 420, scale: 1 - up * 0.42, rotation: up * -4 });
+        // whip to Google
+        const gw = clamp((lt - G) / 0.14);
+        $('#q-g').style.opacity = String(gw); gsap.set('#q-site', { x: -gw * 960 }); gsap.set('#q-g', { x: (1 - gw) * 960 });
+        if (qEl) qEl.textContent = full.slice(0, Math.round(full.length * clamp((lt - G - 0.08) / 0.3)));
+        const qc = LA.q(g, 'qc'); if (qc) qc.style.opacity = Math.floor(lt * 4) % 2 ? '1' : '0';
+        [0, 1, 2].forEach((i) => { const r = LA.q(g, 'r' + i); if (!r) return; const k = clamp((lt - T.pe - i * 0.08) / 0.2); r.style.opacity = String(k * (i > 0 && lt > T.aap + 0.1 ? 0.35 : 1)); gsap.set(r, { y: lerp(50, 0, E('back.out(2)')(k)), scale: i === 0 && lt > T.aap ? 1 + 0.04 * Math.exp(-(lt - T.aap) * 5) : 1 }); if (i === 0) r.style.boxShadow = lt > T.aap ? '0 0 0 4px #14c8c0, 0 20px 40px rgba(20,200,192,.35)' : ''; });
+        // medal
+        const m = clamp((lt - T.aap) / 0.15);
+        gsap.set('#q-medal', { opacity: m > 0 ? 1 : 0, scale: lerp(3, 1, E('power4.in')(m)) * (1 - up * 0.42), rotation: lerp(-60, -10, m) + Math.sin(lt * 4) * 3, x: -up * 300, y: -up * 450 });
+        // bulk cards
+        [['#q-c1', T.hostel - 0.05, -1], ['#q-c2', T.hotel - 0.05, 1]].forEach(([id, t, side]) => { const k = clamp((lt - t) / 0.3); gsap.set(id, { opacity: k > 0 ? 1 : 0, x: lerp(side * 1200, 0, E('back.out(1.4)')(k)), rotation: lerp(side * 20, side * -2, k), y: Math.sin(lt * 2 + side) * 6 }); const st = document.querySelector(id + ' .st'); gsap.set(st, { scale: lerp(2.5, 1, E('power4.in')(clamp((lt - T.bulk - (side > 0 ? 0.1 : 0)) / 0.12))), opacity: lt > T.bulk + (side > 0 ? 0.1 : 0) ? 1 : 0 }); });
+      });
+      // bags rain into a pile at the bottom
+      const bags = Array.from({ length: 9 }, (_, i) => L.div($('#q-pile'), 'q-bag', `<img src="assets/gen/${i % 2 ? 'netbag' : 'bag'}.png"/>`, `left:${40 + (i % 5) * 200}px;top:${1390 - Math.floor(i / 5) * 120}px`));
+      MK.drive(tl, 0, DUR, (lt) => { bags.forEach((b, i) => { const t = T.bulk + 0.05 + i * 0.06, d = lt - t; if (d < 0) { b.style.opacity = '0'; return; } b.style.opacity = '1'; const y = d < 0.2 ? lerp(-1500, 0, E('power2.in')(d / 0.2)) : -Math.abs(Math.sin((d - 0.2) * 12)) * 30 * Math.exp(-(d - 0.2) * 7); gsap.set(b, { y, rotation: (i % 3 - 1) * 12 }); }); });
+
+      // background: soft grid + floating search glyphs
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        L.dots(c, lt, { col: 'rgba(10,111,120,.12)', gap: 50, r: 3, dx: 30, dy: 10 });
+        c.font = '900 80px Inter'; c.textAlign = 'center';
+        ['🔍', '📍', '⭐', '🧺'].forEach((e, i) => { const x = 140 + i * 260, y = 1700 + Math.sin(lt * 2 + i) * 30 - (lt * 40) % 60; c.globalAlpha = 0.25; c.fillText(e, x, y); c.globalAlpha = 1; });
+        L.ring(c, 890, 750, clamp((lt - T.aap) / 0.5), { r: 500, col: '255,210,63', w: 12 });
+      });
+
+      const HL = [['WEBSITE · GOOGLE', T.website, T.aur - 0.05, '#0d1b24', '#14c8c0', 98], ['BULK ORDER BHI', T.hostel, 9, '#0d1b24', '#ffd23f', 104]];
+      HL.forEach(([txt, a, z, col, dk, size]) => { const w = L.word($('#q-head'), txt, { size, color: col, dark: dk, n: 10, step: 1.5 });
+        w.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: -70, rotationX: 90, transformPerspective: 600 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.22, ease: 'back.out(2)', immediateRender: false }, a + i * 0.018));
+        if (z < 9) w.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: 40, duration: 0.1 }, z - 0.06 + i * 0.004)); });
+      FX.kick(tl, cam, G, { s: 1.03, r: -0.8, dur: 0.3 });
+      FX.kick(tl, cam, T.aap + 0.12, { s: 1.06, r: 1.4, dur: 0.4 });
+      FX.kick(tl, cam, T.bulk + 0.1, { s: 1.05, r: -1.2, dur: 0.4 });
+      tl.fromTo('#q-flash', { opacity: 0.4 }, { opacity: 0, duration: 0.1, immediateRender: false }, T.aap + 0.12);
+      window.__timelines['s16'] = tl;
+    })();
+  </script>
+</template>

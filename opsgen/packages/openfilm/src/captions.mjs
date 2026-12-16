@@ -220,6 +220,37 @@ export function timedText(text, start, end) {
   return units.map((u) => { const t = start + (span * at) / total; at += u.w; return `<${vttTime(t)}>${cueEscape(u.text)}`; }).join('');
 }
 
+/**
+ * A cue's words typed again, keeping how it was built (Studio's inspector and `opsgen edit` cue both use this): a
+ * designed word-by-word build (a timestamp before each word, the words in class spans) gets its new words timed too, at the same times when there are
+ * as many words as before, else spread across the cue by length, and each new word in the span its old words were in
+ * (`<c.w>`), so the build keeps working. Any other cue gets the plain words (speech-timed words are no longer said).
+ * @param {string} text the cue's payload now @param {string} words the new words, plain @param {number} start @param {number} end
+ */
+export function rewordCue(text, words, start, end) {
+  const units = words.trim().split(/\s+/).filter(Boolean);
+  if (!units.length) return ' ';
+  const stamps = [...text.matchAll(/<(\d[\d:.,]*)>/g)].map((m) => vttSeconds(m[1])).filter(Number.isFinite);
+  const wrap = /<(c(?:\.[\w-]+)+)>/.exec(text)?.[1] ?? null;
+  /* only a designed build (timed words in class spans) keeps its times: words timed as they were said are not said
+     any more once retyped, so they go plain */
+  if (!stamps.length || !wrap) return cueEscape(words.trim());
+  const firstTimed = /^\s*<\d/.test(text);
+  const before = cuePlain(text).trim().split(/\s+/).filter(Boolean).length;
+  let times = firstTimed ? stamps : [start, ...stamps];
+  if (units.length !== before || times.length !== units.length) {
+    const w = units.map((u) => Math.max(1, [...u].length * 0.35));
+    const total = w.reduce((a, b) => a + b, 0);
+    const span = Math.max(0, end - start) * 0.95;
+    let at = 0;
+    times = w.map((x) => { const t = start + (span * at) / total; at += x; return t; });
+  }
+  return units.map((u, i) => {
+    const word = wrap ? `<${wrap}>${cueEscape(u)}</c>` : cueEscape(u);
+    return i === 0 && !firstTimed ? word : `<${vttTime(times[i])}>${word}`;
+  }).join(' ');
+}
+
 /* ── its CSS ────────────────────────────────────────────────────────────── */
 
 /**

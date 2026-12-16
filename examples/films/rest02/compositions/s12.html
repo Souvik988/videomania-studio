@@ -1,0 +1,242 @@
+<template>
+  <!-- s12 · 76.26–81.88 · "Customer ka birthday aaya? App khud offer bhejta hai... aur wo wapas aapke restaurant mein."
+       · 0.10 CUSTOMER KA / 0.54 BIRTHDAY AAYA? — a tear-off desk calendar slams in; its pages FLIP up in 3D 12 → 13 →
+         14 DEC 🎂 "Riya's birthday"; balloons float up the frame on "aaya", a ring pulses on the date.
+       · 1.66 APP KHUD — the calendar is flicked away; a dark "Shotlin Auto-pilot" rule card crashes in: "🎂 Birthday →
+         🎁 Offer bhejo"; on "khud" its toggle snaps ON by itself (nobody touches it) — sparks.
+       · 2.18 OFFER BHEJTA HAI — the card tucks into the corner, Riya's phone flies in; a gift box LAUNCHES from the card
+         and arcs into the phone; a push banner drops "🎁 Tadka House: Happy Birthday Riya!"; on "hai" the coupon card
+         peels off the screen and flips out to the front; Riya (party hat) pops up squealing "FREE dessert?! 😍".
+       · 3.22 AUR WO — the finger taps "Table book karo".
+       · 3.74 WAPAS — a giant gold U-TURN arrow swings across; the world whip-pans to the restaurant (table5 plate) and
+         Riya lands in her seat at Table 5; the pendant bulbs glow up on "aapke".
+       · 4.65 RESTAURANT MEIN — Souvik walks in carrying the birthday cake, candle flickering; on "mein" confetti blows
+         and a "REPEAT CUSTOMER ✓" stamp slams. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #c2187a; font-family: Inter, sans-serif; color: #fff; }
+    #s12-bg { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 50%, rgba(255,126,182,.6), rgba(0,0,0,0) 70%), radial-gradient(rgba(255,210,31,.22) 3px, transparent 4px) 0 0 / 70px 70px, radial-gradient(rgba(127,231,255,.18) 3px, transparent 4px) 35px 35px / 70px 70px; }
+    #s12-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #s12-w1, #s12-w2 { position: absolute; inset: 0; }
+    #s12-w2 { overflow: hidden; z-index: 3; }
+    #s12-w2 img { position: absolute; left: -100px; top: 0; width: 1280px; height: 1920px; }
+    #s12-w2:after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(20,6,4,.5), rgba(20,6,4,0) 26%); }
+    #s12-w1 { z-index: 5; }
+    #s12-bgfx, #s12-fx, #s12-glow { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s12-bgfx { z-index: 2; } #s12-glow { z-index: 4; } #s12-fx { z-index: 88; }
+    #s12-cal { position: absolute; left: 280px; top: 560px; width: 520px; height: 600px; z-index: 20; opacity: 0; transform-style: preserve-3d; }
+    #s12-cal .rings { position: absolute; left: 60px; right: 60px; top: -26px; height: 52px; z-index: 30; display: flex; justify-content: space-between; }
+    #s12-cal .rings i { width: 22px; height: 52px; border-radius: 11px; background: linear-gradient(90deg, #888, #eee, #888); box-shadow: 0 4px 6px rgba(0,0,0,.4); }
+    .s12-pg { position: absolute; inset: 0; border-radius: 26px; background: #fffdf8; color: #2a0a12; box-shadow: 0 30px 60px rgba(60,0,30,.45); overflow: hidden; transform-origin: 50% 0; backface-visibility: hidden; }
+    .s12-pg .hd { height: 130px; background: #e53935; color: #fff; display: flex; align-items: center; justify-content: center; font: 900 54px Inter; letter-spacing: .14em; }
+    .s12-pg .n { text-align: center; font: 900 300px Inter; letter-spacing: -.06em; line-height: 1; margin-top: 30px; }
+    .s12-pg .d { text-align: center; font: 800 36px Inter; color: #9a7a5a; letter-spacing: .1em; }
+    #s12-pg3 .n { color: #c2187a; }
+    #s12-pg3 .d { color: #c2187a; }
+    #s12-auto { position: absolute; left: 110px; top: 640px; width: 860px; height: 380px; z-index: 22; opacity: 0; border-radius: 40px; background: linear-gradient(160deg, #1b1030, #0d0718); box-shadow: 0 40px 80px rgba(30,0,20,.6), inset 0 0 0 3px rgba(255,255,255,.08); padding: 40px 46px; transform-origin: 0 0; }
+    #s12-auto .t { font: 800 28px Inter; letter-spacing: .2em; color: #7fe7ff; }
+    #s12-auto .r { margin-top: 34px; display: flex; align-items: center; gap: 22px; font: 900 56px Inter; letter-spacing: -.02em; white-space: nowrap; }
+    #s12-auto .r em { font-style: normal; color: #ff7eb6; }
+    #s12-tg { position: absolute; right: 46px; bottom: 44px; width: 170px; height: 90px; border-radius: 45px; background: #3a3350; }
+    #s12-tg i { position: absolute; left: 8px; top: 8px; width: 74px; height: 74px; border-radius: 37px; background: #fff; box-shadow: 0 6px 12px rgba(0,0,0,.4); }
+    #s12-auto .s { position: absolute; left: 46px; bottom: 60px; font: 800 30px Inter; color: #aaa; }
+    #s12-auto .s b { color: #3ddc84; }
+    #s12-p0 { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+    #s12-gift { position: absolute; left: 0; top: 0; width: 200px; margin: -100px 0 0 -100px; z-index: 40; opacity: 0; filter: drop-shadow(0 18px 20px rgba(0,0,0,.4)); }
+    #s12-notif { position: absolute; left: 270px; top: 610px; width: 540px; z-index: 42; opacity: 0; padding: 22px 26px; border-radius: 30px; background: rgba(255,255,255,.97); color: #222; display: flex; gap: 18px; align-items: center; box-shadow: 0 24px 50px rgba(60,0,30,.45); }
+    #s12-notif .ic { flex: none; width: 74px; height: 74px; border-radius: 18px; background: linear-gradient(160deg, #fff3e0, #ffd9a8); display: flex; align-items: center; justify-content: center; }
+    #s12-notif b { display: block; font: 900 28px Inter; }
+    #s12-notif span { font: 600 24px Inter; color: #555; }
+    #s12-cpn { position: absolute; left: 40px; top: 1300px; width: 560px; height: 230px; z-index: 44; opacity: 0; border-radius: 30px; background: #fff; color: #6a0a46; display: flex; overflow: hidden; box-shadow: 0 30px 60px rgba(60,0,30,.5); }
+    #s12-cpn .l { flex: 1; padding: 24px 28px; }
+    #s12-cpn .l small { font: 800 18px Inter; letter-spacing: .18em; color: #c2187a; }
+    #s12-cpn .l b { display: block; font: 900 50px Inter; letter-spacing: -.03em; }
+    #s12-cpn .l span { font: 800 26px Inter; }
+    #s12-cpn .r { width: 100px; border-left: 4px dashed #f3c2da; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font: 900 24px Inter; letter-spacing: .2em; color: #c2187a; }
+    #s12-riya { position: absolute; left: 600px; top: 1330px; width: 440px; height: 560px; overflow: hidden; z-index: 60; opacity: 0; transform-origin: 0 0; }
+    #s12-riya img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(60,0,30,.5)); }
+    #s12-mb { position: absolute; left: 10px; top: 1080px; height: 820px; z-index: 62; opacity: 0; }
+    #s12-mb img { display: block; height: 100%; filter: drop-shadow(0 24px 24px rgba(0,0,0,.55)); }
+    .s12-bub { position: absolute; z-index: 76; padding: 18px 28px; border-radius: 30px; background: #fff; color: #6a0a46; font: 900 44px Inter; white-space: nowrap; box-shadow: 0 16px 30px rgba(0,0,0,.4); opacity: 0; transform-origin: 70% 100%; }
+    .s12-bub:after { content: ''; position: absolute; right: 90px; bottom: -22px; border: 14px solid transparent; border-top: 16px solid #fff; }
+    #s12-rep { position: absolute; left: 170px; top: 440px; z-index: 80; opacity: 0; padding: 22px 40px; border: 8px solid #3ddc84; border-radius: 24px; color: #3ddc84; background: rgba(4,33,15,.75); font: 900 64px Inter; letter-spacing: .04em; white-space: nowrap; }
+    #s12-deb { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+    #s12-hd { position: absolute; left: 0; top: 0; width: 1080px; height: 400px; z-index: 92; pointer-events: none; }
+    #s12-hd > div { left: 540px; top: 150px; transform: translateX(-50%); }
+    #s12-flash { position: absolute; inset: 0; z-index: 100; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+    <div id="s12-bg"></div>
+    <div id="s12-cam">
+      <canvas id="s12-bgfx" width="1080" height="1920"></canvas>
+      <div id="s12-w2"><img src="assets/gen3/table5.png" /></div>
+      <canvas id="s12-glow" width="1080" height="1920"></canvas>
+      <div id="s12-w1">
+        <div id="s12-cal">
+          <div class="s12-pg" id="s12-pg3"><div class="hd">DECEMBER</div><div class="n">14</div><div class="d">🎂 RIYA KA BIRTHDAY</div></div>
+          <div class="s12-pg" id="s12-pg2"><div class="hd">DECEMBER</div><div class="n">13</div><div class="d">SATURDAY</div></div>
+          <div class="s12-pg" id="s12-pg1"><div class="hd">DECEMBER</div><div class="n">12</div><div class="d">FRIDAY</div></div>
+          <div class="rings"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div id="s12-auto"><div class="t">⚡ SHOTLIN AUTO-PILOT</div><div class="r">🎂 Birthday <em>→</em> 🎁 Offer bhejo</div><div class="s">Status: <b id="s12-on">OFF</b></div><div id="s12-tg"><i></i></div></div>
+        <div id="s12-p0"></div>
+        <div id="s12-notif"><div class="ic" id="s12-nmk"></div><div><b>Tadka House</b><span>Happy Birthday Riya! 🎁 Gift ready hai</span></div></div>
+        <div id="s12-cpn"><div class="l"><small>BIRTHDAY GIFT</small><b>FREE dessert</b><span>+ 20% off · RIYA20</span></div><div class="r">CLAIM</div></div>
+      </div>
+      <img id="s12-gift" src="assets/gen3/gift.png" />
+      <div id="s12-riya"><img src="assets/gen3/g-riya-bday.png" /></div>
+      <div class="s12-bub" id="s12-b0" style="left:520px;top:1190px">FREE dessert?! 😍</div>
+      <div id="s12-mb"><img src="assets/gen3/m-bday.png" /></div>
+      <div id="s12-rep">REPEAT CUSTOMER ✓</div>
+      <div id="s12-deb"></div>
+    </div>
+    <div id="s12-hd"></div>
+    <canvas id="s12-fx" width="1080" height="1920"></canvas>
+    <div id="s12-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q);
+      const DUR = 5.62;
+      const T = { customer: 0.10, ka: 0.38, birthday: 0.54, aaya: 0.90, app: 1.66, khud: 1.90, offer: 2.18, bhejta: 2.38, hai: 2.78, aur: 3.22, wo: 3.42, wapas: 3.74, aapke: 4.30, restaurant: 4.65, mein: 5.14 };
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const bgx = $('#s12-bgfx').getContext('2d'), gx = $('#s12-glow').getContext('2d'), fx = $('#s12-fx').getContext('2d');
+      const st = { flip1: 0, flip2: 0, tg: 0, uturn: 0, glow: 0, walk: 0 };
+
+      // ================================================================== build
+      const PB = 14, PL = 290, PT = 600;
+      const { ph: p0, s: bd } = APP.phoneWith($('#s12-p0'), RB.bday(), { left: PL, top: PT, w: 500, h: 1040, r: 74, b: PB, depth: 32, color: '#6a0a46' });
+      const K = p0.sw / 390, pg = (sx, sy) => [PL + PB + sx * K, PT + PB + sy * K];
+      const BQ = (k) => RB.q(bd, k);
+      gsap.set(p0.el, { opacity: 0 });
+      gsap.set('#s12-w2', { x: 1080 });
+      $('#s12-nmk').innerHTML = RA.mark(56);
+      const finger = RB.finger($('#s12-cam'));
+
+      // ================================================================== headlines
+      const H = (text, size, color, dark) => { const w = RX.word($('#s12-hd'), text, { size, color, dark, depth: 12, step: 1.1 }); w.spans.forEach((s) => (s.style.opacity = 0)); return w; };
+      const out = (w, t, seed) => RX.blast(tl, w.spans, t, { power: 700, seed, dur: 0.35, up: 140 });
+      const words = (w, groups, seed) => groups.forEach(([a, b, t], k) => RX.slamLetters(tl, w.spans.slice(a, b), t, { stagger: 0.03, seed: seed + k, from: 3, rot: 30, dur: 0.12 }));
+      const H0 = H('CUSTOMER KA', 104, '#fff', '#6a0a46'); words(H0, [[0, 8, T.customer], [9, 11, T.ka]], 3); out(H0, T.birthday - 0.06, 5);
+      const H1 = H('BIRTHDAY AAYA? 🎂', 100, '#ffd21f', '#6a0a46'); words(H1, [[0, 8, T.birthday], [9, 30, T.aaya]], 7); out(H1, T.app - 0.06, 9);
+      const H2 = H('APP KHUD OFFER BHEJTA 🎁', 68, '#fff', '#3a0626'); words(H2, [[0, 3, T.app], [4, 8, T.khud], [9, 14, T.offer], [15, 30, T.bhejta]], 11); out(H2, T.aur - 0.06, 15);
+      const H3 = H('AUR WO WAPAS 🔁', 104, '#ffd21f', '#6a0a46'); words(H3, [[0, 3, T.aur], [4, 6, T.wo], [7, 30, T.wapas]], 21); out(H3, T.aapke - 0.06, 24);
+      const H4 = H('AAPKE RESTAURANT MEIN 🍽️', 68, '#fff3e0', '#3a1a04'); words(H4, [[0, 5, T.aapke], [6, 16, T.restaurant], [17, 30, T.mein]], 31);
+
+      // ================================================================== 0.10 the calendar slams, pages flip to 14 🎂
+      tl.fromTo('#s12-cal', { opacity: 1, scale: 2.4, rotation: -14, y: -200 }, { opacity: 1, scale: 1, rotation: -3, y: 0, duration: 0.18, ease: 'power4.in', immediateRender: false }, T.customer - 0.06);
+      FX.shock(tl, '#s12-deb', 540, 900, T.customer + 0.12, { n: 2, color: 'rgba(255,210,31,.9)', size: 900, dur: 0.45, width: 10 });
+      MK.shake(tl, '#s12-cam', T.customer + 0.12, { amp: 14, dur: 0.24, rot: 0.5 });
+      stl.fromTo(st, { flip1: 0 }, { flip1: 1, duration: 0.2, ease: 'power2.in' }, T.ka - 0.1);
+      stl.fromTo(st, { flip2: 0 }, { flip2: 1, duration: 0.2, ease: 'power2.in' }, T.birthday - 0.12);
+      tl.fromTo('#s12-pg3 .n', { scale: 1 }, { scale: 1.18, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, T.birthday + 0.08);
+      RF.confetti(tl, '#s12-deb', 540, 760, T.birthday + 0.08, { n: 30, seed: 3 });
+      tl.fromTo('#s12-cal', { rotation: -3 }, { rotation: 3, duration: 0.12, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false }, T.aaya);
+      tl.to('#s12-cal', { x: -900, y: -300, rotation: -50, duration: 0.25, ease: 'power3.in' }, T.app - 0.2);
+      // ================================================================== 1.66 APP KHUD — the auto-pilot card, the toggle snaps on by itself
+      tl.fromTo('#s12-auto', { opacity: 1, y: 1300, rotation: 8 }, { opacity: 1, y: 0, rotation: 0, duration: 0.24, ease: 'power4.out', immediateRender: false }, T.app - 0.06);
+      MK.shake(tl, '#s12-cam', T.app + 0.18, { amp: 10, dur: 0.2, rot: 0.3 });
+      stl.fromTo(st, { tg: 0 }, { tg: 1, duration: 0.14, ease: 'back.out(2)' }, T.khud);
+      RF.sparks(tl, '#s12-deb', 860, 960, T.khud + 0.1, { n: 9, seed: 5, r: 180, size: 30, col: '#3ddc84' });
+      FX.shock(tl, '#s12-deb', 860, 960, T.khud + 0.1, { n: 2, color: 'rgba(61,220,132,.9)', size: 400, dur: 0.35, width: 8 });
+      tl.to('#s12-auto', { x: -70, y: -230, scale: 0.42, duration: 0.3, ease: 'power3.inOut' }, T.offer - 0.14);
+      tl.to('#s12-auto', { opacity: 0, duration: 0.2 }, T.wo);
+      // ================================================================== 2.18 OFFER BHEJTA HAI — phone, gift arc, banner, coupon peels out
+      tl.fromTo(p0.el, { opacity: 1, x: 900, rotation: 18 }, { opacity: 1, x: 0, rotation: 0, duration: 0.3, ease: 'power3.out', immediateRender: false }, T.offer - 0.06);
+      const GS = [180, 520], GT = pg(195, 300);
+      MK.drive(tl, T.offer + 0.02, 0.34, (lt, p) => { const e = gsap.parseEase('power2.in')(p), [x, y] = FX.arcPt(GS[0], GS[1], GT[0], GT[1], 260, e); gsap.set('#s12-gift', { x, y, rotation: e * 320, scale: lerp(0.6, 1.1, Math.sin(e * Math.PI)) + 0.2, opacity: lt > 0 && p < 0.97 ? 1 : 0 }); });
+      FX.shock(tl, '#s12-deb', GT[0], GT[1], T.bhejta - 0.02, { n: 3, color: 'rgba(255,126,182,.95)', size: 700, dur: 0.45, width: 10 });
+      RF.confetti(tl, '#s12-deb', GT[0], GT[1], T.bhejta, { n: 30, seed: 7 });
+      tl.fromTo('#s12-notif', { opacity: 1, y: -300 }, { opacity: 1, y: 0, duration: 0.22, ease: 'back.out(1.6)', immediateRender: false }, T.bhejta);
+      tl.to('#s12-notif', { y: -300, opacity: 0, duration: 0.2, ease: 'power3.in' }, T.aur - 0.1);
+      tl.fromTo(BQ('cake'), { scale: 1 }, { scale: 1.2, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, T.bhejta + 0.1);
+      tl.to(BQ('coupon'), { opacity: 0.2, duration: 0.1 }, T.hai);
+      tl.fromTo('#s12-cpn', { opacity: 1, x: 300, y: -580, rotationY: 90, rotation: 0, scale: 0.7, transformPerspective: 1200 }, { opacity: 1, x: 0, y: 0, rotationY: 0, rotation: -6, scale: 1, duration: 0.3, ease: 'back.out(1.5)', immediateRender: false }, T.hai);
+      RF.sparks(tl, '#s12-deb', 320, 1410, T.hai + 0.3, { n: 8, seed: 9, r: 200, size: 28 });
+      tl.fromTo('#s12-riya', { opacity: 1, y: 700 }, { opacity: 1, y: 0, duration: 0.28, ease: 'back.out(1.5)', immediateRender: false }, T.bhejta + 0.1);
+      tl.fromTo('#s12-riya', { rotation: 0 }, { rotation: -3, duration: 0.08, yoyo: true, repeat: 3, immediateRender: false }, T.hai + 0.1);
+      tl.fromTo('#s12-b0', { opacity: 0, scale: 0.2, rotation: 10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.2, ease: 'back.out(2.6)', immediateRender: false }, T.hai + 0.16);
+      tl.to(['#s12-b0', '#s12-cpn'], { opacity: 0, x: -600, duration: 0.2, ease: 'power3.in' }, T.wapas - 0.12);
+      // ================================================================== 3.22 AUR WO — tap "Table book karo"
+      const BOOK = pg(195, 776);
+      RB.tap(tl, BQ('bookb'), T.wo + 0.04, { color: 'rgba(255,255,255,.7)' });
+      MK.drive(tl, 0, DUR, (lt) => { BQ('bookb').textContent = lt >= T.wo + 0.08 ? 'Booked · Table 5 ✓' : 'Table book karo 🎉'; });
+      // ================================================================== 3.74 WAPAS — U-turn arrow, whip to the restaurant, Riya to her seat
+      stl.fromTo(st, { uturn: 0 }, { uturn: 1, duration: 0.45, ease: 'power2.inOut' }, T.wapas - 0.12);
+      tl.to('#s12-w1', { x: -1080, duration: 0.3, ease: 'power3.in' }, T.wapas);
+      tl.to('#s12-w2', { x: 0, duration: 0.32, ease: 'power3.out' }, T.wapas + 0.12);
+      tl.to('#s12-riya', { x: -60, y: -320, scale: 1.4, duration: 0.36, ease: 'power3.inOut' }, T.wapas + 0.1);
+      tl.to('#s12-flash', { opacity: 0.5, duration: 0.05, yoyo: true, repeat: 1 }, T.wapas + 0.3);
+      stl.fromTo(st, { glow: 0 }, { glow: 1, duration: 0.3, ease: 'power2.out' }, T.aapke);
+      FX.shock(tl, '#s12-deb', 540, 860, T.aapke + 0.05, { n: 2, color: 'rgba(255,207,51,.9)', size: 500, dur: 0.4, width: 8 });
+      // ================================================================== 4.65 RESTAURANT MEIN — Souvik walks in with the cake; confetti, stamp
+      stl.fromTo(st, { walk: 0 }, { walk: 1, duration: 0.45, ease: 'power2.out' }, T.restaurant - 0.15);
+      RF.confetti(tl, '#s12-deb', 540, 1000, T.mein, { n: 60, seed: 13 });
+      RF.confetti(tl, '#s12-deb', 300, 900, T.mein + 0.08, { n: 30, seed: 14 });
+      tl.set('#s12-rep', { opacity: 1 }, T.mein + 0.04);
+      RF.stamp(tl, '#s12-rep', T.mein + 0.04, { rot: -6, from: 3, dur: 0.14 });
+      MK.shake(tl, '#s12-cam', T.mein + 0.16, { amp: 18, dur: 0.3, rot: 0.7 });
+      FX.shock(tl, '#s12-deb', 540, 520, T.mein + 0.16, { n: 3, color: 'rgba(61,220,132,.9)', size: 1000, dur: 0.5, width: 12 });
+
+      // ================================================================== finger (one owner)
+      const KEY = [[T.aur - 0.05, 900, 1900, 0], [T.wo + 0.04, ...BOOK, 1], [T.wo + 0.16, ...BOOK, 1], [T.wapas + 0.05, 1000, 1950, 0]];
+      const PRESS = [T.wo + 0.04];
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt <= 0) return;
+        let x = 0, y = 0, on = 0;
+        if (lt >= KEY[0][0] && lt < KEY[KEY.length - 1][0]) for (let i = 1; i < KEY.length; i++) if (lt < KEY[i][0]) { const p = gsap.parseEase('power2.inOut')(clamp((lt - KEY[i - 1][0]) / (KEY[i][0] - KEY[i - 1][0]))); x = lerp(KEY[i - 1][1], KEY[i][1], p); y = lerp(KEY[i - 1][2], KEY[i][2], p); on = lerp(KEY[i - 1][3], KEY[i][3], p); break; }
+        const press = PRESS.some((t) => Math.abs(lt - t) < 0.05);
+        gsap.set(finger, { x, y: y + (press ? 6 : 0), scale: press ? 0.86 : 1, opacity: on });
+      });
+
+      // ================================================================== draw loop
+      const BAL = Array.from({ length: 10 }, (_, i) => ({ x: 60 + ((i * 113) % 960), d: (i * 0.07) % 0.5, v: 700 + ((i * 97) % 400), r: 46 + ((i * 13) % 24), c: ['#ffd21f', '#7fe7ff', '#ff7eb6', '#fff', '#3ddc84'][i % 5] }));
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        p0.setTilt(Math.sin(lt * 1.3) * 3, -5 + Math.sin(lt * 0.9) * 5, 0);
+        // calendar page flips (one owner)
+        gsap.set('#s12-pg1', { rotationX: -st.flip1 * 175, transformPerspective: 1400, opacity: st.flip1 < 0.98 ? 1 : 0 });
+        gsap.set('#s12-pg2', { rotationX: -st.flip2 * 175, transformPerspective: 1400, opacity: st.flip2 < 0.98 ? 1 : 0 });
+        // toggle
+        gsap.set('#s12-tg i', { x: st.tg * 80 }); $('#s12-tg').style.background = st.tg > 0.5 ? '#3ddc84' : '#3a3350'; $('#s12-on').textContent = st.tg > 0.5 ? 'ON · khud se ⚡' : 'OFF';
+        // Souvik walks in with the cake (bob), candle flame drawn from the same numbers
+        const wx = lerp(-650, 0, st.walk), wy = st.walk > 0 && st.walk < 1 ? -Math.abs(Math.sin(lt * 14)) * 22 : 0;
+        gsap.set('#s12-mb', { x: wx, y: wy, opacity: st.walk > 0 ? 1 : 0, rotation: st.walk < 1 ? Math.sin(lt * 14) * 2 : 0 });
+        // balloons up the frame on "aaya"
+        bgx.clearRect(0, 0, 1080, 1920);
+        if (lt > T.aaya - 0.1 && lt < T.wapas + 0.3) BAL.forEach((b, i) => {
+          const tt = lt - T.aaya + 0.1 - b.d; if (tt < 0) return;
+          const y = 2050 - tt * b.v, x = b.x + Math.sin(lt * 2 + i) * 30;
+          bgx.strokeStyle = 'rgba(255,255,255,.6)'; bgx.lineWidth = 2; bgx.beginPath(); bgx.moveTo(x, y + b.r * 1.2); bgx.quadraticCurveTo(x + 20, y + b.r * 2.4, x - 6, y + b.r * 3.6); bgx.stroke();
+          const g = bgx.createRadialGradient(x - b.r * 0.35, y - b.r * 0.4, 4, x, y, b.r * 1.2); g.addColorStop(0, '#fff'); g.addColorStop(0.25, b.c); g.addColorStop(1, b.c);
+          bgx.fillStyle = g; bgx.beginPath(); bgx.ellipse(x, y, b.r, b.r * 1.2, 0, 0, Math.PI * 2); bgx.fill();
+        });
+        // restaurant glow (pendant bulbs, table candle, Table 5 sign)
+        gx.clearRect(0, 0, 1080, 1920);
+        if (st.glow > 0) {
+          gx.save(); gx.globalCompositeOperation = 'lighter';
+          [[540, 290, 320], [770, 390, 160], [770, 950, 140], [540, 860, 200]].forEach(([x, y, r], k) => { const fl = 0.85 + 0.15 * Math.sin(lt * 17 + k * 2); const g = gx.createRadialGradient(x, y, 4, x, y, r); g.addColorStop(0, `rgba(255,200,110,${0.45 * st.glow * fl})`); g.addColorStop(1, 'rgba(255,200,110,0)'); gx.fillStyle = g; gx.fillRect(x - r, y - r, r * 2, r * 2); });
+          gx.restore();
+        }
+        fx.clearRect(0, 0, 1080, 1920);
+        if (lt > T.aaya && lt < T.app - 0.1) RX.rings(fx, 540, 900, lt, { n: 2, period: 0.6, r0: 160, r1: 420, color: '255,210,31', width: 6, a: 0.45 });
+        // the U-turn arrow: a fat gold arc drawn on, with its head
+        if (st.uturn > 0 && st.uturn < 1 && lt < T.aapke) {
+          const a0 = 0, a1 = Math.PI * 1.05 * st.uturn, cx = 540, cy = 1060, R = 360;
+          fx.save(); fx.globalAlpha = Math.min(1, (1 - st.uturn) * 4); fx.lineCap = 'round'; fx.strokeStyle = '#ffd21f'; fx.lineWidth = 60; fx.shadowColor = 'rgba(0,0,0,.4)'; fx.shadowBlur = 30;
+          fx.beginPath(); fx.arc(cx, cy, R, -a0, -a1, true); fx.stroke();
+          const hx = cx + Math.cos(-a1) * R, hy = cy + Math.sin(-a1) * R, ang = -a1 - Math.PI / 2;
+          fx.fillStyle = '#ffd21f'; fx.beginPath(); fx.moveTo(hx + Math.cos(ang) * 90, hy + Math.sin(ang) * 90); fx.lineTo(hx + Math.cos(ang + 2.4) * 80, hy + Math.sin(ang + 2.4) * 80); fx.lineTo(hx + Math.cos(ang - 2.4) * 80, hy + Math.sin(ang - 2.4) * 80); fx.closePath(); fx.fill(); fx.restore();
+        }
+        if (st.walk > 0) {
+          // candle flame on the cake (m-bday 820 tall → candle at ~ (339, 221))
+          const fxp = 10 + wx + 339, fyp = 1080 + wy + 214, fl = 1 + Math.sin(lt * 31) * 0.12 + Math.sin(lt * 13) * 0.08;
+          fx.save(); fx.globalCompositeOperation = 'lighter';
+          const g = fx.createRadialGradient(fxp, fyp, 2, fxp, fyp, 80 * fl); g.addColorStop(0, 'rgba(255,220,120,.9)'); g.addColorStop(1, 'rgba(255,160,40,0)');
+          fx.fillStyle = g; fx.beginPath(); fx.arc(fxp, fyp, 80 * fl, 0, Math.PI * 2); fx.fill(); fx.restore();
+        }
+      });
+      window.__timelines['s12'] = tl;
+    })();
+  </script>
+</template>

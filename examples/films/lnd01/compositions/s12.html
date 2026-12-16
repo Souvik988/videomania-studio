@@ -1,0 +1,163 @@
+<template>
+  <!-- s12 · 51.40–59.08 · "Aur delivery? Naye ladke rakhne hi nahi. Delivery app, vendor app ke andar hai.
+                            Har dukaan ke apne ladke... ab aapke network ke rider."
+       Style: COMIC BOOK — halftone paper, thick ink panels that slam in, POW bursts.
+       · 0.14 "AUR DELIVERY?": panel 1 slams in; a "HIRING: DELIVERY BOY · ₹15,000 + petrol" poster flaps on a wall
+         under a bare bulb; a comic "?" burst.
+       · 1.10 "NAYE LADKE RAKHNE HI NAHI": a giant red X slashes the poster, it tears and falls; "NAHI!" burst.
+       · 2.34 "DELIVERY APP, VENDOR APP KE ANDAR HAI": panel 2: the partner phone; a finger taps the Delivery tab →
+         the riders screen swaps in; a small "Delivery" app icon dives INTO the phone (box-in-box zoom); label "ANDAR".
+       · 4.44 "HAR DUKAAN KE APNE LADKE": panel 3: three shops in a row, each with its own delivery boy (own colours).
+       · 5.76 "AB AAPKE NETWORK KE RIDER": the three ride out to the centre, a network line connects them, their
+         colours flip to Shotlin teal one by one with a badge stamp "NETWORK RIDER", speed lines. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6efe3; font-family: Inter, sans-serif; }
+    #m-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #m-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .m-pan { position: absolute; left: 40px; top: 120px; width: 1000px; height: 1300px; border: 14px solid #111; border-radius: 10px; overflow: hidden; box-shadow: 18px 18px 0 #111; opacity: 0; box-sizing: border-box; }
+    #m-p1 { background: #ffd23f; }
+    #m-p2 { background: #14c8c0; }
+    #m-p3 { background: #ff8a7a; }
+    .m-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,.18) 3px, transparent 4px); background-size: 22px 22px; }
+    #m-wall { position: absolute; left: 0; right: 0; top: 0; height: 1000px; background: repeating-linear-gradient(0deg, transparent 0 58px, rgba(0,0,0,.12) 58px 62px), #f2c94c; }
+    #m-bulb { position: absolute; left: 470px; top: 0; width: 60px; height: 260px; }
+    #m-bulb i { position: absolute; left: 28px; top: 0; width: 4px; height: 190px; background: #111; }
+    #m-bulb b { position: absolute; left: 6px; top: 180px; width: 48px; height: 60px; border-radius: 50% 50% 40% 40%; background: #fff7c8; box-shadow: 0 0 60px 30px rgba(255,240,170,.8); border: 5px solid #111; }
+    #m-post { position: absolute; left: 190px; top: 320px; width: 600px; height: 760px; background: #fffdf6; border: 10px solid #111; transform-origin: 50% 0; box-shadow: 12px 12px 0 rgba(0,0,0,.35); }
+    #m-post h3 { margin: 30px 0 0; text-align: center; font: 900 96px Inter; color: #e8402f; letter-spacing: -.02em; }
+    #m-post p { margin: 8px 0 0; text-align: center; font: 900 44px Inter; color: #111; }
+    #m-post .ri { position: absolute; left: 150px; top: 290px; width: 300px; height: 330px; filter: grayscale(1) contrast(1.4); }
+    #m-post .ri img { width: 100%; height: 100%; object-fit: contain; }
+    #m-post .sal { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font: 900 40px 'JB Mono', monospace; color: #111; }
+    #m-post .pin { position: absolute; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: #e8402f; border: 4px solid #111; }
+    .m-burst { position: absolute; z-index: 30; opacity: 0; display: grid; place-items: center; font: 900 96px Inter; color: #111; letter-spacing: -.03em; white-space: nowrap; }
+    .m-burst svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    #m-phw { position: absolute; inset: 0; perspective: 2000px; }
+    #m-ico { position: absolute; left: 760px; top: 140px; width: 180px; height: 180px; z-index: 25; border-radius: 44px; background: #0f1a14; border: 8px solid #111; display: grid; place-items: center; font: 900 90px Inter; color: #7fe0a8; opacity: 0; box-shadow: 10px 10px 0 #111; }
+    .m-lab { position: absolute; z-index: 26; padding: 10px 26px; background: #fff; border: 8px solid #111; font: 900 56px Inter; color: #111; white-space: nowrap; box-shadow: 10px 10px 0 #111; opacity: 0; }
+    .m-shop { position: absolute; top: 260px; width: 300px; height: 430px; }
+    .m-r { position: absolute; width: 300px; height: 330px; z-index: 6; }
+    .m-r img { width: 100%; height: 100%; object-fit: contain; }
+    .m-badge { position: absolute; left: 40px; top: -40px; z-index: 7; padding: 6px 14px; background: #14c8c0; border: 5px solid #111; color: #03252b; font: 900 24px Inter; white-space: nowrap; transform: rotate(-8deg); opacity: 0; }
+    #m-head { position: absolute; left: 0; width: 1080px; top: 1120px; z-index: 40; text-align: center; }
+    #m-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+    <div id="m-cam">
+      <canvas id="m-cv" width="1080" height="1920"></canvas>
+      <div class="m-pan" id="m-p1"><div id="m-wall"></div><div class="m-dots"></div><div id="m-bulb"><i></i><b></b></div>
+        <div id="m-post"><i class="pin" style="left:30px"></i><i class="pin" style="right:30px"></i><h3>HIRING!</h3><p>DELIVERY BOY</p><div class="ri"><img src="assets/gen/rider.png" /></div><div class="sal">₹15,000 + PETROL</div></div></div>
+      <div class="m-pan" id="m-p2"><div class="m-dots"></div><div id="m-phw"></div></div>
+      <div class="m-pan" id="m-p3"><div class="m-dots"></div><canvas id="m-p3cv" width="1000" height="1460" style="position:absolute;left:-14px;top:-14px"></canvas></div>
+      <div id="m-ico">🛵</div>
+      <div class="m-lab" id="m-andar" style="left:640px;top:1180px">ANDAR!</div>
+      <div id="m-head"></div>
+    </div>
+    <div id="m-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#m-cam');
+      const DUR = 7.68;
+      const T = { aur: 0.14, delivery: 0.26, naye: 1.1, ladke: 1.26, rakhne: 1.5, hi: 1.82, nahi: 1.9, delivery2: 2.34, app: 2.78, vendor: 3.24, app2: 3.44, ke: 3.66, andar: 3.74, hai: 4.0, har: 4.44, dukaan: 4.58, apne: 5.2, ladke2: 5.44, ab: 5.76, aapke: 6.18, network: 6.62, rider: 7.1 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#m-cv').getContext('2d'), p3 = $('#m-p3cv').getContext('2d');
+      const P2 = T.delivery2 - 0.12, P3 = T.har - 0.12;
+
+      // comic burst helper (jagged star SVG behind text)
+      const burst = (txt, x, y, w, h, fill, col = '#111', size = 96) => { const e = L.div($('#m-cam'), 'm-burst', `${txt}<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * 6.283, r = i % 2 ? 36 : 50; return `${50 + Math.cos(a) * r},${50 + Math.sin(a) * r}`; }).join(' ')}" fill="${fill}" stroke="#111" stroke-width="2.5"/></svg>`, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;color:${col};font-size:${size}px`); return e; };
+      const bq = burst('DELIVERY?', 120, 1120, 840, 380, '#fff', '#111', 104);
+      const bn = burst('NAHI!', 560, 980, 480, 300, '#e8402f', '#fff', 110);
+      const bp = burst('POW!', 60, 300, 360, 260, '#ffd23f', '#111', 80);
+
+      // ---------------------------------------------------------------- panels slam in (alternating sides, rotated)
+      const PAN = [['#m-p1', 0, P2, -1.5, -1], ['#m-p2', P2, P3, 1.2, 1], ['#m-p3', P3, 99, -1, -1]];
+      MK.drive(tl, 0, DUR, (lt) => {
+        PAN.forEach(([id, a, b, rot, side]) => {
+          const i = E('power4.out')(clamp((lt - a) / 0.22)), o = E('power3.in')(clamp((lt - b + 0.08) / 0.2));
+          gsap.set(id, { opacity: i > 0 && o < 1 ? 1 : 0, x: lerp(side * 1200, 0, i) - side * o * 1200, rotation: rot + (1 - i) * side * 8, scale: lerp(1.2, 1, i) });
+        });
+        // halftone page background + speed rays
+        c.fillStyle = '#f6efe3'; c.fillRect(0, 0, 1080, 1920);
+        c.fillStyle = 'rgba(0,0,0,.08)'; for (let y = 0; y < 1920; y += 26) for (let x = (y / 26) % 2 ? 13 : 0; x < 1080; x += 26) { c.beginPath(); c.arc(x, y, 4, 0, 6.283); c.fill(); }
+      });
+
+      // ---------------------------------------------------------------- panel 1: poster swings, gets X'd, tears and falls
+      const X = U5.xmark($('#m-p1'), { left: 170, top: 330, w: 640, h: 740, color: '#e8402f', width: 60, z: 10 });
+      MK.drive(tl, 0, P2 + 0.2, (lt) => {
+        const tear = lt - (T.nahi + 0.15);
+        const sw = Math.sin(lt * 3.2) * 3;
+        gsap.set('#m-post', { rotation: tear > 0 ? sw + tear * 40 : sw, y: tear > 0 ? tear * tear * 2600 : 0, x: tear > 0 ? tear * 200 : 0 });
+        gsap.set(X, { y: tear > 0 ? tear * tear * 2600 : 0, rotation: tear > 0 ? tear * 40 : 0 }); X.set(clamp((lt - T.hi + 0.08) / 0.3));
+        const qb = clamp((lt - T.delivery) / 0.2), qbo = clamp((lt - T.naye) / 0.15);
+        gsap.set(bq, { opacity: qb * (1 - qbo), scale: lerp(0.2, 1, E('back.out(3)')(qb)) * (1 + 0.03 * Math.sin(lt * 18)), rotation: -6 });
+        const nb = clamp((lt - T.nahi) / 0.14), nbo = clamp((lt - P2 + 0.1) / 0.1);
+        gsap.set(bn, { opacity: nb * (1 - nbo), scale: lerp(3, 1, E('power4.in')(nb)), rotation: 10 });
+      });
+
+      // ---------------------------------------------------------------- panel 2: the partner phone, Delivery tab, app dives in
+      const PH = { left: 230, top: 120, w: 520, h: 1080 };
+      const { ph, s: vq } = APP.phoneWith($('#m-phw'), LA.vQueue({ shop: 'Fresh Fold' }), { ...PH, r: 76, b: 14, depth: 32, color: '#1f2b24' });
+      const vd = APP.mount(ph.scr, LA.vDelivery(), { w: ph.sw, h: ph.shh, z: 3 });
+      const K = ph.sw / 390, tab = LA.q(vq, 'tab2');
+      const TAPT = T.app - 0.02;
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - P2 - 0.05) / 0.4);
+        gsap.set(ph.el, { y: lerp(500, 0, E('back.out(1.4)')(q)) });
+        ph.setTilt(4, lerp(-26, -8, E('power3.out')(q)) + Math.sin(lt * 1.5) * 2, -2);
+        vd.style.opacity = String(clamp((lt - TAPT - 0.1) / 0.12));
+        gsap.set(vd, { x: lerp(120, 0, E('power3.out')(clamp((lt - TAPT - 0.1) / 0.25))) });
+        [0, 1, 2].forEach((i) => { const r = LA.q(vd, 'rd' + i); if (r) gsap.set(r, { opacity: clamp((lt - TAPT - 0.2 - i * 0.1) / 0.15), x: lerp(80, 0, E('back.out(2)')(clamp((lt - TAPT - 0.2 - i * 0.1) / 0.25))) }); });
+        // app icon dives into the phone (box-in-box)
+        const d = clamp((lt - T.vendor) / 0.6), dv = E('power3.in')(d);
+        gsap.set('#m-ico', { opacity: lt > T.vendor - 0.15 && d < 1 ? 1 : 0, x: lerp(0, -330, dv), y: lerp(0, 560, dv), scale: lerp(1.2, 0.15, dv), rotation: lerp(-12, 200, dv) });
+        const a = clamp((lt - T.andar) / 0.15), ao = clamp((lt - P3 + 0.1) / 0.1);
+        gsap.set('#m-andar', { opacity: a * (1 - ao), scale: lerp(2.4, 1, E('power4.in')(a)), rotation: -6 });
+      });
+      const f = FX.finger($('#m-cam'), { size: 190, z: 50 });
+      { const p = LA.at(tab, vq), x = 40 + PH.left + 14 + p.cx * K, y = 120 + PH.top + 14 + p.cy * K; FX.press(tl, f, x, y, TAPT, { dur: 0.14, hold: 0.06, from: [x + 240, y + 600], out: [x + 280, y + 700] }); }
+
+      // ---------------------------------------------------------------- panel 3: three shops, their own boys → network riders
+      const SH = [['FRESH FOLD', '#ff5a4e', 'hue-rotate(160deg) saturate(1.3)'], ['SPARKLE', '#8a6cff', 'hue-rotate(90deg)'], ['PRESS PT', '#e0457b', 'hue-rotate(220deg)']];
+      const shops = SH.map(([n, col], i) => L.shop($('#m-p3'), { left: 20 + i * 320, top: 200, w: 300, h: 430, c: col, name: n, fs: 32, z: 2 }));
+      const riders = SH.map(([n, col, filt], i) => { const r = L.div($('#m-p3'), 'm-r', `<img src="assets/gen/rider.png" style="filter:${filt}"/><div class="m-badge">NETWORK RIDER</div>`, `left:${20 + i * 320}px;top:640px`); return r; });
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < P3 - 0.1) return;
+        shops.forEach((s, i) => { s.setSign(1); s.setShutter(1); gsap.set(s.el, { y: lerp(-700, 0, E('back.out(1.5)')(clamp((lt - P3 - i * 0.08) / 0.35))) }); });
+        riders.forEach((r, i) => {
+          const pop = clamp((lt - T.apne + 0.1 - i * 0.12) / 0.25);
+          const go = E('power2.inOut')(clamp((lt - T.aapke - i * 0.1) / 0.6));
+          const tx = (1 - go) * 0 + go * (340 - (20 + i * 320)), ty = go * (i * 170);
+          gsap.set(r, { opacity: pop > 0 ? 1 : 0, scale: lerp(0.3, 1, E('back.out(2.6)')(pop)) * lerp(1, 0.85, go), x: tx + Math.sin(lt * 20 + i) * 3 * go, y: ty, rotation: go > 0 && go < 1 ? -6 : 0 });
+          const teal = lt > T.network - 0.1 + i * 0.14;
+          r.querySelector('img').style.filter = teal ? 'none' : SH[i][2];
+          const b = r.querySelector('.m-badge'), bk = clamp((lt - T.network - 0.05 - i * 0.14) / 0.1);
+          gsap.set(b, { opacity: bk > 0 ? 1 : 0, scale: lerp(2.4, 1, E('power4.in')(bk)) });
+        });
+        // speed lines + network links on the panel canvas
+        p3.clearRect(0, 0, 1000, 1460);
+        const go = clamp((lt - T.aapke) / 0.6);
+        if (go > 0) { for (let i = 0; i < 26; i++) { const q = R(30 + i), y = 700 + q() * 700, x = (q() * 1000 + lt * 1800) % 1200 - 100; p3.strokeStyle = `rgba(0,0,0,${0.25 * go})`; p3.lineWidth = 3 + q() * 5; p3.beginPath(); p3.moveTo(x, y); p3.lineTo(x - 160 - q() * 200, y); p3.stroke(); }
+          const pts = [0, 1, 2].map((i) => [340 + 150, 800 + i * 170]);
+          p3.strokeStyle = '#111'; p3.lineWidth = 8; p3.setLineDash([22, 14]); p3.lineDashOffset = -lt * 80; p3.beginPath(); pts.forEach((p, j) => (j ? p3.lineTo(p[0] + 200, p[1]) : p3.moveTo(p[0] + 200, p[1]))); p3.stroke(); p3.setLineDash([]);
+          pts.forEach((p) => { p3.fillStyle = '#14c8c0'; p3.strokeStyle = '#111'; p3.lineWidth = 6; p3.beginPath(); p3.arc(p[0] + 200, p[1], 22 * clamp((lt - T.network) / 0.2), 0, 6.283); p3.fill(); p3.stroke(); });
+        }
+      });
+
+      // ---------------------------------------------------------------- headline strip at the bottom of the page
+      const HL = [['NAYE LADKE? NAHI.', T.naye, P2 - 0.05, '#ffffff', '#111'], ['VENDOR APP KE ANDAR', T.vendor - 0.1, P3 - 0.05, '#ffffff', '#111'], ['APNE LADKE', T.har + 0.2, T.ab, '#ffffff', '#111'], ['NETWORK RIDER', T.network - 0.05, 99, '#14c8c0', '#111']];
+      HL.forEach(([txt, a, b, col, dk]) => { const w = L.word($('#m-head'), txt, { top: 330, size: 84, color: col, dark: dk, n: 8, step: 1.6 });
+        w.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, scale: 2.2, rotation: (i % 2 ? 14 : -14) }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: 'back.out(2)', immediateRender: false }, a + i * 0.015));
+        if (b < 99) w.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: 40, duration: 0.1 }, b - 0.06 + i * 0.004)); });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const p = clamp((lt - T.rider + 0.05) / 0.12); gsap.set(bp, { opacity: p * (1 - clamp((lt - T.rider - 0.4) / 0.1)), scale: lerp(2, 1, E('power4.in')(p)), rotation: -10 });
+      });
+      [P2, P3].forEach((t) => { FX.kick(tl, cam, t + 0.15, { s: 1.04, r: -1, dur: 0.35 }); });
+      FX.kick(tl, cam, T.nahi + 0.05, { s: 1.07, r: 2, dur: 0.45 });
+      FX.kick(tl, cam, T.network, { s: 1.05, r: -1.4, dur: 0.4 });
+      tl.fromTo('#m-flash', { opacity: 0.6 }, { opacity: 0, duration: 0.1, immediateRender: false }, T.nahi);
+      window.__timelines['s12'] = tl;
+    })();
+  </script>
+</template>

@@ -257,7 +257,7 @@ body {
   from { left: 8%; }
   to { left: 92%; }
 }
-.opsgen-desktop-playhead {
+.openfilm-desktop-playhead {
   animation: openfilm-desktop-playhead 7s linear infinite;
 }
 /* the selected clip and its reference in the chat glow together: the one is the other */
@@ -265,12 +265,12 @@ body {
   0%, 100% { filter: none; }
   50% { filter: drop-shadow(0 0 5px var(--accent)); }
 }
-.opsgen-desktop-pulse {
+.openfilm-desktop-pulse {
   animation: openfilm-desktop-pulse 2.4s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .opsgen-desktop-playhead { animation: none; left: 46%; }
-  .opsgen-desktop-pulse { animation: none; }
+  .openfilm-desktop-playhead { animation: none; left: 46%; }
+  .openfilm-desktop-pulse { animation: none; }
 }
 
 /* an open project at work: its light breathes (ProjectSwitcher) */
@@ -302,14 +302,14 @@ body {
   100% { transform: translateX(300%); }
 }
 
-.opsgen-rise {
+.openfilm-rise {
   animation: openfilm-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.opsgen-pop {
+.openfilm-pop {
   animation: openfilm-pop 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 /* the loading screen's bar: says "still moving", promises no progress */
-.opsgen-loading-bar {
+.openfilm-loading-bar {
   animation: openfilm-loading-bar 1.15s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
@@ -643,7 +643,7 @@ html[data-file-drag] iframe { pointer-events: none; }
   --cv-modal: #181818;
   --cv-group: rgba(255, 255, 255, 0.08);
 }
-.opsgen-canvas {
+.openfilm-canvas {
   --cv-card-radius: 8px;
   --cv-card-line: color-mix(in srgb, var(--cv-line) 55%, transparent);
   --xy-background-color: var(--cv-bg);
@@ -661,24 +661,24 @@ html[data-file-drag] iframe { pointer-events: none; }
   background: var(--cv-bg);
   font-family: -apple-system, system-ui, 'PingFang SC', Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
 }
-.opsgen-canvas .react-flow__edge-path { stroke-linecap: round; }
+.openfilm-canvas .react-flow__edge-path { stroke-linecap: round; }
 /* The live preview and connections on selected nodes carry the same moving highlight. */
-.opsgen-canvas .cv-wire-base {
+.openfilm-canvas .cv-wire-base {
   stroke: var(--cv-edge);
   stroke-width: 1.5px;
   stroke-linecap: round;
 }
-.opsgen-canvas .cv-wire-active {
+.openfilm-canvas .cv-wire-active {
   stroke: color-mix(in srgb, var(--cv-edge-lit) 55%, var(--cv-edge));
 }
-.opsgen-canvas .cv-wire-flow {
+.openfilm-canvas .cv-wire-flow {
   filter: drop-shadow(0 0 3px color-mix(in srgb, var(--cv-edge-lit) 52%, transparent));
 }
-.opsgen-canvas .cv-wire-light {
+.openfilm-canvas .cv-wire-light {
   stop-color: color-mix(in srgb, var(--cv-edge-lit) 45%, #d9e9ff);
 }
 @media (prefers-reduced-motion: reduce) {
-  .opsgen-canvas .cv-wire-flow { display: none; }
+  .openfilm-canvas .cv-wire-flow { display: none; }
 }
 /* the canvas's menus, panels and windows come in: a short rise and fade, a window a slight grow */
 @keyframes cv-pop { from { opacity: 0; transform: translateY(4px) scale(0.98); } }
@@ -688,17 +688,17 @@ html[data-file-drag] iframe { pointer-events: none; }
 .cv-fade { animation: cv-fade 160ms ease-out; }
 .cv-grow { animation: cv-grow 180ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) { .cv-pop, .cv-fade, .cv-grow { animation: none; } }
-.opsgen-canvas .react-flow__minimap { overflow: hidden; border-radius: 12px; box-shadow: var(--cv-float-shadow); }
-.opsgen-canvas .react-flow__node { border-radius: var(--cv-card-radius); }
+.openfilm-canvas .react-flow__minimap { overflow: hidden; border-radius: 12px; box-shadow: var(--cv-float-shadow); }
+.openfilm-canvas .react-flow__node { border-radius: var(--cv-card-radius); }
 .cv-card-resize { opacity: 0; }
 .cv-card-resize:hover,
 .cv-card-resize.is-resizing { opacity: 1; }
 /* a group is held by its title bar (and its resize handles once selected): inside it the board is the board, so a drag
    there draws a selection box and what is in it is reached as anywhere else */
-.opsgen-canvas .react-flow__node-frame { pointer-events: none !important; }
-.opsgen-canvas .react-flow__node-frame .cv-group-head,
-.opsgen-canvas .react-flow__node-frame .react-flow__resize-control { pointer-events: auto; }
-.opsgen-canvas .react-flow__edge-textbg { rx: 6; }
+.openfilm-canvas .react-flow__node-frame { pointer-events: none !important; }
+.openfilm-canvas .react-flow__node-frame .cv-group-head,
+.openfilm-canvas .react-flow__node-frame .react-flow__resize-control { pointer-events: auto; }
+.openfilm-canvas .react-flow__edge-textbg { rx: 6; }
 
 /* The layout gap owns the normal 1px divider. Pointer targets stay transparent; keyboard focus paints only the center hairline. */
 .workspace-resize-handle { background:transparent; outline:none; }

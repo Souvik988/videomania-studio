@@ -10,6 +10,9 @@ import { ArrowDown, Coins, CornerDownLeft, LibraryBig, Loader2, Plus, Square } f
 import { buildPromptDisplay, type Turn } from '@opsgen/shared';
 import { useT, useUiLocale } from '@/i18n';
 import { ConversationBar } from '@/components/ConversationSessionBar';
+import { AgentCrew } from './pixel/AgentCrew';
+import { currentSkin } from './pixel/skin';
+import { registerSender } from './pixel/bus';
 import { ProjectConversation, TurnUndoContext, primeStoredTranscript } from '@/components/ProjectConversation';
 import type { ProjectVersion } from '@/components/project-version';
 import { ProjectStarters } from '@/components/ProjectStarters';
@@ -425,7 +428,7 @@ function ChatPane({ project, banners, selection, assetsOpen, assetsOverlay }: { 
   /* the skills named from a card or Try now, not installed so not in the listing: their words as they came */
   const pickedSkills = React.useRef(new Map<string, PickedSkill>());
   const skillWords = React.useCallback((name: string, description = '') => {
-    const shown = skillListing?.opsgen.find((s) => s.name === name)?.shown;
+    const shown = skillListing?.openfilm.find((s) => s.name === name)?.shown;
     const picked = pickedSkills.current.get(name);
     const about = description || picked?.description || '';
     const pick = (words?: Record<string, string>) => (words ? words[locale] ?? words[locale.split('-')[0]!] ?? words.en ?? Object.values(words)[0] : undefined);
@@ -449,7 +452,7 @@ function ChatPane({ project, banners, selection, assetsOpen, assetsOverlay }: { 
   }, [skillPill]);
   /* the skills a message can name: OpsGen's, and of the agent's own those it has (let in, or all when it cannot be told) */
   const nameableSkills = React.useMemo(() => [
-    ...(skillListing?.opsgen ?? []),
+    ...(skillListing?.openfilm ?? []),
     ...(skillListing?.own.skills ?? []).filter((s) => !skillListing?.own.filtered || s.allowed),
   ], [skillListing]);
   /* a skill picked in Studio's skills: named in the message; Try now there: in a new conversation */
@@ -853,6 +856,13 @@ function ChatPane({ project, banners, selection, assetsOpen, assetsOverlay }: { 
   const onUndo = React.useMemo(() => (active ? null : (entry: ProjectVersion) => setUndoAsk(entry)), [active]);
   React.useEffect(() => { if (active) setUndoAsk(null); }, [active]);
 
+  /* the Agent Lens composer sends through this chat: its text goes into the composer, then the composer's own submit */
+  const sendWhenFilled = React.useRef(false);
+  React.useEffect(() => registerSender((text) => { sendWhenFilled.current = true; composerRef.current?.setText(text); }), []);
+  React.useEffect(() => {
+    if (sendWhenFilled.current && followUpFilled) { sendWhenFilled.current = false; submitFollowUp(); }
+  });
+
   function submitFollowUp(): void {
     if (!followUpFilled) return;
     /* while a turn runs: into it, for an agent that takes that; else it waits for the turn to end */
@@ -1133,6 +1143,7 @@ function ChatPane({ project, banners, selection, assetsOpen, assetsOverlay }: { 
                   onPinSession={onPinSession}
                   onArchiveSession={onArchiveSession}
                 />
+                {currentSkin() === 'pixel' ? <AgentCrew store={liveStore} prompt={opLog?.length ? opLog[opLog.length - 1]?.prompt : undefined} /> : null}
                 <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
                   {/* the first message well below the session bar, as a chat app opens a conversation; the last well above
                       the composer, room for the way back to it */}

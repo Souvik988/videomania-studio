@@ -1,0 +1,132 @@
+{
+ "format": {
+  "w": 360,
+  "h": 640,
+  "fps": 24.0,
+  "duration": 45.0,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 0,
+  "cuts_per_sec": 0.0,
+  "asl": 45.0,
+  "p10": 45.0,
+  "p50": 45.0,
+  "p90": 45.0,
+  "first_cut": null
+ },
+ "energy": {
+  "mean": 0.022,
+  "events_per_sec": 0.667,
+  "event_gap_p50": 1.083,
+  "curve": [
+   0.017,
+   0.026,
+   0.027,
+   0.013,
+   0.04,
+   0.01,
+   0.042,
+   0.025,
+   0.03,
+   0.042,
+   0.034,
+   0.03,
+   0.02,
+   0.016,
+   0.017,
+   0.014,
+   0.016,
+   0.014,
+   0.018,
+   0.023,
+   0.016,
+   0.018,
+   0.022,
+   0.007,
+   0.033,
+   0.024,
+   0.012,
+   0.016,
+   0.046,
+   0.031,
+   0.03,
+   0.024,
+   0.013,
+   0.022,
+   0.018,
+   0.012,
+   0.018,
+   0.022,
+   0.016,
+   0.013,
+   0.016,
+   0.016,
+   0.018,
+   0.014,
+   0.019
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 0,
+  "spikes_per_10s": 0.0
+ },
+ "frame": {
+  "graphic_density": 0.0688,
+  "face_share": 0.0,
+  "luma": 0.795,
+  "contrast": 0.004,
+  "saturation": 0.147,
+  "ground": "light",
+  "palette": [
+   {
+    "hex": "#fefefe",
+    "share": 0.76
+   },
+   {
+    "hex": "#2f117a",
+    "share": 0.097
+   },
+   {
+    "hex": "#171227",
+    "share": 0.085
+   },
+   {
+    "hex": "#968d94",
+    "share": 0.051
+   },
+   {
+    "hex": "#eae827",
+    "share": 0.007
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.017,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -18.2,
+   "lra": 4.0,
+   "true_peak": -0.4
+  },
+  "hits_per_10s": 11.8,
+  "silence_share": 0.001,
+  "bpm": 99.0,
+  "dynamics_db": 9.1
+ },
+ "id": "sc-line-test-06",
+ "name": "Before & After Video Editing | Motion Graphics Reel",
+ "family": "kinetic-graphics",
+ "tags": [
+  "graphic-heavy",
+  "light-ground",
+  "slow-cut",
+  "muted"
+ ],
+ "source": "ref6.mp4",
+ "notes": "Scouted for line-test from https://m.youtube.com/shorts/LbIk-zGE0U8",
+ "source_url": "https://m.youtube.com/shorts/LbIk-zGE0U8"
+}

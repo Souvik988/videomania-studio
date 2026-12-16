@@ -1,0 +1,49 @@
+<template>
+  <!-- CAPTIONS — one canvas, but the lettering is re-skinned with the world: riso comic, noir glow, pixel box, toy pill, typewriter
+       tag, x-ray readout, stickman pop, pencil, clean photo, design-tool selection box, blueprint mono, clay, silent-film serif.
+       Words pop on their own spoken time; the key word of each phrase gets the accent. -->
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    #cp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="caps" data-width="1080" data-height="1920"><canvas id="cp" width="1080" height="1920"></canvas></div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }); const c = document.querySelector('#cp').getContext('2d'); const { clamp, lerp, E } = GF;
+      const pop = E('back.out(2.6)'), ez = E('power3.out');
+      const ST = {
+        ink: { f: (s) => `900 ${s}px 'Poppins ExtraBold'`, s: 66, col: '#fff3d6', hot: '#ffd23f', out: '#16101f', lw: 15, mode: 'comic' },
+        comic: { f: (s) => `900 ${s}px 'Poppins ExtraBold'`, s: 70, col: '#ffffff', hot: '#ffe14a', out: '#0b0910', lw: 18, mode: 'comic' },
+        stick: { f: (s) => `900 ${s}px 'Poppins ExtraBold'`, s: 72, col: '#ffffff', hot: '#ffffff', out: '#191410', lw: 18, mode: 'single' },
+        clay: { f: (s) => `900 ${s}px 'Poppins ExtraBold'`, s: 66, col: '#fff6e6', hot: '#ffcf5a', out: '#5a2a12', lw: 14, mode: 'comic' },
+        noir: { f: (s) => `800 ${s}px Inter`, s: 58, col: '#f2f4f7', hot: '#ff6a6a', glow: 'rgba(255,40,50,.85)', mode: 'plain' },
+        photo: { f: (s) => `800 ${s}px Inter`, s: 60, col: '#ffffff', hot: '#ffffff', glow: 'rgba(0,0,0,.75)', mode: 'plain' },
+        clean: { f: (s) => `900 ${s}px Inter`, s: 60, col: '#16181d', hot: '#e8352b', halo: 'rgba(255,255,255,.95)', mode: 'plain' },
+        blue: { f: (s) => `700 ${s}px 'JB Mono'`, s: 48, col: '#eaf4ff', hot: '#ffd23f', box: 'rgba(10,34,88,.86)', bd: '#8fc2ff', mode: 'box' },
+        xray: { f: (s) => `700 ${s}px 'JB Mono'`, s: 48, col: '#b9f3ff', hot: '#ffffff', box: 'rgba(2,14,26,.82)', bd: '#27d3ff', mode: 'box' },
+        toy: { f: (s) => `800 ${s}px 'Poppins'`, s: 56, col: '#ffffff', hot: '#ffe14a', box: 'rgba(16,17,24,.86)', rad: 24, mode: 'box' },
+        type: { f: (s) => `700 ${s}px 'JB Mono'`, s: 46, col: '#e9e6dc', hot: '#ff5a5f', box: 'rgba(12,17,16,.92)', mode: 'box', caps: 1 },
+        pencil: { f: (s) => `700 ${s}px Caveat`, s: 92, col: '#20304f', hot: '#c8202a', halo: 'rgba(250,246,228,.9)', mode: 'plain' },
+        title: { f: (s) => `400 ${s}px 'Instrument Serif'`, s: 84, col: '#f2e6c6', hot: '#f2e6c6', glow: 'rgba(0,0,0,.8)', mode: 'plain' },
+        select: { f: (s) => `700 ${s}px 'Poppins'`, s: 78, col: '#ffffff', dim: '#6e6e76', mode: 'select' },
+        pixel: { mode: 'pixel' },
+      };
+      const measure = (p, S, size) => { c.font = S.f(size); const sp = size * 0.26; let x = 0; const o = p.w.map((w) => { const t = S.caps ? w[0].toUpperCase() : w[0], W = c.measureText(t).width, r = { t, x, W }; x += W + sp; return r; }); return { o, W: x - sp }; };
+      MK.drive(tl, 0, G3DATA.D, (t) => {
+        c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 1080, 1920); const p = G3DATA.ph.find((q) => t >= q.a && t < q.b); if (!p || p.st === 'none') return; const S = ST[p.st]; const y = p.y; const exit = clamp((p.b - t) / 0.08); c.globalAlpha = 1; c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.lineJoin = 'round';
+        if (S.mode === 'pixel') { const txt = p.w.filter((w) => t >= w[1] - 0.05).map((w) => w[0]).join(' '); const full = p.w.map((w) => w[0]).join(' '); const s = D2.pxW(full, 8) > 900 ? 7 * (4 / 4) : 8, sc = D2.pxW(full, s) > 940 ? 6 : s, w = D2.pxW(full, sc) + 72; D2.pxBox(c, 540 - w / 2, y - 60, w, sc * 7 + 56, { bg: '#1a1030', bd: '#ffd23f', hi: '#2c1c4c', b: 8 }); D2.px(c, txt, 540 - w / 2 + 36, y - 32, sc, '#fff8dc', { shadow: '#000' }); const last = p.w.filter((w) => t >= w[1] - 0.05).at(-1); if (last && last[3]) { const pre = p.w.slice(0, p.w.indexOf(last)).map((w) => w[0] + ' ').join(''); D2.px(c, last[0], 540 - w / 2 + 36 + pre.length * 6 * sc, y - 32, sc, '#ffd23f'); } return; }
+        if (S.mode === 'single') { const i = p.w.findLastIndex((w) => t >= w[1] - 0.05); if (i < 0) return; const w = p.w[i], k = clamp((t - w[1] + 0.05) / 0.14), s = lerp(0.6, 1, pop(k)) * (w[3] ? 1.28 : 1); c.save(); c.translate(540, y); c.scale(s, s); c.font = S.f(S.s * 1.25); c.textAlign = 'center'; c.strokeStyle = S.out; c.lineWidth = S.lw * 1.2; c.strokeText(w[0], 0, 26); c.fillStyle = w[3] ? '#ffe14a' : S.col; c.fillText(w[0], 0, 26); c.restore(); return; }
+        let size = S.s, m = measure(p, S, size); const max = S.box ? 900 : 960; if (m.W > max) { size = Math.floor(size * (max / m.W)); m = measure(p, S, size); } const x0 = 540 - m.W / 2, base = y + size * 0.34;
+        c.save(); if (p.st === 'noir' || p.st === 'photo' || p.st === 'title') { const g = c.createLinearGradient(0, y - 190, 0, y + 190); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, y - 190, 1080, 380); } c.globalAlpha = exit;
+        if (S.box) { const k = ez(clamp((t - p.a) / 0.12)), px = 34, h = size * 1.75, w = (m.W + px * 2) * k; c.fillStyle = S.box; c.beginPath(); c.roundRect(540 - w / 2, y - h / 2, w, h, S.rad || 4); c.fill(); if (S.bd) { c.strokeStyle = S.bd; c.lineWidth = 3; c.stroke(); } }
+        p.w.forEach((w, i) => { const k = clamp((t - w[1] + 0.05) / 0.16), o = m.o[i]; const now = t >= w[1] - 0.05 && (i === p.w.length - 1 || t < p.w[i + 1][1] - 0.05); if (S.mode !== 'select' && k <= 0) return; c.save(); c.translate(x0 + o.x + o.W / 2, base); c.font = S.f(size); c.textAlign = 'center';
+          if (S.mode === 'comic') { const s = lerp(0.3, 1, pop(k)); c.rotate((i % 2 ? 1 : -1) * 0.02 + (1 - k) * 0.3); c.scale(s, s); c.strokeStyle = S.out; c.lineWidth = S.lw; c.strokeText(o.t, 4, 6); c.strokeText(o.t, 0, 0); c.fillStyle = w[3] ? S.hot : S.col; c.fillText(o.t, 0, 0); }
+          else if (S.mode === 'select') { c.fillStyle = now ? S.col : k > 0 ? S.dim : 'rgba(110,110,118,0)'; c.fillText(o.t, 0, 0); if (now && w[3]) { const q = ez(k), W = o.W + 26, H = size * 1.12, l = -W / 2, tp = -size * 0.86; c.strokeStyle = '#2f80ff'; c.lineWidth = 4; c.fillStyle = 'rgba(47,128,255,.16)'; c.fillRect(l, tp, W * q, H); c.strokeRect(l, tp, W * q, H); [[l, tp], [l + W * q, tp + H]].forEach(([a, b]) => { c.beginPath(); c.arc(a, b, 10, 0, 7); c.fillStyle = '#fff'; c.fill(); c.stroke(); }); } }
+          else { c.globalAlpha *= k; c.translate(0, (1 - ez(k)) * 26); if (S.halo) { c.strokeStyle = S.halo; c.lineWidth = 16; c.strokeText(o.t, 0, 0); } if (S.glow) { c.shadowColor = S.glow; c.shadowBlur = 26; c.shadowOffsetY = p.st === 'noir' ? 0 : 4; } c.fillStyle = w[3] ? S.hot : S.col; c.fillText(o.t, 0, 0); if (S.glow) c.fillText(o.t, 0, 0); }
+          c.restore(); });
+        c.restore();
+      });
+      window.__timelines['caps'] = tl;
+    })();
+  </script>
+</template>

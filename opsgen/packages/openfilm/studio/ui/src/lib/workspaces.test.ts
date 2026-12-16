@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CURRENT_WORKSPACE_KEY, DEFAULT_WORKSPACE, DEFAULT_CANVAS_WORKSPACE, parseWorkspaces, readWorkspaceLayout, readWorkspaceProfiles, sameWorkspace, serializeWorkspaces, keepWorkspace, MAX_WORKSPACES, workspaceGeometry, workspacePresets } from './workspaces.ts';
+import { CURRENT_WORKSPACE_KEY, RAIL_WIDTH, DEFAULT_WORKSPACE, DEFAULT_CANVAS_WORKSPACE, parseWorkspaces, readWorkspaceLayout, readWorkspaceProfiles, sameWorkspace, serializeWorkspaces, keepWorkspace, MAX_WORKSPACES, workspaceGeometry, workspacePresets } from './workspaces.ts';
 
 const storage = (entries: Record<string, string>) => ({ getItem: (key: string) => entries[key] ?? null });
 
@@ -63,12 +63,12 @@ test('legacy panel preferences migrate once into edit, leaving canvas defaults i
 });
 
 test('a narrow window temporarily docks the library below the workspace, retaining the preferred dock and size', () => {
-  const layout = { ...DEFAULT_WORKSPACE, assets:true, libraryDock: 'right' as const, assetsWidth: 480 };
+  const layout = { ...DEFAULT_WORKSPACE, chat: true, assets:true, libraryDock: 'right' as const, assetsWidth: 480 };
   const narrow = workspaceGeometry(layout, { width: 900, height: 700 }, 420);
   assert.equal(narrow.dock, 'bottom');
   assert.equal(narrow.responsive, true);
-  assert.equal(narrow.inset.left, 420);
-  assert.equal(narrow.library.width, 480);
+  assert.equal(narrow.inset.left, 420 + RAIL_WIDTH, 'chat, then the left rail');
+  assert.equal(narrow.library.width, 900 - 420 - RAIL_WIDTH);
   assert.equal(narrow.inset.bottom, 281);
   const wide = workspaceGeometry(layout, { width: 1800, height: 1000 }, 420);
   assert.equal(wide.dock, 'right');
@@ -83,7 +83,7 @@ test('a narrow window temporarily docks the library below the workspace, retaini
 
 test('library geometry stays inside the window, reserves chat and never overlaps the workspace for every dock', () => {
   for (const width of [0, 400, 800, 1200, 2200]) for (const height of [32, 400, 1000]) for (const chatSide of ['left', 'right'] as const) for (const libraryDock of ['left', 'right', 'bottom', 'chat'] as const) {
-    const layout = { ...DEFAULT_WORKSPACE, assets:true, chatSide, libraryDock };
+    const layout = { ...DEFAULT_WORKSPACE, chat: true, assets:true, chatSide, libraryDock };
     const { library: box, inset, dock } = workspaceGeometry(layout, { width, height }, Math.min(width, 420));
     for (const n of Object.values(box)) assert.ok(Number.isFinite(n) && n >= 0);
     assert.ok(box.left + box.width <= width);
@@ -97,7 +97,7 @@ test('library geometry stays inside the window, reserves chat and never overlaps
 
 test('browser layouts ignore unavailable chat, canvas ignores edit-only controls, and presets carry the intended mode', () => {
   assert.equal(sameWorkspace(DEFAULT_WORKSPACE, { ...DEFAULT_WORKSPACE, chat: false, chatWidth: 600 }, false), true);
-  assert.equal(sameWorkspace(DEFAULT_WORKSPACE, { ...DEFAULT_WORKSPACE, chat: false }, true), false);
+  assert.equal(sameWorkspace(DEFAULT_WORKSPACE, { ...DEFAULT_WORKSPACE, chat: true }, true), false);
   assert.equal(sameWorkspace(DEFAULT_CANVAS_WORKSPACE, { ...DEFAULT_CANVAS_WORKSPACE, layers: true, timelineHeight: 800 }, true), true);
   assert.equal(sameWorkspace(DEFAULT_WORKSPACE, DEFAULT_CANVAS_WORKSPACE, true), false);
   for (const mode of ['edit', 'canvas'] as const) {

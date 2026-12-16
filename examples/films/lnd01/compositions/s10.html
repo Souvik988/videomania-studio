@@ -1,0 +1,147 @@
+<template>
+  <!-- s10 · 39.92–46.62 · "Phir... baaki laundry. Ab aap sochoge, wo mere saath kyun judenge? Kyunki aap unhe dete ho... naye customer."
+       Style: 3D NIGHT CITY MAP (hand-projected, tilting + orbiting) · NETWORK → DOUBT → CUSTOMER FLOOD.
+       · 0.12 "PHIR… BAAKI LAUNDRY": the camera tilts down onto a night city map; your shop is the glowing hub;
+         eight partner laundries pop up as pins one by one, a dashed network line shoots from the hub to each.
+       · 1.62 "AB AAP SOCHOGE": the map desaturates, the mascot pops up thinking (chin), a thought bubble inflates.
+       · 2.84 "WO MERE SAATH KYUN JUDENGE?": every partner pin sprouts a "?" bubble; the headline wobbles in.
+       · 4.40 "KYUNKI AAP UNHE DETE HO… NAYE CUSTOMER": colour floods back; streams of customers (little people dots)
+         pour in from every edge of the city along the roads into the partner pins; each arrival pulses the pin and pops
+         "+1"; a counter races; the mascot switches to thumbs-up; "NAYE CUSTOMER" slams with confetti. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050a1a; font-family: Inter, sans-serif; }
+    #j-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #j-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #j-head { position: absolute; left: 0; width: 1080px; top: 170px; z-index: 20; text-align: center; }
+    #j-bub { position: absolute; left: 330px; top: 1080px; z-index: 31; width: 230px; height: 190px; opacity: 0; }
+    #j-bub .b { position: absolute; inset: 0; border-radius: 50%; background: #fff; display: grid; place-items: center; font: 900 120px Inter; color: #1747ff; box-shadow: 0 10px 0 #cfd6e0; }
+    #j-bub i { position: absolute; border-radius: 50%; background: #fff; }
+    #j-cnt { position: absolute; left: 0; width: 1080px; top: 400px; z-index: 21; text-align: center; opacity: 0; }
+    #j-cnt span { display: inline-block; padding: 12px 34px; border-radius: 50px; background: #16c46b; color: #fff; font: 900 64px 'JB Mono', monospace; box-shadow: 0 10px 0 #0b7a40, 0 30px 50px rgba(0,0,0,.5); white-space: nowrap; }
+    #j-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div id="j-cam">
+      <canvas id="j-cv" width="1080" height="1920"></canvas>
+      <div id="j-head"></div>
+      <div id="j-cnt"><span id="j-cn">+0 customers</span></div>
+      <div id="j-bub"><i style="left:-40px;top:200px;width:34px;height:34px"></i><i style="left:-10px;top:160px;width:50px;height:50px"></i><div class="b">?</div></div>
+    </div>
+    <div id="j-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#j-cam');
+      const DUR = 6.7;
+      const T = { phir: 0.12, baaki: 0.54, laundry: 0.86, ab: 1.62, aap: 1.72, sochoge: 1.96, wo: 2.84, mere: 3.02, saath: 3.24, kyun: 3.5, judenge: 3.6, kyunki: 4.4, aap2: 4.74, unhe: 4.96, dete: 5.2, ho: 5.5, naye: 5.92, customer: 6.04 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#j-cv').getContext('2d');
+      const DOUBT = T.ab - 0.05, FLOOD = T.kyunki - 0.05;
+
+      // ---------------------------------------------------------------- world: roads, river, parks, pins (world units ±600)
+      const q0 = R(77);
+      const roadsH = [-480, -300, -110, 70, 250, 430].map((y) => ({ y: y + (q0() - 0.5) * 40, wob: q0() * 30 }));
+      const roadsV = [-470, -260, -60, 140, 330, 520].map((x) => ({ x: x + (q0() - 0.5) * 40, wob: q0() * 30 }));
+      const parks = Array.from({ length: 7 }, () => ({ x: (q0() - 0.5) * 1000, y: (q0() - 0.5) * 1000, w: 60 + q0() * 90, h: 50 + q0() * 80 }));
+      const NAMES = ['Fresh Fold', 'Sparkle Wash', 'Press Point', 'Clean Bay', 'Steam & Co.', 'Dhoop Wash', 'Iron Man', 'Neat & Co.'];
+      const COLS = ['#ff5a4e', '#8a6cff', '#e0457b', '#ffd23f', '#ff8a3d', '#3ddc84', '#1747ff', '#14c8c0'];
+      const PINS = NAMES.map((n, i) => { const a = (i / NAMES.length) * 6.283 + 0.4, r = 300 + (i % 3) * 90; return { n, c: COLS[i], x: Math.cos(a) * r, y: Math.sin(a) * r * 0.95, t: T.baaki - 0.12 + i * 0.09 }; });
+      const HUB = { x: 0, y: 0 };
+      // customer streams: each from an edge point to a pin, staggered
+      const STREAM = Array.from({ length: 90 }, (_, k) => { const q = R(400 + k), p = PINS[k % PINS.length], side = Math.floor(q() * 4), u = (q() - 0.5) * 1200;
+        const from = side === 0 ? { x: -700, y: u } : side === 1 ? { x: 700, y: u } : side === 2 ? { x: u, y: -700 } : { x: u, y: 700 };
+        return { from, to: p, t: FLOOD + 0.1 + q() * 1.6, d: 0.55 + q() * 0.35 }; });
+
+      // projection: tilt (deg from top-down) + yaw orbit + zoom
+      const view = (lt) => ({ tilt: lerp(10, 52, E('power2.inOut')(clamp(lt / 1.4))) - (lt > FLOOD ? 8 * E('power2.inOut')(clamp((lt - FLOOD) / 1)) : 0), yaw: lerp(-0.25, 0.35, lt / DUR), zoom: lerp(1.35, 1, E('power3.out')(clamp(lt / 1.2))) });
+      const P = (v, wx, wy, wz = 0) => {
+        const ca = Math.cos(v.yaw), sa = Math.sin(v.yaw), x = wx * ca - wy * sa, y = wx * sa + wy * ca;
+        const t = (v.tilt * Math.PI) / 180, D = 1500, F = 1250 * v.zoom;
+        const d = D + y * Math.sin(t) - wz * Math.cos(t) * 0;
+        return [540 + (x * F) / d, 1060 + (y * Math.cos(t) * F) / d - (wz * F) / d, F / d];
+      };
+
+      MK.drive(tl, 0, DUR, (lt) => {
+        const v = view(lt);
+        const grey = lt > DOUBT && lt < FLOOD ? E('power2.out')(clamp((lt - DOUBT) / 0.3)) : lt >= FLOOD ? 1 - E('power2.out')(clamp((lt - FLOOD) / 0.3)) : 0;
+        c.fillStyle = '#050a1a'; c.fillRect(0, 0, 1080, 1920);
+        // ground plate
+        const corners = [[-650, -650], [650, -650], [650, 650], [-650, 650]].map(([x, y]) => P(v, x, y));
+        c.fillStyle = grey > 0.5 ? '#151821' : '#0c1630'; c.beginPath(); corners.forEach((p, j) => (j ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); c.fill();
+        // river
+        c.strokeStyle = `rgba(${lerp(30, 60, grey)},${lerp(90, 60, grey)},${lerp(180, 70, grey)},.8)`; c.lineWidth = 34 * v.zoom; c.beginPath();
+        for (let k = 0; k <= 30; k++) { const wy = -650 + k * 43, wx = 420 + Math.sin(k * 0.45) * 120; const p = P(v, wx, wy); k ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } c.stroke();
+        // parks
+        parks.forEach((pk) => { const a = P(v, pk.x, pk.y), b = P(v, pk.x + pk.w, pk.y), cc = P(v, pk.x + pk.w, pk.y + pk.h), d = P(v, pk.x, pk.y + pk.h); c.fillStyle = grey > 0.5 ? '#22262e' : '#0f3a2a'; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(cc[0], cc[1]); c.lineTo(d[0], d[1]); c.closePath(); c.fill(); });
+        // roads
+        c.lineCap = 'round';
+        const road = (pts) => { c.beginPath(); pts.forEach((p, j) => (j ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke(); };
+        const draw = clamp(lt / 0.8);
+        c.strokeStyle = grey > 0.5 ? '#2a2e38' : '#1d2b52'; c.lineWidth = 16;
+        roadsH.forEach((r) => road(Array.from({ length: 14 }, (_, k) => P(v, -650 + k * 100 * draw, r.y + Math.sin(k * 0.7) * r.wob))));
+        roadsV.forEach((r) => road(Array.from({ length: 14 }, (_, k) => P(v, r.x + Math.sin(k * 0.7) * r.wob, -650 + k * 100 * draw))));
+        c.strokeStyle = grey > 0.5 ? 'rgba(120,120,120,.25)' : 'rgba(255,210,63,.25)'; c.lineWidth = 2; c.setLineDash([10, 14]);
+        roadsH.forEach((r) => road(Array.from({ length: 14 }, (_, k) => P(v, -650 + k * 100 * draw, r.y + Math.sin(k * 0.7) * r.wob)))); c.setLineDash([]);
+        // network lines hub → pins (dashed, marching)
+        PINS.forEach((p) => { const k = clamp((lt - p.t) / 0.3); if (k <= 0) return; const a = P(v, HUB.x, HUB.y), b = P(v, lerp(HUB.x, p.x, k), lerp(HUB.y, p.y, k));
+          c.strokeStyle = grey > 0.5 ? 'rgba(160,160,160,.4)' : 'rgba(63,227,217,.8)'; c.lineWidth = 4; c.setLineDash([16, 12]); c.lineDashOffset = -lt * 60; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); c.setLineDash([]); });
+        // customers streaming in
+        const arrivals = {};
+        STREAM.forEach((s) => { const k = (lt - s.t) / s.d; if (k <= 0) return; if (k >= 1) { arrivals[s.to.n] = Math.max(arrivals[s.to.n] || -9, s.t + s.d); return; }
+          const e = E('power1.inOut')(k), wx = lerp(s.from.x, s.to.x, e), wy = lerp(s.from.y, s.to.y, e), p = P(v, wx, wy, 14);
+          c.fillStyle = '#ffffff'; c.beginPath(); c.arc(p[0], p[1] - 10 * p[2], 7 * p[2], 0, 6.283); c.fill(); c.fillStyle = s.to.c; c.beginPath(); c.ellipse(p[0], p[1] + 4 * p[2], 9 * p[2], 11 * p[2], 0, 0, 6.283); c.fill(); });
+        // pins (upright, painter sorted)
+        const all = [{ n: 'SHOTLIN', c: '#14c8c0', x: 0, y: 0, t: 0.05, hub: 1 }, ...PINS].map((p) => ({ p, s: P(v, p.x, p.y) })).sort((a, b) => a.s[1] - b.s[1]);
+        all.forEach(({ p, s }) => {
+          const k = E('back.out(2.6)')(clamp((lt - p.t) / 0.28)); if (k <= 0) return;
+          const last = arrivals[p.n] || -9, pulse = Math.exp(-(lt - last) * 7);
+          const sc = s[2] * k * (p.hub ? 1.5 : 1) * (1 + 0.25 * pulse), col = grey > 0.5 && !p.hub ? '#7a7f8a' : p.c;
+          c.save(); c.translate(s[0], s[1]); c.scale(sc, sc);
+          c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(0, 4, 26, 9, 0, 0, 6.283); c.fill();
+          if (p.hub) { c.strokeStyle = `rgba(63,227,217,${0.6 * (1 - ((lt * 1.2) % 1))})`; c.lineWidth = 4; c.beginPath(); c.ellipse(0, 0, 40 + ((lt * 1.2) % 1) * 90, (40 + ((lt * 1.2) % 1) * 90) * 0.45, 0, 0, 6.283); c.stroke(); }
+          c.fillStyle = col; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-30, -40, -30, -80, 0, -84); c.bezierCurveTo(30, -80, 30, -40, 0, 0); c.fill();
+          c.fillStyle = '#fff'; c.beginPath(); c.arc(0, -58, 13, 0, 6.283); c.fill();
+          // name chip
+          c.font = '900 22px Inter'; const tw = c.measureText(p.n).width; c.fillStyle = p.hub ? '#14c8c0' : 'rgba(10,16,32,.85)'; const rx = -tw / 2 - 12; c.beginPath(); c.roundRect(rx, -126, tw + 24, 34, 17); c.fill(); c.fillStyle = p.hub ? '#03252b' : '#fff'; c.textAlign = 'center'; c.fillText(p.n, 0, -101);
+          // "?" doubt bubble
+          if (!p.hub && lt > T.wo - 0.05 + (PINS.indexOf(p) % 4) * 0.06 && lt < FLOOD + 0.15) { const b = E('back.out(3)')(clamp((lt - T.wo - (PINS.indexOf(p) % 4) * 0.06) / 0.2)) * (1 - clamp((lt - FLOOD) / 0.15)); c.save(); c.translate(26, -150); c.scale(b, b); c.rotate(Math.sin(lt * 6 + p.x) * 0.15); c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 26, 0, 6.283); c.fill(); c.fillStyle = '#ff5a4e'; c.font = '900 36px Inter'; c.fillText('?', 0, 13); c.restore(); }
+          // "+1" pops on arrival
+          if (lt - last < 0.5) { const a = (lt - last) / 0.5; c.globalAlpha = 1 - a; c.fillStyle = '#7dffb0'; c.font = '900 34px Inter'; c.fillText('+1', 0, -150 - a * 60); c.globalAlpha = 1; }
+          c.restore();
+        });
+        if (lt > FLOOD) { const k = clamp((lt - FLOOD) / 0.5); L.ring(c, 540, 1060, k, { r: 1100, col: '125,255,176', w: 12 }); }
+      });
+
+      // ---------------------------------------------------------------- mascot thinking → thumbs, bubble, counter
+      const me = U5.mascot(root, ['m-think', 'm-thumbs'], { left: -30, top: 1150, w: 440, h: 760, z: 30 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - T.ab) / 0.3);
+        if (lt < T.ab) me.hide(); else me.show(lt < FLOOD + 0.2 ? 'm-think' : 'm-thumbs', lt < FLOOD + 0.2 ? q : clamp((lt - FLOOD - 0.2) / 0.2));
+        gsap.set(me.el, { y: lerp(800, 0, E('back.out(1.5)')(q)), rotation: Math.sin(lt * 2) * 2 });
+        const b = clamp((lt - T.sochoge) / 0.3), bo = clamp((lt - FLOOD) / 0.15);
+        gsap.set('#j-bub', { opacity: b * (1 - bo), scale: lerp(0.2, 1, E('elastic.out(1,0.5)')(b)) * (1 + 0.04 * Math.sin(lt * 5)), rotation: Math.sin(lt * 3) * 4 });
+        const n = STREAM.filter((s) => lt > s.t + s.d).length * 3 + (lt > FLOOD ? Math.floor((lt - FLOOD) * 9) : 0);
+        $('#j-cn').textContent = `+${n} customers`;
+        const cq = clamp((lt - T.dete) / 0.2);
+        gsap.set('#j-cnt', { opacity: cq, scale: lerp(0.4, 1, E('back.out(2.5)')(cq)) * (1 + 0.03 * Math.sin(lt * 20)) });
+      });
+
+      // ---------------------------------------------------------------- headlines
+      const h1 = L.word($('#j-head'), 'BAAKI LAUNDRY', { size: 112, color: '#ffffff', dark: '#0a6f78', n: 12, step: 1.6 });
+      const h2 = L.word($('#j-head'), 'KYUN JUDENGE?', { size: 124, color: '#ffd23f', dark: '#7a5200', n: 12, step: 1.6 });
+      const h3 = L.word($('#j-head'), 'NAYE CUSTOMER', { size: 118, color: '#7dffb0', dark: '#0b5a30', n: 12, step: 1.6 });
+      h1.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: 60, rotationX: -90, transformPerspective: 600 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.26, ease: 'back.out(2)', immediateRender: false }, T.baaki + i * 0.025));
+      h1.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: -40, duration: 0.14 }, T.wo - 0.2 + i * 0.008));
+      h2.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, scale: 0.2, rotation: (i % 2 ? 40 : -40) }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(3)', immediateRender: false }, T.kyun - 0.1 + i * 0.025));
+      MK.drive(tl, T.judenge, FLOOD - T.judenge, (lt) => { h2.chars.forEach((ch, i) => gsap.set(ch, { y: Math.sin(lt * 14 + i) * 6 })); });
+      h2.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: 80, rotation: 30, duration: 0.16 }, FLOOD + i * 0.008));
+      h3.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: -300, scale: 2 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: 'power4.in', immediateRender: false }, T.naye - 0.08 + i * 0.02));
+      FX.kick(tl, cam, FLOOD, { s: 1.05, r: 1.2, dur: 0.45 });
+      FX.kick(tl, cam, T.customer + 0.15, { s: 1.07, r: -1.5, dur: 0.45 });
+      tl.fromTo('#j-flash', { opacity: 0.4 }, { opacity: 0, duration: 0.12, immediateRender: false }, T.customer + 0.12);
+      FX.confetti(tl, root, 540, 260, T.customer + 0.15, { n: 60, seed: 12, colors: ['#7dffb0', '#ffd23f', '#14c8c0', '#ffffff'], power: 1200, dur: 0.6 });
+      window.__timelines['s10'] = tl;
+    })();
+  </script>
+</template>

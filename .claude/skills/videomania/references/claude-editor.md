@@ -38,7 +38,7 @@ renders, the scorecard and the next command.
 | sound | 59 | hook sounds with sync points (CC0 SFX Kit + our synth) | a cue's `sfx` |
 | grade | 296 | film-emulation LUTs (Kodak, Fuji, Polaroid, Agfa, print, b&w) | `vm grade <in> --lut <id> -o <out> [--mix 0.7]` |
 | transition | 238 | GL transitions (GLSL; licence per file, most MIT) | WebGL pages / the OpenFilm layer (milestone 2) |
-| ae-effect | 308 | After-Effects-equivalent effects (EffectCraft) | EffectCraft's headless MCP, once the user allows running it |
+| ae-effect | 308 | After-Effects-equivalent effects (EffectCraft) | EffectCraft JSX and native project rendering via vm comp |
 | node | 75 | framefields WebGPU effect and audio nodes | ports |
 | recipe | 3+ | whole films | `vm recipe use <id> <film>` |
 | + Pocket | 10,625 | styles, treatments, moves, moments, templates, prompts | `pocket.py show <id>` |

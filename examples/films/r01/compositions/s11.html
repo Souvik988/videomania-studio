@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; background: #0a0a0b; }
+    #s11-noise { position: absolute; left: 0; top: 0; opacity: .5; }
+    #s11-stage { position: absolute; inset: 0; perspective: 1600px; z-index: 20; }
+    #s11-btn { position: absolute; left: 230px; top: 760px; width: 620px; height: 170px; border-radius: 50px; background: #1fbf5b; color: #04130b; display: grid; place-items: center; font: 900 58px Inter, sans-serif; letter-spacing: -.02em; box-shadow: 0 20px 0 #0f7a3a, 0 50px 80px rgba(0,0,0,.6); z-index: 40; }
+    .s11-t { position: absolute; left: 0; top: 0; padding: 18px 26px; border-radius: 18px; background: #fff; color: #e3261d; font: 900 34px Inter, sans-serif; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.5); z-index: 45; opacity: 0; border-left: 12px solid #e3261d; }
+    #s11-k { position: absolute; left: 0; right: 0; top: 1420px; text-align: center; font: 900 190px Inter, sans-serif; letter-spacing: -.06em; color: #e3261d; line-height: .9; z-index: 50; }
+    #s11-sirf { position: absolute; left: 60px; top: 140px; font: 900 96px Inter, sans-serif; letter-spacing: -.05em; color: #fff; z-index: 50; }
+    #s11-sirf b { color: #1fbf5b; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+    <canvas id="s11-noise" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+    <div id="s11-sirf">SIRF <b>BUTTON?</b></div>
+    <div id="s11-stage"></div>
+    <div id="s11-btn">GUEST CHECKOUT ✓</div>
+    <div id="s11-ts"></div>
+    <div id="s11-k">KAAFI NAHI.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // ---------- TV-static noise, seeded per frame (deterministic)
+      const nv = document.querySelector('#s11-noise'), nx = nv.getContext('2d'), img = nx.createImageData(540, 960);
+      const noise = (lt) => { let s = Math.floor(lt * 24) * 7919 + 13; const d = img.data; for (let i = 0; i < d.length; i += 4) { s = (s * 16807) % 2147483647; const v = (s % 255) * 0.25; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } nx.putImageData(img, 0, 0); };
+      // ---------- behind the button: the SAME old 11-field checkout, still in the phone
+      const wall = APP.login({ title: 'Checkout (11 fields)', steps: 6 });
+      const { ph } = APP.phoneWith(document.querySelector('#s11-stage'), wall, { left: 270, top: 330, w: 540, h: 1100, r: 80, b: 15, depth: 34 });
+      ph.setTilt(6, -10, 0);
+      tl.fromTo(ph.el, { y: 1300 }, { y: 0, duration: 0.35, ease: 'expo.out' }, 0);
+      tl.fromTo('#s11-sirf', { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 0.5);
+      // "sirf button lagana": the green button is slapped on top like a sticker — thunk
+      tl.fromTo('#s11-btn', { y: -1100, rotation: -14, scale: 1.3 }, { y: 0, rotation: -3, scale: 1, duration: 0.32, ease: 'power3.in' }, 0.78);
+      MK.squash(tl, '#s11-btn', 1.1, { amt: 0.14 });
+      FX.shock(tl, '#root', 540, 845, 1.1, { n: 2, color: 'rgba(31,191,91,.7)', size: 1100, width: 8, dur: 0.5 });
+      // "kaafi nahi": the errors underneath erupt anyway — toasts burst out around the button
+      const T = ['⚠ Password too weak', '⚠ OTP expired', '⚠ Captcha wrong', '⚠ Pincode invalid', '⚠ Session timeout', '⚠ Email exists'];
+      const P = [[60, 470], [600, 520], [40, 1050], [620, 1090], [120, 1260], [560, 330]], ts = document.querySelector('#s11-ts');
+      T.forEach((t, i) => { const e = document.createElement('div'); e.className = 's11-t'; e.textContent = t; ts.appendChild(e);
+        tl.fromTo(e, { opacity: 0, x: 540 - 200, y: 845, scale: 0.2, rotation: 0 }, { opacity: 1, x: P[i][0], y: P[i][1], scale: 1, rotation: (i % 2 ? 1 : -1) * (4 + i), duration: 0.3, ease: 'back.out(1.8)' }, 1.4 + i * 0.06); });
+      tl.to(APP.q(wall, 'err'), { opacity: 1, duration: 0.05 }, 1.45);
+      MK.shake(tl, '#s11-btn', 1.5, { amp: 16, dur: 0.5 });
+      // the verdict glitches in red with RGB split
+      document.querySelector('#s11-k').style.textShadow = MK.extrude('#c42318', '#4a0906', 6, 2);
+      MK.type3D(tl, '#s11-k', 1.5, { from: 'above', stagger: 0.035, swing: 10 });
+      MK.drive(tl, 1.8, 0.5, (lt, p) => { const k = 1 - p, j = (n) => MK.noise(Math.floor(lt * 24) * 1.7, n) * 24 * k; document.querySelector('#s11-k').style.filter = `drop-shadow(${j(1)}px 0 0 rgba(0,229,255,.85)) drop-shadow(${-j(2)}px 0 0 rgba(255,45,85,.85))`; });
+      tl.set('#s11-k', { filter: 'none' }, 2.3);
+      MK.drive(tl, 0, 2.5, (lt) => noise(lt));
+      window.__timelines['s11'] = tl;
+    })();
+  </script>
+</template>

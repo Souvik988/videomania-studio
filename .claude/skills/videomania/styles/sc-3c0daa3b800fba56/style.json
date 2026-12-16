@@ -1,0 +1,126 @@
+{
+ "format": {
+  "w": 360,
+  "h": 640,
+  "fps": 30.0,
+  "duration": 39.41,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 2,
+  "cuts_per_sec": 0.051,
+  "asl": 13.135,
+  "p10": 2.681,
+  "p50": 4.739,
+  "p90": 26.948,
+  "first_cut": 2.167
+ },
+ "energy": {
+  "mean": 0.062,
+  "events_per_sec": 0.228,
+  "event_gap_p50": 0.65,
+  "curve": [
+   0.128,
+   0.09,
+   0.073,
+   0.077,
+   0.051,
+   0.053,
+   0.062,
+   0.06,
+   0.054,
+   0.055,
+   0.061,
+   0.049,
+   0.053,
+   0.043,
+   0.041,
+   0.044,
+   0.034,
+   0.04,
+   0.042,
+   0.039,
+   0.039,
+   0.03,
+   0.033,
+   0.029,
+   0.029,
+   0.03,
+   0.037,
+   0.044,
+   0.035,
+   0.025,
+   0.022,
+   0.042,
+   0.028,
+   0.034,
+   0.051,
+   0.209,
+   0.172,
+   0.072,
+   0.17,
+   0.206
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 0,
+  "spikes_per_10s": 0.0
+ },
+ "frame": {
+  "graphic_density": 0.0903,
+  "face_share": 1.0,
+  "luma": 0.255,
+  "contrast": 0.059,
+  "saturation": 0.33,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#212922",
+    "share": 0.42
+   },
+   {
+    "hex": "#090a0b",
+    "share": 0.291
+   },
+   {
+    "hex": "#67594b",
+    "share": 0.117
+   },
+   {
+    "hex": "#eae0cb",
+    "share": 0.11
+   },
+   {
+    "hex": "#b8a99c",
+    "share": 0.062
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.128,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -14.2,
+   "lra": 3.2,
+   "true_peak": -0.6
+  },
+  "hits_per_10s": 14.2,
+  "silence_share": 0.0,
+  "bpm": 75.0,
+  "dynamics_db": 18.8
+ },
+ "id": "sc-3c0daa3b800fba56",
+ "name": "How many of these content creation terms do you actually kno",
+ "family": "talking-head",
+ "tags": [
+  "talking-head",
+  "dark-ground",
+  "slow-cut"
+ ],
+ "source": "ref1.mp4",
+ "notes": "Reference: https://instagram.com/reel/DfizLM2OC00",
+ "source_url": "https://instagram.com/reel/DfizLM2OC00"
+}

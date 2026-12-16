@@ -11,7 +11,7 @@
  * Plain TypeScript, no React: the editor's tests import it as it is.
  */
 import {
-  CAPTION_LINE_PCT, cssRules, cueEscape, cueLayout, cuePlain, regionBox, regionSettings, vttTime, withSettings, type Vtt, type VttCue,
+  CAPTION_LINE_PCT, cssRules, cueEscape, cueLayout, cuePlain, regionBox, regionSettings, rewordCue, vttTime, withSettings, type Vtt, type VttCue,
 } from '../../../../src/captions.mjs';
 
 export type { Vtt, VttCue };
@@ -225,9 +225,10 @@ export function addCue(vtt: Vtt, at: number, text: string, until = Infinity): { 
   return { vtt: { ...vtt, cues: [...vtt.cues, cue].sort(byStart) }, id };
 }
 
-/** A cue's words typed again: plain text (a cue's tags and timestamps go when its words change). */
+/** A cue's words typed again: a designed word-by-word build keeps it, its new words timed and in the same span
+ * (captions.mjs rewordCue, the same as `opsgen edit` cue); any other cue gets the plain text. */
 export function setCueText(vtt: Vtt, id: string, text: string): Vtt {
-  return { ...vtt, cues: vtt.cues.map((c) => (c.id === id && cuePlain(c.text) !== text ? { ...c, text: cueEscape(text) || ' ' } : c)) };
+  return { ...vtt, cues: vtt.cues.map((c) => (c.id === id && cuePlain(c.text) !== text ? { ...c, text: rewordCue(c.text, text, c.start, c.end) } : c)) };
 }
 
 /** A cue's settings changed (a null value takes one out). */

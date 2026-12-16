@@ -1,0 +1,123 @@
+<template>
+  <!-- s07 · 26.92–28.60 · "Ye system... hum bana ke dete hain."
+       Style: BLUEPRINT SNAP.
+       · 0.00 the frame snaps to a blueprint: blue paper, fine + coarse grid scrolling, a compass ring rotating.
+       · 0.12 "YE SYSTEM…": four devices draw themselves as white wireframes (stroke draw-on, staggered): customer
+         phone, partner phone, POS desktop, dashboard tablet; dimension arrows + labels type in; a plotter head races.
+       · 1.04 "HUM BANA KE DETE HAIN": every wireframe FILLS solid in a snap (colour flood from the plotter point), the
+         blueprint flips to brand ink, the mascot pops up pointing, and a "BUILT BY SHOTLIN" stamp thumps in. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0d3b8a; font-family: Inter, sans-serif; }
+    #g-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #g-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #g-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 5; }
+    .g-lab { position: absolute; z-index: 6; font: 800 30px 'JB Mono', monospace; color: #dff0ff; letter-spacing: .06em; white-space: nowrap; opacity: 0; }
+    #g-head { position: absolute; left: 0; width: 1080px; top: 170px; z-index: 10; text-align: center; }
+    #g-stamp { position: absolute; left: 0; width: 1080px; top: 1450px; z-index: 30; text-align: center; opacity: 0; }
+    #g-stamp span { display: inline-block; padding: 14px 34px; border: 10px solid #ffd23f; border-radius: 18px; color: #ffd23f; font: 900 52px Inter; letter-spacing: .04em; transform: rotate(-6deg); white-space: nowrap; background: rgba(0,0,0,.25); }
+    #g-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+    <div id="g-cam">
+      <canvas id="g-cv" width="1080" height="1920"></canvas>
+      <svg id="g-svg" viewBox="0 0 1080 1920"></svg>
+      <div id="g-head"></div>
+      <div id="g-stamp"><span>BUILT BY SHOTLIN</span></div>
+    </div>
+    <div id="g-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#g-cam');
+      const DUR = 1.68;
+      const T = { ye: 0.12, system: 0.28, hum: 1.04, bana: 1.14, ke: 1.34, dete: 1.52 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#g-cv').getContext('2d'), svg = $('#g-svg');
+      const FILL = T.hum - 0.02;
+      // devices: [x, y, w, h, radius, fill, label, labelPos, inner lines]
+      const D = [
+        { x: 90, y: 520, w: 250, h: 520, r: 40, f: '#14c8c0', lab: 'CUSTOMER APP', lx: 90, ly: 470 },
+        { x: 380, y: 600, w: 250, h: 520, r: 40, f: '#0f5132', lab: 'PARTNER APP', lx: 380, ly: 1150 },
+        { x: 670, y: 520, w: 330, h: 230, r: 14, f: '#ffffff', lab: 'POS', lx: 670, ly: 470 },
+        { x: 670, y: 830, w: 330, h: 230, r: 14, f: '#1747ff', lab: 'DASHBOARD', lx: 670, ly: 1080 },
+      ];
+      const NS = 'http://www.w3.org/2000/svg';
+      const mk = (tag, a) => { const e = document.createElementNS(NS, tag); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); svg.appendChild(e); return e; };
+      D.forEach((d, i) => {
+        d.box = mk('rect', { x: d.x, y: d.y, width: d.w, height: d.h, rx: d.r, fill: d.f, 'fill-opacity': 0, stroke: '#ffffff', 'stroke-width': 5 });
+        d.len = 2 * (d.w + d.h);
+        d.box.style.strokeDasharray = d.len; d.box.style.strokeDashoffset = d.len;
+        // inner wireframe lines: header bar + content rows (phones) or chart bars (desktops)
+        d.inner = [];
+        const rows = d.h > 400 ? 6 : 3;
+        for (let k = 0; k < rows; k++) {
+          const y = d.y + (d.h > 400 ? 110 + k * 64 : 50 + k * 52), x0 = d.x + 24, x1 = d.x + d.w - 24 - (k % 2) * 50;
+          const ln = mk('line', { x1: x0, y1: y, x2: x1, y2: y, stroke: 'rgba(255,255,255,.75)', 'stroke-width': d.h > 400 ? 18 : 14, 'stroke-linecap': 'round' });
+          ln.style.strokeDasharray = x1 - x0; ln.style.strokeDashoffset = x1 - x0; ln._l = x1 - x0; d.inner.push(ln);
+        }
+        if (d.h > 400) d.notch = mk('rect', { x: d.x + d.w / 2 - 40, y: d.y + 16, width: 80, height: 18, rx: 9, fill: '#ffffff', opacity: 0 });
+        else d.stand = mk('path', { d: `M${d.x + d.w / 2 - 30} ${d.y + d.h} L${d.x + d.w / 2 - 50} ${d.y + d.h + 40} L${d.x + d.w / 2 + 50} ${d.y + d.h + 40} L${d.x + d.w / 2 + 30} ${d.y + d.h}`, fill: 'none', stroke: '#fff', 'stroke-width': 5, opacity: 0 });
+        // dimension arrow
+        d.dim = mk('line', { x1: d.x, y1: d.y + d.h + (d.h > 400 ? 26 : 60), x2: d.x, y2: d.y + d.h + (d.h > 400 ? 26 : 60), stroke: '#ffd23f', 'stroke-width': 3 });
+        d.l = L.div(root.querySelector('#g-cam'), 'g-lab', d.lab, `left:${d.lx}px;top:${d.ly}px`);
+      });
+      MK.drive(tl, 0, DUR, (lt) => {
+        D.forEach((d, i) => {
+          const t0 = T.ye - 0.08 + i * 0.12, p = E('power2.inOut')(clamp((lt - t0) / 0.42));
+          d.box.style.strokeDashoffset = String(d.len * (1 - p));
+          d.inner.forEach((ln, k) => { ln.style.strokeDashoffset = String(ln._l * (1 - E('power2.out')(clamp((lt - t0 - 0.2 - k * 0.04) / 0.2)))); });
+          if (d.notch) d.notch.setAttribute('opacity', String(clamp((lt - t0 - 0.3) / 0.1)));
+          if (d.stand) d.stand.setAttribute('opacity', String(clamp((lt - t0 - 0.3) / 0.1)));
+          const dp = E('power3.out')(clamp((lt - t0 - 0.25) / 0.3)); d.dim.setAttribute('x2', String(d.x + d.w * dp));
+          const txt = d.lab; d.l.textContent = txt.slice(0, Math.round(txt.length * clamp((lt - t0 - 0.2) / 0.25)));
+          d.l.style.opacity = String(clamp((lt - t0 - 0.2) / 0.05));
+          // the colour flood on "hum"
+          const f = E('power3.out')(clamp((lt - FILL - i * 0.05) / 0.2));
+          d.box.setAttribute('fill-opacity', String(f));
+          d.inner.forEach((ln) => ln.setAttribute('stroke', f > 0.5 ? (d.f === '#ffffff' ? 'rgba(13,59,138,.55)' : 'rgba(255,255,255,.55)') : 'rgba(255,255,255,.75)'));
+          gsap.set(d.box, { scale: 1 + 0.06 * Math.exp(-Math.max(0, lt - FILL - i * 0.05) * 14) * (lt > FILL + i * 0.05 ? 1 : 0), transformOrigin: `${d.x + d.w / 2}px ${d.y + d.h / 2}px` });
+        });
+        // the whole blueprint lifts in 3D a little
+        gsap.set(svg, { rotationX: lerp(18, 6, E('power2.out')(clamp(lt / 1))), rotationZ: lerp(-4, 0, clamp(lt / 1)), transformPerspective: 1800, transformOrigin: '540px 820px', y: lerp(80, 0, E('power3.out')(clamp(lt / 0.5))) });
+      });
+
+      // ---------------------------------------------------------------- canvas: blueprint paper, grids, compass, plotter head, flood ring
+      MK.drive(tl, 0, DUR, (lt) => {
+        const ink = clamp((lt - FILL) / 0.25);
+        c.fillStyle = ink > 0 ? `rgb(${lerp(13, 7, ink)},${lerp(59, 20, ink)},${lerp(138, 48, ink)})` : '#0d3b8a'; c.fillRect(0, 0, 1080, 1920);
+        c.strokeStyle = 'rgba(255,255,255,.08)'; c.lineWidth = 1; const o = (lt * 40) % 30;
+        for (let x = -30 + o; x < 1080; x += 30) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1920); c.stroke(); }
+        for (let y = -30 + o; y < 1920; y += 30) { c.beginPath(); c.moveTo(0, y); c.lineTo(1080, y); c.stroke(); }
+        c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 2; const o2 = (lt * 40) % 150;
+        for (let x = -150 + o2; x < 1080; x += 150) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1920); c.stroke(); }
+        for (let y = -150 + o2; y < 1920; y += 150) { c.beginPath(); c.moveTo(0, y); c.lineTo(1080, y); c.stroke(); }
+        // compass ring
+        c.save(); c.translate(900, 1600); c.rotate(lt * 1.4); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 120, 0, 6.283); c.stroke();
+        for (let i = 0; i < 24; i++) { c.rotate(6.283 / 24); c.beginPath(); c.moveTo(0, -120); c.lineTo(0, i % 6 ? -108 : -94); c.stroke(); } c.restore();
+        // plotter head racing along the current drawing edge
+        const i = Math.min(3, Math.floor(clamp((lt - T.ye + 0.08) / 0.12))), d = D[i], p = clamp((lt - (T.ye - 0.08 + i * 0.12)) / 0.42);
+        if (lt < FILL && p > 0 && p < 1) { const per = 2 * (d.w + d.h), s = p * per; let x = d.x, y = d.y; if (s < d.w) x += s; else if (s < d.w + d.h) { x += d.w; y += s - d.w; } else if (s < 2 * d.w + d.h) { x += d.w - (s - d.w - d.h); y += d.h; } else { y += d.h - (s - 2 * d.w - d.h); }
+          c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(x, y + 60 * 0, 12, 0, 6.283); c.fill(); c.strokeStyle = 'rgba(255,210,63,.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1920); c.moveTo(0, y); c.lineTo(1080, y); c.stroke(); }
+        L.ring(c, 540, 820, clamp((lt - FILL) / 0.5), { r: 1100, col: '255,210,63', w: 16 });
+      });
+
+      // ---------------------------------------------------------------- headline + mascot + stamp
+      const h1 = L.word($('#g-head'), 'YE SYSTEM', { size: 120, color: '#ffffff', dark: '#06245a', n: 12, step: 1.6 });
+      const h2 = L.word($('#g-head'), 'HUM BANA KE DETE HAIN', { size: 78, color: '#ffd23f', dark: '#5a3d00', n: 10, step: 1.4 });
+      h1.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, x: -40, skewX: -20 }, { opacity: 1, x: 0, skewX: 0, duration: 0.2, ease: 'power3.out', immediateRender: false }, T.system - 0.05 + i * 0.02));
+      h1.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: -60, duration: 0.12 }, FILL - 0.05 + i * 0.008));
+      h2.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, scale: 2.4, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: 'power4.in', immediateRender: false }, T.hum + i * 0.014));
+      const me = U5.mascot(root, ['m-pointyou'], { left: 660, top: 1180, w: 400, h: 680, z: 25 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - T.bana) / 0.25); me.show('m-pointyou', q);
+        gsap.set(me.el, { y: lerp(900, 0, E('back.out(1.6)')(q)), rotation: lerp(14, -2, q) + Math.sin(lt * 4) * 1 });
+        const s = clamp((lt - T.dete + 0.02) / 0.1);
+        gsap.set('#g-stamp', { opacity: s > 0 ? 1 : 0, scale: lerp(2.6, 1, E('power4.in')(s)), x: -150 });
+      });
+      FX.kick(tl, cam, FILL + 0.05, { s: 1.06, r: -1.2, dur: 0.4 });
+      tl.fromTo('#g-flash', { opacity: 0.45 }, { opacity: 0, duration: 0.12, immediateRender: false }, FILL);
+      window.__timelines['s07'] = tl;
+    })();
+  </script>
+</template>

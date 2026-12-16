@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:'Poppins ExtraBold';src:url('assets/fonts/Poppins-ExtraBold.ttf');font-weight:100 900}@font-face{font-family:'Poppins Bold';src:url('assets/fonts/Poppins-Bold.ttf');font-weight:100 900}body{margin:0;background:#000}</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script>window.__hf={buildReady:{}};window.__timelines={}</script>
+<script src="assets/js/grc-fx.js"></script><script src="assets/js/three.bundle.js"></script><script src="assets/js/font-poppins.js"></script><script src="assets/js/g3-core.js"></script>
+<script src="assets/js/ng-core.js"></script><script src="assets/js/ng-words.js"></script><script src="assets/js/ng-cast.js"></script><script src="assets/js/ng-roster.js"></script><script src="assets/js/ng-town.js"></script><script src="assets/js/ng-ui.js"></script><script src="assets/js/ng-props.js"></script><script src="assets/js/ng-film.js"></script><script src="assets/js/ng-body.js"></script><script src="assets/js/ng-props2.js"></script>
+<script src="assets/js/act1.js"></script><script src="assets/js/act2.js"></script><script src="assets/js/act3.js"></script><script src="assets/js/act4.js"></script></head><body><canvas id="o" width="1080" height="1920"></canvas>
+<script>
+const cv=document.getElementById('o'),cx=cv.getContext('2d',{alpha:false});
+window.SHOOT={ready:FILM.ready().then(()=>1),grab:(t,q,w)=>{try{FILM.draw(cx,t)}catch(e){console.log('DRAW '+t+' '+e.message+' '+(e.stack||'').split('\n').slice(1,4).join('|'))}let c=cv;if(w<1){c=document.createElement('canvas');c.width=1080*w;c.height=1920*w;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(cv,0,0,c.width,c.height)}return c.toDataURL('image/jpeg',q).split(',')[1]},audit:(t)=>{FILM.noRender=1;try{FILM.draw(cx,t)}catch(e){return ['DRAW '+e.message]}finally{FILM.noRender=0}return NG.audit()}};
+</script></body></html>

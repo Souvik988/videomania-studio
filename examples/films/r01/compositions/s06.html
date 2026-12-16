@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #fff; background: #0b1533; }
+    #s06-bg { position: absolute; left: 0; top: 0; }
+    #s06-doc { position: absolute; left: 60px; top: 120px; width: 960px; height: 220px; border-radius: 26px; background: #f4f1ea; color: #111; box-shadow: 0 30px 60px rgba(0,0,0,.4); padding: 30px 36px; box-sizing: border-box; z-index: 20; }
+    #s06-doc small { display: block; font: 800 24px 'JetBrains Mono', monospace; color: #e3261d; letter-spacing: .1em; }
+    #s06-doc b { display: block; font: 900 64px Inter, sans-serif; letter-spacing: -.04em; margin-top: 10px; }
+    #s06-doc i { position: absolute; right: 36px; top: 34px; width: 150px; height: 150px; border-radius: 50%; border: 8px solid #2a4bff; font: 900 30px Inter, sans-serif; font-style: normal; color: #2a4bff; display: grid; place-items: center; text-align: center; line-height: 1; }
+    #s06-num { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font: 900 330px Inter, sans-serif; letter-spacing: -.08em; color: #e3261d; z-index: 30; opacity: 0; line-height: 1; }
+    #s06-grid { position: absolute; left: 120px; top: 760px; width: 840px; height: 840px; z-index: 25; }
+    .s06-c { position: absolute; width: 70px; height: 70px; }
+    .s06-c svg { width: 70px; height: 70px; display: block; }
+    .s06-lk { position: absolute; left: 30px; top: -16px; width: 52px; height: 52px; object-fit: contain; opacity: 0; }
+    #s06-lb { position: absolute; left: 120px; top: 1640px; right: 120px; display: flex; justify-content: space-between; font: 800 32px 'JetBrains Mono', monospace; z-index: 30; }
+    #s06-lb span { opacity: 0; }
+    #s06-lb b { color: #e3261d; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+    <canvas id="s06-bg" width="1080" height="1920"></canvas>
+    <div id="s06-doc"><small>RESEARCH · US SURVEY</small><b>Baymard Institute</b><i>Checkout<br>study</i></div>
+    <div id="s06-num"><span id="s06-nv">0</span>%</div>
+    <div id="s06-grid"></div>
+    <div id="s06-lb"><span id="s06-l1">100 shoppers ready to buy</span><span id="s06-l2"><b>18</b> left — account ke liye</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const root = document.querySelector('#s06-grid').parentNode;
+      // ---------- data-room background: scanning lines + drifting data dots
+      const bv = document.querySelector('#s06-bg'), bx = bv.getContext('2d'), R = MK.rng(606);
+      const DD = Array.from({ length: 120 }, () => ({ x: R() * 1080, y: R() * 1920, s: 1 + R() * 3, v: 10 + R() * 40 }));
+      const st = { scan: 0, red: 0 };
+      // ---------- the source: a research paper card drops in, its stamp spins
+      tl.fromTo('#s06-doc', { y: -400, rotation: -6 }, { y: 0, rotation: 0, duration: 0.5, ease: 'back.out(1.6)' }, 0.25);
+      tl.fromTo('#s06-doc i', { rotation: -200, scale: 0 }, { rotation: -12, scale: 1, duration: 0.5, ease: 'back.out(2)' }, 0.7);
+      // ---------- 100 shoppers assemble as a wave from the centre (cart glyphs)
+      const cartSvg = (c) => `<svg viewBox="0 0 70 70"><path d="M8 14h9l7 30h30l7-22H21" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><circle cx="28" cy="56" r="5" fill="${c}"/><circle cx="50" cy="56" r="5" fill="${c}"/></svg>`;
+      const grid = document.querySelector('#s06-grid'), C = [];
+      // which 18 are the account-abandoners: a fixed, scattered pick
+      const pick = new Set(); const P = MK.rng(18); while (pick.size < 18) pick.add(30 + Math.floor(P() * 70));
+      for (let i = 0; i < 100; i++) {
+        const d = document.createElement('div'); d.className = 's06-c'; const r = Math.floor(i / 10), c = i % 10;
+        d.style.left = c * 84 + 'px'; d.style.top = r * 84 + 'px'; d.innerHTML = cartSvg('#2a4bff') + '<img class="s06-lk" src="assets/gen2/lockchain.png"/>';
+        grid.appendChild(d); C.push({ d, r, c, red: pick.has(i) });
+        const dist = Math.hypot(r - 4.5, c - 4.5);
+        tl.fromTo(d, { opacity: 0, scale: 0, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(3)' }, 0.6 + dist * 0.07);
+      }
+      tl.fromTo('#s06-l1', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, 1.4);
+      // ---------- "browsing waalon ko hata ke": the top three rows (window-shoppers) float away like smoke
+      C.filter((q) => q.r < 3).forEach((q, k) => tl.to(q.d, { y: -500 - (q.c % 3) * 80, x: (q.c - 4.5) * 30, opacity: 0, rotation: (q.c - 4.5) * 12, duration: 0.6, ease: 'power2.in' }, 2.1 + k * 0.012));
+      stl.to(st, { scan: 1, duration: 1.0, ease: 'none' }, 2.1);
+      // ---------- "18%": 18 shoppers turn RED one after another, the giant number counts and slams
+      C.filter((q) => q.red).forEach((q, k) => { const t = 3.5 + k * 0.035; tl.set(q.d.querySelector('path'), { attr: { stroke: '#e3261d' } }, t); q.d.querySelectorAll('circle').forEach((cc) => tl.set(cc, { attr: { fill: '#e3261d' } }, t)); tl.fromTo(q.d, { scale: 1.6 }, { scale: 1, duration: 0.25, ease: 'back.out(3)' }, t); });
+      C.filter((q) => !q.red && q.r >= 3).forEach((q) => tl.to(q.d, { opacity: 0.25, duration: 0.3 }, 3.6));
+      FX.extrude('#s06-num', { depth: 18, color: '#5e0d08', step: 2 });
+      tl.fromTo('#s06-num', { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'power4.in' }, 3.45);
+      FX.counter(tl, '#s06-nv', 0, 18, 3.45, 0.6, (v) => Math.round(v));
+      MK.shake(tl, '#s06-num', 3.7, { amp: 18, dur: 0.35 });
+      MK.flash(tl, '#root', 3.67, { color: '#e3261d', peak: 0.3, dur: 0.22 });
+      FX.shock(tl, root, 540, 500, 3.68, { n: 3, color: 'rgba(227,38,29,.7)', size: 1600, width: 8 });
+      stl.to(st, { red: 1, duration: 0.3 }, 3.66);
+      tl.to('#s06-l1', { opacity: 0, duration: 0.2 }, 3.6);
+      tl.fromTo('#s06-l2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, 3.9);
+      // orbit: "ACCOUNT KI WAJAH SE" circles the 18%
+      const orb = FX.orbit(root, 'ACCOUNT KI WAJAH SE · ACCOUNT KI WAJAH SE · ', { cx: 540, cy: 500, r: 430, size: 46, color: '#fff', tilt: 14, ry: 0.42 });
+      const ob = { op: 0 }; stl.to(ob, { op: 1, duration: 0.4 }, 4.6); stl.to(ob, { op: 0, duration: 0.3 }, 7.0);
+      // "account banane ki wajah se": each red shopper gets locked in chains
+      C.filter((q) => q.red).forEach((q, k) => tl.fromTo(q.d.querySelector('.s06-lk'), { opacity: 0, scale: 2.5, y: -40 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: 'power4.in' }, 4.7 + k * 0.04));
+      // ---------- "cart chhoda": the 18 red carts DROP out of the grid with gravity and spin
+      C.filter((q) => q.red).forEach((q, k) => { const t0 = 6.15 + k * 0.025, vx = (q.c - 4.5) * 40, sp = (q.c % 2 ? 1 : -1) * (300 + k * 20);
+        MK.drive(tl, t0, 1.2, (lt) => gsap.set(q.d, { x: vx * lt, y: -120 * lt + 2600 * lt * lt, rotation: sp * lt })); });
+      // ---------- draw loop last
+      MK.drive(tl, 0, 7.5, (lt) => {
+        stl.seek(lt, true);
+        bx.clearRect(0, 0, 1080, 1920);
+        DD.forEach((d) => { const y = (d.y - lt * d.v + 1920) % 1920; bx.fillStyle = `rgba(143,163,255,${0.15 + st.red * 0.1})`; bx.fillRect(d.x, y, d.s, d.s * 4); });
+        if (st.scan > 0 && st.scan < 1) { const y = 760 + st.scan * 260; const g = bx.createLinearGradient(0, y - 60, 0, y + 6); g.addColorStop(0, 'rgba(42,75,255,0)'); g.addColorStop(1, 'rgba(42,75,255,.6)'); bx.fillStyle = g; bx.fillRect(100, y - 60, 880, 66); }
+        if (st.red) { const g = bx.createRadialGradient(540, 500, 0, 540, 500, 700); g.addColorStop(0, `rgba(227,38,29,${0.25 * st.red})`); g.addColorStop(1, 'rgba(227,38,29,0)'); bx.fillStyle = g; bx.fillRect(0, 0, 1080, 1300); }
+        orb.draw(lt * 50, 14, ob.op, 540, 500);
+      });
+      window.__timelines['s06'] = tl;
+    })();
+  </script>
+</template>

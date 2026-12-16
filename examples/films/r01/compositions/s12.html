@@ -1,0 +1,104 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #fff; background: #05070f; }
+    #s12-bg { position: absolute; left: -60px; top: -90px; width: 1200px; height: 2100px; object-fit: cover; filter: saturate(1.1) brightness(.8); }
+    #s12-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 52%, rgba(0,0,0,0) 30%, rgba(2,4,12,.8) 78%); }
+    #s12-dust { position: absolute; left: 0; top: 0; }
+    #s12-clock { position: absolute; left: 0; right: 0; top: 110px; text-align: center; font: 900 230px Inter, sans-serif; letter-spacing: -.06em; color: rgba(255,214,140,.12); }
+    #s12-spill { position: absolute; left: 90px; top: 300px; width: 900px; height: 1500px; border-radius: 50%; background: radial-gradient(closest-side, rgba(180,255,210,.30), rgba(180,255,210,0)); opacity: 0; mix-blend-mode: screen; }
+    #s12-stage { position: absolute; inset: 0; perspective: 1700px; z-index: 100; }
+    #s12-lock { position: absolute; left: 0; top: 0; background: linear-gradient(170deg, #1a2350, #0a0f24 60%, #05070f); z-index: 5; color: #fff; font-family: Inter, sans-serif; }
+    #s12-lt { position: absolute; left: 0; right: 0; top: 110px; text-align: center; font: 300 86px Inter, sans-serif; letter-spacing: -.02em; }
+    #s12-ld { position: absolute; left: 0; right: 0; top: 92px; text-align: center; font: 600 16px Inter, sans-serif; opacity: .8; }
+    #s12-nt { position: absolute; left: 14px; right: 14px; top: 250px; border-radius: 22px; background: rgba(255,255,255,.16); padding: 12px 14px; display: flex; gap: 12px; align-items: center; font: 700 14px Inter, sans-serif; opacity: 0; }
+    #s12-nt i { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(160deg, #0a7d43, #13b064); flex: none; display: grid; place-items: center; font-style: normal; font-size: 20px; }
+    #s12-nt small { display: block; font: 500 13px Inter, sans-serif; opacity: .8; margin-top: 2px; }
+    #s12-fid { position: absolute; left: 170px; top: 560px; width: 50px; height: 50px; border: 4px solid #fff; border-radius: 14px; opacity: 0; }
+    .s12-fly { position: absolute; left: 0; top: 0; width: 96px; height: 110px; object-fit: contain; opacity: 0; z-index: 7; filter: drop-shadow(0 10px 10px rgba(0,0,0,.3)); }
+    #s12-tag { position: absolute; left: 60px; top: 1660px; font: 800 30px 'JetBrains Mono', monospace; color: #ffd68c; letter-spacing: .12em; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+    <img id="s12-bg" src="assets/gen2/night-bg.jpg" />
+    <div id="s12-vig"></div>
+    <canvas id="s12-dust" width="1080" height="1920"></canvas>
+    <div id="s12-clock">11:47</div>
+    <div id="s12-spill"></div>
+    <div id="s12-stage"></div>
+    <div id="s12-tag">● RAAT 11:47 · KIRANA RUN</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const stage = document.querySelector('#s12-stage'), root = stage.parentNode;
+      // ---------- world: a real night-street plate, slow push, drifting warm/cool bokeh
+      const cv = document.querySelector('#s12-dust'), cx = cv.getContext('2d'), R = MK.rng(1201);
+      const D = Array.from({ length: 70 }, () => ({ x: R() * 1080, y: R() * 1920, r: 2 + R() * 7, s: 10 + R() * 30, p: R() * 6, w: R() < 0.3 }));
+      MK.drive(tl, 0, 6.0, (lt) => {
+        gsap.set('#s12-bg', { scale: 1.06 + lt * 0.012, x: -lt * 6, y: -lt * 4 });
+        cx.clearRect(0, 0, 1080, 1920);
+        D.forEach((d) => {
+          const y = (d.y - lt * d.s + 1920) % 1920, x = d.x + Math.sin(lt * 0.7 + d.p) * 18, a = 0.25 + 0.25 * Math.sin(lt * 1.3 + d.p);
+          const g = cx.createRadialGradient(x, y, 0, x, y, d.r * 3); g.addColorStop(0, d.w ? `rgba(255,214,140,${a})` : `rgba(160,190,255,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+          cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, d.r * 3, 0, 7); cx.fill();
+        });
+      });
+      tl.fromTo('#s12-clock', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.2, ease: 'power2.out' }, 0);
+      // ---------- the extruded 3D phone; the real app under a lock screen
+      const home = APP.home({ cart: 0 });
+      const { ph, s } = APP.phoneWith(stage, home, { left: 250, top: 400, w: 580, h: 1180, r: 86, b: 16, depth: 36 });
+      const k = +s.dataset.scale;
+      const lock = document.createElement('div'); lock.id = 's12-lock';
+      lock.innerHTML = `<div id="s12-ld">Tuesday, 9 December</div><div id="s12-lt">11:47</div><div id="s12-nt"><i>🛒</i><div>Dukaan Express<small>Raat ko bhi 10 min delivery 🌙 Doodh khatam?</small></div></div><div id="s12-fid"></div>`;
+      Object.assign(lock.style, { width: '390px', height: s.style.height, transform: `scale(${k})`, transformOrigin: '0 0' });
+      ph.scr.appendChild(lock);
+      const cartBtn = APP.q(home, 'cart'), badge = APP.q(home, 'badge');
+      const fly = ['milk', 'bread'].map((n) => { const f = document.createElement('img'); f.className = 's12-fly'; f.src = APP.img(n); home.appendChild(f); return f; });
+      // entrance + hand-held drift: every pose value comes from time
+      const tilt = { rx: 24, ry: -38, y: 1300, rz: -6 }, stl = gsap.timeline({ paused: true }); // state lives on its own timeline, seeked by the draw loop
+      stl.to(tilt, { rx: 7, ry: -16, y: 0, rz: -2, duration: 1.2, ease: 'expo.out' }, 0.35);
+      stl.to(tilt, { rx: 3, ry: -6, rz: 0, duration: 1.4, ease: 'power2.inOut' }, 2.8);
+      stl.to(tilt, { rx: 5, ry: 9, duration: 1.6, ease: 'sine.inOut' }, 4.3);
+      // ---------- orbit: "KIRANA CUSTOMER · RAAT 11:47" circles the phone and passes BEHIND it
+      const orb = FX.orbit(root, 'KIRANA CUSTOMER · RAAT 11:47 · KIRANA CUSTOMER · RAAT 11:47 · ', { cx: 540, cy: 1000, r: 450, size: 50, color: '#ffd68c', tilt: 14, ry: 0.4 });
+      const ob = { op: 0 };
+      stl.to(ob, { op: 1, duration: 0.4 }, 1.15); stl.to(ob, { op: 0, duration: 0.5 }, 3.55);
+      // lock screen: the night notification drops in
+      tl.fromTo('#s12-nt', { opacity: 0, y: -40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(1.8)' }, 1.3);
+      // ---------- "phone kholta hai": Face ID → the lock flies up → the room fills with screen light
+      tl.fromTo('#s12-fid', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.2 }, 2.75);
+      tl.to('#s12-fid', { rotation: 90, borderRadius: '26px', duration: 0.25, ease: 'power2.inOut' }, 2.95);
+      tl.to(lock, { y: -ph.shh - 40, duration: 0.42, ease: 'power3.in' }, 3.1);
+      tl.fromTo(home, { y: 60, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.5, ease: 'back.out(1.4)' }, 3.3);
+      tl.fromTo('#s12-spill', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' }, 3.2);
+      tl.to('#s12-bg', { filter: 'saturate(1.25) brightness(1)', duration: 0.5 }, 3.2);
+      tl.fromTo('#s12-tag', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, 3.4);
+      // ---------- "doodh aur bread cart mein": two real taps, two arcs into the cart, the badge counts up
+      const add = [APP.q(home, 'p0-add'), APP.q(home, 'p1-add')], im = [APP.q(home, 'p0-img'), APP.q(home, 'p1-img')];
+      const cb = APP.pos(cartBtn, home);
+      [[3.82, 0, -25], [4.36, 1, 30]].forEach(([t, i, spin]) => {
+        const c = APP.pos(im[i], home);
+        APP.tap(tl, add[i], t, { color: 'rgba(12,155,82,.35)' });
+        tl.fromTo(add[i], { backgroundColor: '#ffffff', color: '#0c9b52' }, { backgroundColor: '#0c9b52', color: '#ffffff', duration: 0.12 }, t + 0.04);
+        tl.fromTo(im[i], { scale: 1 }, { scale: 0.85, duration: 0.15, yoyo: true, repeat: 1 }, t + 0.04);
+        APP.fly(tl, fly[i], [c.cx - 48, c.cy - 55], [cb.cx - 48, cb.cy - 55], t + 0.04, { dur: 0.55, lift: 160 + i * 20, s1: 0.25, spin });
+        MK.squash(tl, cartBtn, t + 0.58, { amt: 0.3 });
+      });
+      tl.fromTo(badge, { display: 'none' }, { display: 'flex', duration: 0.01 }, 4.4);
+      FX.counter(tl, badge, 1, 2, 4.93, 0.05, (v) => Math.round(v));
+      tl.fromTo(badge, { scale: 0.3 }, { scale: 1, duration: 0.3, ease: 'back.out(4)' }, 4.94);
+      // ---------- "cart mein hain": the cart screen pushes in with both items
+      const cart = APP.cart(); APP.mount(ph.scr, cart, { z: 6, w: ph.sw, h: ph.shh });
+      APP.tap(tl, cartBtn, 5.05);
+      APP.slide(tl, home, cart, 5.15, { dur: 0.45 });
+      tl.fromTo([APP.q(cart, 'it0'), APP.q(cart, 'it1')], { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, stagger: 0.08, ease: 'expo.out' }, 5.4);
+      // pose + orbit drawn last, so every state tween above has already been applied on any seek
+      MK.drive(tl, 0, 6.0, (lt) => {
+        stl.seek(lt, true);
+        ph.setTilt(tilt.rx + Math.sin(lt * 1.1) * 1.2, tilt.ry + Math.sin(lt * 0.8) * 1.5, tilt.rz);
+        gsap.set(ph.el, { y: tilt.y + Math.sin(lt * 1.7) * 6 });
+        orb.draw(-40 + lt * 70, 14, ob.op, 540, 1000 + tilt.y * 0.2);
+      });
+      window.__timelines['s12'] = tl;
+    })();
+  </script>
+</template>

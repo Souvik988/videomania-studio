@@ -12,8 +12,14 @@ import { mountChat } from '../chat/src/mount';
 import { CanvasModelPicker, canvasWritingModel } from '../chat/src/components/ModelPopover';
 import './shell.css';
 import '../chat/src/chat.css';
+import './pixel/pixel-skin.css';
+import { applySkin } from '../chat/src/pixel/skin';
+import './pixel/lens/lens.css';
+import './pixel/lens/stage.css';
+import { Workspace } from './pixel/lens/Workspace';
 
 host.canvasWriting = { Picker: CanvasModelPicker, selection: canvasWritingModel };
 applyStudioHost();
-createRoot(document.getElementById('root')!).render(<StrictMode><FocusNav /><App /></StrictMode>);
+applySkin();
+createRoot(document.getElementById('root')!).render(<StrictMode><FocusNav /><App /><Workspace /></StrictMode>);
 void mountChat(document.getElementById('of-chat')!);

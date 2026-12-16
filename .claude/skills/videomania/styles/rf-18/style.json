@@ -1,0 +1,108 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 29.97,
+  "duration": 16.55,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 2,
+  "cuts_per_sec": 0.121,
+  "asl": 5.518,
+  "p10": 2.404,
+  "p50": 4.675,
+  "p90": 8.969,
+  "first_cut": 10.043
+ },
+ "energy": {
+  "mean": 0.104,
+  "events_per_sec": 0.362,
+  "event_gap_p50": 2.002,
+  "curve": [
+   0.28,
+   0.158,
+   0.037,
+   0.055,
+   0.103,
+   0.057,
+   0.299,
+   0.148,
+   0.22,
+   0.051,
+   0.218,
+   0.05,
+   0.022,
+   0.02,
+   0.032,
+   0.018,
+   0.0
+  ],
+  "flashes": 1,
+  "flashes_per_10s": 0.6,
+  "spikes": 1,
+  "spikes_per_10s": 0.6
+ },
+ "frame": {
+  "graphic_density": 0.0329,
+  "face_share": 0.088,
+  "luma": 0.103,
+  "contrast": 0.114,
+  "saturation": 0.481,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#050300",
+    "share": 0.74
+   },
+   {
+    "hex": "#2f451c",
+    "share": 0.092
+   },
+   {
+    "hex": "#38bc19",
+    "share": 0.075
+   },
+   {
+    "hex": "#7c080c",
+    "share": 0.07
+   },
+   {
+    "hex": "#bec3b1",
+    "share": 0.024
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.28,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -12.8,
+   "lra": 4.9,
+   "true_peak": 4.3
+  },
+  "hits_per_10s": 9.1,
+  "silence_share": 0.0,
+  "bpm": 117.0,
+  "dynamics_db": 19.1
+ },
+ "id": "rf-18",
+ "name": "Red and green brand explainer",
+ "family": "dark-neon",
+ "tags": [
+  "dark-ground",
+  "slow-cut",
+  "saturated"
+ ],
+ "source": "18_motion-graphics-edit-editing-video-spring-springna_1128573987891225555.mp4",
+ "notes": "Dark brand explainer: black with red or green split lighting (red = problem, green = fix), thin white sans captions, glass line charts, glowing figures, a counter (721,196), a green 'BREAK' block with a streak. Build: red/green mood switch, glass chart cards, one counter.",
+ "family_measured": "cinematic-edit",
+ "look": [
+  "brand-explainer",
+  "red-green",
+  "glass"
+ ]
+}

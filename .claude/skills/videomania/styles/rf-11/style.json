@@ -1,0 +1,102 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 11.03,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 1,
+  "cuts_per_sec": 0.091,
+  "asl": 5.515,
+  "p10": 4.193,
+  "p50": 5.515,
+  "p90": 6.837,
+  "first_cut": 7.167
+ },
+ "energy": {
+  "mean": 0.16,
+  "events_per_sec": 0.272,
+  "event_gap_p50": 0.7,
+  "curve": [
+   0.056,
+   0.067,
+   0.067,
+   0.018,
+   0.365,
+   0.549,
+   0.246,
+   0.098,
+   0.151,
+   0.084,
+   0.213,
+   0.0
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 1,
+  "spikes_per_10s": 0.91
+ },
+ "frame": {
+  "graphic_density": 0.038,
+  "face_share": 0.0,
+  "luma": 0.119,
+  "contrast": 0.142,
+  "saturation": 0.44,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#040105",
+    "share": 0.567
+   },
+   {
+    "hex": "#180525",
+    "share": 0.245
+   },
+   {
+    "hex": "#857f83",
+    "share": 0.087
+   },
+   {
+    "hex": "#bab4bb",
+    "share": 0.066
+   },
+   {
+    "hex": "#4e2d56",
+    "share": 0.036
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.056,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -32.7,
+   "lra": 2.4,
+   "true_peak": -14.0
+  },
+  "hits_per_10s": 11.8,
+  "silence_share": 0.0,
+  "bpm": 170.0,
+  "dynamics_db": 5.5
+ },
+ "id": "rf-11",
+ "name": "Purple neon quote",
+ "family": "dark-neon",
+ "tags": [
+  "dark-ground",
+  "slow-cut"
+ ],
+ "source": "11_1057-1086-1079-1076-1072-1102-1089-1090-1080-1083-_685462005826411843.mp4",
+ "notes": "Black with purple neon. Glowing italic type with a highlight bar, a stopwatch icon, an Instagram post card on grey, calendar dates defocusing into 'you start now' with chromatic fringe. Slow dolly feel. Build: neon italic type, chromatic split on the payoff, defocus transition.",
+ "family_measured": "cinematic-edit",
+ "look": [
+  "purple",
+  "chromatic",
+  "calendar"
+ ]
+}

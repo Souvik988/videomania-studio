@@ -1,0 +1,100 @@
+{
+ "format": {
+  "w": 360,
+  "h": 640,
+  "fps": 30.0,
+  "duration": 14.0,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 2,
+  "cuts_per_sec": 0.143,
+  "asl": 4.667,
+  "p10": 1.626,
+  "p50": 6.8,
+  "p90": 6.854,
+  "first_cut": 0.333
+ },
+ "energy": {
+  "mean": 0.209,
+  "events_per_sec": 0.571,
+  "event_gap_p50": 0.4,
+  "curve": [
+   0.156,
+   0.044,
+   0.142,
+   0.245,
+   0.318,
+   0.312,
+   0.171,
+   0.169,
+   0.284,
+   0.356,
+   0.49,
+   0.171,
+   0.057,
+   0.007
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 1,
+  "spikes_per_10s": 0.71
+ },
+ "frame": {
+  "graphic_density": 0.0439,
+  "face_share": 0.0,
+  "luma": 0.33,
+  "contrast": 0.209,
+  "saturation": 0.047,
+  "ground": "dark",
+  "palette": [
+   {
+    "hex": "#090909",
+    "share": 0.418
+   },
+   {
+    "hex": "#a09f9b",
+    "share": 0.18
+   },
+   {
+    "hex": "#7d7c7b",
+    "share": 0.159
+   },
+   {
+    "hex": "#595858",
+    "share": 0.122
+   },
+   {
+    "hex": "#c0bfbc",
+    "share": 0.121
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.272,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": true
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -18.7,
+   "lra": 3.8,
+   "true_peak": -2.2
+  },
+  "hits_per_10s": 13.6,
+  "silence_share": 0.067,
+  "bpm": 75.0,
+  "dynamics_db": 18.2
+ },
+ "id": "sc-reel-mix-15-01",
+ "name": "How to edit viral reels in After Effects (1.5M views)",
+ "family": "cinematic-edit",
+ "tags": [
+  "dark-ground",
+  "slow-cut",
+  "muted"
+ ],
+ "source": "ref1.mp4",
+ "notes": "Scouted for reel-mix-15 from https://www.youtube.com/shorts/C-yZlQXN3rQ",
+ "source_url": "https://www.youtube.com/shorts/C-yZlQXN3rQ"
+}

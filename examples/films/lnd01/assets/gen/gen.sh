@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# lnd01 assets — GPT-6.1 Sol medium (user order 2026-12-05)
+export GPT_BRIDGE_MODEL=gpt-6.1-sol GPT_BRIDGE_EFFORT=medium
+T=~/video-production-workbench/OpenMontage/projects/deal-40k/tools; G=$T/gpt-image; R=$T/gpt-image-ref
+STY="premium glossy 3D render, soft studio lighting, clay-meets-Pixar miniature style, rich saturated colours, crisp clean edges"
+SHEET="A 3x2 grid sticker sheet of six separate isolated objects on a fully transparent background, each centred in its own cell with generous empty space around it, nothing crossing cell borders:"
+MAS="Create a 3x2 grid character pose sheet of the SAME 3D cartoon man shown in the reference images (same face, curly dark hair, glasses, beard, black zip tracksuit, white sneakers, same render style), full body in every cell, each pose centred with empty space around it, on a fully transparent background:"
+run(){ "$G" "$2" "$1.png" ${3:+--size $3} > "$1.log" 2>&1 && echo "OK $1" || echo "FAIL $1"; }
+runr(){ "$R" "$2" "$1.png" --size 1536x1024 --ref ../mascot/point.png --ref ../mascot/talk.png > "$1.log" 2>&1 && echo "OK $1" || echo "FAIL $1"; }
+run p2 "$SHEET 1) a modern electric steam iron, white and teal, with a puff of steam, 2) a wooden clothes hanger holding a crisp white ironed shirt with a small paper laundry tag on a string, 3) a messy pile of crumpled dirty clothes (t-shirts, jeans, socks), 4) a neatly folded silk saree in deep red with gold border, 5) a small thermal label printer with a white barcode tag strip coming out, 6) a compact receipt printer with a long paper receipt curling out. $STY. No readable text, no logos, transparent background." 1536x1024 &
+run p3 "$SHEET 1) a young Indian delivery rider on a white electric scooter, wearing a teal helmet, a big laundry bag strapped on the back, three-quarter side view, 2) an old black keypad mobile phone, slightly tilted, screen glowing, 3) a shiny golden trophy cup on a black base with an empty blank plaque, 4) a yellow cloth tailor measuring tape loosely coiled, 5) a large white laundry net bag full of folded clothes tied with a teal ribbon, 6) a blue plastic laundry basket full of folded towels. $STY. No readable text, no logos, transparent background." 1536x1024 &
+runr mlaundry "$MAS 1) whispering a secret with one hand cupped beside his mouth, leaning toward the viewer, cheeky eyes, 2) carrying a big white laundry bag over his shoulder, confident grin, 3) holding a steam iron up like a trophy, proud, 4) rubbing his chin thinking, one eyebrow raised, sly smile, 5) holding up a smartphone toward the viewer and pointing at its screen with the other hand, excited, 6) arms crossed, smug teasing smirk, head tilted. Consistent scale. Transparent background, no text." &
+wait

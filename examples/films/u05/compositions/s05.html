@@ -1,0 +1,164 @@
+<template>
+  <!-- s05 · 16.30–22.50 · "Socho. Shehar ki saari dukaanein... ek app mein. Kirana, sabzi, medical, kapde."
+       Style: BRIGHT MINIATURE (cream paper, dotted grid, glossy 3D shop stickers, soft shadows).
+       · 0.14 "SOCHO": Souvik strokes his chin; three thought puffs float up and a big thought cloud INFLATES (wobbly blob).
+       · 0.94 "SHEHAR KI SAARI DUKAANEIN": twelve miniature shops pop into the cloud one after another (bounce, squash),
+         like a town map; little delivery dots run between them.
+       · 2.57 "EK APP MEIN": Souvik ducks out; a real 3D phone SLAMS up from the bottom (UltimateMart home screen); a vortex
+         opens on the screen and every shop is SUCKED out of the cloud along spiral arcs into the phone; the cloud pops.
+       · 3.52 / 4.17 / 5.01 / 5.45 "KIRANA · SABZI · MEDICAL · KAPDE": a finger taps the screen and a fat 3D category chip
+         bursts OUT of the phone for each word (kirana shop, veg basket, medical cross, clothes) and docks around it. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #fff4e4; font-family: Inter, sans-serif; }
+    #e-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #e-paper { position: absolute; inset: -60px; background-color: #fff4e4; background-image: radial-gradient(rgba(255,122,26,.22) 3px, transparent 3.5px); background-size: 46px 46px; }
+    #e-cloud { position: absolute; left: 60px; top: 230px; width: 960px; height: 900px; z-index: 10; opacity: 0; }
+    #e-cloud svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .e-puff { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 10px 0 #f1d9bd, 0 24px 40px rgba(120,60,0,.15); z-index: 9; opacity: 0; }
+    .e-shop { position: absolute; width: 230px; height: 230px; z-index: 20; opacity: 0; transform-origin: 50% 90%; }
+    .e-shop img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 10px rgba(120,60,0,.25)); }
+    #e-phw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 40; }
+    .e-chip { position: absolute; z-index: 60; opacity: 0; height: 150px; padding: 0 40px 0 24px; border-radius: 75px; display: flex; align-items: center; gap: 18px; white-space: nowrap; font: 900 64px Inter; color: #fff; letter-spacing: -.02em; }
+    .e-chip i { width: 112px; height: 112px; border-radius: 56px; background: #fff; display: grid; place-items: center; font-style: normal; font-size: 64px; overflow: hidden; }
+    .e-chip i img { width: 96px; height: 96px; object-fit: contain; }
+    #e-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 50; pointer-events: none; }
+    #e-fx { position: absolute; inset: 0; z-index: 80; pointer-events: none; }
+    #e-head { position: absolute; left: 0; right: 0; top: 110px; z-index: 70; text-align: center; font: 900 74px Inter; color: #2a1405; letter-spacing: -.02em; white-space: nowrap; opacity: 0; }
+    #e-head b { color: #ff7a1a; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+    <div id="e-cam">
+      <div id="e-paper"></div>
+      <div class="e-puff" id="e-p1" style="left:300px;top:1180px;width:60px;height:60px"></div>
+      <div class="e-puff" id="e-p2" style="left:350px;top:1090px;width:90px;height:90px"></div>
+      <div class="e-puff" id="e-p3" style="left:420px;top:980px;width:120px;height:120px"></div>
+      <div id="e-cloud"><svg viewBox="0 0 960 900"><path id="e-blob" fill="#ffffff" stroke="#f1d9bd" stroke-width="8"/></svg></div>
+      <div id="e-shops"></div>
+      <div id="e-phw"></div>
+      <canvas id="e-cv" width="1080" height="1920"></canvas>
+      <div id="e-chips"></div>
+      <div id="e-head">poora shehar, <b>ek app</b> mein</div>
+      <div id="e-fx"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#e-cam'), fxl = $('#e-fx');
+      const DUR = 6.2;
+      const T = { socho: 0.136, shehar: 0.936, ki: 1.227, saari: 1.518, dukaanein: 1.809, ek: 2.573, app: 2.791, mein: 2.936, kirana: 3.518, sabzi: 4.173, medical: 5.009, kapde: 5.445 };
+      const { clamp, lerp, R } = U5, E = (n) => gsap.parseEase(n);
+      const c = $('#e-cv').getContext('2d');
+      const SLAM = T.ek - 0.08, SUCK = T.app - 0.02, POPC = T.mein + 0.25;
+
+      // ---------------------------------------------------------------- mascot thinking
+      const me = U5.mascot(root, ['m-chin', 'm-wow'], { left: 40, top: 1160, w: 400, h: 620, z: 30 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const out = E('power3.in')(clamp((lt - (SLAM - 0.25)) / 0.3));
+        if (out >= 1) { me.hide(); return; }
+        const inn = E('back.out(1.8)')(clamp(lt / 0.35));
+        gsap.set(me.el, { y: lerp(600, 0, inn) + out * 700, x: out * -200, rotation: Math.sin(lt * 2.2) * 2 - out * 20 });
+        me.show(lt < T.dukaanein ? 'm-chin' : 'm-wow', lt < T.dukaanein ? clamp(lt / 0.3) : clamp((lt - T.dukaanein) / 0.25));
+      });
+
+      // ---------------------------------------------------------------- thought puffs + the wobbly cloud
+      [['#e-p1', T.socho + 0.1], ['#e-p2', T.socho + 0.25], ['#e-p3', T.socho + 0.4]].forEach(([id, t0]) => {
+        MK.drive(tl, 0, DUR, (lt) => {
+          const k = E('back.out(3)')(clamp((lt - t0) / 0.25)), out = clamp((lt - POPC) / 0.15);
+          gsap.set(id, { opacity: lt < t0 ? 0 : 1 - out, scale: k * (1 - out) + Math.sin(lt * 4) * 0.03, y: Math.sin(lt * 3 + t0 * 9) * 8 });
+        });
+      });
+      const blob = $('#e-blob');
+      const blobPath = (inf, lt) => {
+        const n = 14, cx = 480, cy = 450, pts = [];
+        for (let i = 0; i < n; i++) { const a = (i / n) * 6.283, wob = 1 + 0.05 * Math.sin(lt * 3 + i * 1.7); const bump = i % 2 ? 0.86 : 1.02; pts.push([cx + Math.cos(a) * 440 * inf * bump * wob, cy + Math.sin(a) * 400 * inf * bump * wob]); }
+        let d = `M ${pts[0][0]} ${pts[0][1]}`;
+        for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, a = Math.atan2(my - cy, mx - cx); d += ` Q ${mx + Math.cos(a) * 70 * inf} ${my + Math.sin(a) * 70 * inf} ${q[0]} ${q[1]}`; }
+        return d + ' Z';
+      };
+      const CL = T.socho + 0.5;
+      MK.drive(tl, 0, DUR, (lt) => {
+        const k = lt < CL ? 0 : E('elastic.out(1, 0.5)')(clamp((lt - CL) / 0.6));
+        const pop = clamp((lt - POPC) / 0.18);
+        gsap.set('#e-cloud', { opacity: lt < CL || pop >= 1 ? 0 : 1 - pop });
+        blob.setAttribute('d', blobPath(Math.max(0.01, k * (1 + pop * 0.3)), lt));
+      });
+
+      // ---------------------------------------------------------------- twelve shops pop into the cloud, then get sucked in
+      const SH = ['kirana', 'medical', 'fashion', 'bakery', 'electronics', 'mithai', 'mobile', 'saree', 'stationery', 'hardware', 'gym', 'med24'];
+      const host = $('#e-shops');
+      const slots = SH.map((k, i) => { const col = i % 4, row = Math.floor(i / 4); return [150 + col * 200 + (row % 2) * 40, 440 + row * 220]; });
+      const shops = SH.map((k, i) => { const d = document.createElement('div'); d.className = 'e-shop'; d.innerHTML = `<img src="assets/gen/sh-${k}.png"/>`; host.appendChild(d); return d; });
+      const PHC = [540, 1050]; // phone screen centre (target of the vortex)
+      shops.forEach((el, i) => {
+        const t0 = T.shehar + 0.05 + i * 0.085, [sx, sy] = slots[i], ts = SUCK + i * 0.03;
+        MK.drive(tl, 0, DUR, (lt) => {
+          if (lt < t0) { gsap.set(el, { opacity: 0 }); return; }
+          const q = lt - t0, f = clamp(q / 0.3);
+          let x = sx - 115, y = sy - 115, s = E('back.out(2.4)')(f) * 0.9, r = Math.sin(q * 3 + i) * 3, op = 1;
+          const sq = q > 0.12 && q < 0.4 ? Math.sin((q - 0.12) / 0.28 * Math.PI) * 0.1 : 0;
+          if (lt > ts) {
+            const u = E('power2.in')(clamp((lt - ts) / 0.42));
+            const ang = Math.atan2(sy - PHC[1], sx - PHC[0]) + u * 3.2, dist = Math.hypot(sx - PHC[0], sy - PHC[1]) * (1 - u);
+            x = PHC[0] + Math.cos(ang) * dist - 115; y = PHC[1] + Math.sin(ang) * dist - 115; s = 0.9 * (1 - u * 0.95); r = u * 540; op = u > 0.97 ? 0 : 1;
+          }
+          gsap.set(el, { opacity: op, x, y, scale: s, scaleY: s * (1 - sq), rotation: r });
+        });
+      });
+
+      // ---------------------------------------------------------------- the phone slams up with the customer home screen
+      const { ph } = APP.phoneWith($('#e-phw'), APP.uHome(), { left: 340, top: 640, w: 400, h: 820, r: 60, b: 13, depth: 20 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < SLAM) { gsap.set('#e-phw', { opacity: 0 }); return; }
+        const q = lt - SLAM, f = clamp(q / 0.22);
+        let y = lerp(1300, 0, E('power4.in')(f)), s = 1, r = lerp(14, 0, f);
+        if (q > 0.22) { const k = q - 0.22; s = 1 + 0.06 * Math.exp(-k * 8) * Math.cos(k * 30); r = Math.sin(k * 2) * 1.5; y = Math.sin(k * 1.6) * 10; }
+        // suction recoil + a tap squash on every category word
+        const suck = lt > SUCK && lt < POPC ? Math.sin((lt - SUCK) * 30) * 0.012 : 0;
+        let tap = 0; [T.kirana, T.sabzi, T.medical, T.kapde].forEach((t) => { if (lt > t && lt < t + 0.3) tap = Math.sin((lt - t) / 0.3 * Math.PI) * 0.035; });
+        gsap.set('#e-phw', { opacity: 1, y, scale: s + suck - tap, rotation: r, transformOrigin: '540px 1050px' });
+        ph.setTilt(Math.sin(lt * 0.9) * 6, Math.sin(lt * 0.7) * 10);
+      });
+      FX.shock(tl, root, 540, 1200, SLAM + 0.22, { n: 2, color: 'rgba(255,122,26,.7)', size: 1200, dur: 0.6 });
+      FX.kick(tl, cam, SLAM + 0.22, { s: 1.04, r: 1, dur: 0.4 });
+      tl.fromTo('#e-head', { opacity: 0, y: -60, scale: 1.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, T.mein);
+
+      // ---------------------------------------------------------------- finger taps + category chips burst out of the phone
+      const f = FX.finger(fxl, { size: 200, z: 90 });
+      const CH = [['Kirana', '#ff7a1a', '<img src="assets/gen/sh-kirana.png"/>', T.kirana, [60, 400]], ['Sabzi', '#2fb36b', '🥬', T.sabzi, [590, 450]], ['Medical', '#12a26a', '<img src="assets/gen/sh-medical.png"/>', T.medical, [30, 1430]], ['Kapde', '#8b45e8', '<img src="assets/gen/sh-fashion.png"/>', T.kapde, [600, 1460]]];
+      CH.forEach(([name, col, ic, t0, [tx, ty]], i) => {
+        const d = document.createElement('div'); d.className = 'e-chip'; d.style.background = `linear-gradient(160deg, ${col}, ${col}cc)`; d.style.boxShadow = `0 14px 0 ${col}88, 0 30px 40px rgba(80,40,0,.25)`;
+        d.innerHTML = `<i>${ic}</i>${name}`; $('#e-chips').appendChild(d);
+        FX.press(tl, f, 540 + (i % 2 ? 80 : -80), 1000 + (i > 1 ? 160 : 0), t0 - 0.2, { from: [380, 600], dur: 0.2, hold: 0.06, out: [420, 700], size: 200 });
+        MK.drive(tl, 0, DUR, (lt) => {
+          if (lt < t0) { gsap.set(d, { opacity: 0 }); return; }
+          const q = lt - t0, u = clamp(q / 0.38);
+          const [x, y] = FX.arcPt(380, 1000, tx, ty, 260, E('power2.out')(u));
+          let s = lerp(0.2, 1, E('back.out(2)')(u)), r = (1 - u) * (i % 2 ? 40 : -40);
+          if (q > 0.38) { const k = q - 0.38; s = 1 + Math.sin(k * 20) * 0.05 * Math.exp(-k * 6); r = Math.sin(k * 2 + i) * 3; }
+          gsap.set(d, { opacity: 1, x, y: y + Math.sin(lt * 2 + i) * 8, scale: s, rotation: r });
+        });
+        FX.shock(tl, root, tx + 200, ty + 75, t0 + 0.38, { n: 1, color: col, size: 500, dur: 0.45, width: 8 });
+      });
+
+      // ---------------------------------------------------------------- canvas: delivery dots inside the cloud, vortex, grain
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        if (lt > T.dukaanein && lt < SUCK) {
+          for (let k = 0; k < 10; k++) {
+            const r = R(40 + k), a = Math.floor(r() * 12), b = Math.floor(r() * 12), p = ((lt - T.dukaanein) * (0.8 + r()) + r()) % 1;
+            const [x, y] = FX.arcPt(slots[a][0], slots[a][1], slots[b][0], slots[b][1], 80, p);
+            c.fillStyle = '#ff7a1a'; c.beginPath(); c.arc(x, y, 9, 0, 6.283); c.fill();
+            c.strokeStyle = 'rgba(255,122,26,.35)'; c.setLineDash([8, 10]); c.lineWidth = 4; c.beginPath(); c.moveTo(slots[a][0], slots[a][1]); c.quadraticCurveTo((slots[a][0] + slots[b][0]) / 2, Math.min(slots[a][1], slots[b][1]) - 80, slots[b][0], slots[b][1]); c.stroke(); c.setLineDash([]);
+          }
+        }
+        if (lt > SUCK - 0.05 && lt < POPC + 0.3) {
+          const q = clamp((lt - SUCK + 0.05) / 0.4), fade = 1 - clamp((lt - POPC) / 0.3);
+          for (let i = 0; i < 5; i++) { c.strokeStyle = `rgba(255,122,26,${(0.5 * fade).toFixed(2)})`; c.lineWidth = 6; c.beginPath(); for (let a = 0; a < 12.5; a += 0.2) { const rr = (a * 20 + ((lt * 300 + i * 80) % 80)) * q; const x = PHC[0] + Math.cos(a + i * 1.25 + lt * 6) * rr, y = PHC[1] + Math.sin(a + i * 1.25 + lt * 6) * rr * 0.9; if (a === 0) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke(); }
+        }
+        FX.grain(c, 1080, 1920, Math.floor(lt * 24) + 17, 0.035, 400);
+      });
+      window.__timelines['s05'] = tl;
+    })();
+  </script>
+</template>

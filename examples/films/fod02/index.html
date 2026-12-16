@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/js/motion-kit.js"></script>
+    <script src="assets/js/mk-type.js"></script>
+    <script src="assets/js/mk-shape.js"></script>
+    <script src="assets/js/mk-camera.js"></script>
+    <script src="assets/js/mk-physics.js"></script>
+    <script src="assets/js/mk-data.js"></script>
+    <script src="assets/js/mk-ui.js"></script>
+    <script src="assets/js/mk-vfx.js"></script>
+    <script src="assets/js/r01-app.js"></script>
+    <script src="assets/js/r01-fx.js"></script>
+    <script src="assets/js/u01-app.js"></script>
+    <script src="assets/js/u01-fx.js"></script>
+    <script src="assets/js/u02-app.js"></script>
+    <script src="assets/js/u02-fx.js"></script>
+    <script src="assets/js/u03-fx.js"></script>
+    <script src="assets/js/u05-fx.js"></script>
+    <script src="assets/js/grc-fx.js"></script>
+    <script src="assets/js/grc-app.js"></script>
+    <script src="assets/js/three.bundle.js"></script>
+    <script src="assets/js/font-poppins.js"></script>
+    <script src="assets/js/g3-data.js"></script>
+    <script src="assets/js/g3-core.js"></script>
+    <script src="assets/js/g3-ink.js"></script>
+    <script src="assets/js/g3-cast.js"></script>
+    <script src="assets/js/f2-core.js"></script>
+    <script src="assets/js/f2-kit.js"></script>
+    <script src="assets/js/f2-kit2.js"></script>
+    <script src="assets/js/f2-kit3.js"></script>
+    <script src="assets/js/f2-cast.js"></script>
+    <script src="assets/js/f2-ui.js"></script>
+    <script src="assets/js/f2-draw.js"></script>
+    <script src="assets/js/f2-boot.js"></script>
+    <style>
+      @font-face { font-family: 'JB Mono'; src: url('assets/fonts/JetBrainsMono-Bold.ttf'); font-weight: 700; }
+      @font-face { font-family: 'Poppins ExtraBold'; src: url('assets/fonts/Poppins-ExtraBold.ttf'); font-weight: 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; font-family: Inter, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="104.8" data-width="1080" data-height="1920">
+      <div id="s01" style="z-index:2" data-composition-id="s01" data-composition-src="compositions/s01.html" data-start="0" data-duration="2.02" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s02" style="z-index:2" data-composition-id="s02" data-composition-src="compositions/s02.html" data-start="2.02" data-duration="1.78" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s03" style="z-index:2" data-composition-id="s03" data-composition-src="compositions/s03.html" data-start="3.8" data-duration="1.42" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s04" style="z-index:2" data-composition-id="s04" data-composition-src="compositions/s04.html" data-start="5.22" data-duration="3.1" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s05" style="z-index:2" data-composition-id="s05" data-composition-src="compositions/s05.html" data-start="8.32" data-duration="3.7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s06" style="z-index:2" data-composition-id="s06" data-composition-src="compositions/s06.html" data-start="12.02" data-duration="1.44" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s07" style="z-index:2" data-composition-id="s07" data-composition-src="compositions/s07.html" data-start="13.46" data-duration="2.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s08" style="z-index:2" data-composition-id="s08" data-composition-src="compositions/s08.html" data-start="15.86" data-duration="2.28" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s09" style="z-index:2" data-composition-id="s09" data-composition-src="compositions/s09.html" data-start="18.14" data-duration="2.82" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s10" style="z-index:2" data-composition-id="s10" data-composition-src="compositions/s10.html" data-start="20.96" data-duration="4.02" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s11" style="z-index:2" data-composition-id="s11" data-composition-src="compositions/s11.html" data-start="24.98" data-duration="3.48" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s12" style="z-index:2" data-composition-id="s12" data-composition-src="compositions/s12.html" data-start="28.46" data-duration="2.84" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s13" style="z-index:2" data-composition-id="s13" data-composition-src="compositions/s13.html" data-start="31.3" data-duration="4.28" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s14" style="z-index:2" data-composition-id="s14" data-composition-src="compositions/s14.html" data-start="35.58" data-duration="3.64" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s15" style="z-index:2" data-composition-id="s15" data-composition-src="compositions/s15.html" data-start="39.22" data-duration="1.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s16" style="z-index:2" data-composition-id="s16" data-composition-src="compositions/s16.html" data-start="40.62" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s17" style="z-index:2" data-composition-id="s17" data-composition-src="compositions/s17.html" data-start="44.22" data-duration="4.02" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s18" style="z-index:2" data-composition-id="s18" data-composition-src="compositions/s18.html" data-start="48.24" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s19" style="z-index:2" data-composition-id="s19" data-composition-src="compositions/s19.html" data-start="50.84" data-duration="1.72" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s20" style="z-index:2" data-composition-id="s20" data-composition-src="compositions/s20.html" data-start="52.56" data-duration="4.04" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s21" style="z-index:2" data-composition-id="s21" data-composition-src="compositions/s21.html" data-start="56.6" data-duration="4.58" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s22" style="z-index:2" data-composition-id="s22" data-composition-src="compositions/s22.html" data-start="61.18" data-duration="3.72" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s23" style="z-index:2" data-composition-id="s23" data-composition-src="compositions/s23.html" data-start="64.9" data-duration="4.12" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s24" style="z-index:2" data-composition-id="s24" data-composition-src="compositions/s24.html" data-start="69.02" data-duration="4.1" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s25" style="z-index:2" data-composition-id="s25" data-composition-src="compositions/s25.html" data-start="73.12" data-duration="2.04" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s26" style="z-index:2" data-composition-id="s26" data-composition-src="compositions/s26.html" data-start="75.16" data-duration="5.42" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s27" style="z-index:2" data-composition-id="s27" data-composition-src="compositions/s27.html" data-start="80.58" data-duration="2.34" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s28" style="z-index:2" data-composition-id="s28" data-composition-src="compositions/s28.html" data-start="82.92" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s29" style="z-index:2" data-composition-id="s29" data-composition-src="compositions/s29.html" data-start="85.52" data-duration="4.54" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s30" style="z-index:2" data-composition-id="s30" data-composition-src="compositions/s30.html" data-start="90.06" data-duration="3.38" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s31" style="z-index:2" data-composition-id="s31" data-composition-src="compositions/s31.html" data-start="93.44" data-duration="2.96" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s32" style="z-index:2" data-composition-id="s32" data-composition-src="compositions/s32.html" data-start="96.4" data-duration="3.06" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s33" style="z-index:2" data-composition-id="s33" data-composition-src="compositions/s33.html" data-start="99.46" data-duration="5.34" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="fx" style="z-index:15" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" data-duration="104.8" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="caps" style="z-index:30" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="104.8" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="voice" class="clip" src="assets/audio/voice.mp3" data-start="0" data-duration="102.191" data-track-index="10" data-volume="1"></audio>
+      <audio id="bed" class="clip" src="assets/music/bed.mp3" data-start="0" data-duration="104.8" data-track-index="11" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

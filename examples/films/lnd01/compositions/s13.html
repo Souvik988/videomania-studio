@@ -1,0 +1,172 @@
+<template>
+  <!-- s13 · 59.08–68.35 · "Aur ek rider, ek chakkar mein... pickup bhi, drop bhi. Aath order, aath trip nahi... do round.
+                            Hamare hisaab se, delivery kharcha... lagbhag ek-tihaai kam."
+       Style: ARCADE ROUTE MAP (neon grid, top-down) → SPLIT-SCREEN SHOWDOWN → BAR-CHART CHOP.
+       · 0.12 "AUR EK RIDER": a rider rolls out of the Shotlin hub; eight homes light up around the city.
+       · 1.06 "EK CHAKKAR MEIN… PICKUP BHI, DROP BHI": one closed loop draws itself through four homes; the rider runs
+         it; at every stop a chip pops — ↑ PICK (teal) / ↓ DROP (coral) — alternating, with a ping ring.
+       · 3.42 "AATH ORDER, AATH TRIP NAHI": the frame splits: left PURANA — eight separate out-and-back trips fire one
+         after another, a trip counter races 1→8, "8 TRIP"; on "nahi" it gets a red X.
+       · 5.08 "DO ROUND": right NAYA — two clean loops draw, "2 ROUND" glows.
+       · 5.96 "HAMARE HISAAB SE, DELIVERY KHARCHA…": cut to a bar chart: ₹480 (8 trips) vs ₹300 (2 rounds); a blade
+         slices the top third off the tall bar, the chunk falls, "≈ ⅓ KAM" slams in 3D; a small "example" note. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #070716; font-family: Inter, sans-serif; }
+    #n-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #n-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #n-rider { position: absolute; left: 0; top: 0; width: 150px; height: 166px; z-index: 10; opacity: 0; margin: -120px 0 0 -75px; }
+    #n-rider img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0,0,0,.6)); }
+    #n-head { position: absolute; left: 0; width: 1080px; top: 150px; z-index: 20; text-align: center; }
+    .n-tag { position: absolute; z-index: 21; padding: 8px 22px; border-radius: 14px; font: 900 44px 'JB Mono', monospace; white-space: nowrap; opacity: 0; }
+    #n-l { left: 90px; top: 380px; background: #ff5a4e; color: #fff; box-shadow: 0 8px 0 #8a1a10; }
+    #n-r { left: 620px; top: 380px; background: #14c8c0; color: #03252b; box-shadow: 0 8px 0 #07666f; }
+    .n-cost { position: absolute; z-index: 21; width: 540px; text-align: center; font: 900 54px 'JB Mono', monospace; opacity: 0; top: 1420px; white-space: nowrap; }
+    #n-chart { position: absolute; inset: 0; z-index: 30; opacity: 0; }
+    .n-bar { position: absolute; bottom: 560px; width: 300px; border-radius: 20px 20px 0 0; transform-origin: 50% 100%; }
+    #n-b1 { left: 150px; height: 900px; background: linear-gradient(180deg, #ff8a7a, #ff5a4e); box-shadow: 14px 0 0 #a8301f; }
+    #n-b2 { left: 630px; height: 562px; background: linear-gradient(180deg, #3fe3d9, #14c8c0); box-shadow: 14px 0 0 #07666f; }
+    #n-chunk { position: absolute; left: 150px; width: 300px; height: 338px; bottom: 1122px; background: linear-gradient(180deg, #ff8a7a, #ff6a5a); border-radius: 20px 20px 0 0; box-shadow: 14px 0 0 #a8301f; z-index: 2; }
+    .n-bl { position: absolute; width: 300px; text-align: center; font: 900 64px 'JB Mono', monospace; color: #fff; }
+    .n-bx { position: absolute; width: 300px; text-align: center; font: 800 34px Inter; color: #aab; top: 1380px; white-space: nowrap; }
+    #n-base { position: absolute; left: 80px; right: 80px; top: 1358px; height: 8px; background: #fff; border-radius: 4px; }
+    #n-ex { position: absolute; right: 70px; top: 1450px; font: 700 28px Inter; color: #8a8aa8; font-style: italic; }
+    #n-third { position: absolute; left: 0; width: 1080px; top: 330px; z-index: 40; text-align: center; }
+    #n-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1080" data-height="1920">
+    <div id="n-cam">
+      <canvas id="n-cv" width="1080" height="1920"></canvas>
+      <div id="n-rider"><img src="assets/gen/rider.png" /></div>
+      <div class="n-tag" id="n-l">PURANA</div><div class="n-tag" id="n-r">SHOTLIN</div>
+      <div class="n-cost" id="n-c1" style="left:0;color:#ff8a7a">8 TRIP</div><div class="n-cost" id="n-c2" style="left:540px;color:#3fe3d9">2 ROUND</div>
+      <div id="n-chart"><div id="n-base"></div>
+        <div class="n-bar" id="n-b1"></div><div class="n-bl" style="left:150px;top:0" id="n-v1">₹480</div>
+        <div id="n-chunk"></div>
+        <div class="n-bar" id="n-b2"></div><div class="n-bl" style="left:630px;top:0" id="n-v2">₹300</div>
+        <div class="n-bx" style="left:150px">8 trips × ₹60</div><div class="n-bx" style="left:630px">2 rounds × ₹150</div>
+        <div id="n-ex">*example</div></div>
+      <div id="n-head"></div>
+      <div id="n-third"></div>
+    </div>
+    <div id="n-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#n-cam');
+      const DUR = 9.27;
+      const T = { aur: 0.12, ek: 0.18, rider: 0.48, ek2: 1.06, chakkar: 1.18, mein: 1.54, pickup: 1.9, bhi: 2.26, drop: 2.72, bhi2: 2.82, aath: 3.42, order: 3.62, aath2: 4.08, trip: 4.26, nahi: 4.4, do: 5.08, round: 5.18, hamare: 5.96, hisaab: 6.2, se: 6.64, delivery: 6.96, kharcha: 7.26, lagbhag: 7.9, tihaai: 8.41, kam: 8.92 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#n-cv').getContext('2d');
+      const SPLIT = T.aath - 0.1, CHART = T.hamare - 0.1, CHOP = T.tihaai - 0.15;
+
+      // ---------------------------------------------------------------- the map model (unit coords around a hub)
+      const STOPS = Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * 6.283 - Math.PI / 2 + 0.2, r = 1 + (i % 2) * 0.18; return { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.9, pick: i % 2 === 0 }; });
+      const loopPts = (ids) => [[0, 0], ...ids.map((i) => [STOPS[i].x, STOPS[i].y]), [0, 0]];
+      const along = (pts, k) => { const seg = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); tot += d; } let s = k * tot; for (let i = 0; i < seg.length; i++) { if (s <= seg[i]) { const t = s / seg[i]; return [lerp(pts[i][0], pts[i + 1][0], t), lerp(pts[i][1], pts[i + 1][1], t), i]; } s -= seg[i]; } return [pts[pts.length - 1][0], pts[pts.length - 1][1], seg.length - 1]; };
+      const L1 = loopPts([0, 1, 2, 3]), L2 = loopPts([4, 5, 6, 7]);
+
+      // draw one map (cx, cy, scale s); mode 'single' | 'trips' | 'loops'; k = progress
+      const drawMap = (lt, cx, cy, s, mode, k, tint = '#14c8c0') => {
+        const X = (p) => cx + p[0] * s, Y = (p) => cy + p[1] * s;
+        // arcade grid
+        c.save(); c.beginPath(); c.rect(cx - s * 1.6, cy - s * 1.5, s * 3.2, s * 3); c.clip();
+        c.strokeStyle = 'rgba(138,108,255,.22)'; c.lineWidth = 2; const g = s * 0.25;
+        for (let x = cx - s * 1.6; x < cx + s * 1.6; x += g) { c.beginPath(); c.moveTo(x, cy - s * 1.5); c.lineTo(x, cy + s * 1.5); c.stroke(); }
+        for (let y = cy - s * 1.5; y < cy + s * 1.5; y += g) { c.beginPath(); c.moveTo(cx - s * 1.6, y); c.lineTo(cx + s * 1.6, y); c.stroke(); }
+        c.restore();
+        c.lineCap = 'round'; c.lineJoin = 'round';
+        const path = (pts, upto, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.shadowColor = col; c.shadowBlur = 18; c.beginPath(); const end = along(pts, upto); c.moveTo(X(pts[0]), Y(pts[0])); for (let i = 1; i <= end[2]; i++) c.lineTo(X(pts[i]), Y(pts[i])); c.lineTo(X(end), Y(end)); c.stroke(); c.shadowBlur = 0; return end; };
+        let rider = null;
+        if (mode === 'single') { const e = path(L1, k, tint, 10); rider = [X(e), Y(e)]; }
+        if (mode === 'trips') { const n = Math.min(8, k * 8), cur = Math.floor(n), f = n - cur;
+          for (let i = 0; i < 8; i++) { if (i > cur) break; const st = STOPS[i], kk = i < cur ? 1 : f; const tp = [[0, 0], [st.x, st.y], [0, 0]]; const e = path(tp, kk, '#ff5a4e', 7); if (i === cur) rider = [X(e), Y(e)]; } }
+        if (mode === 'loops') { const a = clamp(k * 2), b = clamp(k * 2 - 1); const e1 = path(L1, a, tint, 9); let e = e1; if (b > 0) e = path(L2, b, '#7dffb0', 9); rider = [X(e), Y(e)]; }
+        // homes
+        STOPS.forEach((st, i) => { const x = X([st.x, st.y]), y = Y([st.x, st.y]), on = clamp((lt - T.rider - i * 0.05) / 0.2); if (on <= 0) return; c.save(); c.translate(x, y); c.scale(on * s / 330, on * s / 330); c.fillStyle = '#1b1b3a'; c.strokeStyle = '#ffd23f'; c.lineWidth = 4; c.beginPath(); c.moveTo(-26, -6); c.lineTo(0, -32); c.lineTo(26, -6); c.lineTo(26, 24); c.lineTo(-26, 24); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#ffd23f'; c.fillRect(-8, 4, 16, 20); c.restore(); });
+        // hub
+        c.save(); c.translate(cx, cy); const hs = s / 330; c.scale(hs, hs); c.fillStyle = '#14c8c0'; c.beginPath(); c.arc(0, 0, 40, 0, 6.283); c.fill(); c.strokeStyle = `rgba(63,227,217,${1 - ((lt * 1.5) % 1)})`; c.lineWidth = 4; c.beginPath(); c.arc(0, 0, 40 + ((lt * 1.5) % 1) * 60, 0, 6.283); c.stroke(); c.fillStyle = '#03252b'; c.font = '900 30px Inter'; c.textAlign = 'center'; c.fillText('S', 0, 11); c.restore();
+        return rider;
+      };
+
+      // ---------------------------------------------------------------- phase A + B drawing, rider, pick/drop chips
+      const RUN0 = T.chakkar, RUN1 = T.aath - 0.15;
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.fillStyle = '#070716'; c.fillRect(0, 0, 1080, 1920);
+        let rp = null;
+        if (lt < SPLIT) {
+          const intro = E('power3.out')(clamp(lt / 0.6));
+          const k = clamp((lt - RUN0) / (RUN1 - RUN0));
+          rp = drawMap(lt, 540, 1010, lerp(250, 330, intro), 'single', k);
+          // pick / drop chips at the four stops of loop 1
+          [0, 1, 2, 3].forEach((i, j) => { const tk = (j + 1) / 5; if (k < tk - 0.02) return; const st = STOPS[i], x = 540 + st.x * 330, y = 1010 + st.y * 330, p = clamp((k - tk + 0.02) * 8);
+            c.save(); c.translate(x, y - 70); c.scale(E('back.out(3)')(p), E('back.out(3)')(p)); const pick = j % 2 === 0; c.fillStyle = pick ? '#14c8c0' : '#ff5a4e'; c.beginPath(); c.roundRect(-80, -30, 160, 56, 16); c.fill(); c.fillStyle = pick ? '#03252b' : '#fff'; c.font = "900 30px 'JB Mono', monospace"; c.textAlign = 'center'; c.fillText(pick ? '↑ PICK' : '↓ DROP', 0, 9); c.restore();
+            L.ring(c, x, y, clamp((k - tk + 0.02) * 4), { r: 140, col: pick ? '63,227,217' : '255,90,78', w: 6 }); });
+        } else if (lt < CHART) {
+          const sp = E('power3.out')(clamp((lt - SPLIT) / 0.4));
+          // divider
+          c.fillStyle = '#ffffff'; c.fillRect(538, 300, 4, 1600 * sp);
+          drawMap(lt, lerp(540, 270, sp), 1000, lerp(330, 180, sp), 'trips', clamp((lt - T.order) / (T.nahi - T.order)), '#ff5a4e');
+          const r = drawMap(lt, lerp(540, 810, sp), 1000, lerp(330, 180, sp), 'loops', clamp((lt - T.do + 0.1) / 0.75));
+          // red X over the trips map on "nahi"
+          const xk = clamp((lt - T.nahi) / 0.2); if (xk > 0) { c.strokeStyle = '#ff2d3d'; c.lineWidth = 26; c.lineCap = 'round'; c.beginPath(); c.moveTo(80, 780); c.lineTo(80 + 380 * clamp(xk * 2), 780 + 440 * clamp(xk * 2)); c.stroke(); if (xk > 0.5) { c.beginPath(); c.moveTo(460, 780); c.lineTo(460 - 380 * clamp(xk * 2 - 1), 780 + 440 * clamp(xk * 2 - 1)); c.stroke(); } }
+          rp = r;
+        }
+        // the rider sprite follows the route (only in phase A; small in B)
+        if (rp && lt < CHART) gsap.set('#n-rider', { opacity: clamp((lt - T.rider + 0.1) / 0.2), x: rp[0], y: rp[1], scale: lt < SPLIT ? 1 : 0.6, rotation: Math.sin(lt * 18) * 3 }); else gsap.set('#n-rider', { opacity: 0 });
+        // trip counter + labels in phase B
+        const sb = clamp((lt - SPLIT - 0.1) / 0.2) * (1 - clamp((lt - CHART) / 0.15));
+        gsap.set(['#n-l', '#n-r'], { opacity: sb, scale: lerp(0.4, 1, E('back.out(2.6)')(sb)) });
+        const tr = Math.min(8, Math.max(1, Math.ceil(clamp((lt - T.order) / (T.nahi - T.order)) * 8)));
+        $('#n-c1').textContent = `${tr} TRIP${tr > 1 ? 'S' : ''}`;
+        gsap.set('#n-c1', { opacity: clamp((lt - T.order) / 0.1) * (1 - clamp((lt - CHART) / 0.15)), scale: 1 + 0.12 * Math.exp(-((lt - T.order) % ((T.nahi - T.order) / 8)) * 20) });
+        gsap.set('#n-c2', { opacity: clamp((lt - T.round) / 0.15) * (1 - clamp((lt - CHART) / 0.15)), scale: lerp(2, 1, E('power4.in')(clamp((lt - T.round) / 0.15))) });
+      });
+
+      // ---------------------------------------------------------------- phase C: the bar chart and the chop
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - CHART) / 0.25);
+        gsap.set('#n-chart', { opacity: q });
+        const g1 = E('back.out(1.2)')(clamp((lt - T.hisaab) / 0.45)), g2 = E('back.out(1.2)')(clamp((lt - T.delivery) / 0.45));
+        gsap.set('#n-b1', { scaleY: g1 * (lt > CHOP ? 562 / 900 : 1) });
+        gsap.set('#n-b2', { scaleY: g2 });
+        $('#n-v1').textContent = '₹' + Math.round(480 * g1);
+        $('#n-v2').textContent = '₹' + Math.round(300 * clamp(g2));
+        // the cut chunk: invisible until the chop, then it tips and falls off
+        const ch = lt - CHOP;
+        gsap.set('#n-chunk', { opacity: ch > 0 && ch < 1.2 ? 1 : 0, y: ch > 0.1 ? (ch - 0.1) ** 2 * 3000 : 0, x: ch > 0 ? ch * 260 : 0, rotation: ch > 0 ? ch * 70 : 0 });
+        const h1 = 900 * g1 * (lt > CHOP ? 562 / 900 : 1), h2 = 562 * g2;
+        gsap.set('#n-v1', { y: 1920 - 560 - h1 - 90 }); gsap.set('#n-v2', { y: 1920 - 560 - h2 - 90 });
+        if (lt > CHOP) $('#n-v1').textContent = '₹300';
+      });
+      // the blade swipe (canvas on top of everything via a second pass)
+      const bl = L.div($('#n-cam'), '', '', 'position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:35;pointer-events:none');
+      const bcv = document.createElement('canvas'); bcv.width = 1080; bcv.height = 1920; bl.appendChild(bcv); const b = bcv.getContext('2d');
+      MK.drive(tl, 0, DUR, (lt) => {
+        b.clearRect(0, 0, 1080, 1920);
+        const k = clamp((lt - CHOP + 0.12) / 0.14); if (k <= 0 || k >= 1.0 && lt > CHOP + 0.4) return;
+        const y = 1920 - 560 - 562 - 4, x = lerp(-200, 1280, E('power2.in')(k));
+        b.strokeStyle = 'rgba(255,255,255,.95)'; b.lineWidth = 10; b.shadowColor = '#fff'; b.shadowBlur = 30; b.beginPath(); b.moveTo(Math.max(100, x - 500), y); b.lineTo(x, y); b.stroke(); b.shadowBlur = 0;
+        if (lt > CHOP && lt < CHOP + 0.5) { const p = (lt - CHOP) / 0.5; for (let i = 0; i < 24; i++) { const q = R(40 + i), a = -Math.PI * q(), d = p * (100 + q() * 300); b.fillStyle = `rgba(255,138,122,${1 - p})`; b.fillRect(300 + Math.cos(a) * d, y + Math.sin(a) * d, 10, 10); } }
+      });
+      const third = L.word($('#n-third'), '≈ ⅓ KAM', { size: 156, color: '#7dffb0', dark: '#0b5a30', n: 18, step: 1.8 });
+      third.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, scale: 3, y: -200, rotationX: 80, transformPerspective: 800 }, { opacity: 1, scale: 1, y: 0, rotationX: 0, duration: 0.22, ease: 'power4.in', immediateRender: false }, T.kam - 0.18 + i * 0.03));
+
+      // ---------------------------------------------------------------- headlines
+      const HL = [['EK RIDER · EK CHAKKAR', T.ek2 - 0.1, T.pickup - 0.05, '#ffffff', '#3b22b8', 80], ['PICKUP BHI. DROP BHI.', T.pickup, SPLIT - 0.05, '#ffd23f', '#7a5200', 84], ['8 ORDER = 2 ROUND', T.do, CHART - 0.05, '#ffffff', '#3b22b8', 86], ['DELIVERY KHARCHA', T.delivery - 0.2, T.tihaai - 0.2, '#ffffff', '#3b22b8', 96]];
+      HL.forEach(([txt, a, z, col, dk, size]) => { const w = L.word($('#n-head'), txt, { size, color: col, dark: dk, n: 10, step: 1.5 });
+        w.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: 70, rotationX: -90, transformPerspective: 600 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.24, ease: 'back.out(2)', immediateRender: false }, a + i * 0.015));
+        w.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: -40, duration: 0.12 }, z - 0.06 + i * 0.004)); });
+      FX.kick(tl, cam, T.pickup, { s: 1.03, r: -0.6, dur: 0.3 });
+      FX.kick(tl, cam, T.drop, { s: 1.03, r: 0.6, dur: 0.3 });
+      FX.kick(tl, cam, T.nahi + 0.1, { s: 1.06, r: 1.6, dur: 0.4 });
+      FX.kick(tl, cam, T.round, { s: 1.05, r: -1.2, dur: 0.4 });
+      FX.kick(tl, cam, CHOP + 0.02, { s: 1.07, r: 1.5, dur: 0.45 });
+      FX.kick(tl, cam, T.kam, { s: 1.08, r: -2, dur: 0.5 });
+      MK.shake(tl, cam, T.kam, { amp: 14, dur: 0.4, rot: 1 });
+      tl.fromTo('#n-flash', { opacity: 0.5 }, { opacity: 0, duration: 0.12, immediateRender: false }, CHOP);
+      FX.confetti(tl, root, 540, 520, T.kam + 0.05, { n: 70, seed: 9, colors: ['#7dffb0', '#14c8c0', '#ffd23f', '#ffffff'], power: 1500, dur: 0.35 });
+      window.__timelines['s13'] = tl;
+    })();
+  </script>
+</template>

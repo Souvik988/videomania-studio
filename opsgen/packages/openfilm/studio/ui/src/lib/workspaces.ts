@@ -18,11 +18,13 @@ export interface WorkspaceLayout {
 export interface SavedWorkspace { id: string; name: string; layout: WorkspaceLayout }
 export const WORKSPACES_KEY = 'openfilm.workspaces.v2';
 export const LEGACY_WORKSPACES_KEY = 'openfilm.workspaces.v1';
-export const CURRENT_WORKSPACE_KEY = 'openfilm.workspace.current.v2';
+export const CURRENT_WORKSPACE_KEY = 'openfilm.workspace.current.v3';
+/** Claude Editor's left rail (components/LeftRail): the edit's panels wait behind its icons. */
+export const RAIL_WIDTH = 56;
 export const MAX_WORKSPACES = 24;
 export const DEFAULT_WORKSPACE: WorkspaceLayout = {
-  mode: 'edit', tree: null, assets: false, layers: false, timeline: true, inspector: true, chat: true,
-  libraryDock: 'chat', chatSide: 'left', layersSide: 'left', inspectorSide: 'right', timelineEdge: 'bottom',
+  mode: 'edit', tree: null, assets: false, layers: false, timeline: true, inspector: false, chat: false,
+  libraryDock: 'left', chatSide: 'left', layersSide: 'left', inspectorSide: 'right', timelineEdge: 'bottom',
   assetsWidth: 320, libraryHeight: 280, layersWidth: 240, inspectorWidth: 360, timelineHeight: null, chatWidth: 420,
 };
 export const DEFAULT_CANVAS_WORKSPACE: WorkspaceLayout = {
@@ -98,7 +100,7 @@ export function readWorkspaceProfiles(storage: Pick<Storage, 'getItem'>): Worksp
     if (raw?.version === 2) return { edit: readWorkspaceLayout({ ...raw.edit, mode:'edit' }) ?? defaults.edit, canvas: readWorkspaceLayout({ ...raw.canvas, mode:'canvas' }) ?? defaults.canvas };
     const flag = (key: string, fallback: boolean) => { const v = storage.getItem(`openfilm.project.${key}`); return v === null ? fallback : v !== '0'; };
     const size = (key: string, fallback: number) => { const n = Number(storage.getItem(`openfilm.project.${key}`)); return Number.isFinite(n) && n > 0 ? n : fallback; };
-    const legacy = readWorkspaceLayout({ ...defaults.edit, assets: flag('assets', false), layers: flag('layers', false), timeline: flag('timeline', true), inspector: flag('inspector', true),
+    const legacy = readWorkspaceLayout({ ...defaults.edit, assets: flag('assets', false), layers: flag('layers', false), timeline: flag('timeline', true), inspector: flag('inspector', defaults.edit.inspector),
       assetsWidth: size('assetsW', 320), layersWidth: size('layersW', 240), inspectorWidth: size('inspectorW', 360), timelineHeight: storage.getItem('openfilm.project.timelineH') ? size('timelineH', 200) : null });
     return { ...defaults, edit: legacy ?? defaults.edit };
   } catch { return defaults; }
@@ -113,7 +115,9 @@ export function workspaceChatWidth(width: number, preferred: number, min = 340, 
 export function workspaceGeometry(layout: WorkspaceLayout, viewport: { width: number; height: number }, chatWidth = 0) {
   const width = Math.max(0, viewport.width), height = Math.max(0, viewport.height - 32);
   const chat = Math.max(0, Math.min(chatWidth, width));
-  const left = layout.chat && layout.chatSide === 'left' ? chat : 0;
+  const chatLeft = layout.chat && layout.chatSide === 'left' ? chat : 0;
+  const rail = layout.mode === 'edit' && !layout.tree && width - chatLeft >= 400 ? RAIL_WIDTH : 0;
+  const left = chatLeft + rail;
   const right = layout.chat && layout.chatSide === 'right' ? chat : 0;
   const room = Math.max(0, width - left - right);
   const requested = layout.libraryDock;
@@ -125,7 +129,7 @@ export function workspaceGeometry(layout: WorkspaceLayout, viewport: { width: nu
   const w = dock === 'bottom' ? room : libraryWidth;
   const h = dock === 'bottom' ? libraryHeight : height;
   return {
-    dock, responsive: dock !== requested,
+    dock, responsive: dock !== requested, rail: { left: chatLeft, width: rail },
     library: { left: dock === 'right' ? width - right - w : left, top: dock === 'bottom' ? 32 + height - h : 32, width: w, height: h },
     inset: { left: left + (independent && dock === 'left' ? w + 1 : 0), right: right + (independent && dock === 'right' ? w + 1 : 0), bottom: independent && dock === 'bottom' ? h + 1 : 0 },
   };

@@ -12,10 +12,11 @@ directly and follow it step by step.
    engines with `sync`), then `python .claude/skills/videomania/scripts/pocket.py build` once.
 3. For a request like "edit this video" or "make a video about X", run
    `python .claude/skills/videomania/scripts/pocket.py menu "<the request>" --has <footage,voiceover,topic,product>`,
-   show the user the options, and let them pick. Never choose a style silently.
-4. Work the nine crew jobs in order. For each job: open its page, read only the files it lists, write
+   use the options to direct the edit automatically. Show a menu when the person requests alternatives. Honour named styles and record the decisions in the film plan.
+4. Scout before building a new film. Use vm run and its scout checkpoint. When CLI search is unavailable use the active Firecrawl connector, including Instagram reel search, and pass the result to --scout-results. See docs/claude-editor/PRODUCTION.md.
+5. Work the nine crew jobs in order. For each job: open its page, read only the files it lists, write
    the hand-over file, run its check, and go on only when the check passes.
-5. Build from the kits and templates the skill ships with. Write new code only for a film's one
+6. Build from the kits and templates the skill ships with. Write new code only for a film's one
    signature idea. Never judge your own work from the code: render frames and look at them, and run
    the QA scripts.
 
@@ -27,3 +28,9 @@ Setup on Linux or a cloud VM: `bash scripts/cloud-setup.sh`. On Windows or macOS
 
 Pushing: commit to a branch and open a pull request. Don't commit renders, frame dumps or files over
 100 MB (`.gitignore` covers the usual ones). Never commit API keys or `.env` files.
+
+## Order for every video, every model (user rule, no exceptions)
+**Think hardest, every time.** For every line ask what is the hardest, most creative, most physical and realistic motion that can be coded for exactly that line; discard the first idea, build the strongest, then look at your own frames and improve them. The examples are the floor, never the target.
+- "3D stickman" -> use `.claude/skills/3d-stickman/SKILL.md`. Other reels -> `.claude/skills/reel-motion/SKILL.md` and its `references/motion-bible.md` (section 0).
+- The user's corrections in `.claude/skills/3d-stickman/references/user-taste.md` apply to every film.
+- Images: the `gpt-image` MCP server (`generate_image`, `image_status`).

@@ -1,0 +1,191 @@
+<template>
+  <!-- s01 · 0.00–4.30 · "Sasta grocery app bechne wale bahut saare log... app banate hi nahi."   THE HOOK
+       STYLE: INK (ligne-claire riso art: cobalt shadows on salmon, bold contour lines) with real 3D toon phones in it.
+       · 0.00 FRAME ONE is the grin: extreme close-up, the gold tooth glints, "SASTA" slams in; camera rips backwards out of the face.
+       · 0.44 whip-smear into the bazaar lane · 0.50 "GROCERY": the salesman drops in, coat shut, squash, dust, shadow.
+       · 0.92 "APP": the coat FLIES OPEN — speed lines, 14 real 3D phones blast out of the pockets at the lens and swirl round him.
+       · 1.68 / 2.12 / 2.42 "BAHUT · SAARE · LOG": on each word another rank of identical sellers punches up down the lane.
+       · 3.20 "APP": freeze, colour drains to cobalt, one phone takes the frame · 3.38 "BANATE": it spins to its back
+       · 3.80 "HI NAHI": the back cover pops off — inside is EMPTY: cobweb, a moth, "khaali!" in chalk; red stamp slams. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ff7a66; }
+    #s01-bg, #s01-gl, #s01-fg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+    <canvas id="s01-bg" width="1080" height="1920"></canvas>
+    <canvas id="s01-gl" width="1080" height="1920"></canvas>
+    <canvas id="s01-fg" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s01', 4.30, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K; const bg = c('#s01-bg'), fg = c('#s01-fg');
+      const T = { sasta: 0.02, groc: 0.50, app: 0.92, bahut: 1.68, saare: 2.12, log: 2.42, app2: 3.20, ban: 3.34, hi: 3.62, nahi: 3.88 };
+
+      // ------------------------------------------------------------ recoloured sellers (each rank wears another coat), cached once
+      const coats = [0, 150, 285, 200, 330, 95, 40]; const cache = {};
+      const seller = (k) => {
+        if (cache[k]) return cache[k];
+        const im = T3.img('ink-open'); if (!im.ready) return null;
+        const o = document.createElement('canvas'); o.width = 512; o.height = 768; const x = o.getContext('2d');
+        if (coats[k]) x.filter = `hue-rotate(${coats[k]}deg) saturate(.9)`;
+        x.drawImage(im, 0, 0, 512, 768); cache[k] = o; return o;
+      };
+      // the lane in flat cobalt for the freeze
+      let mono = null;
+      const monoLane = () => {
+        const im = T3.img('ink-alley'); if (mono || !im.ready) return mono;
+        mono = document.createElement('canvas'); mono.width = 540; mono.height = 960; const x = mono.getContext('2d');
+        x.filter = 'grayscale(1) contrast(1.2)'; const k = Math.max(540 / im.width, 960 / im.height);
+        x.drawImage(im, 270 - im.width * k / 2, 480 - im.height * k / 2, im.width * k, im.height * k);
+        x.filter = 'none'; x.globalCompositeOperation = 'multiply'; x.fillStyle = '#4a5cc4'; x.fillRect(0, 0, 540, 960); return mono;
+      };
+
+      // ------------------------------------------------------------ 3D: the phones
+      const st = T3.stage(q('#s01-gl'), { fov: 38, exposure: 1.25, vig: 0, grain: 0 }); const S = st.scene;
+      T3.light(S, 'day', { sh: 8 }); st.cam.position.set(0, 0, 14); st.cam.lookAt(0, 0, 0);
+      const ph = [];
+      for (let i = 0; i < 14; i++) { const p = CLONE.phone({ i: 0, toon: true, lite: true, body: 0x1a1630 }); T3.outline(p.body, 0.035, 0x120e1a); S.add(p.g); ph.push(p); }
+
+      // ------------------------------------------------------------ the hollow phone: rim, inside wall, removable back cover
+      const H = new THREE.Group(); S.add(H);
+      const rimM = T3.toon(0x2a2450), W2 = 3.1, H2 = 6.4, DZ = 0.62;
+      [[0, H2 / 2, W2, 0.26], [0, -H2 / 2, W2, 0.26], [-W2 / 2, 0, 0.26, H2], [W2 / 2, 0, 0.26, H2]].forEach(([x, y, w, h]) => {
+        const b = T3.box(w + 0.02, h + 0.26, DZ, 0.1, rimM); T3.at(b, x, y, 0); T3.outline(b, 0.05, 0x120e1a); H.add(b);
+      });
+      const inner = T3.ctex(512, 1024, (x, w, h) => {
+        x.fillStyle = '#1c2a72'; x.fillRect(0, 0, w, h);
+        x.fillStyle = 'rgba(0,0,20,.35)'; x.beginPath(); x.moveTo(0, 0); x.lineTo(w, 0); x.lineTo(w, 180); x.lineTo(150, h); x.lineTo(0, h); x.fill();
+        // cobweb in the corner
+        D2.wob(x, [[0, 0], [190, 210]], 1, { col: '#cfd8ff', w: 5, boil: 0 });
+        D2.wob(x, [[0, 150], [120, 120], [200, 0]], 1, { col: '#cfd8ff', w: 4, boil: 0, seed: 2 });
+        D2.wob(x, [[0, 260], [190, 200], [300, 0]], 1, { col: '#cfd8ff', w: 4, boil: 0, seed: 3 });
+        D2.wob(x, [[0, 80], [70, 70], [100, 0]], 1, { col: '#cfd8ff', w: 4, boil: 0, seed: 4 });
+        // chalk note
+        x.save(); x.translate(256, 560); x.rotate(-0.12); x.font = '700 150px Caveat'; x.textAlign = 'center'; x.fillStyle = '#f2ecff'; x.fillText('khaali!', 0, 0);
+        D2.wob(x, [[-170, 40], [170, 24]], 1, { col: '#ffd23f', w: 10, boil: 0 }); x.restore();
+        D2.wob(x, [[70, 960], [110, 880], [150, 960]], 1, { col: '#cfd8ff', w: 6, boil: 0 });
+      });
+      const inW = T3.plane(W2, H2, new THREE.MeshBasicMaterial({ map: inner.tex, toneMapped: false, side: THREE.DoubleSide }));
+      inW.rotation.y = Math.PI; inW.position.z = 0.12; H.add(inW);
+      const front = CLONE.tex(0); const fr = T3.card(W2 - 0.1, H2 - 0.1, 0.25, new THREE.MeshBasicMaterial({ map: front.tex, toneMapped: false })); fr.position.z = 0.33; H.add(fr);
+      const cover = new THREE.Group(); const cb = T3.box(W2 + 0.2, H2 + 0.2, 0.16, 0.12, T3.toon(0x35c46a)); T3.outline(cb, 0.05, 0x120e1a); cover.add(cb);
+      const cam3 = T3.box(1.1, 1.1, 0.2, 0.2, T3.toon(0x1f7a42)); T3.outline(cam3, 0.04, 0x120e1a); T3.at(cam3, 0.8, 2.3, -0.16); cover.add(cam3);
+      [[0.6, 2.5], [1.0, 2.5], [0.8, 2.1]].forEach(([x, y]) => { const l = T3.cyl(0.17, 0.17, 0.12, T3.toon(0x0f0d1a), 18); l.rotation.x = Math.PI / 2; T3.at(l, x, y, -0.3); cover.add(l); });
+      H.add(cover);
+      const tr = R(21); const rnd = ph.map(() => [tr(), tr(), tr(), tr()]);
+
+      const man = (name, x, y, h, { sx = 1, sy = 1, rot = 0, a = 1 } = {}) => D2.layer(bg, name, { x, y, h, sx, sy, rot, a, ay: 1 });
+      // ranks of sellers: [x, footY, height, coat, appears on]
+      const ranks = [
+        [150, 1600, 900, 1, T.bahut], [930, 1600, 900, 2, T.bahut + 0.07],
+        [330, 1420, 700, 3, T.saare], [760, 1420, 700, 4, T.saare + 0.05], [70, 1400, 640, 5, T.saare + 0.1], [1010, 1400, 640, 6, T.saare + 0.14],
+        [410, 1270, 420, 2, T.log], [680, 1270, 420, 1, T.log + 0.03], [270, 1250, 390, 4, T.log + 0.06], [820, 1250, 390, 3, T.log + 0.09],
+        [470, 1180, 250, 6, T.log + 0.11], [615, 1180, 250, 5, T.log + 0.13],
+      ];
+      const order = [...ranks].sort((a, b) => a[2] - b[2]);
+      const hits = [[T.groc + 0.13, 26], [T.app, 34], [T.bahut, 14], [T.saare, 18], [T.log, 22], [T.app2, 26], [T.nahi + 0.08, 46]];
+
+      return (lt) => {
+        bg.setTransform(1, 0, 0, 1, 0, 0); bg.clearRect(0, 0, 1080, 1920); fg.setTransform(1, 0, 0, 1, 0, 0); fg.clearRect(0, 0, 1080, 1920);
+        const froz = K(lt, T.app2 - 0.04, T.app2 + 0.08);
+        const sh = hits.reduce((a, [t, k]) => { const s = T3.shake(lt, t, k, 0.36); return [a[0] + s[0], a[1] + s[1], a[2] + s[2]]; }, [0, 0, 0]);
+        bg.save(); bg.translate(540 + sh[0], 960 + sh[1]); bg.rotate(sh[2] * 0.0012); bg.translate(-540, -960);
+
+        // ================================================================ A · the grin
+        if (lt < 0.5) {
+          const p = E('power2.out')(clamp(lt / 0.42)), z = lerp(1.5, 1.04, p), smear = K(lt, 0.38, 0.5, 'power2.in');
+          bg.save(); bg.translate(540, 960); bg.scale(1 - smear * 0.55, 1 + smear * 1.5); bg.rotate(lerp(-0.1, 0.015, p)); bg.translate(-540, -960 - smear * 1300);
+          D2.cover(bg, 'ink-face', { z, x: lerp(-150, 0, p), y: lerp(-170, 30, p) }); bg.restore();
+          const g = K(lt, 0.02, 0.16) * (1 - K(lt, 0.2, 0.34)), tx = 735 + lerp(-60, 0, p), ty = lerp(1080, 1218, p);
+          fg.save(); fg.translate(tx, ty); fg.rotate(lt * 5); fg.fillStyle = '#fffbe0'; fg.beginPath();
+          for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = (i % 2 ? 26 : 210) * g; fg.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+          fg.fill(); fg.restore();
+        }
+        // ================================================================ B–D · the lane
+        if (lt >= 0.44) {
+          const inn = E('power3.out')(K(lt, 0.44, 0.62)), push = K(lt, 0.5, 3.2); const z = lerp(1.6, 1.04, inn) + push * 0.16, by = lerp(-900, 0, inn) - push * 14;
+          bg.save(); bg.globalAlpha = K(lt, 0.44, 0.48);
+          if (froz > 0 && monoLane()) { const k = 2 * (1.2 + (lt - 3.2) * 0.1); bg.drawImage(monoLane(), 540 - 270 * k, 960 - 480 * k + by, 540 * k, 960 * k); }
+          else D2.cover(bg, 'ink-alley', { z, x: Math.sin(lt * 1.1) * 18, y: by, rot: Math.sin(lt * 0.9) * 0.012 });
+          if (!froz) { const s = 1 + 0.05 * Math.sin(lt * 16); bg.fillStyle = 'rgba(255,240,160,.28)'; bg.beginPath(); bg.arc(556, 880, 130 * s * (1 + push * 0.1), 0, 7); bg.fill(); }
+          bg.restore();
+          if (lt > T.app && lt < T.app + 0.75) D2.speed(bg, 540, 900, lt, { col: 'rgba(255,245,214,.9)', r0: lerp(260, 900, K(lt, T.app, T.app + 0.75)), n: 80, w: 0.03, a: 1 - K(lt, T.app + 0.4, T.app + 0.75) });
+          // ranks, furthest first
+          order.forEach(([x, y, h, k, t0], i) => {
+            const p = clamp((lt - t0 + 0.05) / 0.3); if (p <= 0) return; const im = seller(k); if (!im) return;
+            const e = E('back.out(2.1)')(p), bob = Math.abs(Math.sin((lt - t0) * 9 + i)) * 12 * (1 - froz), w = h * (2 / 3);
+            bg.save(); bg.translate(x, y + 18); bg.fillStyle = 'rgba(40,40,150,.75)'; bg.beginPath(); bg.ellipse(w * 0.12, 0, Math.max(0, w * 0.4 * e), h * 0.028, 0, 0, 7); bg.fill();
+            bg.translate(0, (1 - e) * 90 - bob); bg.scale(0.75 + 0.25 * e, e); bg.drawImage(im, -w / 2, -h, w, h); bg.restore();
+          });
+          // the hero seller
+          const dr = K(lt, T.groc - 0.04, T.groc + 0.12, 'power3.in'), land = lt - T.groc - 0.12; const sq = land > 0 ? 1 - 0.2 * Math.exp(-9 * land) * Math.cos(land * 30) : 1.12;
+          const bk = E('power3.inOut')(K(lt, T.bahut - 0.12, T.bahut + 0.22)), hs = lerp(1, 0.74, bk), yF = lerp(-300, 1690 - bk * 60, dr), op = K(lt, T.app - 0.03, T.app + 0.2), out = K(lt, T.app2 - 0.05, T.app2 + 0.16, 'power2.in');
+          if (dr > 0 && out < 1) {
+            bg.save(); bg.translate(540, yF + out * 900); bg.fillStyle = 'rgba(40,40,150,.8)'; bg.beginPath(); bg.ellipse(60, 12, 360 * clamp(dr * 1.2), 34, 0, 0, 7); bg.fill(); bg.restore();
+            if (op <= 0) man('ink-closed', 540, yF, 1230, { sx: 2 - sq, sy: sq, rot: Math.sin(lt * 26) * 0.012 * (land > 0.1 ? 1 : 0) });
+            else { const e = E('elastic.out(1.1,.45)')(op); man('ink-open', 540, yF + 10 + out * 900, 1270 * hs, { sx: lerp(0.45, 1, e), sy: lerp(1.12, 1, e) + Math.sin(lt * 9) * 0.008, rot: Math.sin(lt * 3.2) * 0.018 }); }
+          }
+          // landing dust
+          if (land > 0 && land < 0.5) {
+            const r = R(5);
+            for (let i = 0; i < 22; i++) {
+              const s = i % 2 ? 1 : -1, d = land * (500 + r() * 900), k = (1 - land / 0.5) * (18 + r() * 44);
+              bg.fillStyle = r() > 0.4 ? '#ffe9c9' : '#f7b7a0'; bg.strokeStyle = '#16101f'; bg.lineWidth = 5; bg.beginPath(); bg.arc(540 + s * (120 + d), 1680 - r() * 70 - land * 130, k, 0, 7); bg.fill(); bg.stroke();
+            }
+          }
+        }
+        bg.restore();
+
+        // ================================================================ 3D phones: blast out, swirl, scatter past the lens
+        const b = lt - T.app;
+        ph.forEach((p, i) => {
+          const [a1, a2, a3, a4] = rnd[i]; const vis = b > 0 && lt < T.app2 + 0.12; p.g.visible = vis; if (!vis) return;
+          const side = i % 2 ? 1 : -1, row = Math.floor(i / 2), y0 = 3.2 - row * 0.95, go = E('power3.out')(clamp((b - row * 0.012) / 0.55)), an = (i / 14) * 6.283 + lt * 2.3, rad = 4.1 + a1 * 1.1 + K(lt, T.bahut - 0.1, T.bahut + 0.3) * 0.5;
+          const ox = Math.cos(an) * rad * 0.92, oz = Math.sin(an) * rad + 1.2, oy = (a2 - 0.42) * 8.2 + Math.sin(lt * 3 + i) * 0.3;
+          const burst = Math.sin(clamp(b / 0.5) * Math.PI) * 4.4, ex = K(lt, T.app2 - 0.1, T.app2 + 0.12, 'power3.in');
+          p.g.position.set(lerp(side * 2.6, ox, go) * (1 + ex * 3), lerp(y0, oy, go) + ex * 2 * side, lerp(0.2, oz, go) + burst * (0.4 + a3));
+          p.g.rotation.set(Math.sin(lt * 4 + i) * 0.35, lerp(side * 2.4, Math.sin(lt * 2.2 + i) * 0.7, go) + (1 - go) * 6 * side, side * (1 - go) * 2 + (a4 - 0.5) * 0.5);
+          p.g.scale.setScalar(lerp(0.35, (0.95 + a3 * 0.35) * lerp(1, 0.6, K(lt, T.bahut - 0.1, T.bahut + 0.3)), go)); p.set({});
+        });
+        // ---------------------------------------------------------------- the hollow hero phone
+        const hk = K(lt, T.app2 - 0.02, T.app2 + 0.2, 'power3.out'), spin = E('power2.inOut')(K(lt, T.ban - 0.05, T.hi - 0.04)), pop = lt - T.hi; H.visible = hk > 0;
+        if (H.visible) {
+          front.set({}); const jolt = pop > 0 ? Math.exp(-pop * 7) * Math.sin(pop * 46) : 0;
+          H.position.set(0, lerp(-10, 0.65, E('back.out(1.5)')(hk)) + jolt * 0.12, lerp(6, 1.4, hk) + K(lt, T.hi, 4.3) * 0.9);
+          H.rotation.set(0.08 + jolt * 0.1, spin * Math.PI + Math.sin(lt * 3) * 0.1 - (1 - hk) * 2, 0.07 + jolt * 0.06);
+          if (pop > 0) { cover.position.set(-pop * 5, 0.3 + pop * 9, -0.4 - pop * 30); cover.rotation.set(-pop * 5, pop * 2.2, pop * 4); }
+          else { cover.position.set(0, 0, -0.36); cover.rotation.set(0, 0, 0); }
+        }
+        st.render(lt);
+
+        // ================================================================ foreground: lettering, count badge, moth, stamp, grain
+        const sk = clamp((lt + 0.04) / 0.16);
+        if (lt < 0.62) {
+          const ex = K(lt, 0.44, 0.6, 'power3.in');
+          D2.burst(fg, 540, 300 - ex * 700, 330, 520, 18, { fill: '#ffd23f', rot: lt * 0.5, lw: 14, sy: 0.5 });
+          D2.comic(fg, 'SASTA', 540, 370 - ex * 700, 250, { fill: '#e8352b', line: '#16101f', s: lerp(1.12, 1, E('power4.in')(sk)), rot: -0.06 + Math.sin(lt * 40) * 0.012, drop: 0.08 });
+        }
+        if (lt > T.groc - 0.05 && lt < T.app2 + 0.1) {
+          const ex = K(lt, T.app2 - 0.1, T.app2 + 0.08, 'power3.in'), k1 = clamp((lt - T.groc + 0.03) / 0.16), k2 = clamp((lt - T.app + 0.03) / 0.16); fg.save(); fg.translate(0, -ex * 700);
+          D2.comic(fg, 'GROCERY', 540, 225, 176, { fill: '#fff3d6', s: lerp(2.2, 1, E('power4.in')(k1)), rot: -0.035, maxW: 960 });
+          if (k2 > 0) D2.comic(fg, 'APP!', 850, 372, 170, { fill: '#39d36a', s: E('back.out(3)')(k2), rot: 0.09 + Math.sin(lt * 10) * 0.02 });
+          fg.restore();
+        }
+        if (lt > T.bahut && lt < T.app2) {
+          const n = 1 + ranks.filter((r) => lt > r[4]).length, pk = Math.max(...ranks.map((r) => (lt > r[4] ? Math.exp(-(lt - r[4]) * 14) : 0)));
+          D2.burst(fg, 180, 440, 110, 150, 14, { fill: '#e8352b', rot: lt, lw: 10, sy: 1 }); D2.comic(fg, '×' + n, 180, 476, 104, { fill: '#fff', lw: 0.14, s: 1 + pk * 0.45, rot: -0.1 });
+        }
+        // the moth flutters out of the empty phone
+        if (pop > 0.02) {
+          const mx = 560 + Math.sin(pop * 9) * 170 + pop * 260, my = 900 - pop * 900 + Math.cos(pop * 13) * 60, w = 0.35 + Math.abs(Math.sin(lt * 42)) * 0.65;
+          fg.save(); fg.translate(mx, my); fg.rotate(0.3 + Math.sin(pop * 12) * 0.4); fg.strokeStyle = '#16101f'; fg.lineWidth = 7; fg.fillStyle = '#e9dcc0';
+          [-1, 1].forEach((s) => { fg.beginPath(); fg.ellipse(s * 46 * w, -14, 48 * w, 34, s * 0.5, 0, 7); fg.fill(); fg.stroke(); fg.beginPath(); fg.ellipse(s * 32 * w, 28, 30 * w, 22, -s * 0.4, 0, 7); fg.fill(); fg.stroke(); });
+          fg.fillStyle = '#16101f'; fg.beginPath(); fg.ellipse(0, 4, 11, 38, 0, 0, 7); fg.fill(); fg.restore();
+        }
+        if (lt > T.hi - 0.02) D2.stamp(fg, 'BANATE HI NAHI', 540, 1395, clamp((lt - T.nahi + 0.06) / 0.2), { size: 88, col: '#ff3038', rot: -0.07 });
+        if (Math.abs(lt - T.app2) < 0.06) { fg.fillStyle = `rgba(255,255,255,${0.8 * (1 - Math.abs(lt - T.app2) / 0.06)})`; fg.fillRect(0, 0, 1080, 1920); }
+        D2.grainInk(fg, lt, 0.12);
+      };
+    });
+  </script>
+</template>

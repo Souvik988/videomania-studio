@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>OpsGen Rig</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#0d0d0f;--panel:#141417;--line:#26262b;--sub:#8b8b93;--fg:#ececef;--ember:#ff6a3d;--red:#ff3b30;--sel:#0fa596;--key:#ffb48a;--x:#ff5a52;--y:#57d97a;--z:#4f8cff}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ink);color:var(--fg);font:12px/1.35 ui-sans-serif,system-ui,Segoe UI,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+#app{display:grid;grid-template-columns:240px 1fr 280px;grid-template-rows:38px 1fr 210px;height:100vh}
+#top{grid-column:1/4;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+#top b{letter-spacing:.06em;font-size:12px}#top .sp{flex:1}
+.btn{background:#1d1d21;border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer}.btn:hover{border-color:#3a3a42}.btn.on{border-color:var(--ember);color:var(--ember);box-shadow:0 0 10px rgba(255,106,61,.25)}
+.btn.primary{background:var(--ember);border-color:var(--ember);color:#160806;font-weight:600}
+#left,#right{background:var(--panel);overflow:auto;border-right:1px solid var(--line)}#right{border-right:0;border-left:1px solid var(--line)}
+h4{margin:0;padding:8px 10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center}
+h4 .sp{flex:1}
+.row{display:flex;align-items:center;gap:6px;padding:4px 8px;border-bottom:1px solid #1b1b1f;cursor:pointer;user-select:none}
+.row:hover{background:#19191d}.row.sel{background:rgba(15,165,150,.14);box-shadow:inset 2px 0 var(--sel)}
+.row.drop{box-shadow:inset 0 0 0 1px var(--ember)}
+.row .ic{width:16px;text-align:center;color:var(--sub);font-size:11px}.row .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .pw{font-size:10px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+#view{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1a1a1f,#0a0a0b)}
+#holder{position:absolute;left:50%;top:50%;transform-origin:0 0;box-shadow:0 0 0 1px #2c2c33,0 20px 60px rgba(0,0,0,.6)}
+#ov{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#hit{position:absolute;inset:0}
+.prop{display:grid;grid-template-columns:18px 78px 1fr;align-items:center;gap:4px;padding:3px 8px}
+.prop .sw{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);cursor:pointer;font-size:9px;display:grid;place-items:center;color:var(--sub)}
+.prop .sw.on{border-color:var(--ember);color:var(--ember)}
+.prop label{color:var(--sub)}.prop .vals{display:flex;gap:3px}
+.prop input{width:100%;min-width:0;background:#0f0f12;border:1px solid var(--line);border-radius:4px;padding:2px 4px;font-variant-numeric:tabular-nums}
+.prop input.k{border-color:rgba(255,180,138,.55);color:var(--key)}
+.field{padding:4px 8px;display:flex;gap:6px;align-items:center}.field label{color:var(--sub);width:70px}
+.field select,.field input[type=text]{flex:1;background:#0f0f12;border:1px solid var(--line);border-radius:4px;padding:2px 4px}
+#tl{grid-column:1/4;border-top:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:240px 1fr;overflow:hidden}
+#tlh{display:flex;gap:6px;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line);grid-column:1/3}
+#tlnames{overflow:hidden;border-right:1px solid var(--line)}#tlrows{position:relative;overflow:hidden}
+.tln{height:22px;padding:0 10px;display:flex;align-items:center;border-bottom:1px solid #1b1b1f;white-space:nowrap;overflow:hidden}
+.tlr{height:22px;position:relative;border-bottom:1px solid #1b1b1f}
+.bar{position:absolute;top:5px;height:12px;border-radius:3px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.dia{position:absolute;top:6px;width:10px;height:10px;margin-left:-5px;background:var(--key);transform:rotate(45deg);cursor:ew-resize;border:1px solid #0008}
+.dia.sel{background:#fff;box-shadow:0 0 6px var(--ember)}.dia.hold{border-radius:0;background:#ffd166}
+#ph{position:absolute;top:0;bottom:0;width:1px;background:var(--ember);box-shadow:0 0 8px var(--ember);pointer-events:none}
+#ruler{position:relative;height:18px;border-bottom:1px solid var(--line);cursor:col-resize}
+#ruler span{position:absolute;top:2px;font-size:9.5px;color:var(--sub)}
+#time{font-variant-numeric:tabular-nums;color:var(--ember);min-width:70px}
+.hint{color:var(--sub);font-size:11px}
+</style></head><body>
+<div id="app">
+  <div id="top"><b>OPSGEN · RIG</b><span class="hint" id="file"></span><span class="sp"></span>
+    <button class="btn on" data-tool="select" title="Select / move (V)">⬚ Select</button>
+    <button class="btn" data-tool="rotate" title="Rotate (W)">⟳ Rotate</button>
+    <button class="btn" data-tool="anchor" title="Pan behind / anchor point (Y)">✛ Anchor</button>
+    <button class="btn" data-tool="orbit" title="Orbit the camera (C)">◎ Orbit</button>
+    <button class="btn" id="undo" title="Ctrl+Z">↶</button><button class="btn" id="redo" title="Ctrl+Shift+Z">↷</button>
+    <button class="btn primary" id="save">Save</button></div>
+  <div id="left"><h4>Layers<span class="sp"></span>
+      <button class="btn" id="addNull" title="New null object">Null</button><button class="btn" id="addText">Text</button><button class="btn" id="addShape">Shape</button><button class="btn" id="addCam">Cam</button></h4>
+    <div id="layers"></div>
+    <div class="hint" style="padding:8px 10px">Drag a layer onto another to parent it (pick whip). Drag onto the empty space below to unparent. Shift/Ctrl-click selects several.</div></div>
+  <div id="view"><div id="holder"><div id="stage"></div></div><svg id="ov"></svg><div id="hit"></div></div>
+  <div id="right"><h4>Properties</h4><div id="props"><div class="hint" style="padding:10px">Select a layer.</div></div></div>
+  <div id="tl"><div id="tlh"><button class="btn" id="play">▶</button><span id="time">0.00 s</span>
+      <button class="btn" id="kfAdd" title="Keyframe the selection's position, scale, rotation, opacity here">◆ Key</button>
+      <select class="btn" id="easeSel" title="Easing of the selected keyframes"><option value="">ease…</option></select>
+      <button class="btn" id="holdBtn" title="Hold keyframe (toggle)">Hold</button>
+      <button class="btn" id="delKey" title="Delete selected keyframes">✕ Key</button>
+      <span class="sp" style="flex:1"></span><span class="hint">Space play · ←/→ frame · K/J next/prev key · P S R T show props</span></div>
+    <div id="tlnames"><div style="height:18px;border-bottom:1px solid var(--line)"></div><div id="tln"></div></div>
+    <div id="tlrows"><div id="ruler"></div><div id="tlr"></div><div id="ph"></div></div></div>
+</div>
+<script src="/__rig/rig.js"></script>
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+const PROPS = ['anchor', 'position', 'scale', 'rotation', 'opacity', 'blur'];
+const AXES = { anchor: 3, position: 3, scale: 3, rotation: 3, opacity: 1, blur: 1 };
+let doc, rig, t = 0, sel = [], keySel = [], tool = 'select', playing = false, undo = [], redo = [], dirty = false;
+const fps = () => doc.fps || 30;
+
+/* ---------- document helpers ---------- */
+const L = (id) => doc.layers.find((l) => l.id === id);
+const keyed = (v) => v && typeof v === 'object' && !Array.isArray(v) && Array.isArray(v.k);
+const v3 = (v, d) => { const a = Array.isArray(v) ? v : [v]; return [a[0] ?? d, a[1] ?? (a.length === 1 ? a[0] : d), a[2] ?? (a.length === 1 ? a[0] : d)]; };
+const DEF = { anchor: [0, 0, 0], position: [0, 0, 0], scale: [100, 100, 100], rotation: [0, 0, 0], opacity: 100, blur: 0 };
+function getP(l, name, at = t) {
+  const P = l.props || (l.props = {});
+  let v = P[name] === undefined ? DEF[name] : Rig.valueAt(P[name], at - (l.start || 0), name === 'position');
+  if (AXES[name] === 3) { if (typeof v === 'number') v = name === 'rotation' ? [0, 0, v] : [v, v, v]; return v3(v, name === 'scale' ? 100 : 0); }
+  return +v;
+}
+function setP(l, name, val, at = t) {
+  const P = l.props || (l.props = {});
+  if (AXES[name] === 3 && !Array.isArray(val)) val = [val, val, val];
+  const r = (x) => Math.round(x * 1000) / 1000;
+  val = Array.isArray(val) ? val.map(r) : r(val);
+  if (keyed(P[name])) {
+    const lt = r(at - (l.start || 0));
+    const ks = P[name].k; const k = ks.find((q) => Math.abs(q.t - lt) < 0.5 / fps());
+    if (k) k.v = val; else { ks.push({ t: lt, v: val }); ks.sort((a, b) => a.t - b.t); }
+  } else P[name] = val;
+}
+function toggleKey(l, name) {
+  const P = l.props || (l.props = {});
+  if (keyed(P[name])) { P[name] = getP(l, name); }
+  else P[name] = { k: [{ t: Math.round((t - (l.start || 0)) * 1000) / 1000, v: AXES[name] === 3 ? getP(l, name) : getP(l, name), e: 'easy' }] };
+}
+function snapshot() { undo.push(JSON.stringify(doc)); if (undo.length > 120) undo.shift(); redo = []; dirty = true; $('#save').textContent = 'Save •'; }
+function restore(s) { doc = JSON.parse(s); rebuild(); }
+let uid = 0; const newId = (p) => { let id; do id = `${p}${++uid}`; while (L(id)); return id; };
+
+/* ---------- stage ---------- */
+let scale = 1;
+function fit() {
+  const v = $('#view').getBoundingClientRect();
+  scale = Math.min((v.width - 40) / doc.w, (v.height - 40) / doc.h);
+  const h = $('#holder');
+  h.style.width = doc.w + 'px'; h.style.height = doc.h + 'px';
+  h.style.transform = `translate(${-doc.w * scale / 2}px,${-doc.h * scale / 2}px) scale(${scale})`;
+  const ov = $('#ov'); ov.setAttribute('width', v.width); ov.setAttribute('height', v.height);
+}
+const originPx = () => { const v = $('#view').getBoundingClientRect(); return [v.width / 2 - doc.w * scale / 2, v.height / 2 - doc.h * scale / 2]; };
+const toView = (p) => { const o = originPx(); return [o[0] + p[0] * scale, o[1] + p[1] * scale]; };
+const toComp = (e) => { const v = $('#view').getBoundingClientRect(); const o = originPx(); return [(e.clientX - v.left - o[0]) / scale, (e.clientY - v.top - o[1]) / scale]; };
+
+function rebuild() {
+  let css = document.getElementById('doc-css');
+  if (!css) { css = document.createElement('style'); css.id = 'doc-css'; document.head.appendChild(css); }
+  if (css.textContent !== (doc.css || '')) css.textContent = doc.css || '';
+  const st = $('#stage'); st.innerHTML = '';
+  rig = new Rig(st, doc);
+  rig.load().then(() => draw());
+  fit(); listLayers(); draw();
+}
+function draw() {
+  if (!rig) return;
+  rig.at(t);
+  $('#time').textContent = `${t.toFixed(2)} s · f${Math.round(t * fps())}`;
+  overlay(); props(); timeline();
+}
+
+/* ---------- overlay: boxes, group box, gizmo, nulls, parent lines, motion paths ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, at, parent) { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); parent && parent.appendChild(n); return n; }
+function corners(l) {
+  let s = l.size || [0, 0];
+  const own = rig.els.get(l.id);
+  if (own && !s[0]) s = [own.offsetWidth, own.offsetHeight];
+  if (l.type === 'null' || l.type === 'camera' || !s[0]) { const a = getP(l, 'anchor'); return [[a[0] - 40, a[1] - 40], [a[0] + 40, a[1] - 40], [a[0] + 40, a[1] + 40], [a[0] - 40, a[1] + 40]].map((p) => rig.project(l.id, p)); }
+  return [[0, 0], [s[0], 0], [s[0], s[1]], [0, s[1]]].map((p) => rig.project(l.id, p));
+}
+const anchorScreen = (l) => rig.project(l.id, getP(l, 'anchor'));
+function overlay() {
+  const ov = $('#ov'); ov.innerHTML = '';
+  const g = el('g', {}, ov);
+  for (const l of doc.layers) { // nulls and parent links
+    if (!rig.screenOf.has(l.id)) continue;
+    if (l.type === 'null') {
+      const c = corners(l).filter(Boolean).map(toView);
+      if (c.length === 4) el('polygon', { points: c.map((p) => p.join(',')).join(' '), fill: 'none', stroke: sel.includes(l.id) ? '#0fa596' : '#ff6a3d', 'stroke-dasharray': '4 3', 'stroke-width': 1.2 }, g);
+    }
+    if (l.parent && sel.includes(l.id)) {
+      const a = anchorScreen(l), pa = L(l.parent) && anchorScreen(L(l.parent));
+      if (a && pa) el('line', { x1: toView(a)[0], y1: toView(a)[1], x2: toView(pa)[0], y2: toView(pa)[1], stroke: '#ffb48a', 'stroke-dasharray': '2 4', 'stroke-width': 1 }, g);
+    }
+  }
+  const boxes = [];
+  for (const id of sel) {
+    const l = L(id); if (!l || !rig.screenOf.has(id)) continue;
+    const c = corners(l).filter(Boolean); if (c.length < 4) continue;
+    boxes.push(...c);
+    el('polygon', { points: c.map(toView).map((p) => p.join(',')).join(' '), fill: 'none', stroke: '#0fa596', 'stroke-width': 1.3 }, g);
+    motionPath(l, g);
+  }
+  if (!boxes.length) return;
+  const xs = boxes.map((p) => p[0]), ys = boxes.map((p) => p[1]);
+  const bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  const a = toView([bb[0], bb[1]]), b = toView([bb[2], bb[3]]);
+  if (sel.length > 1) el('rect', { x: a[0], y: a[1], width: b[0] - a[0], height: b[1] - a[1], fill: 'none', stroke: '#fff', 'stroke-opacity': .6, 'stroke-dasharray': '6 4' }, g);
+  for (const [hx, hy] of [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]]]) el('rect', { x: hx - 4, y: hy - 4, width: 8, height: 8, fill: '#fff', stroke: '#0fa596' }, g);
+  // gizmo at the (first) anchor: x/y/z arrows + rotation ring
+  const piv = pivot(); if (!piv) return;
+  const P = toView(piv);
+  const l0 = L(sel[0]);
+  const axis = (dir, col) => { const q = rig.project(l0.id, addv(getP(l0, 'anchor'), dir)); if (!q) return; const Q = toView(q); const d = norm2([Q[0] - P[0], Q[1] - P[1]]); el('line', { x1: P[0], y1: P[1], x2: P[0] + d[0] * 56, y2: P[1] + d[1] * 56, stroke: col, 'stroke-width': 2.5 }, g); el('circle', { cx: P[0] + d[0] * 56, cy: P[1] + d[1] * 56, r: 4, fill: col }, g); };
+  axis([60, 0, 0], 'var(--x)'); axis([0, 60, 0], 'var(--y)'); if (l0.threeD) axis([0, 0, 60], 'var(--z)');
+  el('circle', { cx: P[0], cy: P[1], r: 72, fill: 'none', stroke: tool === 'rotate' ? '#ff6a3d' : '#ffffff', 'stroke-opacity': tool === 'rotate' ? .9 : .18, 'stroke-width': 1.5 }, g);
+  el('circle', { cx: P[0], cy: P[1], r: 5, fill: 'none', stroke: '#fff', 'stroke-width': 1.5 }, g);
+  el('line', { x1: P[0] - 9, y1: P[1], x2: P[0] + 9, y2: P[1], stroke: '#fff' }, g); el('line', { x1: P[0], y1: P[1] - 9, x2: P[0], y2: P[1] + 9, stroke: '#fff' }, g);
+}
+const addv = (a, b) => a.map((x, i) => x + (b[i] || 0));
+const norm2 = (d) => { const n = Math.hypot(d[0], d[1]) || 1; return [d[0] / n, d[1] / n]; };
+function pivot() { const pts = sel.map((id) => L(id)).filter((l) => l && rig.screenOf.has(l.id)).map(anchorScreen).filter(Boolean); if (!pts.length) return null; return [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length]; }
+/* motion path: where the anchor goes over the layer's keyed position, keyframes as squares, tangents as handles */
+function parentScreenOf(l, at) { // project a parent-space point at time `at`
+  const saveT = t; rig.at(at); const par = l.parent && L(l.parent);
+  const f = (p) => (par ? rig.project(par.id, p) : (l.threeD ? projectWorld(p) : p));
+  return { f, back: () => rig.at(saveT) };
+}
+function projectWorld(p) { const m = rig.cam.vp; const w = m[12] * p[0] + m[13] * p[1] + m[14] * (p[2] || 0) + m[15]; return [(m[0] * p[0] + m[1] * p[1] + m[2] * (p[2] || 0) + m[3]) / w, (m[4] * p[0] + m[5] * p[1] + m[6] * (p[2] || 0) + m[7]) / w]; }
+function motionPath(l, g) {
+  const P = l.props && l.props.position; if (!keyed(P) || P.k.length < 2) return;
+  const t0 = (l.start || 0) + P.k[0].t, t1 = (l.start || 0) + P.k[P.k.length - 1].t;
+  const par = l.parent && L(l.parent);
+  const proj = (p) => (par ? rig.project(par.id, p) : (l.threeD ? projectWorld(p) : p));
+  const pts = [];
+  for (let i = 0; i <= 60; i++) { const tt = t0 + (t1 - t0) * i / 60; const v = v3(Rig.valueAt(P, tt - (l.start || 0), true), 0); const s = proj(v); if (s) pts.push(toView(s)); }
+  el('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: '#ffb48a', 'stroke-width': 1.2, 'stroke-dasharray': '1 3' }, g);
+  P.k.forEach((k, i) => {
+    const s = proj(v3(k.v, 0)); if (!s) return; const S = toView(s);
+    for (const [nm, d] of [['to', k.to], ['ti', k.ti]]) if (d) { const h = proj(addv(v3(k.v, 0), d)); if (h) { const H = toView(h); el('line', { x1: S[0], y1: S[1], x2: H[0], y2: H[1], stroke: '#ffb48a', 'stroke-opacity': .7 }, g); const c = el('circle', { cx: H[0], cy: H[1], r: 4.5, fill: '#141417', stroke: '#ffb48a', 'data-tan': `${l.id}|${i}|${nm}` }, g); c.style.pointerEvents = 'all'; c.style.cursor = 'move'; } }
+    const r = el('rect', { x: S[0] - 5, y: S[1] - 5, width: 10, height: 10, fill: '#ffb48a', stroke: '#000', 'data-pk': `${l.id}|${i}` }, g); r.style.pointerEvents = 'all'; r.style.cursor = 'move';
+  });
+}
+
+/* ---------- picking + dragging in the viewport ---------- */
+function inside(poly, p) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
+function pick(p) { for (const l of doc.layers) { if (l.locked || !rig.screenOf.has(l.id) || l.type === 'camera') continue; const c = corners(l).filter(Boolean); if (c.length === 4 && inside(c, p)) return l.id; } return null; }
+/* the parent-space change that moves a layer's anchor by a screen delta: invert the 2x2 Jacobian of parent→screen */
+function screenToParentDelta(l, d) {
+  const par = l.parent && L(l.parent);
+  const pos = getP(l, 'position');
+  const proj = (p) => (par ? rig.project(par.id, p) : (l.threeD ? projectWorld(p) : p));
+  const s0 = proj(pos), sx = proj(addv(pos, [1, 0, 0])), sy = proj(addv(pos, [0, 1, 0]));
+  if (!s0 || !sx || !sy) return [d[0], d[1], 0];
+  const a = sx[0] - s0[0], b = sy[0] - s0[0], c = sx[1] - s0[1], e = sy[1] - s0[1];
+  const det = a * e - b * c || 1e-6;
+  return [(e * d[0] - b * d[1]) / det, (-c * d[0] + a * d[1]) / det, 0];
+}
+let drag = null;
+$('#hit').addEventListener('pointerdown', (e) => {
+  const p = toComp(e);
+  const tgt = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.dataset && (n.dataset.pk || n.dataset.tan));
+  if (tgt) { snapshot(); const [id, i, nm] = (tgt.dataset.pk || tgt.dataset.tan).split('|'); drag = { kind: tgt.dataset.pk ? 'pk' : 'tan', id, i: +i, nm, last: p }; return; }
+  if (tool === 'orbit') { const cam = doc.layers.find((l) => l.type === 'camera'); if (cam) { snapshot(); drag = { kind: 'orbit', cam, last: p }; } return; }
+  const piv = pivot();
+  const near = piv && Math.hypot(...[0, 1].map((i) => (p[i] - piv[i]) * scale));
+  if (piv && (tool === 'rotate' || (near > 62 && near < 84))) { snapshot(); drag = { kind: 'rot', piv, a0: Math.atan2(p[1] - piv[1], p[0] - piv[0]), start: sel.map((id) => [id, getP(L(id), 'rotation'), getP(L(id), 'position')]) }; return; }
+  const hitId = pick(p);
+  if (hitId) {
+    if (e.shiftKey || e.ctrlKey || e.metaKey) sel = sel.includes(hitId) ? sel.filter((x) => x !== hitId) : [...sel, hitId];
+    else if (!sel.includes(hitId)) sel = [hitId];
+    snapshot();
+    drag = { kind: tool === 'anchor' ? 'anchor' : (e.altKey ? 'z' : 'move'), last: p };
+  } else { sel = []; drag = { kind: 'marquee', a: p, b: p }; }
+  listLayers(); draw();
+});
+window.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const p = toComp(e);
+  if (drag.kind === 'marquee') { drag.b = p; const x0 = Math.min(drag.a[0], p[0]), x1 = Math.max(drag.a[0], p[0]), y0 = Math.min(drag.a[1], p[1]), y1 = Math.max(drag.a[1], p[1]); sel = doc.layers.filter((l) => rig.screenOf.has(l.id) && l.type !== 'camera' && corners(l).filter(Boolean).some((c) => c[0] > x0 && c[0] < x1 && c[1] > y0 && c[1] < y1)).map((l) => l.id); draw(); const a = toView([x0, y0]), b = toView([x1, y1]); el('rect', { x: a[0], y: a[1], width: b[0] - a[0], height: b[1] - a[1], fill: 'rgba(15,165,150,.08)', stroke: '#0fa596' }, $('#ov')); return; }
+  const d = [p[0] - (drag.last || p)[0], p[1] - (drag.last || p)[1]];
+  if (drag.kind === 'move') { for (const id of topSelected()) { const l = L(id); const dd = screenToParentDelta(l, d); setP(l, 'position', addv(getP(l, 'position'), dd)); } }
+  else if (drag.kind === 'z') { for (const id of topSelected()) { const l = L(id); if (l.threeD) setP(l, 'position', addv(getP(l, 'position'), [0, 0, d[1] * 4])); } }
+  else if (drag.kind === 'anchor') { const l = L(sel[0]); const s = getP(l, 'scale').map((x) => x / 100 || 1); const da = [d[0] / s[0], d[1] / s[1], 0]; setP(l, 'anchor', addv(getP(l, 'anchor'), da)); setP(l, 'position', addv(getP(l, 'position'), screenToParentDelta(l, d))); }
+  else if (drag.kind === 'rot') {
+    let da = (Math.atan2(p[1] - drag.piv[1], p[0] - drag.piv[0]) - drag.a0) * 180 / Math.PI; if (e.shiftKey) da = Math.round(da / 15) * 15;
+    for (const [id, r0, pos0] of drag.start) { const l = L(id); setP(l, 'rotation', [r0[0], r0[1], r0[2] + da]); if (drag.start.length > 1 && !(l.parent && sel.includes(l.parent))) { // orbit the group pivot
+      const s = anchorScreen(l); if (s) { const ang = da * Math.PI / 180; const rx = drag.piv[0] + (s[0] - drag.piv[0]) * Math.cos(ang) - (s[1] - drag.piv[1]) * Math.sin(ang), ry = drag.piv[1] + (s[0] - drag.piv[0]) * Math.sin(ang) + (s[1] - drag.piv[1]) * Math.cos(ang); setP(l, 'position', pos0); rig.at(t); setP(l, 'position', addv(pos0, screenToParentDelta(l, [rx - anchorScreen(l)[0], ry - anchorScreen(l)[1]]))); } } }
+  }
+  else if (drag.kind === 'pk' || drag.kind === 'tan') {
+    const l = L(drag.id); const k = l.props.position.k[drag.i];
+    const dd = screenToParentDelta(l, d);
+    if (drag.kind === 'pk') k.v = addv(v3(k.v, 0), dd).slice(0, Array.isArray(k.v) ? k.v.length : 3);
+    else { k[drag.nm] = addv(v3(k[drag.nm] || [0, 0, 0], 0), dd).slice(0, 3); if (!e.altKey) { const other = drag.nm === 'to' ? 'ti' : 'to'; if (k[other] || drag.i > 0) k[other] = k[drag.nm].map((x) => -x); } }
+  }
+  else if (drag.kind === 'orbit') {
+    const c = drag.cam; const pos = getP(c, 'position'); const poi = c.props.poi ? v3(Rig.valueAt(c.props.poi, t - (c.start || 0), true), 0) : [doc.w / 2, doc.h / 2, 0];
+    const rel = pos.map((x, i) => x - poi[i]); const rad = Math.hypot(...rel);
+    let yaw = Math.atan2(rel[0], -rel[2]) + d[0] * 0.006, pitch = Math.asin(Math.max(-1, Math.min(1, rel[1] / rad))) + d[1] * 0.006;
+    pitch = Math.max(-1.4, Math.min(1.4, pitch));
+    setP(c, 'position', [poi[0] + rad * Math.sin(yaw) * Math.cos(pitch), poi[1] + rad * Math.sin(pitch), poi[2] - rad * Math.cos(yaw) * Math.cos(pitch)]);
+  }
+  drag.last = p; draw();
+});
+window.addEventListener('pointerup', () => { drag = null; });
+$('#view').addEventListener('wheel', (e) => { const c = doc.layers.find((l) => l.type === 'camera'); if (!c || tool !== 'orbit') return; e.preventDefault(); snapshot(); const pos = getP(c, 'position'); const poi = c.props.poi ? v3(Rig.valueAt(c.props.poi, t - (c.start || 0), true), 0) : [doc.w / 2, doc.h / 2, 0]; const k = Math.exp(e.deltaY * 0.001); setP(c, 'position', pos.map((x, i) => poi[i] + (x - poi[i]) * k)); draw(); }, { passive: false });
+/* selected layers whose parent is not also selected (moving a parent already moves its children) */
+const topSelected = () => sel.filter((id) => { let p = L(id) && L(id).parent; while (p) { if (sel.includes(p)) return false; p = L(p) && L(p).parent; } return true; });
+
+/* ---------- layer tree ---------- */
+const ICON = { null: '▢', image: '▣', video: '▶', text: 'T', shape: '◆', solid: '■', html: '⧉', camera: '◎' };
+function depthOf(l) { let d = 0, p = l.parent; while (p && d < 20) { d++; p = L(p) && L(p).parent; } return d; }
+function listLayers() {
+  const box = $('#layers'); box.innerHTML = '';
+  // tree order: roots in list order, children under their parent
+  const out = []; const walk = (pid) => doc.layers.filter((l) => (l.parent || null) === pid).forEach((l) => { out.push(l); walk(l.id); });
+  walk(null); doc.layers.filter((l) => !out.includes(l)).forEach((l) => out.push(l));
+  for (const l of out) {
+    const r = document.createElement('div'); r.className = 'row' + (sel.includes(l.id) ? ' sel' : ''); r.draggable = true; r.dataset.id = l.id;
+    r.innerHTML = `<span class="ic" style="margin-left:${depthOf(l) * 12}px">${ICON[l.type] || '·'}</span><span class="nm">${(l.name || l.id).replace(/</g, '&lt;')}</span>${l.threeD ? '<span class="pw">3D</span>' : ''}${l.parent ? `<span class="pw" title="parent">↳ ${(L(l.parent)?.name || l.parent).slice(0, 10)}</span>` : ''}`;
+    r.onclick = (e) => { if (e.shiftKey || e.ctrlKey || e.metaKey) sel = sel.includes(l.id) ? sel.filter((x) => x !== l.id) : [...sel, l.id]; else sel = [l.id]; listLayers(); draw(); };
+    r.ondragstart = (e) => e.dataTransfer.setData('text/plain', l.id);
+    r.ondragover = (e) => { e.preventDefault(); r.classList.add('drop'); }; r.ondragleave = () => r.classList.remove('drop');
+    r.ondrop = (e) => { e.preventDefault(); e.stopPropagation(); const id = e.dataTransfer.getData('text/plain'); setParent(id, l.id); };
+    box.appendChild(r);
+  }
+}
+$('#layers').ondragover = (e) => e.preventDefault();
+$('#layers').ondrop = (e) => { e.preventDefault(); setParent(e.dataTransfer.getData('text/plain'), null); };
+/* parenting keeps the child where it is on screen (like After Effects): its local values are recomputed */
+function setParent(id, pid) {
+  const c = L(id); if (!c || id === pid) return;
+  let p = pid; while (p) { if (p === id) return; p = L(p) && L(p).parent; } // no cycles
+  snapshot();
+  rig.at(t);
+  const before = anchorScreen(c);
+  const oldRot = getP(c, 'rotation'), oldScale = getP(c, 'scale');
+  const worldRot = (l) => { let r = 0, s = 1; while (l) { r += getP(l, 'rotation')[2]; s *= getP(l, 'scale')[0] / 100; l = l.parent && L(l.parent); } return [r, s]; };
+  const [r0, s0] = worldRot(c);
+  c.parent = pid || undefined;
+  const [pr, ps] = pid ? worldRot(L(pid)) : [0, 1];
+  setP(c, 'rotation', [oldRot[0], oldRot[1], r0 - pr]);
+  const ratio = oldScale[1] / (oldScale[0] || 1);
+  setP(c, 'scale', [s0 / ps * 100, s0 / ps * 100 * ratio, oldScale[2]]);
+  $('#stage').innerHTML = ''; rig = new Rig($('#stage'), doc); rig.at(t);
+  for (let i = 0; i < 3; i++) { const now = anchorScreen(c); if (!before || !now) break; setP(c, 'position', addv(getP(c, 'position'), screenToParentDelta(c, [before[0] - now[0], before[1] - now[1]]))); rig.at(t); }
+  rebuild();
+}
+
+/* ---------- properties panel ---------- */
+function props() {
+  const box = $('#props');
+  if (!sel.length) { box.innerHTML = '<div class="hint" style="padding:10px">Select a layer. Drag in the viewer to move it; the ring rotates; Alt-drag moves a 3D layer in depth; Y moves the anchor point.</div>'; return; }
+  const l = L(sel[0]); if (!l) return;
+  if (box.dataset.for === l.id + '@' + t + '@' + undo.length && document.activeElement && box.contains(document.activeElement)) return;
+  box.dataset.for = l.id + '@' + t + '@' + undo.length;
+  const opts = ['<option value="">None</option>', ...doc.layers.filter((x) => x.id !== l.id && x.type !== 'camera').map((x) => `<option value="${x.id}" ${l.parent === x.id ? 'selected' : ''}>${x.name || x.id}</option>`)].join('');
+  let h = `<div class="field"><label>Name</label><input type="text" id="pName" value="${(l.name || l.id).replace(/"/g, '&quot;')}"></div>
+  <div class="field"><label>Parent</label><select id="pParent">${opts}</select></div>
+  <div class="field"><label>3D layer</label><input type="checkbox" id="p3d" ${l.threeD ? 'checked' : ''}> <label style="width:auto">Auto-orient</label><input type="checkbox" id="pOrient" ${l.autoOrient ? 'checked' : ''}></div>
+  <div class="field"><label>In / out</label><input type="text" id="pIn" value="${l.start || 0}" style="width:60px;flex:0"><input type="text" id="pOut" value="${l.end ?? doc.dur}" style="width:60px;flex:0"></div>`;
+  if (l.type === 'text') h += `<div class="field"><label>Text</label><input type="text" id="pText" value="${String(l.text || '').replace(/"/g, '&quot;')}"></div>`;
+  const names = l.type === 'camera' ? ['position', 'rotation'] : PROPS;
+  for (const n of names) {
+    const v = getP(l, n), k = keyed(l.props && l.props[n]);
+    const vals = (Array.isArray(v) ? v.slice(0, (l.threeD || n === 'rotation' || l.type === 'camera') ? 3 : 2) : [v]).map((x, i) => `<input class="${k ? 'k' : ''}" data-p="${n}" data-i="${i}" value="${Math.round(x * 100) / 100}">`).join('');
+    h += `<div class="prop"><span class="sw ${k ? 'on' : ''}" data-sw="${n}" title="Stopwatch: animate ${n}">◷</span><label>${n}</label><div class="vals">${vals}</div></div>`;
+  }
+  if (l.type === 'camera') for (const n of ['poi', 'zoom', 'focus', 'aperture']) { const raw = l.props && l.props[n]; const v = raw === undefined ? (n === 'poi' ? [doc.w / 2, doc.h / 2, 0] : 0) : Rig.valueAt(raw, t - (l.start || 0), n === 'poi'); h += `<div class="prop"><span class="sw ${keyed(raw) ? 'on' : ''}" data-sw="${n}">◷</span><label>${n}</label><div class="vals">${(Array.isArray(v) ? v : [v]).map((x, i) => `<input data-p="${n}" data-i="${i}" value="${Math.round(x * 100) / 100}">`).join('')}</div></div>`; }
+  if (sel.length > 1) h += `<div class="hint" style="padding:8px 10px">${sel.length} layers selected: moving, rotating (around the group pivot) and keying act on all of them.</div>`;
+  box.innerHTML = h;
+  box.querySelectorAll('input[data-p]').forEach((inp) => inp.onchange = () => {
+    snapshot(); const n = inp.dataset.p, i = +inp.dataset.i; const val = +inp.value;
+    for (const id of sel) { const x = L(id); if (['poi', 'zoom', 'focus', 'aperture'].includes(n)) { x.props = x.props || {}; const cur = x.props[n] === undefined ? (n === 'poi' ? [doc.w / 2, doc.h / 2, 0] : 0) : Rig.valueAt(x.props[n], t - (x.start || 0)); if (Array.isArray(cur)) { const c2 = [...cur]; c2[i] = val; setRaw(x, n, c2); } else setRaw(x, n, val); continue; }
+      const cur = getP(x, n); if (Array.isArray(cur)) { cur[i] = val; setP(x, n, cur); } else setP(x, n, val); }
+    draw();
+  });
+  box.querySelectorAll('[data-sw]').forEach((b) => b.onclick = () => { snapshot(); for (const id of sel) toggleKey(L(id), b.dataset.sw); draw(); });
+  $('#pName').onchange = (e) => { snapshot(); l.name = e.target.value; listLayers(); };
+  $('#pParent').onchange = (e) => setParent(l.id, e.target.value || null);
+  $('#p3d').onchange = (e) => { snapshot(); for (const id of sel) L(id).threeD = e.target.checked; rebuild(); };
+  $('#pOrient').onchange = (e) => { snapshot(); l.autoOrient = e.target.checked; draw(); };
+  $('#pIn').onchange = (e) => { snapshot(); l.start = +e.target.value; draw(); }; $('#pOut').onchange = (e) => { snapshot(); l.end = +e.target.value; draw(); };
+  if ($('#pText')) $('#pText').onchange = (e) => { snapshot(); l.text = e.target.value; rebuild(); };
+}
+function setRaw(l, n, val) { const P = l.props; if (keyed(P[n])) { const lt = t - (l.start || 0); const k = P[n].k.find((q) => Math.abs(q.t - lt) < 0.5 / fps()); if (k) k.v = val; else { P[n].k.push({ t: lt, v: val }); P[n].k.sort((a, b) => a.t - b.t); } } else P[n] = val; }
+
+/* ---------- timeline ---------- */
+let pxs = 100;
+function timeline() {
+  const W = $('#tlrows').clientWidth; pxs = W / doc.dur;
+  const ru = $('#ruler'); ru.innerHTML = '';
+  for (let s = 0; s <= doc.dur; s += doc.dur > 20 ? 2 : 1) { const sp = document.createElement('span'); sp.style.left = s * pxs + 2 + 'px'; sp.textContent = s + 's'; ru.appendChild(sp); }
+  const names = $('#tln'), rows = $('#tlr'); names.innerHTML = ''; rows.innerHTML = '';
+  for (const l of doc.layers) {
+    const n = document.createElement('div'); n.className = 'tln'; n.style.color = sel.includes(l.id) ? '#0fa596' : ''; n.style.paddingLeft = 10 + depthOf(l) * 10 + 'px'; n.textContent = (ICON[l.type] || '') + ' ' + (l.name || l.id); n.onclick = () => { sel = [l.id]; listLayers(); draw(); }; names.appendChild(n);
+    const r = document.createElement('div'); r.className = 'tlr';
+    const bar = document.createElement('div'); bar.className = 'bar'; bar.style.left = (l.start || 0) * pxs + 'px'; bar.style.width = ((l.end ?? doc.dur) - (l.start || 0)) * pxs + 'px'; r.appendChild(bar);
+    const P = l.props || {};
+    for (const pn of Object.keys(P)) { if (!keyed(P[pn])) continue; P[pn].k.forEach((k, i) => {
+      const d = document.createElement('div'); d.className = 'dia' + (keySel.some((q) => q.id === l.id && q.p === pn && q.i === i) ? ' sel' : '') + (k.hold ? ' hold' : ''); d.style.left = ((l.start || 0) + k.t) * pxs + 'px'; d.title = `${pn} @ ${k.t}s${k.e ? ' · ' + (Array.isArray(k.e) ? 'bezier' : k.e) : ''}`;
+      d.onpointerdown = (e) => { e.stopPropagation(); const me = { id: l.id, p: pn, i }; if (e.shiftKey) keySel.push(me); else keySel = [me]; snapshot(); const x0 = e.clientX; const starts = keySel.map((q) => ({ q, t0: L(q.id).props[q.p].k[q.i].t })); const mv = (ev) => { const dt = (ev.clientX - x0) / pxs; for (const { q, t0 } of starts) { const kk = L(q.id).props[q.p].k[q.i]; kk.t = Math.max(0, Math.round((t0 + dt) * fps()) / fps()); } draw(); }; const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); for (const q of keySel) L(q.id).props[q.p].k.sort((a, b) => a.t - b.t); keySel = []; draw(); }; window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); draw(); };
+      r.appendChild(d); }); }
+    rows.appendChild(r);
+  }
+  $('#ph').style.left = t * pxs + 'px';
+}
+$('#ruler').onpointerdown = (e) => { const go = (ev) => { const r = $('#ruler').getBoundingClientRect(); t = Math.max(0, Math.min(doc.dur, Math.round((ev.clientX - r.left) / pxs * fps()) / fps())); draw(); }; go(e); const up = () => { window.removeEventListener('pointermove', go); window.removeEventListener('pointerup', up); }; window.addEventListener('pointermove', go); window.addEventListener('pointerup', up); };
+for (const n of Object.keys(Rig.EASE)) { const o = document.createElement('option'); o.value = n; o.textContent = n; $('#easeSel').appendChild(o); }
+$('#easeSel').onchange = (e) => { if (!e.target.value) return; snapshot(); for (const l of sel.map(L)) for (const pn of Object.keys(l.props || {})) if (keyed(l.props[pn])) for (const k of l.props[pn].k) if (Math.abs((l.start || 0) + k.t - t) < 0.5 / fps()) k.e = e.target.value; e.target.value = ''; draw(); };
+$('#holdBtn').onclick = () => { snapshot(); for (const l of sel.map(L)) for (const pn of Object.keys(l.props || {})) if (keyed(l.props[pn])) for (const k of l.props[pn].k) if (Math.abs((l.start || 0) + k.t - t) < 0.5 / fps()) k.hold = !k.hold; draw(); };
+$('#delKey').onclick = () => { snapshot(); for (const l of sel.map(L)) for (const pn of Object.keys(l.props || {})) if (keyed(l.props[pn])) { const P = l.props[pn]; P.k = P.k.filter((k) => Math.abs((l.start || 0) + k.t - t) >= 0.5 / fps()); if (!P.k.length) l.props[pn] = getP(l, pn); } draw(); };
+$('#kfAdd').onclick = () => { snapshot(); for (const l of sel.map(L)) for (const pn of ['position', 'scale', 'rotation', 'opacity']) { if (!keyed(l.props?.[pn])) toggleKey(l, pn); else setP(l, pn, getP(l, pn)); } draw(); };
+
+/* ---------- adding layers ---------- */
+function add(l) { snapshot(); doc.layers.unshift(l); sel = [l.id]; rebuild(); }
+$('#addNull').onclick = () => add({ id: newId('null'), name: 'Null ' + uid, type: 'null', props: { position: [doc.w / 2, doc.h / 2, 0] } });
+$('#addText').onclick = () => add({ id: newId('text'), name: 'Text ' + uid, type: 'text', text: 'NEW TEXT', size: [0, 0], style: { fontSize: '96px', fontWeight: '800', color: '#fff', fontFamily: 'Inter, system-ui, sans-serif' }, props: { position: [doc.w / 2 - 260, doc.h / 2 - 60, 0] }, animator: { by: 'char', from: { y: 60, opacity: 0, blur: 10 }, stagger: 0.03, dur: 0.5 } });
+$('#addShape').onclick = () => add({ id: newId('shape'), name: 'Shape ' + uid, type: 'shape', size: [300, 300], shape: { kind: 'ellipse', fill: '#ff6a3d' }, props: { position: [doc.w / 2, doc.h / 2, 0], anchor: [150, 150, 0] } });
+$('#addCam').onclick = () => { if (doc.layers.some((l) => l.type === 'camera')) return; add({ id: newId('cam'), name: 'Camera', type: 'camera', props: { position: [doc.w / 2, doc.h / 2, -1600], poi: [doc.w / 2, doc.h / 2, 0], zoom: 1600 } }); };
+
+/* ---------- play, keys, save ---------- */
+let raf = 0, last = 0;
+function loop(ts) { if (!playing) return; const dt = last ? (ts - last) / 1000 : 0; last = ts; t += dt; if (t > doc.dur) t = 0; draw(); raf = requestAnimationFrame(loop); }
+$('#play').onclick = () => { playing = !playing; $('#play').textContent = playing ? '❚❚' : '▶'; last = 0; if (playing) raf = requestAnimationFrame(loop); };
+document.querySelectorAll('[data-tool]').forEach((b) => b.onclick = () => { tool = b.dataset.tool; document.querySelectorAll('[data-tool]').forEach((x) => x.classList.toggle('on', x === b)); draw(); });
+const setTool = (n) => document.querySelector(`[data-tool="${n}"]`).click();
+$('#undo').onclick = () => { if (!undo.length) return; redo.push(JSON.stringify(doc)); restore(undo.pop()); };
+$('#redo').onclick = () => { if (!redo.length) return; undo.push(JSON.stringify(doc)); restore(redo.pop()); };
+function allKeyTimes() { const s = new Set(); for (const l of (sel.length ? sel.map(L) : doc.layers)) for (const pn of Object.keys(l.props || {})) if (keyed(l.props[pn])) for (const k of l.props[pn].k) s.add(+((l.start || 0) + k.t).toFixed(4)); return [...s].sort((a, b) => a - b); }
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  const k = e.key.toLowerCase();
+  if (k === ' ') { e.preventDefault(); $('#play').click(); }
+  else if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); (e.shiftKey ? $('#redo') : $('#undo')).click(); }
+  else if ((e.ctrlKey || e.metaKey) && k === 's') { e.preventDefault(); save(); }
+  else if ((e.ctrlKey || e.metaKey) && k === 'd') { e.preventDefault(); if (!sel.length) return; snapshot(); const copies = sel.map((id) => { const c = JSON.parse(JSON.stringify(L(id))); c.id = newId(c.type); c.name = (c.name || id) + ' copy'; return c; }); doc.layers.unshift(...copies); sel = copies.map((c) => c.id); rebuild(); }
+  else if (k === 'delete' || k === 'backspace') { if (!sel.length) return; snapshot(); doc.layers = doc.layers.filter((l) => !sel.includes(l.id)); for (const l of doc.layers) if (sel.includes(l.parent)) l.parent = undefined; sel = []; rebuild(); }
+  else if (k === 'arrowright') { t = Math.min(doc.dur, t + (e.shiftKey ? 10 : 1) / fps()); draw(); }
+  else if (k === 'arrowleft') { t = Math.max(0, t - (e.shiftKey ? 10 : 1) / fps()); draw(); }
+  else if (k === 'k') { const n = allKeyTimes().find((x) => x > t + 1e-4); if (n !== undefined) { t = n; draw(); } }
+  else if (k === 'j') { const n = allKeyTimes().reverse().find((x) => x < t - 1e-4); if (n !== undefined) { t = n; draw(); } }
+  else if (k === 'v') setTool('select'); else if (k === 'w') setTool('rotate'); else if (k === 'y') setTool('anchor'); else if (k === 'c') setTool('orbit');
+  else if (k === 'a' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sel = doc.layers.filter((l) => l.type !== 'camera').map((l) => l.id); listLayers(); draw(); }
+});
+async function save() {
+  const r = await fetch('/__rig/save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(doc, null, 1) });
+  const j = await r.json().catch(() => ({}));
+  $('#save').textContent = r.ok ? 'Saved' : 'Save failed'; dirty = !r.ok; if (j.page) $('#file').textContent = j.page;
+  setTimeout(() => { $('#save').textContent = 'Save'; }, 1400);
+}
+$('#save').onclick = save;
+window.addEventListener('resize', () => { fit(); draw(); });
+window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+fetch('/__rig/doc').then((r) => r.json()).then((d) => { doc = d; $('#file').textContent = d.__file || ''; delete doc.__file; uid = doc.layers.length; rebuild(); });
+</script></body></html>

@@ -178,6 +178,14 @@ def search(q: str, k: int = 12, kinds: set | None = None, pocket_too: bool = Tru
                                    summary=(r.get("summary") or "")[:300], tags=r.get("tags", ""), use=f"pocket.py show {r.get('id')}")
         except Exception as ex:
             print(f"(pocket unavailable: {ex})", file=sys.stderr)
+    if not kinds or kinds & {"reference", "atlas"}:
+        import vm_atlas
+        for i, item in enumerate(vm_atlas.search(q, k)):
+            row = vm_atlas.compact(item)
+            pid = "atlas:" + item["id"]
+            ranks[pid] = 1 / (55 + i) if row["name"].casefold() == q.casefold() else 1 / (62 + i)
+            rowmap[pid] = dict(id=pid, kind="reference", name=row["name"], engine=row["software"],
+                               summary=row["purpose"], tags=row["family"], use="vm atlas show " + item["id"])
     top = sorted(ranks.items(), key=lambda x: -x[1])[:k]
     res = [{k_: v for k_, v in rowmap[i].items() if k_ != "n"} for i, _ in top]
     con.close()
@@ -185,6 +193,9 @@ def search(q: str, k: int = 12, kinds: set | None = None, pocket_too: bool = Tru
 
 
 def show(pid: str) -> dict:
+    if pid.startswith("atlas:"):
+        import vm_atlas
+        return vm_atlas.record(pid)
     con = sqlite3.connect(store() / "presets.db")
     con.row_factory = sqlite3.Row
     r = con.execute("SELECT * FROM items WHERE id=?", (pid,)).fetchone()

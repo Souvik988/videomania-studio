@@ -1,0 +1,207 @@
+<template>
+  <!-- s09 · 40.35–47.40 · "Pehle aisa system... lakhon ka banta tha. Ab? Sirf paanch hazaar rupaye mahina. App aapka. Naam aapka."
+       Style: OLD FILM → BRIGHT STUDIO.
+       · 0.12 "PEHLE AISA SYSTEM…": sepia, flicker, scratches, gate weave; an agency QUOTE scroll unrolls and line items tick
+         in with a typewriter (customer app, vendor app, delivery app, admin panel, server, maintenance).
+       · 1.50 "LAKHON KA BANTA THA": a heavy brass tag "₹ LAKHON" drops on its chain, swings, the floor cracks; the quote's
+         TOTAL stamps "LAKHON".
+       · 2.85 "AB?": the frame FREEZES and the film BURNS from the centre (orange rim, black char) into bright saffron colour.
+       · 3.43 "SIRF": a white katana SLASH cuts the lakhon tag in two; both halves drop off-screen spinning.
+       · 3.80 "PAANCH HAZAAR RUPAYE": a fat ₹5,000 slab SLAMS (odometer digits rolling into place), shock + confetti;
+         4.52 "MAHINA": a "/ mahina" pill pops beside it.
+       · 5.43 "APP AAPKA": a phone flies in (brand-new app splash); Souvik hands over a giant golden key that turns in it.
+       · 6.27 "NAAM AAPKA": the app name DELETES and re-types "Sharma Mart", the icon and colours re-skin. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f4ecd8; font-family: Inter, sans-serif; }
+    #i-cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+    #i-old { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #e9dcc0 0%, #c8b38a 60%, #7d6a48 100%); }
+    #i-new { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, #ffb35a 0%, #ff7a1a 55%, #c4470a 100%); clip-path: circle(0px at 540px 900px); }
+    #i-new::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.18) 3px, transparent 3.5px); background-size: 50px 50px; }
+    #i-scroll { position: absolute; left: 140px; top: 220px; width: 800px; height: 0; z-index: 10; overflow: hidden; background: #fbf4e2; border-radius: 10px; box-shadow: 0 20px 40px rgba(60,40,10,.4); font-family: 'JB Mono', monospace; }
+    #i-scroll .hd { padding: 26px 34px 10px; font: 900 40px Inter; color: #3a2a10; letter-spacing: .08em; border-bottom: 4px double #3a2a10; }
+    #i-scroll .ln { display: flex; justify-content: space-between; padding: 12px 34px; font: 700 34px 'JB Mono', monospace; color: #3a2a10; opacity: 0; }
+    #i-scroll .tot { margin: 10px 34px; padding-top: 14px; border-top: 4px solid #3a2a10; display: flex; justify-content: space-between; font: 900 46px Inter; color: #3a2a10; }
+    #i-scroll .tot b { color: #b3200a; opacity: 0; }
+    #i-tag { position: absolute; left: 270px; top: 0; width: 540px; height: 360px; z-index: 20; opacity: 0; transform-origin: 50% -340px; }
+    #i-tag .ch { position: absolute; left: 50%; top: -340px; width: 14px; height: 350px; margin-left: -7px; background: repeating-linear-gradient(180deg, #8a7a5a 0 18px, #4a3f2a 18px 22px); }
+    .i-half { position: absolute; inset: 0; border-radius: 40px; background: linear-gradient(160deg, #d9b25a, #8a6420); box-shadow: inset 0 0 0 10px #f4d58a, 0 16px 0 #4a3410; display: grid; place-items: center; font: 900 110px Inter; color: #3a2400; white-space: nowrap; }
+    .i-half::before { content: ''; position: absolute; left: 50%; top: 22px; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; background: #c8b38a; box-shadow: inset 0 0 0 8px #f4d58a; }
+    #i-h1 { clip-path: polygon(0 0, 100% 0, 100% 38%, 0 66%); }
+    #i-h2 { clip-path: polygon(0 66%, 100% 38%, 100% 100%, 0 100%); }
+    #i-price { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; z-index: 30; opacity: 0; white-space: nowrap; }
+    #i-pill { position: absolute; left: 330px; top: 640px; z-index: 31; padding: 10px 40px; border-radius: 50px; background: #1a0a00; color: #fff; font: 900 70px Inter; white-space: nowrap; opacity: 0; box-shadow: 0 10px 0 rgba(0,0,0,.3); }
+    #i-phw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 40; }
+    .i-scr { position: absolute; left: 0; top: 0; width: 390px; height: 900px; font-family: Inter; overflow: hidden; }
+    .i-scr .bgc { position: absolute; inset: 0; background: linear-gradient(170deg, #3b5bff, #6a3bff); transition: none; }
+    .i-scr .ic { position: absolute; left: 125px; top: 230px; width: 140px; height: 140px; border-radius: 40px; background: #fff; display: grid; place-items: center; font: 900 80px Inter; box-shadow: 0 12px 0 rgba(0,0,0,.2); }
+    .i-scr .nm { position: absolute; left: 0; right: 0; top: 410px; text-align: center; font: 900 46px Inter; color: #fff; white-space: nowrap; }
+    .i-scr .nm i { display: inline-block; width: 4px; height: 44px; background: #fff; vertical-align: -6px; margin-left: 3px; }
+    .i-scr .tg { position: absolute; left: 0; right: 0; top: 480px; text-align: center; font: 800 18px Inter; color: rgba(255,255,255,.85); }
+    .i-scr .own { position: absolute; left: 40px; right: 40px; top: 700px; height: 60px; border-radius: 30px; background: rgba(255,255,255,.2); color: #fff; font: 900 20px/60px Inter; text-align: center; letter-spacing: .1em; }
+    #i-key { position: absolute; left: 0; top: 0; width: 360px; height: 220px; z-index: 45; opacity: 0; transform-origin: 85% 50%; }
+    #i-key img { width: 100%; height: 100%; object-fit: contain; }
+    #i-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 50; pointer-events: none; }
+    #i-fx { position: absolute; inset: 0; z-index: 70; pointer-events: none; }
+    #i-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+    #i-sepia { position: absolute; inset: 0; z-index: 60; pointer-events: none; background: rgba(110,80,30,.22); mix-blend-mode: multiply; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <div id="i-cam">
+      <div id="i-old"></div>
+      <div id="i-scroll"><div class="hd">AGENCY QUOTE · 2019</div>
+        <div class="ln"><span>Customer app</span><span>₹ ██,███</span></div>
+        <div class="ln"><span>Vendor app</span><span>₹ ██,███</span></div>
+        <div class="ln"><span>Delivery app</span><span>₹ ██,███</span></div>
+        <div class="ln"><span>Admin panel</span><span>₹ ██,███</span></div>
+        <div class="ln"><span>Server + setup</span><span>₹ ██,███</span></div>
+        <div class="ln"><span>Maintenance</span><span>₹ ██,███</span></div>
+        <div class="tot"><span>TOTAL</span><b id="i-tot">₹ LAKHON</b></div>
+      </div>
+      <div id="i-tag"><i class="ch"></i><div class="i-half" id="i-h1">₹ LAKHON</div><div class="i-half" id="i-h2">₹ LAKHON</div></div>
+      <div id="i-new"></div>
+      <div id="i-price"></div>
+      <div id="i-pill">/ mahina</div>
+      <div id="i-phw"></div>
+      <div id="i-key"><img src="assets/gen/key.png" /></div>
+      <canvas id="i-cv" width="1080" height="1920"></canvas>
+      <div id="i-sepia"></div>
+      <div id="i-fx"></div>
+    </div>
+    <div id="i-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#i-cam'), fxl = $('#i-fx');
+      const DUR = 7.05;
+      const T = { pehle: 0.123, aisa: 0.45, system: 0.814, lakhon: 1.505, ka: 1.868, banta: 1.977, tha: 2.268, ab: 2.85, sirf: 3.432, paanch: 3.795, hazaar: 4.086, rupaye: 4.305, mahina: 4.523, app: 5.432, aapka: 5.577, naam: 6.268, aapka2: 6.523 };
+      const { clamp, lerp, R } = U5, E = (n) => gsap.parseEase(n);
+      const c = $('#i-cv').getContext('2d');
+      const BURN = T.ab - 0.05, SLASH = T.sirf + 0.02, PRICE = T.paanch - 0.04;
+
+      // ---------------------------------------------------------------- old film: weave + flicker until the burn
+      MK.drive(tl, 0, DUR, (lt) => {
+        const old = lt < BURN + 0.5 ? 1 : 0;
+        const wx = old ? MK.noise(lt * 9, 3) * 4 : 0, wy = old ? MK.noise(lt * 7, 5) * 6 : 0;
+        gsap.set('#i-old', { x: wx, y: wy, filter: `brightness(${old ? 0.92 + 0.08 * MK.noise(lt * 24, 9) : 1})` });
+        gsap.set('#i-sepia', { opacity: lt < BURN ? 1 : 1 - clamp((lt - BURN) / 0.5) });
+        // burn: circle of new colour grows from the centre
+        const b = E('power2.in')(clamp((lt - BURN) / 0.55));
+        $('#i-new').style.clipPath = `circle(${(b * 1300).toFixed(0)}px at 540px 900px)`;
+      });
+
+      // ---------------------------------------------------------------- the quote scroll unrolls, lines type in
+      const lines = [...document.querySelectorAll('#i-scroll .ln')];
+      MK.drive(tl, 0, DUR, (lt) => {
+        const u = E('power2.out')(clamp((lt - T.pehle) / 0.5)), out = E('power3.in')(clamp((lt - BURN) / 0.4));
+        gsap.set('#i-scroll', { height: u * 640, opacity: out >= 1 ? 0 : 1, y: out * 1900, rotation: out * 12 + MK.noise(lt * 3, 1) * 0.6 });
+        lines.forEach((l, i) => { const t0 = T.aisa + i * 0.17; const k = clamp((lt - t0) / 0.1); l.style.opacity = k; l.style.transform = `translateX(${(1 - k) * -40}px)`; });
+        const tk = clamp((lt - T.lakhon) / 0.12);
+        gsap.set('#i-tot', { opacity: tk, scale: lerp(2.4, 1, E('power4.in')(tk)) });
+      });
+
+      // ---------------------------------------------------------------- the heavy brass LAKHON tag: drop, swing, slash
+      MK.drive(tl, 0, DUR, (lt) => {
+        const t0 = T.lakhon - 0.1;
+        if (lt < t0) { gsap.set('#i-tag', { opacity: 0 }); return; }
+        const q = lt - t0, f = clamp(q / 0.25);
+        let y = lerp(-900, 880, f * f), r = 0;
+        if (q > 0.25) { const k = q - 0.25; y = 880 + Math.sin(k * 14) * 30 * Math.exp(-k * 5); r = Math.sin(k * 4) * 10 * Math.exp(-k * 1.2); }
+        // during the freeze the swing stops dead
+        if (lt > BURN && lt < SLASH) { const k = BURN - t0 - 0.25; r = Math.sin(k * 4) * 10 * Math.exp(-k * 1.2); y = 880; }
+        gsap.set('#i-tag', { opacity: 1, y, rotation: r });
+        gsap.set('#i-tag .ch', { opacity: lt > SLASH ? 1 - clamp((lt - SLASH) / 0.15) : 1 });
+        if (lt > SLASH) {
+          const d = clamp((lt - SLASH) / 0.6), g = d * d;
+          gsap.set('#i-h1', { x: -d * 380, y: -60 * d + g * 1400, rotation: -d * 70 });
+          gsap.set('#i-h2', { x: d * 380, y: g * 1600, rotation: d * 90 });
+        } else gsap.set(['#i-h1', '#i-h2'], { x: 0, y: 0, rotation: 0 });
+      });
+      FX.kick(tl, cam, T.lakhon + 0.15, { s: 1.05, r: 1.5, dur: 0.5 });
+      FX.shock(tl, root, 540, 1250, T.lakhon + 0.15, { n: 2, color: 'rgba(90,60,20,.6)', size: 1100, dur: 0.6 });
+      tl.fromTo('#i-flash', { opacity: 0.9 }, { opacity: 0, duration: 0.2, immediateRender: false }, SLASH);
+      FX.kick(tl, cam, SLASH, { s: 1.06, r: -2, dur: 0.4 });
+
+      // ---------------------------------------------------------------- ₹5,000 slab + odometer + pill
+      FX.block($('#i-price'), '₹5,000', { size: 250, color: '#fff', dark: '#7a2a00', n: 18, step: 2 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < PRICE) { gsap.set('#i-price', { opacity: 0 }); return; }
+        const q = lt - PRICE, f = clamp(q / 0.2);
+        let s = lerp(3.4, 1, E('power4.in')(f)), r = 0;
+        if (q > 0.2) { const k = q - 0.2; s = 1 + 0.08 * Math.exp(-k * 8) * Math.cos(k * 30); r = Math.sin(k * 2.5) * 1.5; }
+        const up = E('power3.inOut')(clamp((lt - T.app + 0.15) / 0.4));
+        gsap.set('#i-price', { opacity: 1, scale: s * lerp(1, 0.62, up), rotation: r, y: lerp(0, -170, up), filter: `blur(${(1 - f) * 12}px)` });
+        const p = clamp((lt - T.mahina) / 0.2);
+        gsap.set('#i-pill', { opacity: p, scale: lerp(0.3, 1, E('back.out(3)')(p)) * lerp(1, 0.7, up), x: lerp(0, 120, up), y: lerp(0, -230, up) + Math.sin(lt * 3) * 6, rotation: -4 });
+      });
+      FX.shock(tl, root, 540, 480, PRICE + 0.2, { n: 3, color: 'rgba(255,255,255,.9)', size: 1500, dur: 0.7, width: 14 });
+      FX.confetti(tl, fxl, 540, 500, PRICE + 0.2, { n: 80, seed: 5, power: 1500, gravity: 1700, dur: 2 });
+      FX.kick(tl, cam, PRICE + 0.2, { s: 1.07, r: 1.6, dur: 0.5 });
+
+      // ---------------------------------------------------------------- the phone: new app, renamed on "naam aapka"
+      const scr = document.createElement('div'); scr.className = 'i-scr';
+      scr.innerHTML = `<div class="bgc" id="i-bgc"></div><div style="position:absolute;left:0;right:0;top:14px;display:flex;justify-content:space-between;padding:0 24px;font:800 14px Inter;color:#fff"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="ic" id="i-ic">🛒</div><div class="nm"><span id="i-nm">UltimateMart</span><i></i></div><div class="tg">poora shehar · 10 min mein</div><div class="own">● APP OWNER: AAP</div>`;
+      const { ph } = APP.phoneWith($('#i-phw'), scr, { left: 560, top: 820, w: 400, h: 820, r: 60, b: 13, depth: 20 });
+      ph.scr.style.background = '#3b5bff';
+      MK.drive(tl, 0, DUR, (lt) => {
+        const t0 = T.app - 0.15;
+        if (lt < t0) { gsap.set('#i-phw', { opacity: 0 }); return; }
+        const u = E('back.out(1.5)')(clamp((lt - t0) / 0.4));
+        gsap.set('#i-phw', { opacity: 1, x: lerp(700, 0, u), rotation: lerp(30, 6, u) + Math.sin(lt * 1.8) * 1.2, y: Math.sin(lt * 2) * 10 });
+        ph.setTilt(Math.sin(lt) * 6, -10 + Math.sin(lt * 0.8) * 5);
+        // rename: delete then type
+        const full = 'UltimateMart', nw = 'Sharma Mart';
+        let txt = full;
+        if (lt > T.naam - 0.1) { const d = clamp((lt - T.naam + 0.1) / 0.3); txt = full.slice(0, Math.round(full.length * (1 - d))); if (d >= 1) { const ty = clamp((lt - T.naam - 0.2) / 0.45); txt = nw.slice(0, Math.round(nw.length * ty)); } }
+        $('#i-nm').textContent = txt;
+        const sk = clamp((lt - T.aapka2) / 0.3);
+        $('#i-bgc').style.background = sk > 0.5 ? 'linear-gradient(170deg, #ff7a1a, #e3261d)' : 'linear-gradient(170deg, #3b5bff, #6a3bff)';
+        $('#i-ic').textContent = sk > 0.5 ? '🏪' : '🛒';
+        gsap.set('#i-ic', { scale: sk > 0 && sk < 1 ? 1 + Math.sin(sk * Math.PI) * 0.3 : 1, rotation: sk > 0 && sk < 1 ? sk * 360 : 0 });
+      });
+
+      // ---------------------------------------------------------------- mascot hands over the golden key
+      const me = U5.mascot(root, ['m-key', 'm-thumbs'], { left: 20, top: 900, w: 460, h: 700, z: 42 });
+      MK.drive(tl, 0, DUR, (lt) => {
+        const t0 = T.app - 0.1;
+        if (lt < t0) { me.hide(); gsap.set('#i-key', { opacity: 0 }); return; }
+        const u = E('back.out(1.8)')(clamp((lt - t0) / 0.35));
+        gsap.set(me.el, { x: lerp(-500, 0, u), rotation: Math.sin(lt * 4) * 1.5 });
+        me.show(lt < T.naam ? 'm-key' : 'm-thumbs', lt < T.naam ? clamp((lt - t0) / 0.35) : clamp((lt - T.naam) / 0.25));
+        // a separate key flies from his shoulder into the phone and turns
+        const k = clamp((lt - T.aapka) / 0.4);
+        if (lt > T.aapka && lt < T.naam + 0.2) {
+          const [x, y] = FX.arcPt(260, 900, 600, 1180, 160, E('power2.inOut')(k));
+          const turn = clamp((lt - T.aapka - 0.4) / 0.25);
+          gsap.set('#i-key', { opacity: 1 - clamp((lt - T.naam) / 0.2), x: x - 300, y: y - 110, rotation: lerp(-20, 0, k), scaleY: 1 - Math.sin(turn * Math.PI) * 0.6 });
+        } else gsap.set('#i-key', { opacity: 0 });
+      });
+      FX.shock(tl, root, 760, 1230, T.aapka + 0.4, { n: 2, color: 'rgba(255,214,90,.9)', size: 700, dur: 0.5 });
+
+      // ---------------------------------------------------------------- canvas: film scratches + dust, burn rim, grain
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        if (lt < BURN + 0.4) {
+          const j = Math.floor(lt * 24);
+          for (let i = 0; i < 4; i++) { const r = R(j * 13 + i); if (r() < 0.4) continue; const x = r() * 1080; c.strokeStyle = `rgba(60,40,10,${(0.25 + r() * 0.3).toFixed(2)})`; c.lineWidth = 1 + r() * 2; c.beginPath(); c.moveTo(x, 0); c.lineTo(x + (r() - 0.5) * 30, 1920); c.stroke(); }
+          for (let i = 0; i < 10; i++) { const r = R(j * 31 + i + 500); c.fillStyle = 'rgba(40,25,5,.5)'; c.beginPath(); c.arc(r() * 1080, r() * 1920, 1 + r() * 4, 0, 6.283); c.fill(); }
+          // freeze label
+          if (lt > BURN && lt < BURN + 0.5) { c.font = "900 54px 'JB Mono', monospace"; c.fillStyle = 'rgba(40,25,5,.8)'; c.fillText('❚❚ AB?', 70, 1600); }
+        }
+        // burn rim
+        const b = E('power2.in')(clamp((lt - BURN) / 0.55));
+        if (b > 0 && b < 1) {
+          const rr = b * 1300;
+          const g = c.createRadialGradient(540, 900, Math.max(0, rr - 10), 540, 900, rr + 70);
+          g.addColorStop(0, 'rgba(255,240,180,1)'); g.addColorStop(0.25, 'rgba(255,120,20,.95)'); g.addColorStop(0.6, 'rgba(40,10,0,.9)'); g.addColorStop(1, 'rgba(40,10,0,0)');
+          c.fillStyle = g; c.beginPath(); c.arc(540, 900, rr + 70, 0, 6.283); c.moveTo(540 + Math.max(0, rr - 10), 900); c.arc(540, 900, Math.max(0, rr - 10), 0, 6.283); c.fill('evenodd');
+        }
+        // katana slash line
+        if (lt > SLASH - 0.04 && lt < SLASH + 0.25) { const q = clamp((lt - SLASH + 0.04) / 0.1), fade = 1 - clamp((lt - SLASH - 0.06) / 0.19); c.save(); c.strokeStyle = `rgba(255,255,255,${fade.toFixed(2)})`; c.shadowColor = '#fff'; c.shadowBlur = 30; c.lineWidth = 16; c.beginPath(); c.moveTo(100, 1250); c.lineTo(100 + 880 * q, 1250 - 330 * q); c.stroke(); c.restore(); }
+        FX.grain(c, 1080, 1920, Math.floor(lt * 24) + 19, lt < BURN ? 0.12 : 0.04, 700);
+      });
+      window.__timelines['s09'] = tl;
+    })();
+  </script>
+</template>

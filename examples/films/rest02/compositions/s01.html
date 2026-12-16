@@ -1,0 +1,395 @@
+<template>
+  <!-- s01 · 0.00–7.95 · HOOK · "Zomato ko har order pe commission dena... band karo. Pet-pooja ko har feature ka alag
+       paisa dena... band karo."
+       STAGE A — the commission drain
+       · 0.00 ZOMATO — frame 0 is a red flash; the spoof "zomaato" pill SLAMS in from 4x (shock rings, camera kick) and
+         hangs above the frame on two chains, swinging (pendulum settle). The headline types ZOMATO KO.
+       · 0.56–1.52 KO HAR ORDER PE — the owner's wooden galla (cash drawer, Codex coin stack inside, live ₹ counter)
+         rises from below; four ORDER tickets fly in on arcs, one per beat, and drop their coins into the galla.
+       · 1.80 COMMISSION — the 3D word COMMISSION slams across the middle; the % badge on the pill spins up like a saw;
+         a stream of ₹ coins is SUCKED out of the galla up into the pill's mouth (the counter drains, the stack shrinks,
+         the pill fattens with every gulp). DENA... the drain keeps going, desaturating the galla.
+       · 3.00 BAND — the mascot STOP-hand slams in from the right (impact flash, shockwave from the palm, camera kick);
+         TIME FREEZES: the stream stops mid-air, the frame goes cyan-mono with a scanline.
+       · 3.20 KARO — BAND KARO stamps in red over the headline; the frozen coins REVERSE back into the galla; the pill
+         coughs them up, deflates and its face starts crying.
+       STAGE B — the feature bill (whip-pan right at 3.78)
+       · 3.92 PET-POOJA — the Pet-Pooja POS creature drops in (squash, blink); the headline: PET-POOJA KO.
+       · 4.56–5.12 HAR FEATURE — six feature chips pop out of its belly and ORBIT it in a tilted 3D ring (front chips
+         bright, back chips dim and behind it), each with a +₹ tag.
+       · 5.44–6.36 KA ALAG PAISA DENA — every chip that passes the front gets billed: the POS prints an invoice TAPE that
+         unrolls down the frame line by line, the BILL meter climbs, the belly inflates (redrawn per frame), sweat.
+       · 7.12 BAND — the STOP-hand comes back from above and slams DOWN; scissors snip the tape (the bottom half falls,
+         curling), the chips are blasted out of orbit, the belly deflates.
+       · 7.36 KARO — BAND KARO #2 slams bigger with a red ✕ stamp; the frame holds on the beaten POS. -->
+  <style>
+    @font-face { font-family: 'Caveat'; src: url('assets/fonts/Caveat-700-latin.woff2') format('woff2'); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0708; font-family: Inter, sans-serif; color: #fff; }
+    #s01-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #s01-bg, #s01-fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    #s01-bg { z-index: 0; }
+    #s01-fx { z-index: 60; }
+    .s01-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s01-A { z-index: 10; }
+    #s01-B { z-index: 11; }
+    /* headline */
+    .s01-hd { position: absolute; left: 40px; right: 40px; text-align: center; white-space: nowrap; z-index: 40; }
+    .s01-hd > span { display: inline-block; font: 900 92px Inter; letter-spacing: -.04em; line-height: 1; margin: 0 16px; opacity: 0; }
+    #s01-hA1 { top: 150px; } #s01-hA2 { top: 258px; }
+    #s01-hB1 { top: 150px; } #s01-hB2 { top: 258px; }
+    /* the zomaato pill on chains */
+    #s01-zrig { position: absolute; left: 540px; top: -40px; width: 0; height: 0; z-index: 20; }
+    #s01-zch { position: absolute; left: -360px; top: 0; width: 720px; height: 470px; pointer-events: none; }
+    #s01-zp { position: absolute; left: -360px; top: 420px; width: 720px; height: 260px; transform-origin: 50% 0%; }
+    #s01-zp svg { display: block; filter: drop-shadow(0 30px 30px rgba(0,0,0,.6)); }
+    #s01-saw { position: absolute; left: 254px; top: 400px; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; opacity: 0; }
+    /* the galla */
+    #s01-gal { position: absolute; left: 200px; top: 1240px; width: 680px; height: 420px; z-index: 22; }
+    #s01-gbox { position: absolute; left: 0; top: 120px; width: 680px; height: 300px; border-radius: 28px; background: linear-gradient(180deg,#8a5a2b,#5a3414); box-shadow: inset 0 10px 0 rgba(255,255,255,.12), inset 0 -16px 0 rgba(0,0,0,.25), 0 40px 60px rgba(0,0,0,.6); }
+    #s01-gtray { position: absolute; left: 40px; top: 96px; width: 600px; height: 80px; border-radius: 20px; background: linear-gradient(180deg,#2a1a0c,#4a2c12); box-shadow: inset 0 12px 20px rgba(0,0,0,.6); }
+    #s01-coins { position: absolute; left: 60px; top: 0; width: 560px; height: 160px; }
+    #s01-coins img { position: absolute; width: 120px; filter: drop-shadow(0 8px 8px rgba(0,0,0,.5)); }
+    #s01-glab { position: absolute; left: 0; right: 0; top: 214px; text-align: center; font: 900 34px Inter; letter-spacing: .3em; color: #ffd9a8; }
+    #s01-gcnt { position: absolute; left: 0; right: 0; top: 262px; text-align: center; font: 900 92px Inter; letter-spacing: -.03em; color: #fff3e0; }
+    #s01-gknob { position: absolute; left: 310px; top: 392px; width: 60px; height: 20px; border-radius: 10px; background: #d9b27a; }
+    .s01-tk { position: absolute; left: 0; top: 0; width: 230px; height: 120px; margin: -60px 0 0 -115px; border-radius: 16px; background: #fffdf6; color: #2a1408; z-index: 30; opacity: 0; box-shadow: 0 18px 30px rgba(0,0,0,.45); padding: 14px 18px; }
+    .s01-tk b { display: block; font: 800 20px Inter; letter-spacing: .14em; color: #9a7a5a; }
+    .s01-tk i { display: block; font: 900 48px Inter; font-style: normal; letter-spacing: -.03em; margin-top: 4px; }
+    .s01-tk::after { content: ''; position: absolute; left: 0; right: 0; bottom: -10px; height: 12px; background: radial-gradient(circle at 10px 0, transparent 9px, #fffdf6 10px) -10px 0 / 20px 12px repeat-x; }
+    #s01-com { position: absolute; left: 0; right: 0; top: 880px; text-align: center; z-index: 45; white-space: nowrap; }
+    #s01-band { position: absolute; left: 0; right: 0; top: 120px; z-index: 50; text-align: center; white-space: nowrap; }
+    #s01-band2 { position: absolute; left: 0; right: 0; top: 110px; z-index: 50; text-align: center; white-space: nowrap; }
+    .s01-tape { position: absolute; left: -40px; width: 1160px; height: 64px; z-index: 49; background: repeating-linear-gradient(-45deg, #ffd21f 0 30px, #111 30px 60px); transform: scaleX(0); box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+    /* mascot */
+    .s01-m { position: absolute; z-index: 55; opacity: 0; pointer-events: none; }
+    .s01-m img { display: block; height: 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
+    #s01-m1 { left: 560px; top: 820px; height: 1040px; transform-origin: 70% 100%; }
+    #s01-m2 { left: -60px; top: 840px; height: 1040px; transform-origin: 30% 100%; }
+    #s01-palm { position: absolute; width: 10px; height: 10px; z-index: 56; }
+    #s01-freeze { position: absolute; inset: 0; z-index: 58; pointer-events: none; opacity: 0; background: repeating-linear-gradient(0deg, rgba(120,240,255,.08) 0 2px, transparent 2px 6px); mix-blend-mode: screen; }
+    #s01-frz { position: absolute; left: 60px; top: 470px; z-index: 59; font: 900 30px 'JB Mono', monospace; letter-spacing: .3em; color: #7fe7ff; opacity: 0; }
+    /* stage B: the POS creature */
+    #s01-pp { position: absolute; left: 90px; top: 640px; width: 900px; height: 324px; z-index: 30; transform-origin: 240px 300px; }
+    #s01-pp svg { display: block; filter: drop-shadow(0 30px 34px rgba(0,0,0,.6)); }
+    #s01-orb { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 31; pointer-events: none; }
+    .s01-ch { position: absolute; left: 0; top: 0; height: 74px; padding: 0 26px; border-radius: 37px; display: flex; align-items: center; gap: 12px; font: 900 32px Inter; white-space: nowrap; box-shadow: 0 14px 26px rgba(0,0,0,.45); transform: translate(-50%, -50%); }
+    .s01-ch em { font-style: normal; font: 900 24px Inter; padding: 4px 10px; border-radius: 12px; background: #c8102e; color: #fff; }
+    #s01-tapeH { position: absolute; left: 200px; top: 940px; width: 160px; height: 900px; z-index: 29; overflow: hidden; }
+    #s01-paper { position: absolute; left: 0; top: 0; width: 160px; height: 900px; transform: translateY(-900px); background: #fffdf6; box-shadow: 0 10px 20px rgba(0,0,0,.45); padding: 26px 12px 0; font: 700 17px 'JB Mono', monospace; color: #2a1408; line-height: 2.05; }
+    #s01-paper2 { position: absolute; left: 200px; top: 1380px; width: 160px; height: 460px; z-index: 28; overflow: hidden; opacity: 0; transform-origin: 50% 0; }
+    #s01-paper2 > div { position: absolute; left: 0; top: -440px; width: 160px; height: 900px; background: #fffdf6; padding: 26px 12px 0; font: 700 17px 'JB Mono', monospace; color: #2a1408; line-height: 2.05; }
+    #s01-meter { position: absolute; left: 640px; top: 1080px; width: 340px; height: 420px; z-index: 32; border-radius: 30px; background: #160c06; border: 4px solid #3a2414; padding: 26px; box-shadow: 0 30px 50px rgba(0,0,0,.6); opacity: 0; }
+    #s01-meter b { display: block; font: 900 26px Inter; letter-spacing: .28em; color: #ffb02e; }
+    #s01-mv { font: 900 78px Inter; letter-spacing: -.04em; margin-top: 10px; color: #fff; }
+    #s01-mbar { position: absolute; left: 26px; right: 26px; bottom: 30px; height: 160px; border-radius: 18px; background: #24160c; overflow: hidden; }
+    #s01-mfill { position: absolute; left: 0; right: 0; bottom: 0; height: 10%; background: linear-gradient(0deg,#ff3b2e,#ffb02e); }
+    #s01-scis { position: absolute; left: 140px; top: 1340px; width: 280px; height: 120px; z-index: 57; opacity: 0; }
+    #s01-x { position: absolute; left: 540px; top: 860px; width: 0; height: 0; z-index: 52; opacity: 0; }
+    #s01-x i { position: absolute; left: -330px; top: -34px; width: 660px; height: 68px; border-radius: 34px; background: #ff2d3f; box-shadow: 0 0 40px rgba(255,45,63,.6); }
+    #s01-flash { position: absolute; inset: 0; z-index: 100; background: #ff2d3f; opacity: 0; pointer-events: none; }
+    #s01-deb { position: absolute; inset: 0; z-index: 54; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+    <div id="s01-cam">
+      <canvas id="s01-bg" width="1080" height="1920"></canvas>
+      <div class="s01-stage" id="s01-A">
+        <div class="s01-hd" id="s01-hA1"><span>ZOMATO</span><span>KO</span></div>
+        <div class="s01-hd" id="s01-hA2"><span>HAR</span><span>ORDER</span><span>PE</span></div>
+        <div id="s01-zrig"><svg id="s01-zch" viewBox="0 0 720 470"></svg><div id="s01-zp"></div><div id="s01-saw"></div></div>
+        <div id="s01-gal"><div id="s01-gbox"></div><div id="s01-gtray"></div><div id="s01-coins"></div><div id="s01-glab">AAPKI KAMAAI</div><div id="s01-gcnt">₹0</div><div id="s01-gknob"></div></div>
+        <div id="s01-tks"></div>
+        <div id="s01-com"></div>
+      </div>
+      <div class="s01-stage" id="s01-B">
+        <div class="s01-hd" id="s01-hB1"><span>PET-POOJA</span><span>KO</span></div>
+        <div class="s01-hd" id="s01-hB2"><span>HAR</span><span>FEATURE</span><span>KA</span></div>
+        <div id="s01-tapeH"><div id="s01-paper"></div></div>
+        <div id="s01-paper2"><div id="s01-paper2i"></div></div>
+        <div id="s01-pp"></div>
+        <div id="s01-orb"></div>
+        <div id="s01-meter"><b>FEATURE BILL</b><div id="s01-mv">₹0</div><div id="s01-mbar"><div id="s01-mfill"></div></div></div>
+        <svg id="s01-scis" viewBox="0 0 280 120"><g fill="none" stroke="#e8edf2" stroke-width="10" stroke-linecap="round"><circle cx="40" cy="30" r="24"/><circle cx="40" cy="90" r="24"/></g><g id="s01-bl1"><path d="M60 40 L270 64 L60 58 Z" fill="#d7dde3" stroke="#8a96a3" stroke-width="3"/></g><g id="s01-bl2"><path d="M60 80 L270 56 L60 62 Z" fill="#c4ccd4" stroke="#8a96a3" stroke-width="3"/></g><circle cx="90" cy="60" r="8" fill="#5a6672"/></svg>
+      </div>
+      <div class="s01-tape" id="s01-tp1" style="top:96px;transform-origin:0 50%"></div>
+      <div class="s01-tape" id="s01-tp2" style="top:404px;transform-origin:100% 50%"></div>
+      <div id="s01-band"></div>
+      <div id="s01-band2"></div>
+      <div id="s01-x"><i style="transform:rotate(38deg)"></i><i style="transform:rotate(-38deg)"></i></div>
+      <div id="s01-deb"></div>
+      <div class="s01-m" id="s01-m1"><img src="assets/gen3/m-stop.png" /></div>
+      <div class="s01-m" id="s01-m2"><img src="assets/gen3/m-stop.png" style="transform:scaleX(-1)" /></div>
+      <div id="s01-freeze"></div>
+      <div id="s01-frz">⏸ PAUSED</div>
+    </div>
+    <canvas id="s01-fx" width="1080" height="1920"></canvas>
+    <div id="s01-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q), $$ = (q) => Array.from(document.querySelectorAll(q));
+      const DUR = 7.95;
+      const T = { zomato: 0.0, ko: 0.56, har: 0.80, order: 1.12, pe: 1.52, comm: 1.80, dena: 2.08, band: 3.00, karo: 3.20, whip: 3.70, pp: 3.92, ko2: 4.56, har2: 4.88, feat: 5.12, ka: 5.44, alag: 5.68, paisa: 6.00, dena2: 6.36, band2: 7.12, karo2: 7.36 };
+      const bg = $('#s01-bg').getContext('2d'), fx = $('#s01-fx').getContext('2d');
+      const lerp = (a, b, p) => a + (b - a) * p, clamp = (v) => Math.max(0, Math.min(1, v));
+      const R0 = MK.rng(101);
+      // state driven by stl (the draw loop reads it)
+      const st = { red: 0, drain: 0, stream: 0, freeze: 0, rev: 0, gulp: 0, whip: 0, bill: 0, belly: 1, warm: 0, ppOn: 0, orbit: 0, orbOn: 0, blast: 0, saw: 0, cry: 0, sweat: 0 };
+
+      // ================================================================== build: headline styles
+      $$('.s01-hd span').forEach((s) => { s.style.textShadow = FX.depth('#3a0008', 10, 1.1, 0.5, 1); });
+      $$('#s01-hA1 span')[0].style.color = '#ff4b5c'; $$('#s01-hB1 span')[0].style.color = '#ffb02e';
+
+      // the zomaato pill (spoof mark) + chains
+      $('#s01-zp').innerHTML = RA.zomaato(720, { cry: false, id: 's01z' });
+      const zsvg = $('#s01-zp svg');
+      let chain = '';
+      [[-250, 0], [250, 0]].forEach(([x]) => { for (let k = 0; k < 14; k++) chain += `<ellipse cx="${360 + x * (1 - k / 14) * 0.62 + x * 0.38}" cy="${k * 31 + 12}" rx="${k % 2 ? 7 : 12}" ry="${k % 2 ? 15 : 12}" fill="none" stroke="#8a8f99" stroke-width="7"/>`; });
+      $('#s01-zch').innerHTML = chain;
+      // the % saw (appears over the pill's % badge)
+      $('#s01-saw').innerHTML = `<svg width="120" height="120" viewBox="-60 -60 120 120">${Array.from({ length: 16 }, (_, i) => `<path d="M0 -58 L8 -44 L-8 -44Z" fill="#ffd21f" transform="rotate(${i * 22.5})"/>`).join('')}<circle r="44" fill="#ffd21f" stroke="#7a0010" stroke-width="5"/><text y="16" text-anchor="middle" font-family="Inter" font-weight="900" font-size="48" fill="#7a0010">%</text></svg>`;
+
+      // coins in the galla (Codex coin), a pile that shrinks / grows with st.drain
+      const COINS = [];
+      for (let i = 0; i < 14; i++) { const im = document.createElement('img'); im.src = 'assets/gen3/coin.png'; const c = i % 7, r = Math.floor(i / 7); gsap.set(im, { x: 10 + c * 72 + (r ? 36 : 0), y: 60 - r * 46, rotation: (R0() - 0.5) * 30, scale: 0.8 + R0() * 0.25 }); $('#s01-coins').appendChild(im); COINS.push(im); }
+
+      // ORDER tickets
+      const TK = [['ORDER #4471', '₹640'], ['ORDER #4472', '₹1,180'], ['ORDER #4473', '₹420'], ['ORDER #4474', '₹890']];
+      const tks = TK.map(([a, b]) => { const d = document.createElement('div'); d.className = 's01-tk'; d.innerHTML = `<b>${a}</b><i>${b}</i>`; $('#s01-tks').appendChild(d); return d; });
+
+      // COMMISSION 3D word
+      const com = RX.word($('#s01-com'), 'COMMISSION', { size: 132, color: '#ffd21f', dark: '#7a3b00', depth: 14, step: 1.3 });
+      com.el.style.position = 'relative'; com.el.style.display = 'inline-block';
+      // BAND KARO words
+      const band = RX.word($('#s01-band'), 'BAND KARO', { size: 168, color: '#ff2d3f', dark: '#4a0008', depth: 16, step: 1.4, glow: '0 0 60px rgba(255,45,63,.55)' });
+      band.el.style.position = 'relative'; band.el.style.display = 'inline-block';
+      const band2 = RX.word($('#s01-band2'), 'BAND KARO!', { size: 150, color: '#fff', dark: '#8a0010', depth: 18, step: 1.4, glow: '0 0 80px rgba(255,45,63,.7)' });
+      band2.el.style.position = 'relative'; band2.el.style.display = 'inline-block';
+      gsap.set([...band.spans, ...band2.spans, ...com.spans], { opacity: 0 });
+
+      // POS creature (rebuilt per frame with the belly size)
+      let lastBelly = -1;
+      const drawPP = (b) => { const k = Math.round(b * 100) / 100; if (k === lastBelly) return; lastBelly = k; $('#s01-pp').innerHTML = RA.petpooja(900, { id: 's01pp', belly: k }); };
+      drawPP(1);
+      // invoice lines
+      const FEAT = [['KOT', '#ffd21f', '#2a1a00'], ['INVENTORY', '#7fe7ff', '#022a33'], ['CRM', '#ff7eb6', '#3a0020'], ['REPORTS', '#b6ff3b', '#1a2a00'], ['ONLINE', '#ffffff', '#111'], ['QR MENU', '#ffb347', '#3a1a00']];
+      const lines = ['SUBSCRIPTION', '+ KOT ₹₹', '+ INVENTORY ₹₹', '+ CRM ₹₹', '+ REPORTS ₹₹', '+ ONLINE ₹₹', '+ QR MENU ₹₹', '+ SUPPORT ₹₹', '+ RENEWAL ₹₹', '+ ADD-ON ₹₹', '+ ₹₹₹', '+ ₹₹₹'];
+      $('#s01-paper').innerHTML = lines.map((l) => `<div style="white-space:nowrap;overflow:hidden">${l}</div>`).join('');
+      $('#s01-paper2i').innerHTML = lines.map((l) => `<div style="white-space:nowrap;overflow:hidden">${l}</div>`).join('');
+      const chips = FEAT.map(([n, bgc, ink]) => { const c = document.createElement('div'); c.className = 's01-ch'; c.style.background = bgc; c.style.color = ink; c.innerHTML = `${n}<em>+₹</em>`; $('#s01-orb').appendChild(c); return c; });
+
+      // initial states
+      gsap.set('#s01-B', { x: 1180 }); gsap.set('#s01-gal', { y: 700 });
+      gsap.set('#s01-pp', { opacity: 0 }); gsap.set('#s01-meter', { opacity: 0 });
+
+      // ================================================================== 0.00 ZOMATO — red flash + pill slams down on its chains
+      tl.fromTo('#s01-flash', { opacity: 0.9 }, { opacity: 0, duration: 0.22, ease: 'power2.out', immediateRender: false }, 0.0);
+      stl.fromTo(st, { red: 1 }, { red: 0.25, duration: 0.6, ease: 'power2.out' }, 0);
+      tl.fromTo('#s01-zrig', { y: -260, scale: 1.9 }, { y: 0, scale: 1, duration: 0.16, ease: 'power4.in' }, 0.0);
+      MK.drive(tl, 0.16, 3.0, (lt) => { const sw = Math.sin(lt * 7.5) * 9 * Math.exp(-lt * 1.6); gsap.set('#s01-zp', { rotation: sw }); gsap.set('#s01-zch', { skewX: -sw * 0.25 }); });
+      MK.shake(tl, '#s01-cam', 0.16, { amp: 26, dur: 0.36, rot: 1.2 });
+      FX.shock(tl, '#s01-deb', 540, 560, 0.16, { n: 3, color: 'rgba(255,75,92,.9)', size: 1300, dur: 0.6, width: 14 });
+      FX.debris(tl, '#s01-deb', 540, 640, 0.16, { n: 14, seed: 4, colors: ['#ff4b5c', '#c8102e', '#ffd21f', '#fff'], size: [10, 26], power: 1100, gravity: 2400, dur: 0.9 });
+      const hA1 = $$('#s01-hA1 span'), hA2 = $$('#s01-hA2 span');
+      RX.slam(tl, hA1[0], 0.02, { from: 2.4, rot: -6 });
+      RX.slam(tl, hA1[1], T.ko - 0.04, { from: 2, rot: 5 });
+
+      // ================================================================== 0.56–1.52 KO HAR ORDER PE — galla rises, orders fly in
+      tl.fromTo('#s01-gal', { y: 700 }, { y: 0, duration: 0.34, ease: 'back.out(1.5)', immediateRender: false }, T.ko - 0.1);
+      [T.har, T.order, T.pe].forEach((t, i) => RX.slam(tl, hA2[i], t - 0.04, { from: 2.2, rot: (i - 1) * 7 }));
+      const tkFrom = [[-150, 900], [1230, 760], [-150, 1500], [1230, 1300]], tkLand = [[300, 1280], [780, 1280], [420, 1250], [660, 1250]];
+      const tkT = [T.har - 0.08, T.order - 0.04, T.pe - 0.12, T.pe + 0.12];
+      tks.forEach((d, i) => {
+        const t0 = tkT[i], [x0, y0] = tkFrom[i], [x1, y1] = tkLand[i], spin = (i % 2 ? 1 : -1) * 260;
+        MK.drive(tl, t0, 0.5, (lt, p) => { const e = gsap.parseEase('power2.in')(p), [x, y] = FX.arcPt(x0, y0, x1, y1, 260, e); gsap.set(d, { x, y, rotation: spin * (1 - e) + (i % 2 ? 6 : -6), scale: lerp(1.1, 0.6, e), opacity: lt > 0 && p < 0.98 ? 1 : 0 }); });
+        FX.debris(tl, '#s01-deb', x1, y1 + 40, t0 + 0.5, { n: 6, seed: 20 + i, colors: ['#ffd21f', '#ffcf33', '#fff3b0'], size: [12, 22], power: 600, gravity: 2600, dur: 0.6 });
+      });
+      // the counter fills on each order, drains on commission, refills after BAND KARO
+      const gc = $('#s01-gcnt');
+      const income = (t) => { let v = 0; tkT.forEach((t0, i) => { if (t >= t0 + 0.5) v += [640, 1180, 420, 890][i]; }); return v; };
+
+      // ================================================================== 1.80 COMMISSION — the word slams, the saw spins, the drain starts
+      RX.slamLetters(tl, com.spans, T.comm - 0.06, { stagger: 0.025, seed: 7, from: 3, rot: 30, dur: 0.1 });
+      MK.shake(tl, '#s01-cam', T.comm + 0.2, { amp: 14, dur: 0.3, rot: 0.6 });
+      tl.fromTo('#s01-saw', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1.25, duration: 0.18, ease: 'back.out(3)', immediateRender: false }, T.comm);
+      stl.fromTo(st, { saw: 0 }, { saw: 1, duration: 0.2 }, T.comm);
+      stl.fromTo(st, { stream: 0 }, { stream: 1, duration: 0.25 }, T.comm + 0.1);
+      stl.fromTo(st, { drain: 0 }, { drain: 1, duration: 1.0, ease: 'power1.in' }, T.comm + 0.15);
+      stl.fromTo(st, { gulp: 0 }, { gulp: 1, duration: 1.0 }, T.comm + 0.15);
+      tl.to(com.spans, { y: -20, duration: 0.6, ease: 'sine.inOut', stagger: { each: 0.04, yoyo: true, repeat: 1 } }, T.dena);
+
+      // ================================================================== 3.00 BAND — the STOP hand; time freezes · 3.20 KARO — reverse
+      tl.fromTo('#s01-m1', { opacity: 1, x: 620, rotation: 18 }, { opacity: 1, x: 0, rotation: -2, duration: 0.18, ease: 'power4.in', immediateRender: false }, T.band - 0.18);
+      tl.fromTo('#s01-m1', { scaleY: 1, scaleX: 1 }, { scaleY: 0.94, scaleX: 1.05, duration: 0.06, immediateRender: false }, T.band);
+      tl.to('#s01-m1', { scaleY: 1, scaleX: 1, rotation: 0, duration: 0.5, ease: 'elastic.out(1,0.45)' }, T.band + 0.06);
+      tl.fromTo('#s01-flash', { opacity: 0 }, { opacity: 0.6, duration: 0.04, immediateRender: false }, T.band);
+      tl.to('#s01-flash', { opacity: 0, duration: 0.22 }, T.band + 0.04);
+      FX.shock(tl, '#s01-deb', 650, 960, T.band, { n: 4, color: 'rgba(127,231,255,.95)', size: 1600, dur: 0.6, width: 16 });
+      MK.shake(tl, '#s01-cam', T.band, { amp: 30, dur: 0.4, rot: 1.4 });
+      stl.fromTo(st, { freeze: 0 }, { freeze: 1, duration: 0.05 }, T.band);
+      stl.to(st, { freeze: 0, duration: 0.25 }, T.karo + 0.3);
+      tl.fromTo('#s01-freeze', { opacity: 0 }, { opacity: 1, duration: 0.05, immediateRender: false }, T.band);
+      tl.to('#s01-freeze', { opacity: 0, duration: 0.25 }, T.karo + 0.3);
+      tl.fromTo('#s01-frz', { opacity: 0 }, { opacity: 1, duration: 0.03, repeat: 3, yoyo: true, immediateRender: false }, T.band + 0.02);
+      tl.set('#s01-frz', { opacity: 0 }, T.karo + 0.2);
+      // headline A out, COMMISSION blown away, tapes + BAND KARO
+      tl.to([...hA1, ...hA2], { opacity: 0, y: -60, duration: 0.12, ease: 'power2.in' }, T.band - 0.02);
+      RX.blast(tl, com.spans, T.karo + 0.1, { power: 1100, seed: 11, dur: 0.5 });
+      tl.fromTo('#s01-tp1', { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: 'power3.out', immediateRender: false }, T.band + 0.02);
+      tl.fromTo('#s01-tp2', { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: 'power3.out', immediateRender: false }, T.band + 0.08);
+      RX.slamLetters(tl, band.spans.slice(0, 4), T.band + 0.02, { stagger: 0.035, seed: 3, from: 3.4, rot: 26, dur: 0.1 });
+      RX.slamLetters(tl, band.spans.slice(4), T.karo, { stagger: 0.035, seed: 5, from: 3.4, rot: 26, dur: 0.1 });
+      MK.shake(tl, '#s01-cam', T.karo + 0.14, { amp: 20, dur: 0.3, rot: 0.8 });
+      stl.fromTo(st, { rev: 0 }, { rev: 1, duration: 0.42, ease: 'power2.in' }, T.karo + 0.06);
+      stl.to(st, { saw: 0, duration: 0.2 }, T.karo);
+      tl.to('#s01-saw', { opacity: 0, scale: 0.2, rotation: 200, duration: 0.2, ease: 'power2.in' }, T.karo);
+      stl.fromTo(st, { cry: 0 }, { cry: 1, duration: 0.01 }, T.karo + 0.2);
+      // the pill coughs (squash), then sulks
+      tl.fromTo('#s01-zp', { scaleX: 1, scaleY: 1 }, { scaleX: 1.12, scaleY: 0.85, duration: 0.08, yoyo: true, repeat: 3, immediateRender: false }, T.karo + 0.06);
+      RF.sparks(tl, '#s01-deb', 540, 1300, T.karo + 0.48, { n: 9, seed: 6, r: 300, size: 34 });
+
+      // ================================================================== 3.70 WHIP PAN → stage B
+      tl.fromTo('#s01-A', { x: 0, filter: 'blur(0px)' }, { x: -1180, filter: 'blur(18px)', duration: 0.24, ease: 'power3.in', immediateRender: false }, T.whip);
+      tl.fromTo('#s01-B', { x: 1180, filter: 'blur(18px)' }, { x: 0, filter: 'blur(0px)', duration: 0.26, ease: 'power3.out', immediateRender: false }, T.whip + 0.14);
+      tl.to(['#s01-tp1', '#s01-tp2'], { x: -1300, duration: 0.24, ease: 'power3.in' }, T.whip);
+      tl.to(band.spans, { x: -1300, duration: 0.24, ease: 'power3.in', stagger: 0.01 }, T.whip);
+      tl.to('#s01-m1', { x: -1300, rotation: -20, duration: 0.26, ease: 'power3.in' }, T.whip);
+      stl.fromTo(st, { whip: 0 }, { whip: 1, duration: 0.4, ease: 'power2.inOut' }, T.whip);
+      stl.fromTo(st, { warm: 0 }, { warm: 1, duration: 0.3 }, T.whip + 0.1);
+
+      // ================================================================== 3.92 PET-POOJA — the POS drops in
+      const hB1 = $$('#s01-hB1 span'), hB2 = $$('#s01-hB2 span');
+      tl.fromTo('#s01-pp', { opacity: 1, y: -1200, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: 0.24, ease: 'power4.in', immediateRender: false }, T.pp - 0.1);
+      tl.fromTo('#s01-pp', { scaleY: 1, scaleX: 1 }, { scaleY: 0.78, scaleX: 1.16, duration: 0.07, ease: 'power2.out', immediateRender: false }, T.pp + 0.14);
+      tl.to('#s01-pp', { scaleY: 1, scaleX: 1, duration: 0.55, ease: 'elastic.out(1,0.35)' }, T.pp + 0.21);
+      MK.shake(tl, '#s01-cam', T.pp + 0.14, { amp: 22, dur: 0.34, rot: 1 });
+      FX.shock(tl, '#s01-deb', 300, 960, T.pp + 0.14, { n: 3, color: 'rgba(255,176,46,.9)', size: 1200, dur: 0.6, width: 12 });
+      FX.debris(tl, '#s01-deb', 300, 960, T.pp + 0.14, { n: 14, seed: 33, colors: ['#ffb02e', '#f07b00', '#fff3e0'], size: [12, 26], power: 900, gravity: 2600, dur: 0.9 });
+      RX.slam(tl, hB1[0], T.pp, { from: 2.2, rot: -5 });
+      RX.slam(tl, hB1[1], T.ko2 - 0.04, { from: 2, rot: 6 });
+      [T.har2, T.feat, T.ka].forEach((t, i) => RX.slam(tl, hB2[i], t - 0.04, { from: 2.2, rot: (i - 1) * 6 }));
+      stl.fromTo(st, { ppOn: 0 }, { ppOn: 1, duration: 0.01 }, T.pp);
+
+      // ================================================================== 4.88 HAR FEATURE — chips burst out of the belly and orbit
+      stl.fromTo(st, { orbOn: 0 }, { orbOn: 1, duration: 0.5, ease: 'back.out(1.6)' }, T.har2 - 0.1);
+      stl.fromTo(st, { orbit: 0 }, { orbit: 1, duration: DUR - T.har2, ease: 'none' }, T.har2 - 0.1);
+      // ================================================================== 5.44 KA ALAG PAISA DENA — tape prints, bill meter, belly inflates
+      tl.fromTo('#s01-meter', { opacity: 0, x: 200, rotation: 8 }, { opacity: 1, x: 0, rotation: 0, duration: 0.3, ease: 'back.out(1.6)', immediateRender: false }, T.ka - 0.06);
+      stl.fromTo(st, { bill: 0 }, { bill: 1, duration: T.band2 - T.ka, ease: 'power1.in' }, T.ka);
+      stl.fromTo(st, { belly: 1 }, { belly: 1.32, duration: T.band2 - T.ka, ease: 'power1.in' }, T.ka);
+      stl.fromTo(st, { sweat: 0 }, { sweat: 1, duration: 0.3 }, T.paisa);
+      tl.fromTo('#s01-paper', { y: -900 }, { y: -40, duration: T.band2 - T.ka, ease: 'none', immediateRender: false }, T.ka);
+      MK.drive(tl, T.ka, T.band2 - T.ka, (lt) => { const j = Math.sin(lt * 70) * 2; gsap.set('#s01-tapeH', { x: j * 0.6 }); });
+      // ALAG PAISA — the headline line 2 swaps
+      tl.to(hB2, { opacity: 0, y: -50, duration: 0.1, stagger: 0.02 }, T.alag - 0.08);
+      const alag = RX.word($('#s01-hB2'), 'ALAG PAISA', { size: 104, color: '#ffd21f', dark: '#5a2a00', depth: 12, step: 1.2 });
+      Object.assign(alag.el.style, { position: 'relative', display: 'inline-block' }); alag.spans.forEach((x) => { x.style.margin = '0'; }); gsap.set(alag.spans, { opacity: 0 });
+      RX.slamLetters(tl, alag.spans, T.alag - 0.04, { stagger: 0.03, seed: 13, from: 2.8, rot: 26 });
+      tl.to(alag.spans, { y: -18, duration: 0.18, ease: 'sine.inOut', stagger: { each: 0.03, yoyo: true, repeat: 1 } }, T.dena2);
+
+      // ================================================================== 7.12 BAND — the hand comes down, scissors snip, chips blasted
+      tl.to([...hB1, ...alag.spans], { opacity: 0, y: -60, duration: 0.1, ease: 'power2.in' }, T.band2 - 0.06);
+      tl.fromTo('#s01-m2', { opacity: 1, x: -640, rotation: -18 }, { opacity: 1, x: 0, rotation: 2, duration: 0.16, ease: 'power4.in', immediateRender: false }, T.band2 - 0.16);
+      tl.to('#s01-m2', { rotation: 0, duration: 0.5, ease: 'elastic.out(1,0.4)' }, T.band2);
+      tl.fromTo('#s01-scis', { opacity: 1, x: -300, rotation: -14 }, { opacity: 1, x: 0, rotation: 0, duration: 0.12, ease: 'power3.out', immediateRender: false }, T.band2 - 0.08);
+      tl.fromTo('#s01-bl1', { rotation: -14, svgOrigin: '90 60' }, { rotation: 0, duration: 0.06, ease: 'power4.in', immediateRender: false }, T.band2 + 0.04);
+      tl.fromTo('#s01-bl2', { rotation: 14, svgOrigin: '90 60' }, { rotation: 0, duration: 0.06, ease: 'power4.in', immediateRender: false }, T.band2 + 0.04);
+      tl.to('#s01-scis', { x: 900, opacity: 0, duration: 0.3, ease: 'power2.in' }, T.band2 + 0.22);
+      // the cut: the lower paper falls, curling
+      tl.set('#s01-tapeH', { height: 440 }, T.band2 + 0.1);
+      tl.fromTo('#s01-paper2', { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 900, rotation: 38, duration: 0.8, ease: 'power2.in', immediateRender: false }, T.band2 + 0.1);
+      tl.fromTo('#s01-paper2', { skewX: 0 }, { skewX: 12, duration: 0.8, immediateRender: false }, T.band2 + 0.1);
+      stl.fromTo(st, { blast: 0 }, { blast: 1, duration: 0.6, ease: 'power2.out' }, T.band2 + 0.04);
+      stl.to(st, { belly: 0.9, duration: 0.5, ease: 'elastic.out(1,0.4)' }, T.band2 + 0.08);
+      stl.to(st, { sweat: 0, duration: 0.2 }, T.band2);
+      tl.fromTo('#s01-flash', { opacity: 0 }, { opacity: 0.7, duration: 0.04, immediateRender: false }, T.band2 + 0.02);
+      tl.to('#s01-flash', { opacity: 0, duration: 0.24 }, T.band2 + 0.06);
+      MK.shake(tl, '#s01-cam', T.band2 + 0.02, { amp: 34, dur: 0.45, rot: 1.6 });
+      FX.shock(tl, '#s01-deb', 540, 880, T.band2 + 0.02, { n: 4, color: 'rgba(255,255,255,.9)', size: 1700, dur: 0.65, width: 16 });
+      RX.slamLetters(tl, band2.spans, T.band2 + 0.06, { stagger: 0.03, seed: 21, from: 3.6, rot: 30, dur: 0.1 });
+      tl.fromTo('#s01-x', { opacity: 0, scale: 3, rotation: -20 }, { opacity: 0.92, scale: 1, rotation: 0, duration: 0.14, ease: 'power4.in', immediateRender: false }, T.karo2);
+      MK.shake(tl, '#s01-cam', T.karo2 + 0.14, { amp: 22, dur: 0.3, rot: 0.9 });
+      tl.to('#s01-meter', { rotation: 18, y: 260, opacity: 0, duration: 0.45, ease: 'power2.in' }, T.band2 + 0.1);
+      // aftermath: slow push in on the beaten POS
+      tl.fromTo('#s01-cam', { scale: 1 }, { scale: 1.06, duration: DUR - T.karo2, ease: 'power1.out', immediateRender: false }, T.karo2);
+
+      // ================================================================== the draw loop (backgrounds, the coin stream, orbit, belly, freeze)
+      const ZF = () => { const r = $('#s01-zrig'); return [540, 420 + 130 + (gsap.getProperty(r, 'y') || 0)]; };
+      MK.drive(tl, 0, DUR, (lt) => {
+        stl.seek(lt, true);
+        const W = 1080, H = 1920;
+        // ---------------- background
+        bg.clearRect(0, 0, W, H);
+        const g = bg.createRadialGradient(540, 760, 80, 540, 900, 1400);
+        const warm = st.warm;
+        g.addColorStop(0, warm > 0.5 ? '#3a1c08' : `rgba(${Math.round(90 + 120 * st.red)},10,18,1)`); g.addColorStop(1, warm > 0.5 ? '#120804' : '#0a0406');
+        bg.fillStyle = g; bg.fillRect(0, 0, W, H);
+        // tone-on-tone giant ₹ / % pattern
+        bg.save(); bg.globalAlpha = 0.05; bg.fillStyle = '#fff'; bg.font = '900 220px Inter';
+        for (let i = 0; i < 18; i++) { const x = (i % 3) * 400 - 60 + ((lt * 30 + i * 70) % 400) * (warm > 0.5 ? -1 : 1), y = Math.floor(i / 3) * 340 + 100; bg.fillText(warm > 0.5 ? '₹' : '%', x, y); }
+        bg.restore();
+        if (st.freeze > 0) { bg.fillStyle = `rgba(10,40,60,${0.55 * st.freeze})`; bg.fillRect(0, 0, W, H); }
+        if (lt > T.comm && lt < T.band) RX.speed(bg, 540, 560, lt, { n: 40, r0: 200, r1: 1400, a: 0.18, seed: 3, color: '255,210,31' });
+        if (st.whip > 0 && st.whip < 1) RX.lines(bg, lt, { n: 50, dir: -1, a: 0.5 * Math.sin(st.whip * Math.PI), seed: 9 });
+        if (lt > T.dena2 - 0.3 && lt < T.band2) RX.speed(bg, 240, 860, lt, { n: 36, r0: 220, r1: 1300, a: 0.16, seed: 8, color: '255,176,46' });
+
+        // ---------------- stage A: coin stream (galla → pill), freeze, reverse
+        fx.clearRect(0, 0, W, H);
+        const [zx, zy] = ZF();
+        const gx = 540, gy = 1300;
+        if (st.stream > 0 && lt < T.whip) {
+          const tt = st.freeze > 0.5 ? T.band : lt; // frozen time
+          const pts = [[gx, gy], [gx - 160, (gy + zy) / 2 + 80], [zx, zy + 40]];
+          if (st.rev > 0) { // the coins fly back down along the same path (reverse)
+            const q = st.rev;
+            RX.money(fx, pts.slice().reverse(), T.band + q * 0.9, { n: 16, speed: 1.4, size: 30, on: 1 - q * 0.6 });
+          } else {
+            RX.money(fx, pts, tt, { n: 16, speed: 1.4, size: 30, on: st.stream });
+          }
+        }
+        // galla counter: income minus the drain, refund after the reverse
+        if (lt < T.whip) {
+          const inc = income(lt), d = st.rev > 0 ? 1 - st.rev : st.drain;
+          const v = Math.round(inc * (1 - 0.62 * d));
+          gc.textContent = '₹' + v.toLocaleString('en-IN');
+          gc.style.color = d > 0.15 && st.rev === 0 ? '#ff8a8a' : '#fff3e0';
+          const shown = Math.round((inc / 3130) * 14 * (1 - 0.7 * d));
+          COINS.forEach((c, i) => { c.style.opacity = i < shown ? '1' : '0'; });
+          gsap.set('#s01-gal', { filter: `saturate(${1 - 0.7 * d}) brightness(${1 - 0.25 * d})` });
+          // the pill fattens with every gulp, sulks after
+          const gulp = st.rev > 0 ? 1 - st.rev : st.gulp, pulse = st.stream > 0 && st.rev === 0 && st.freeze < 0.5 ? Math.max(0, Math.sin(lt * 18)) * 0.05 : 0;
+          gsap.set(zsvg, { scale: 1 + 0.16 * gulp + pulse, transformOrigin: '50% 50%' });
+          gsap.set('#s01-saw', { rotation: lt * 1400 * st.saw * (st.freeze > 0.5 ? 0 : 1) });
+          // the crying face after the refund
+          zsvg.querySelectorAll('g')[0].setAttribute('transform', `translate(206 ${78 + (st.cry ? Math.sin(lt * 30) * 2 : 0)})`);
+        }
+        if (st.freeze > 0) { fx.fillStyle = `rgba(127,231,255,${0.08 * st.freeze})`; for (let y = (lt * 900) % 40; y < H; y += 40) fx.fillRect(0, y, W, 2); }
+
+        // ---------------- stage B: belly, orbiting chips, tape
+        if (st.ppOn) {
+          drawPP(st.belly);
+          if (st.sweat > 0) { fx.save(); fx.fillStyle = `rgba(111,211,255,${0.9 * st.sweat})`; for (let i = 0; i < 4; i++) { const q = (lt * 1.6 + i * 0.27) % 1; fx.beginPath(); fx.ellipse(170 + i * 40 + q * 30, 760 + q * 140, 9, 14, 0, 0, Math.PI * 2); fx.fill(); } fx.restore(); }
+        }
+        const cx = 540, cy = 860, rx = 450, ry = 150;
+        chips.forEach((c, i) => {
+          if (st.orbOn <= 0) { c.style.opacity = '0'; return; }
+          const a = (i / chips.length) * Math.PI * 2 + st.orbit * Math.PI * 2 * 2.4;
+          const depth = Math.sin(a); // >0 front
+          let x = cx + Math.cos(a) * rx * st.orbOn, y = cy + depth * ry * st.orbOn - 40;
+          let sc = (0.72 + 0.32 * (depth + 1) / 2) * st.orbOn, op = 0.45 + 0.55 * (depth + 1) / 2;
+          if (st.blast > 0) { const ang = Math.atan2(y - cy, x - cx); x += Math.cos(ang) * 1400 * st.blast; y += Math.sin(ang) * 900 * st.blast - 300 * st.blast; op *= 1 - st.blast; }
+          gsap.set(c, { x, y, scale: sc, rotation: Math.cos(a) * 8 + st.blast * 300 * (i % 2 ? 1 : -1), opacity: op, filter: `blur(${depth < 0 ? (1 - (depth + 1)) * 3 : 0}px)` });
+          c.style.zIndex = depth > 0 ? '40' : '1';
+          $('#s01-orb').style.zIndex = '31';
+        });
+        // the chips behind the POS go under it: move the back half into a lower layer by z-order inside the orb host
+        // (the POS sits at z 30, the orb host at 31 — back chips get pointer opacity + blur and sit dim behind)
+        const bill = st.bill;
+        $('#s01-mv').textContent = '₹' + Math.round(bill * 18000 + (bill > 0 ? 999 : 0)).toLocaleString('en-IN');
+        gsap.set('#s01-mfill', { height: (10 + 88 * bill) + '%' });
+        if (bill > 0.6 && lt < T.band2) { const j = Math.sin(lt * 80) * 4 * (bill - 0.6); gsap.set('#s01-meter', { x: j }); }
+      });
+      window.__timelines['s01'] = tl;
+    })();
+  </script>
+</template>

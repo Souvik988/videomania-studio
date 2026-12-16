@@ -11,9 +11,9 @@
  */
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { builtInRoot, libraryIndex } from '../studio/server/library.mjs';
+import { builtInRoot, shippedIndex } from '../studio/server/library.mjs';
 import { searchFile } from '../src/library-search.mjs';
 
-const text = searchFile(/** @type {any} */ (libraryIndex()));
+const text = searchFile(/** @type {any} */ (shippedIndex()));
 writeFileSync(join(builtInRoot(), 'search.json'), text);
 console.log(`library/search.json: ${(text.length / 1e6).toFixed(2)} MB`);

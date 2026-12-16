@@ -1,0 +1,110 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 19.11,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 9,
+  "cuts_per_sec": 0.471,
+  "asl": 2.716,
+  "p10": 1.245,
+  "p50": 1.6,
+  "p90": 5.066,
+  "first_cut": 1.267
+ },
+ "energy": {
+  "mean": 0.271,
+  "events_per_sec": 0.262,
+  "event_gap_p50": 2.45,
+  "curve": [
+   0.379,
+   0.494,
+   0.103,
+   0.796,
+   0.089,
+   0.093,
+   0.503,
+   0.084,
+   0.582,
+   0.226,
+   0.349,
+   0.587,
+   0.082,
+   0.086,
+   0.122,
+   0.143,
+   0.298,
+   0.26,
+   0.063,
+   0.089
+  ],
+  "flashes": 4,
+  "flashes_per_10s": 2.09,
+  "spikes": 9,
+  "spikes_per_10s": 4.71
+ },
+ "frame": {
+  "graphic_density": 0.0717,
+  "face_share": 0.128,
+  "luma": 0.657,
+  "contrast": 0.248,
+  "saturation": 0.338,
+  "ground": "light",
+  "palette": [
+   {
+    "hex": "#fefefe",
+    "share": 0.431
+   },
+   {
+    "hex": "#6e0ba1",
+    "share": 0.24
+   },
+   {
+    "hex": "#e8e2e3",
+    "share": 0.164
+   },
+   {
+    "hex": "#171027",
+    "share": 0.09
+   },
+   {
+    "hex": "#947c92",
+    "share": 0.075
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.379,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": true
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -14.3,
+   "lra": 3.2,
+   "true_peak": -0.3
+  },
+  "hits_per_10s": 14.7,
+  "silence_share": 0.006,
+  "bpm": 188.0,
+  "dynamics_db": 10.5
+ },
+ "id": "rf-14",
+ "name": "Purple serif surreal",
+ "family": "kinetic-collage",
+ "tags": [
+  "graphic-heavy",
+  "light-ground"
+ ],
+ "source": "14_why-do-unforgettable-brands-stick-in-your-mind-129_924363892282992611.mp4",
+ "notes": "Purple and white editorial: serif italic plus bold sans, 3D objects (brain, eyeball, diamond on a column, retro TV), flat illustrations, big ghost type behind, sparkle shapes, a cursor icon. Build: purple/white alternating scenes, ghost type, one surreal object per beat.",
+ "family_measured": "kinetic-graphics",
+ "look": [
+  "purple",
+  "serif-italic",
+  "3d-objects"
+ ]
+}

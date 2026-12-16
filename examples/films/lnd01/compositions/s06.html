@@ -1,0 +1,138 @@
+<template>
+  <!-- s06 · 22.80–26.92 · "Ab socho... ye sau dukaanein, ek app mein. Aapke app mein."   ★ THE DROP
+       Clean drop: clear the frame → drop the hero → a concrete action → the title → the support text.
+       · 0.14 "AB SOCHO…": everything goes quiet. The 100-shop town sits small and dim in the dark, slowly yawing; a thin
+         "ab socho…" types with three breathing dots. (the frame is clear)
+       · 0.98 "YE SAU DUKAANEIN": every shop roof lights up with a cyan neon outline in a ripple; the town lifts a few px
+         (anticipation) and a soft hum ring pulses out.
+       · 2.10 "EK APP MEIN": a real 3D phone DROPS from above into the centre (hero), lands with a squash, a shockwave and
+         a flash; then the concrete action: all 100 shops tear off the ground and spiral into its screen like water down
+         a drain, each one shrinking to a tile; the screen's laundry list fills, a "100 laundries" badge counts up.
+       · 3.12 "AAPKE APP MEIN": the screen flips to the Shotlin Laundry splash; "AAPKE APP MEIN" block-slams above, and
+         "• AAPKA APP •" text orbits the phone in 3D; rays + confetti. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #03050b; font-family: Inter, sans-serif; }
+    #f-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #f-bg { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 50% 52%, #0f6f78 0%, #0a2e44 40%, #040a16 80%); }
+    #f-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 1; }
+    #f-socho { position: absolute; left: 0; width: 1080px; top: 520px; text-align: center; z-index: 5; font: 300 92px Inter; color: #cfe8ee; letter-spacing: .02em; opacity: 0; white-space: nowrap; }
+    #f-socho i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #cfe8ee; margin-left: 12px; vertical-align: 6px; }
+    #f-phw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 10; perspective: 2200px; }
+    #f-orb { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+    #f-scv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 11; pointer-events: none; }
+    #f-badge { position: absolute; left: 610px; top: 520px; z-index: 13; padding: 14px 26px; border-radius: 40px; background: #ffd23f; color: #1a1200; font: 900 44px Inter; white-space: nowrap; opacity: 0; box-shadow: 0 8px 0 #a87d00, 0 20px 30px rgba(0,0,0,.5); }
+    #f-title { position: absolute; left: 0; width: 1080px; top: 150px; z-index: 20; text-align: center; }
+    #f-sub { position: absolute; left: 0; width: 1080px; top: 1660px; z-index: 20; text-align: center; opacity: 0; }
+    #f-sub span { display: inline-block; padding: 12px 30px; border-radius: 40px; background: #14c8c0; color: #03252b; font: 900 46px Inter; white-space: nowrap; box-shadow: 0 8px 0 #07666f; }
+    #f-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+    <div id="f-cam">
+      <div id="f-bg"></div>
+      <canvas id="f-cv" width="1080" height="1920"></canvas>
+      <div id="f-socho">ab socho<i></i><i></i><i></i></div>
+      <div id="f-phw"></div>
+      <canvas id="f-scv" width="1080" height="1920"></canvas>
+      <div id="f-orb"></div>
+      <div id="f-badge">0 laundries</div>
+      <div id="f-title"></div>
+      <div id="f-sub"><span>Shotlin Laundry · aapke naam se</span></div>
+    </div>
+    <div id="f-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#f-cam');
+      const DUR = 4.12;
+      const T = { ab: 0.14, socho: 0.28, ye: 0.98, sau: 1.35, dukaanein: 1.71, ek: 2.2, app: 2.34, mein: 2.6, aapke: 3.12, app2: 3.46 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#f-cv').getContext('2d'), sc = $('#f-scv').getContext('2d');
+      const town = L.isoTown(100, 10, 23);
+      const DROP = T.ek - 0.12, LAND = DROP + 0.22, SUCK = LAND + 0.12, FLIP = T.aapke - 0.04;
+      town.forEach((s) => { s.ts = SUCK + ((s.gx + s.gy) / 18) * 0.55 + s.r * 0.12; s.tl = T.ye - 0.05 + ((s.gx + s.gy) / 18) * 0.5; });
+
+      // ---------------------------------------------------------------- the phone (hero): home list, then the splash
+      const PH = { left: 290, top: 560, w: 500, h: 1020 };
+      const { ph, s: home } = APP.phoneWith($('#f-phw'), LA.home(), { ...PH, r: 74, b: 14, depth: 30 });
+      const splash = APP.mount(ph.scr, LA.splash(), { w: ph.sw, h: ph.shh, z: 3 });
+      const rows = [...home.querySelectorAll('.la-lr')];
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = lt - DROP;
+        if (q < 0) { gsap.set(ph.el, { opacity: 0 }); return; }
+        let y = lerp(-1700, 0, E('power3.in')(clamp(q / 0.22))), sx = 1, sy = 1;
+        if (q > 0.22) { const k = q - 0.22, sq = Math.exp(-k * 9) * Math.cos(k * 28); sx = 1 + sq * 0.06; sy = 1 - sq * 0.07; y = -Math.abs(Math.sin(k * 10)) * 26 * Math.exp(-k * 7); }
+        const spinY = lt < FLIP ? lerp(-24, -12, clamp(q / 1)) + Math.sin(lt * 1.6) * 4 : lerp(-12, 340 + 20, E('power3.inOut')(clamp((lt - FLIP) / 0.5)));
+        gsap.set(ph.el, { opacity: 1, y, scaleX: sx, scaleY: sy, transformOrigin: '50% 100%' });
+        ph.setTilt(8 + Math.sin(lt * 1.2) * 2, spinY % 360, lerp(-10, 0, clamp(q / 0.4)));
+        // splash replaces the list when the phone has turned its back (mid-flip)
+        const show = lt > FLIP + 0.25 ? 1 : 0;
+        splash.style.opacity = String(show);
+        const ic = LA.q(splash, 'icon'); if (ic) gsap.set(ic, { scale: show ? lerp(0.3, 1, E('back.out(2.6)')(clamp((lt - FLIP - 0.25) / 0.3))) : 0.3, rotation: show ? lerp(-90, 0, E('back.out(2)')(clamp((lt - FLIP - 0.25) / 0.35))) : 0 });
+        const nm = LA.q(splash, 'name'); if (nm) gsap.set(nm, { opacity: clamp((lt - FLIP - 0.4) / 0.2), y: lerp(30, 0, clamp((lt - FLIP - 0.4) / 0.2)) });
+        // rows of the list slide in as the shops pour in
+        rows.forEach((r, i) => gsap.set(r, { opacity: clamp((lt - SUCK - 0.15 - i * 0.12) / 0.15), x: lerp(-60, 0, E('power3.out')(clamp((lt - SUCK - 0.15 - i * 0.12) / 0.25))) }));
+      });
+
+      // ---------------------------------------------------------------- the town: dim → neon ripple → sucked into the phone
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920); sc.clearRect(0, 0, 1080, 1920);
+        const bg = clamp((lt - DROP) / 0.3);
+        $('#f-bg').style.opacity = String(bg);
+        const rot = 0.2 + lt * 0.09, unit = lerp(36, 30, clamp((lt - T.ye) / 1.2));
+        const lift = E('power2.out')(clamp((lt - T.ye) / 0.6)) * 30;
+        const pr = L.isoP({ cx: 540, cy: 1150 - lift, unit, rot, cols: 10 });
+        const order = town.slice().sort((a, b) => pr.D(a.gx, a.gy) - pr.D(b.gx, b.gy));
+        const SCR = { x: 540, y: 1060 };
+        order.forEach((s) => {
+          const sq = lt - s.ts;
+          const glow = lt > s.tl ? 0.35 + 0.65 * Math.exp(-(lt - s.tl) * 4) : 0;
+          if (sq <= 0) { L.isoShop(c, pr, s, { k: 1, glow, lit: lt > s.tl ? 1 : 0.35 }); return; }
+          // spiral into the phone screen
+          const p = E('power2.in')(clamp(sq / 0.5));
+          if (p >= 1) return;
+          const b = pr.P(s.gx, s.gy, s.h * 0.5), ang = p * 7 + s.r * 6, rad = (1 - p) * 90;
+          const x = lerp(b[0], SCR.x, p) + Math.cos(ang) * rad, y = lerp(b[1], SCR.y, p) + Math.sin(ang) * rad;
+          const k = (1 - p) * 1.2 + 0.1;
+          sc.save(); sc.translate(x, y); sc.rotate(ang * 0.6); sc.scale(k, k);
+          sc.fillStyle = '#20263a'; sc.fillRect(-22, -20, 44, 40); sc.fillStyle = s.c; sc.fillRect(-24, -26, 48, 12);
+          sc.fillStyle = 'rgba(255,214,140,.9)'; sc.fillRect(-12, -6, 24, 16); sc.restore();
+          // the streak behind it
+          sc.strokeStyle = `rgba(63,227,217,${0.35 * (1 - p)})`; sc.lineWidth = 3; sc.beginPath(); sc.moveTo(x, y); sc.lineTo(lerp(b[0], SCR.x, Math.max(0, p - 0.15)), lerp(b[1], SCR.y, Math.max(0, p - 0.15))); sc.stroke();
+        });
+        // hum ring on "ye sau dukaanein"
+        L.ring(c, 540, 1150, clamp((lt - T.sau) / 0.9), { r: 700, col: '63,227,217', w: 8 });
+        // landing shockwave + rays after the flip
+        L.ring(c, 540, 1560, clamp((lt - LAND) / 0.6), { r: 900, col: '255,255,255', w: 14 });
+        if (lt > FLIP + 0.2) { const k = clamp((lt - FLIP - 0.2) / 0.3); U5.burst(c, 540, 1070, k, { n: 18, r: 1300, col: `rgba(255,210,63,${0.22 * k})`, rot: lt * 0.3 }); }
+      });
+
+      // ---------------------------------------------------------------- "ab socho…" + badge + titles
+      MK.drive(tl, 0, DUR, (lt) => {
+        const s = clamp((lt - T.ab) / 0.3), g = clamp((lt - T.ye + 0.1) / 0.25);
+        gsap.set('#f-socho', { opacity: s * (1 - g), y: lerp(20, 0, s) - g * 40, letterSpacing: lerp(0.2, 0.02, E('power2.out')(s)) + 'em' });
+        [...$('#f-socho').querySelectorAll('i')].forEach((d, i) => gsap.set(d, { opacity: 0.3 + 0.7 * Math.max(0, Math.sin(lt * 6 - i * 0.9)) }));
+        const n = town.filter((t) => lt > t.ts + 0.5).length, b = clamp((lt - SUCK - 0.05) / 0.15), bo = clamp((lt - FLIP) / 0.2);
+        $('#f-badge').textContent = n + (n === 1 ? ' laundry' : ' laundries');
+        gsap.set('#f-badge', { opacity: b * (1 - bo), scale: lerp(0.3, 1, E('back.out(3)')(b)) * (1 + 0.05 * Math.sin(lt * 30) * (n < 100 ? 1 : 0)), rotation: 6 });
+        const sb = clamp((lt - T.app2 - 0.1) / 0.2);
+        gsap.set('#f-sub', { opacity: sb, y: lerp(60, 0, E('back.out(2)')(sb)) });
+      });
+      const t1 = L.word($('#f-title'), 'EK APP MEIN', { size: 128, color: '#ffffff', dark: '#0a6f78', n: 14, step: 1.7 });
+      const t2 = L.word($('#f-title'), 'AAPKE APP MEIN', { top: 0, size: 118, color: '#ffd23f', dark: '#7a5200', n: 14, step: 1.7 });
+      t1.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: -260, scale: 2 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'power4.in', immediateRender: false }, T.ek + i * 0.025));
+      t1.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, rotationX: 90, duration: 0.16 }, FLIP - 0.02 + i * 0.01));
+      t2.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, rotationX: -100, y: 70, transformPerspective: 700 }, { opacity: 1, rotationX: 0, y: 0, duration: 0.32, ease: 'back.out(2.4)', immediateRender: false }, T.aapke + i * 0.025));
+      // orbit text around the phone
+      const orb = FX.orbit($('#f-orb'), '• AAPKA APP • AAPKA BRAND ', { cx: 540, cy: 1080, r: 400, size: 62, color: '#ffffff', tilt: 70 });
+      MK.drive(tl, 0, DUR, (lt) => { const q = clamp((lt - T.aapke - 0.1) / 0.3); orb.draw(lt * 120, 70 - q * 4, q, 540, 1080 + (1 - q) * 160); });
+
+      FX.kick(tl, cam, LAND, { s: 1.08, r: -1.6, dur: 0.5 });
+      MK.shake(tl, cam, LAND, { amp: 20, dur: 0.45, rot: 1 });
+      FX.kick(tl, cam, T.aapke + 0.1, { s: 1.05, r: 1.2, dur: 0.45 });
+      tl.fromTo('#f-flash', { opacity: 0.8 }, { opacity: 0, duration: 0.18, immediateRender: false }, LAND);
+      FX.confetti(tl, root, 540, 1000, T.aapke + 0.2, { n: 70, seed: 6, colors: ['#14c8c0', '#ffd23f', '#ffffff', '#ff5a4e'], power: 1500, dur: 1.2 });
+      window.__timelines['s06'] = tl;
+    })();
+  </script>
+</template>

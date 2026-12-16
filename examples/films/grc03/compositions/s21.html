@@ -1,0 +1,49 @@
+<template>
+  <!-- s21 · 82.92–85.08 · "Sasta code har koi bech raha hai."
+       STYLE: INK BAZAAR. One printed plate, but every phone in every hawker's hand is a live screen: the plate's green screens are
+       chroma-keyed at load, each screen's four corners are found by connected-component search, and the same clone app is mapped in.
+       · 0.00 slam-zoom out of ONE phone · 0.19 "SASTA CODE": the camera rips back, phone by phone, until the whole lane is selling it
+       · 0.78 "HAR KOI": every stall shouts: speech bursts pop left, right, left · 1.21 "BECH RAHA": colours cycle on all the screens
+         in a wave, layout never changes; a pirate-style megaphone tape runs across -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1b1547; }
+    #s21-a { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s21" data-width="1080" data-height="1920">
+    <canvas id="s21-a" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s21', 2.16, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K; const a = c('#s21-a');
+      const T = { sasta: 0.19, code: 0.51, har: 0.78, koi: 0.99, bech: 1.21, raha: 1.48, hai: 1.74 };
+      // ------------------------------------------------------------ chroma key + screen finder (runs once, on the decoded plate)
+      let plate = null, W = 0, H = 0, quads = [];
+      const prepare = () => {
+        const im = T3.img('ink-bazaar'); if (!im.ready || plate) return; W = im.width; H = im.height; plate = document.createElement('canvas'); plate.width = W; plate.height = H; const x = plate.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, W, H), p = d.data, G = 4, gw = Math.floor(W / G), gh = Math.floor(H / G), mask = new Uint8Array(gw * gh);
+        for (let i = 0, n = W * H; i < n; i++) { const r = p[i * 4], g = p[i * 4 + 1], b = p[i * 4 + 2]; if (g > 110 && g - r > 60 && g - b > 60) { p[i * 4 + 3] = 0; const gx = Math.floor((i % W) / G), gy = Math.floor(Math.floor(i / W) / G); if (gx < gw && gy < gh) mask[gy * gw + gx] = 1; } else if (g > r + 24 && g > b + 24 && g > 90) p[i * 4 + 1] = Math.max(r, b) + 10; } x.putImageData(d, 0, 0);
+        const seen = new Uint8Array(gw * gh); for (let s = 0; s < gw * gh; s++) { if (!mask[s] || seen[s]) continue; const st = [s]; seen[s] = 1; let n = 0, tl = [1e9], tr = [-1e9], br = [-1e9], bl = [1e9]; while (st.length) { const u = st.pop(), ux = u % gw, uy = (u / gw) | 0; n++; const s1 = ux + uy, s2 = ux - uy; if (s1 < tl[0]) tl = [s1, ux, uy]; if (s1 > br[0]) br = [s1, ux, uy]; if (s2 > tr[0]) tr = [s2, ux, uy]; if (s2 < bl[0]) bl = [s2, ux, uy]; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([ax, ay]) => { const nx = ux + ax, ny = uy + ay, k = ny * gw + nx; if (nx < 0 || ny < 0 || nx >= gw || ny >= gh || seen[k] || !mask[k]) return; seen[k] = 1; st.push(k); }); } if (n < 40) continue; const P = (z, ax, ay) => [z[1] * G + ax, z[2] * G + ay]; quads.push({ n, c: [P(tl, -4, -4), P(tr, 8, -4), P(br, 8, 8), P(bl, -4, 8)] }); }
+        quads = quads.filter((z) => { const w = Math.hypot(z.c[1][0] - z.c[0][0], z.c[1][1] - z.c[0][1]), h = Math.hypot(z.c[3][0] - z.c[0][0], z.c[3][1] - z.c[0][1]); return h > w * 1.1; }); quads.sort((u, v) => v.n - u.n); quads.forEach((z) => { z.x = (z.c[0][0] + z.c[2][0]) / 2; z.y = (z.c[0][1] + z.c[2][1]) / 2; z.h = Math.hypot(z.c[3][0] - z.c[0][0], z.c[3][1] - z.c[0][1]); });
+      };
+      // one clone layout, pre-painted in many colours
+      const skins = Array.from({ length: 14 }, (_, i) => { const k = document.createElement('canvas'); k.width = 390; k.height = 844; return { k, i, done: false }; }); const skin = (i) => { const s = skins[((i % 14) + 14) % 14]; if (!s.done) { CLONE.paint(s.k.getContext('2d'), 390, 844, { i: s.i }); s.done = T3.img('milk').ready; } return s.k; };
+      const tri = (im, s, d) => { const [[x0, y0], [x1, y1], [x2, y2]] = s, [[u0, v0], [u1, v1], [u2, v2]] = d, D = x0 * (y1 - y2) + x1 * (y2 - y0) + x2 * (y0 - y1); a.save(); a.beginPath(); const gx = (u0 + u1 + u2) / 3, gy = (v0 + v1 + v2) / 3; d.forEach(([u, v], i) => { const X = u + (u - gx) * 0.03, Y = v + (v - gy) * 0.03; i ? a.lineTo(X, Y) : a.moveTo(X, Y); }); a.closePath(); a.clip(); a.transform((u0 * (y1 - y2) + u1 * (y2 - y0) + u2 * (y0 - y1)) / D, (v0 * (y1 - y2) + v1 * (y2 - y0) + v2 * (y0 - y1)) / D, (u0 * (x2 - x1) + u1 * (x0 - x2) + u2 * (x1 - x0)) / D, (v0 * (x2 - x1) + v1 * (x0 - x2) + v2 * (x1 - x0)) / D, (u0 * (x1 * y2 - x2 * y1) + u1 * (x2 * y0 - x0 * y2) + u2 * (x0 * y1 - x1 * y0)) / D, (v0 * (x1 * y2 - x2 * y1) + v1 * (x2 * y0 - x0 * y2) + v2 * (x0 * y1 - x1 * y0)) / D); a.drawImage(im, 0, 0); a.restore(); };
+      const shout = [['SASTA CODE!', 250, 560, T.code - 0.05, -0.1, '#ffd23f'], ['MERE SE LO!', 810, 720, T.har, 0.08, '#fff3d6'], ['SAME APP!', 230, 1040, T.koi, -0.06, '#ff7a66'], ['AAJ HI LO!', 845, 1190, T.bech, 0.09, '#ffd23f'], ['LOGO FREE!', 270, 1440, T.raha, -0.08, '#8fe0d0']];
+
+      return (lt) => {
+        prepare(); a.setTransform(1, 0, 0, 1, 0, 0); a.fillStyle = '#1b1547'; a.fillRect(0, 0, 1080, 1920); if (!plate) return;
+        // ---- camera: starts inside the biggest phone, rips out
+        const z0 = quads[0] || { x: W / 2, y: H / 2, h: 400 }, fit = Math.max(1080 / W, 1920 / H), big = 1500 / z0.h, p = E('power3.inOut')(K(lt, 0.06, T.code + 0.04)); const s = Math.exp(lerp(Math.log(big), Math.log(fit * 1.03), p)) * (1 + (lt - T.code) * 0.035 * (p >= 1 ? 1 : 0)), s1 = fit * 1.03, kz = clamp((1 / s - 1 / big) / (1 / s1 - 1 / big)), fx = lerp(z0.x, W / 2, kz), fy = lerp(z0.y, H / 2, kz); const sh = shout.reduce((v, [, , , t]) => { const k = T3.shake(lt, t + 0.04, 11, 0.16); return [v[0] + k[0], v[1] + k[1]]; }, [0, 0]);
+        a.save(); a.translate(540 + sh[0], 960 + sh[1]); a.rotate(lerp(-0.16, 0, p) + Math.sin(lt * 3) * 0.004); a.scale(s, s); a.translate(-fx, -fy);
+        quads.forEach((z, i) => { const wave = Math.floor(clamp((lt - T.bech) / 0.9) * 9 - (z.y / H) * 3); const k = skin(i * 3 + (lt > T.bech ? Math.max(0, wave) : 0)), [A, B, C, D] = z.c; a.fillStyle = '#111'; a.beginPath(); z.c.forEach(([x, y], j) => (j ? a.lineTo(x, y) : a.moveTo(x, y))); a.fill(); tri(k, [[0, 0], [390, 0], [390, 844]], [A, B, C]); tri(k, [[0, 0], [390, 844], [0, 844]], [A, C, D]); }); a.drawImage(plate, 0, 0);
+        // glint on each phone as it is shouted about
+        quads.forEach((z, i) => { const t = (lt * 1.4 + i * 0.17) % 1; if (t > 0.3) return; a.save(); a.beginPath(); z.c.forEach(([x, y], j) => (j ? a.lineTo(x, y) : a.moveTo(x, y))); a.clip(); a.fillStyle = 'rgba(255,255,255,.55)'; const X = lerp(z.x - z.h * 0.6, z.x + z.h * 0.6, t / 0.3); a.beginPath(); a.moveTo(X, z.y - z.h); a.lineTo(X + z.h * 0.12, z.y - z.h); a.lineTo(X - z.h * 0.2, z.y + z.h); a.lineTo(X - z.h * 0.32, z.y + z.h); a.fill(); a.restore(); }); a.restore();
+        if (p > 0 && p < 1) D2.speed(a, 540, 960, lt, { col: `rgba(255,243,214,${Math.sin(p * Math.PI) * 0.9})`, r0: 360, n: 100, w: 0.035 });
+        // ---- shouts: comic bursts popping on the beat, each with its own jitter
+        shout.forEach(([str, x, y, t0, rot, col], i) => { const k = clamp((lt - t0 + 0.05) / 0.15); if (k <= 0) return; const e = E('back.out(2.6)')(k), jt = Math.sin(lt * 26 + i * 2) * 0.02; a.save(); a.translate(x + sh[0], y + sh[1]); a.rotate(rot + jt); a.scale(e, e); D2.burst(a, 0, 0, 150, 215, 16, { fill: col, line: '#16101f', lw: 11, rot: i + Math.floor(lt * 8) * 0.12, sy: 0.72 }); a.restore(); D2.comic(a, str, x + sh[0], y + sh[1] + 6, 62, { fill: '#fff', line: '#16101f', rot: rot + jt, s: e, maxW: 330 }); });
+        // ---- headline + running tape
+        const hk = clamp((lt - T.har + 0.04) / 0.16); D2.comic(a, lt < T.har - 0.04 ? 'SASTA CODE' : 'HAR KOI', 540, lt < T.har - 0.04 ? 260 : 250, lt < T.har - 0.04 ? 150 : 180, { fill: lt < T.har - 0.04 ? '#ffd23f' : '#fff3d6', s: lt < T.har - 0.04 ? E('back.out(2)')(clamp((lt - T.sasta + 0.04) / 0.16)) : lerp(2, 1, E('power4.in')(hk)), rot: -0.03 });
+        if (lt > T.bech - 0.06) { const k = E('power3.out')(clamp((lt - T.bech + 0.06) / 0.2)); a.save(); a.translate(540, 408); a.rotate(0.03); a.beginPath(); a.rect(-620 * k, -44, 1240 * k, 88); a.clip(); a.fillStyle = '#e8352b'; a.fillRect(-620, -44, 1240, 88); a.strokeStyle = '#16101f'; a.lineWidth = 10; a.strokeRect(-640, -44, 1280, 88); a.fillStyle = '#fff3d6'; a.font = "900 54px 'Poppins ExtraBold'"; a.textAlign = 'left'; a.fillText('BECH RAHA HAI  •  BECH RAHA HAI  •  BECH RAHA HAI  •  BECH RAHA HAI', -640 - ((lt * 420) % 474), 20); a.restore(); } D2.grainInk(a, lt, 0.12);
+      };
+    });
+  </script>
+</template>

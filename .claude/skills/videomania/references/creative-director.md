@@ -1,5 +1,9 @@
 # Creative director
 
+**Motion standard (2026-11-29):** every concept is judged by `motion-bible.md` first: contrast-safe living
+fields, animated transitions on every cut (carrier object), rigs + physics + camera + 3D type in every scene, a
+surprise every ~10 s. A concept that cannot reach that bar is not a concept.
+
 ## Read the narration
 Answer in `brief/concepts.md` with evidence → inference: genre, audience and sophistication,
 promise, objection, emotional arc (with timecodes), CTA, the ONE idea to remember, delivery

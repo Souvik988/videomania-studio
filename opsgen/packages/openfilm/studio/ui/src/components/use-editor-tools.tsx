@@ -419,5 +419,7 @@ export function useEditorTools({
     headMenuExtra,
     onKey,
     levels,
+    /** the markers, for the bin's Markers tab */
+    markers,
   };
 }

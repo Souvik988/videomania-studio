@@ -1,0 +1,103 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 11.45,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 0,
+  "cuts_per_sec": 0.0,
+  "asl": 11.448,
+  "p10": 11.448,
+  "p50": 11.448,
+  "p90": 11.448,
+  "first_cut": null
+ },
+ "energy": {
+  "mean": 0.376,
+  "events_per_sec": 0.262,
+  "event_gap_p50": 3.6,
+  "curve": [
+   0.366,
+   0.287,
+   0.31,
+   0.662,
+   0.453,
+   0.284,
+   0.857,
+   0.173,
+   0.207,
+   0.17,
+   0.219,
+   0.525
+  ],
+  "flashes": 2,
+  "flashes_per_10s": 1.75,
+  "spikes": 5,
+  "spikes_per_10s": 4.37
+ },
+ "frame": {
+  "graphic_density": 0.0714,
+  "face_share": 0.0,
+  "luma": 0.502,
+  "contrast": 0.311,
+  "saturation": 0.175,
+  "ground": "mid",
+  "palette": [
+   {
+    "hex": "#f2f0f0",
+    "share": 0.307
+   },
+   {
+    "hex": "#09070a",
+    "share": 0.257
+   },
+   {
+    "hex": "#403d40",
+    "share": 0.156
+   },
+   {
+    "hex": "#7a787a",
+    "share": 0.155
+   },
+   {
+    "hex": "#b7b4ad",
+    "share": 0.125
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.366,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -12.4,
+   "lra": 2.4,
+   "true_peak": 0.0
+  },
+  "hits_per_10s": 18.3,
+  "silence_share": 0.053,
+  "bpm": 188.0,
+  "dynamics_db": 20.8
+ },
+ "id": "rf-04",
+ "name": "Glass 3D UI counters",
+ "family": "ui-3d",
+ "tags": [
+  "graphic-heavy",
+  "slow-cut",
+  "muted"
+ ],
+ "source": "04_free-motion-graphic-motiongraphic_1041035270139834710.mp4",
+ "notes": "Greyscale 3D glass phone-UI cards floating in depth under a spotlight; coin stacks; numbers counting up (421,053 Views); white-out flashes between scenes; one yellow lightbulb as the only colour. Build: depth cards, counters, flash-white transitions, a single accent.",
+ "family_measured": "kinetic-graphics",
+ "look": [
+  "monochrome",
+  "glass",
+  "counters"
+ ]
+}

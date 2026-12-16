@@ -46,7 +46,7 @@ VENV="$WB/OpenMontage/.venv"
 [ -d "$VENV" ] || $PYBIN -m venv "$VENV"
 VPY="$VENV/bin/python"; [ -x "$VPY" ] || VPY="$VENV/Scripts/python.exe"
 "$VPY" -m pip install -q --upgrade pip
-"$VPY" -m pip install -q -r "$WB/OpenMontage/requirements-dev.txt" faster-whisper scipy soundfile fonttools brotli
+"$VPY" -m pip install -q -r "$WB/OpenMontage/requirements-dev.txt" faster-whisper scipy soundfile fonttools brotli moderngl pillow librosa opencv-python-headless
 
 # Video Mania OpenMontage extensions (copied from the skill's bundle if absent)
 EXT="$SKILL_DIR/openmontage-extensions"

@@ -1,18 +1,20 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_WORKSPACE,DEFAULT_CANVAS_WORKSPACE} from './workspaces.ts';
+import {DEFAULT_WORKSPACE,DEFAULT_CANVAS_WORKSPACE,RAIL_WIDTH} from './workspaces.ts';
 import {workspacePreviewFrames} from './workspace-preview.ts';
 
 test('preset previews respect the host, actual window and idle inspector fitting',()=>{
   const viewport={width:1000,height:700};
-  const desktop=workspacePreviewFrames(DEFAULT_WORKSPACE,viewport,{hasChat:true});
+  /* the layout with chat and properties open (the clean default keeps both closed behind the rail) */
+  const OPEN={...DEFAULT_WORKSPACE,chat:true,inspector:true};
+  const desktop=workspacePreviewFrames(OPEN,viewport,{hasChat:true});
   assert.equal(desktop.chat?.width,360);
   assert.equal(desktop.inspector,undefined);
-  assert.equal(desktop.viewer?.left,360);
-  const browser=workspacePreviewFrames(DEFAULT_WORKSPACE,viewport,{hasChat:false});
-  assert.equal(browser.chat,undefined);assert.equal(browser.viewer?.left,0);assert.equal(browser.inspector?.width,360);
-  const selected=workspacePreviewFrames(DEFAULT_WORKSPACE,viewport,{hasChat:true,inspectorIdle:false});
-  assert.equal(selected.inspector?.width,352);
+  assert.equal(desktop.viewer?.left,360+RAIL_WIDTH);
+  const browser=workspacePreviewFrames(OPEN,viewport,{hasChat:false});
+  assert.equal(browser.chat,undefined);assert.equal(browser.viewer?.left,RAIL_WIDTH);assert.equal(browser.inspector?.width,360);
+  const selected=workspacePreviewFrames(OPEN,viewport,{hasChat:true,inspectorIdle:false});
+  assert.equal(selected.inspector?.width,352-RAIL_WIDTH);
 });
 test('preview timeline height follows the content fit and short-window constraints; canvas has no edit panels',()=>{
   const options={hasChat:true,timelineFitHeight:400};

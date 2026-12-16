@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { builtInRoot, libraryIndex } from '../studio/server/library.mjs';
+import { builtInRoot, shippedIndex } from '../studio/server/library.mjs';
 import { describeAudio, readText, stem, tagsIn, vocabulary } from './library-words.mjs';
 
 const vocab = vocabulary(builtInRoot());
@@ -22,7 +22,8 @@ test('every tag is named in each language, once, of a kind', () => {
 });
 
 test('the library\'s things carry tags of the vocabulary, and the made ones say what they are', () => {
-  const { items } = /** @type {{ items: any[] }} */ (libraryIndex());
+  /* the shipped library: the person's own (`vm library`) may use words of its own */
+  const { items } = /** @type {{ items: any[] }} */ (shippedIndex());
   /* what `opsgen get` searches in the library */
   const found = new Set(['music', 'sound', 'transition', 'effect', 'filter', 'sticker', 'text', 'template']);
   for (const item of items.filter((i) => found.has(i.cat))) {

@@ -1,0 +1,81 @@
+<template>
+  <!-- s06 · 21.33–26.38 · "Ek. Play Store. Google ki policy mein ise kehte hain... repetitive content."
+       STYLE: DETECTIVE EVIDENCE BOARD (real 3D board: felt map, pinned paper that curls, red wool that snaps taut, one swinging lamp).
+       · 0.18 "EK": brass exhibit tag "1" slams on the board · 0.87 "PLAY STORE": four near-identical app photos are thrown on like cards,
+         each pinned with a thud · 1.71 "GOOGLE KI POLICY": red wool shoots from pin to pin, camera races along the thread
+       · 2.17 "POLICY": the policy memo drops and unrolls · 2.91 "KEHTE HAIN": a magnifier slides over the line, real refraction zoom
+       · 3.70 "REPETITIVE": marker circles the word · 4.37 "CONTENT": the red stamp hits, board shakes, lamp swings
+       Source line stays readable: Play Console Help, Spam policy → Repetitive Content (answer/9899034). -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0d1413; }
+    #s06-gl, #s06-ui { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+    <canvas id="s06-gl" width="1080" height="1920"></canvas>
+    <canvas id="s06-ui" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s06', 5.05, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K; const ui = c('#s06-ui');
+      const T = { ek: 0.18, play: 0.87, store: 1.06, goog: 1.71, pol: 2.17, ise: 2.72, kehte: 2.91, hain: 3.18, rep: 3.70, con: 4.37 };
+      const st = T3.stage(q('#s06-gl'), { fov: 36, bg: 0x070b0a, exposure: 1.15, vig: 0.75, grain: 0.05, sat: 0.95 }); const S = st.scene; S.environment = T3.env(); S.environmentIntensity = 0.12;
+
+      // ------------------------------------------------------------ board + frame + lamp
+      const board = T3.plane(22, 30, T3.pbr(0xffffff, { map: T3.tex('ev-board'), r: 0.95, bump: T3.noiseTex(8, 90, [10, 14]), bs: 1.4, env: 0.2 })); board.receiveShadow = true; S.add(board);
+      const lamp = new THREE.SpotLight(0xffe6bd, 420, 60, 0.62, 0.75, 1.7); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.bias = -0.0004; lamp.shadow.radius = 4; S.add(lamp, lamp.target); S.add(new THREE.HemisphereLight(0x7fb0a8, 0x0a0f0e, 0.55)); const rim = new THREE.PointLight(0xc8202a, 40, 26); T3.at(rim, -8, -7, 5); S.add(rim);
+
+      // ------------------------------------------------------------ paper that lands with a curl
+      const paper = (w, h, tex, curl = 0.35) => { const m = T3.sheet(w, h, 18, 22, T3.pbr(0xffffff, { map: tex, r: 0.92, ds: true, env: 0.3 })); m.receiveShadow = true; m.bendP = (flat, wind) => { const at = m.geometry.attributes.position, b = m.base; for (let i = 0; i < at.count; i++) { const x = b[i * 3] / w, y = b[i * 3 + 1] / h; at.setZ(i, (1 - flat) * curl * 4 * (x * x + y * y) + 0.05 + 0.16 * Math.max(0, -y - 0.28) ** 1.4 * 4 + Math.sin(x * 5 + wind) * 0.02 * Math.max(0, 0.5 - y)); } at.needsUpdate = true; m.geometry.computeVertexNormals(); }; S.add(m); return m; };
+      const pinM = T3.pbr(0xd8242e, { r: 0.18, cc: 1 }), pins = []; const pin = (x, y) => { const g = new THREE.Group(); g.add(T3.at(T3.ball(0.17, pinM, 20), 0, 0, 0.42)); const n = T3.cyl(0.03, 0.02, 0.42, T3.pbr(0xcccccc, { m: 1, r: 0.25 }), 8); n.rotation.x = Math.PI / 2; n.position.z = 0.2; g.add(n); T3.at(g, x, y, 0); S.add(g); pins.push(g); return g; };
+      // four "different" apps, photographed — the same app
+      const shots = [[-1.85, 6.3, -0.08, 0], [1.75, 6.0, 0.06, 1], [-1.6, 1.3, 0.05, 4], [1.9, 1.0, -0.06, 2]].map(([x, y, rot, i], k) => {
+        const t = T3.ctex(420, 640, (cc) => { cc.fillStyle = '#efe8d6'; cc.fillRect(0, 0, 420, 640); cc.save(); cc.beginPath(); cc.rect(22, 22, 376, 520); cc.clip(); cc.translate(22, 22); CLONE.paint(cc, 376, 814, { i }); cc.restore(); cc.fillStyle = '#1d1b18'; cc.font = "700 34px 'JB Mono'"; cc.textAlign = 'center'; cc.fillText('APP ' + 'ABCD'[k], 210, 600); });
+        const m = paper(2.9, 4.42, t.tex); return { m, x, y, rot, t: T.play + [0, 0.1, 0.2, 0.34][k], pin: pin(x, y + 1.95), px: x, py: y + 1.95 };
+      });
+      // the policy memo
+      const memoT = T3.ctex(1100, 1300, (cc, W, H) => {
+        const g = cc.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#f4edda'); g.addColorStop(1, '#ddd1b4'); cc.fillStyle = g; cc.fillRect(0, 0, W, H); const r = R(3); for (let i = 0; i < 900; i++) { cc.fillStyle = `rgba(90,70,40,${r() * 0.07})`; cc.fillRect(r() * W, r() * H, 1 + r() * 5, 1 + r() * 2); }
+        cc.fillStyle = '#1d1b18'; cc.font = "700 44px 'JB Mono'"; cc.fillText('GOOGLE PLAY', 80, 120); cc.fillText('SPAM POLICY', 80, 178); cc.fillStyle = '#c8202a'; cc.fillRect(80, 208, 940, 8); cc.fillStyle = '#6b6252'; cc.font = "700 30px 'JB Mono'"; cc.fillText('Developer Program Policy', 80, 268);
+        cc.fillStyle = '#1d1b18'; cc.font = "900 128px 'Poppins ExtraBold'"; cc.letterSpacing = '-4px'; cc.fillText('Repetitive', 80, 470); cc.fillText('Content', 80, 606); cc.letterSpacing = '0px';
+        cc.fillStyle = '#2d2921'; cc.font = "700 37px 'JB Mono'"; ['Ek hi jaisa kaam aur experience', 'dene wale bahut saare apps:', 'policy ke khilaaf.'].forEach((l, i) => cc.fillText(l, 80, 730 + i * 62));
+        cc.fillStyle = 'rgba(29,27,24,.35)'; for (let i = 0; i < 4; i++) cc.fillRect(80, 960 + i * 44, [900, 840, 910, 520][i], 14); cc.fillStyle = '#6b6252'; cc.font = "700 26px 'JB Mono'"; cc.fillText('Play Console Help · answer/9899034', 80, 1240);
+      });
+      const memo = paper(8.0, 9.45, memoT.tex, 0.5); const mp = pin(0.4, -3.2);
+      // exhibit tag
+      const tagT = T3.ctex(400, 400, (cc) => { cc.fillStyle = '#d9a441'; cc.beginPath(); cc.arc(200, 200, 198, 0, 7); cc.fill(); cc.strokeStyle = '#6b4710'; cc.lineWidth = 12; cc.beginPath(); cc.arc(200, 200, 172, 0, 7); cc.stroke(); cc.fillStyle = '#3a2606'; cc.textAlign = 'center'; cc.font = "900 250px 'Poppins ExtraBold'"; cc.fillText('1', 196, 290); });
+      const tag = T3.cyl(1.9, 1.9, 0.22, [T3.pbr(0xb98428, { m: 0.9, r: 0.3 }), T3.pbr(0xffffff, { map: tagT.tex, m: 0.55, r: 0.32 }), T3.pbr(0xb98428, { m: 0.9, r: 0.3 })], 48); S.add(tag);
+      // red wool: tubes rebuilt per frame along a sagging curve
+      const wool = T3.pbr(0xc01822, { r: 0.95, bump: T3.knitBump(), bs: 2, em: 0x300306, ei: 0.6 }); const strands = [[0, 1], [1, 2], [2, 3], [3, 0], [3, 'm']].map(([a, b], i) => { const m = new THREE.Mesh(new THREE.BufferGeometry(), wool); m.castShadow = true; m.frustumCulled = false; S.add(m); return { m, a, b, t: T.goog + i * 0.1 }; });
+      const P = (k) => (k === 'm' ? [0.4, -3.2] : [shots[k].px, shots[k].py]);
+      // magnifier: rim, handle and a lens that shows the memo enlarged (own texture window)
+      const mag = new THREE.Group(); const rimG = T3.mesh(new THREE.TorusGeometry(1.75, 0.16, 18, 60), T3.pbr(0xd9b25a, { m: 1, r: 0.22 })); mag.add(rimG); const hd = T3.cyl(0.2, 0.26, 3, T3.pbr(0x3a1c10, { r: 0.35, cc: 1 })); T3.at(hd, 2.35, -2.35, 0); hd.rotation.z = 0.785; mag.add(hd);
+      const lensG = new THREE.CircleGeometry(1.7, 48), lensM = new THREE.ShaderMaterial({ uniforms: { t: { value: memoT.tex }, o: { value: new THREE.Vector2() }, a: { value: 1 } }, vertexShader: 'varying vec2 v; void main(){ v = position.xy/1.7; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform sampler2D t; uniform vec2 o; varying vec2 v; void main(){ float r = length(v); vec2 d = v*(0.55+0.4*r*r*r); vec2 uv = o + d*vec2(1.7/8.0, 1.7/9.45); vec3 c; c.r = texture2D(t, uv+v*0.006*r).r; c.g = texture2D(t, uv).g; c.b = texture2D(t, uv-v*0.006*r).b; c *= 1.0 - 0.4*smoothstep(.75,1.,r); c += 0.25*smoothstep(.35,0.,length(v-vec2(-.45,.5))); gl_FragColor = vec4(c*0.85,1.); }' }); const lens = new THREE.Mesh(lensG, lensM); lens.position.z = -0.02; mag.add(lens); S.add(mag);
+      // ink marks live on a transparent sheet just above the memo
+      const ink = T3.ctex(1100, 1300, () => {}); const inkM = T3.plane(8.0, 9.45, new THREE.MeshBasicMaterial({ map: ink.tex, transparent: true, toneMapped: false, depthWrite: false })); S.add(inkM); const motes = []; { const r = R(50); for (let i = 0; i < 70; i++) { const m = T3.ball(0.02 + r() * 0.03, T3.glow(0xffe8c0, 0.7, { tr: true, op: 0.5 }), 6); m.castShadow = false; m.k = [r(), r(), r()]; S.add(m); motes.push(m); } }
+      const MX = 0.4, MY = -7.3;
+      const CAM = [{ t: 0, p: [1.6, 3.4, 11], l: [0, 4.2, 0], fov: 36 }, { t: 0.75, p: [-1.0, 4.0, 17], l: [0, 4.0, 0], fov: 36, ease: 'power3.out' }, { t: 1.62, p: [1.6, 3.2, 21], l: [0.1, 3.5, 0], fov: 36 }, { t: 2.2, p: [4.6, -3.0, 18], l: [0.6, -5.2, 0], fov: 36, roll: 0.06, ease: 'power3.inOut' }, { t: 2.85, p: [-1.6, -7.6, 23], l: [0.4, -7.3, 0], fov: 36, ease: 'power2.out' }, { t: 3.66, p: [1.4, -7.0, 20], l: [0.6, -6.6, 0], fov: 36 }, { t: 5.05, p: [-1.4, -8.4, 22.6], l: [0.4, -7.4, 0], fov: 36, roll: -0.03, ease: 'sine.inOut' }];
+
+      return (lt) => {
+        // ---- tag
+        const tk = K(lt, T.ek - 0.12, T.ek + 0.02, 'power4.in'); tag.rotation.set(Math.PI / 2, Math.PI / 2, 0); tag.position.set(0, 4.2, lerp(16, 0.14, tk)); if (lt > T.play - 0.1) { const o = K(lt, T.play - 0.1, T.play + 0.2, 'power2.in'); tag.position.set(-o * 2.9, 4.2 + o * 6.2, 0.14); tag.scale.setScalar(1 - o * 0.35); } else tag.scale.setScalar(1);
+        // ---- photos thrown on
+        shots.forEach((s, i) => { const p = K(lt, s.t - 0.16, s.t, 'power2.in'), l = lt - s.t; s.m.visible = p > 0; s.pin.visible = l > 0.02; if (!s.m.visible) return; s.m.position.set(lerp(s.x + (i % 2 ? 8 : -8), s.x, p), lerp(s.y - 6, s.y, p), lerp(9, 0, p)); s.m.rotation.set(0, 0, s.rot + (1 - p) * (i % 2 ? -2.4 : 2.4) + (l > 0 ? Math.exp(-l * 8) * Math.sin(l * 30) * 0.05 : 0)); s.m.bendP(l > 0 ? E('elastic.out(1,.5)')(clamp(l / 0.5)) : 0, lt * 2 + i); s.pin.position.z = lerp(3, 0, K(lt, s.t + 0.02, s.t + 0.1, 'power3.in')); });
+        // ---- wool snaps taut, then twangs
+        strands.forEach((s, i) => { const p = K(lt, s.t, s.t + 0.16, 'power2.out'); s.m.visible = p > 0.02; if (!s.m.visible) return; const a = P(s.a), b = P(s.b), tw = lt > s.t + 0.16 ? Math.exp(-(lt - s.t - 0.16) * 6) * Math.sin((lt - s.t) * 50) * 0.3 : 0, L = Math.hypot(b[0] - a[0], b[1] - a[1]); const pts = []; for (let k = 0; k <= 12; k++) { const u = (k / 12) * p; pts.push(new T3.V3(lerp(a[0], b[0], u), lerp(a[1], b[1], u) - Math.sin(u * Math.PI) * (L * 0.035 + tw), 0.42 + Math.sin(u * Math.PI) * 0.12)); } s.m.geometry.dispose(); s.m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.05, 7); });
+        // ---- memo drops in and settles
+        const md = K(lt, T.pol - 0.2, T.pol, 'power2.in'), ml = lt - T.pol; memo.visible = md > 0; if (memo.visible) { memo.position.set(MX, lerp(MY - 7, MY, md), lerp(8, 0.02, md)); memo.rotation.set((1 - md) * 0.9, 0, 0.02 + (1 - md) * 0.5); memo.bendP(ml > 0 ? E('elastic.out(1,.55)')(clamp(ml / 0.6)) : 0, lt * 2); } mp.visible = ml > 0.02; mp.position.z = lerp(3, 0, K(lt, T.pol + 0.02, T.pol + 0.1, 'power3.in'));
+        // ---- marker + stamp on the ink sheet
+        const cr = K(lt, T.rep - 0.02, T.rep + 0.42, 'power2.inOut'), ul = K(lt, T.ise, T.ise + 0.3), sp = clamp((lt - T.con + 0.08) / 0.2); inkM.visible = lt > T.ise; inkM.position.set(MX, MY, 0.34); inkM.rotation.z = 0.02; if (inkM.visible) { const x = ink.x; x.clearRect(0, 0, 1100, 1300); D2.underline(x, 80, 690, 198, ul, { w: 14 }); D2.circleHand(x, 480, 480, 480, 185, cr, { w: 17, seed: 6 }); D2.circleHand(x, 485, 484, 500, 200, K(lt, T.rep + 0.3, T.rep + 0.6), { w: 11, seed: 9 }); if (sp > 0) D2.stamp(x, 'VIOLATION', 590, 985, sp, { size: 150, col: '#c8202a', rot: -0.14 }); ink.tex.needsUpdate = true; }
+        // ---- magnifier glides over the line, lifts off before the stamp
+        const mi = K(lt, T.kehte - 0.16, T.kehte + 0.12, 'power3.out'), mo = K(lt, T.con - 0.34, T.con - 0.08, 'power3.in'), gx = lerp(-2.2, 1.9, K(lt, T.kehte, T.con - 0.3, 'sine.inOut')); mag.visible = mi > 0 && mo < 1; const mx = MX + gx, my = MY + 1.6 + Math.sin(lt * 4) * 0.12; mag.position.set(lerp(9, mx, mi) + mo * 9, lerp(-13, my, mi) - mo * 5, 1.5); mag.rotation.z = Math.sin(lt * 3) * 0.05; lensM.uniforms.o.value.set(0.5 + (mx - MX) / 8, 0.5 + (my - MY) / 9.45);
+        // ---- lamp swings harder after each hit
+        const sw = Math.sin(lt * 2.1) * 1.6 + (lt > T.con ? Math.sin((lt - T.con) * 9) * 3 * Math.exp(-(lt - T.con) * 1.6) : 0) + (lt > T.ek ? Math.sin((lt - T.ek) * 8) * 2 * Math.exp(-(lt - T.ek) * 3) : 0); const fy = st.cam.position.y; lamp.position.set(sw + 1, lerp(11, 1, K(lt, 1.7, 2.3, 'power2.inOut')), 14); lamp.target.position.set(sw * 0.5, lerp(4.4, -6.6, K(lt, 1.7, 2.3, 'power2.inOut')), 0); lamp.target.updateMatrixWorld();
+        motes.forEach((m) => { const [u, v, w] = m.k; m.position.set((u - 0.5) * 14 + Math.sin(lt + v * 9) * 0.4, fy + (v - 0.5) * 14 + lt * 0.3, 2 + w * 6); });
+        const sh = [[T.ek + 0.02, 0.3], ...shots.map((s) => [s.t, 0.1]), [T.pol, 0.16], [T.con + 0.02, 0.5]].reduce((p, [t, k]) => { const s = T3.shake(lt, t, k, 0.36); return p.map((v, i) => v + s[i]); }, [0, 0, 0]); T3.cam(st.cam, CAM, lt, sh); st.render(lt);
+
+        // ================================================================ typed file labels
+        ui.clearRect(0, 0, 1080, 1920); const l1 = K(lt, T.play - 0.04, T.store + 0.2), o1 = K(lt, T.goog, T.goog + 0.2); ui.globalAlpha = 1 - o1; if (l1 > 0 && o1 < 1) D2.tag(ui, 540, 250, 'PLAY STORE', (lt - T.play + 0.04) / 0.34, { size: 84, lt, align: 'c' }); ui.globalAlpha = 1; if (lt > T.pol) D2.tag(ui, 540, 250, 'EXHIBIT 1: PLAY POLICY', (lt - T.pol) / 0.5, { size: 44, lt, align: 'c' });
+      };
+    });
+  </script>
+</template>

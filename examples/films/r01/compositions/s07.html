@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #fff; background: #e3261d; }
+    #s07-rays { position: absolute; left: 0; top: 0; }
+    #s07-cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+    #s07-fix { position: absolute; left: 0; right: 0; top: 110px; text-align: center; font: 900 230px Inter, sans-serif; letter-spacing: -.07em; line-height: .9; z-index: 40; }
+    #s07-wall { position: absolute; left: 130px; top: 460px; width: 820px; height: 820px; z-index: 20; }
+    .s07-p { position: absolute; background-image: url(assets/gen2/concrete.jpg); background-size: 820px 820px; box-shadow: inset 0 0 0 3px rgba(0,0,0,.25); }
+    #s07-sten { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font: 900 120px Inter, sans-serif; color: #e3261d; mix-blend-mode: multiply; letter-spacing: -.02em; line-height: .9; pointer-events: none; }
+    #s07-btn { position: absolute; left: 140px; top: 780px; width: 800px; height: 200px; border-radius: 44px; background: #1fbf5b; color: #062b14; display: flex; align-items: center; justify-content: center; gap: 24px; font: 900 76px Inter, sans-serif; letter-spacing: -.03em; box-shadow: 0 26px 0 #0f7a3a, 0 60px 90px rgba(0,0,0,.45); z-index: 30; opacity: 0; }
+    #s07-deb { position: absolute; inset: 0; z-index: 35; pointer-events: none; }
+    #s07-flow { position: absolute; left: 60px; top: 1400px; width: 960px; height: 300px; z-index: 40; }
+    .s07-k { position: absolute; top: 60px; width: 380px; height: 180px; border-radius: 28px; display: flex; flex-direction: column; justify-content: center; padding: 0 30px; box-sizing: border-box; font: 900 50px Inter, sans-serif; opacity: 0; }
+    .s07-k small { font: 800 24px 'JetBrains Mono', monospace; letter-spacing: .08em; opacity: .8; }
+    #s07-k1 { left: 0; background: #fff; color: #111; } #s07-k2 { left: 580px; background: #111; color: #fff; border: 4px dashed #ffd21f; }
+    #s07-ar { position: absolute; left: 400px; top: 110px; width: 170px; height: 80px; opacity: 0; }
+    #s07-acc { position: absolute; left: 0; top: 0; width: 300px; height: 150px; border-radius: 26px; background: #2a4bff; color: #fff; display: flex; align-items: center; justify-content: center; font: 900 40px Inter, sans-serif; z-index: 50; opacity: 0; box-shadow: 0 30px 50px rgba(0,0,0,.35); }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+    <canvas id="s07-rays" width="1080" height="1920"></canvas>
+    <div id="s07-cam">
+      <div id="s07-fix">FIX #1</div>
+      <div id="s07-wall"><div id="s07-ps"></div><div id="s07-sten">LOGIN<br>FIRST</div></div>
+      <div id="s07-btn">GUEST CHECKOUT <span>→</span></div>
+      <div id="s07-deb"></div>
+    </div>
+    <div id="s07-flow"><div class="s07-k" id="s07-k1"><small>PEHLE</small>Order ✓</div><svg id="s07-ar" viewBox="0 0 170 80"><path id="s07-ap" d="M10 40 H150 M120 12 L156 40 L120 68" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg><div class="s07-k" id="s07-k2"><small>BAAD MEIN</small>Account?</div></div>
+    <div id="s07-acc">👤 Create account</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), stl = gsap.timeline({ paused: true });
+      // ---------- rotating sunburst that pumps on the smash
+      const rv = document.querySelector('#s07-rays'), rx = rv.getContext('2d'), st = { sp: 0.15, a: 0.1 };
+      FX.extrude('#s07-fix', { depth: 16, color: '#7a1410', step: 2 });
+      // "toh pehla fix?"
+      tl.fromTo('#s07-fix', { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'power4.in' }, 0.65);
+      MK.shake(tl, '#s07-fix', 0.87, { amp: 14, dur: 0.3 });
+      // ---------- the concrete wall (cut into a 4x4 grid of real-texture pieces) rises back up
+      const PS = [], ps = document.querySelector('#s07-ps');
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const p = document.createElement('div'); p.className = 's07-p'; Object.assign(p.style, { left: c * 205 + 'px', top: r * 205 + 'px', width: '205px', height: '205px', backgroundPosition: `${-c * 205}px ${-r * 205}px` }); ps.appendChild(p); PS.push({ p, r, c }); }
+      tl.fromTo('#s07-wall', { y: 1400 }, { y: 0, duration: 0.5, ease: 'expo.out' }, 0.3);
+      // ---------- "guest checkout dikhao": the green button punches THROUGH the wall — pieces explode outward
+      tl.fromTo('#s07-btn', { opacity: 0, scale: 0.2, z: 0 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(1.6)' }, 1.98);
+      PS.forEach(({ p, r, c }, i) => { const dx = (c - 1.5) * 260, dy = (r - 1.5) * 240, sp = (i % 2 ? 1 : -1) * (180 + i * 30);
+        MK.drive(tl, 1.98, 1.3, (lt) => gsap.set(p, { x: dx * lt * 2.2, y: dy * lt * 2.2 + 1800 * lt * lt, rotation: sp * lt, rotationX: lt * 220, opacity: lt <= 0 ? 1 : Math.max(0, 1 - lt / 1.3) })); });
+      tl.to('#s07-sten', { opacity: 0, duration: 0.1 }, 1.98);
+      FX.debris(tl, '#s07-deb', 540, 880, 2.0, { n: 30, seed: 17, power: 1500, gravity: 2600, dur: 1.4, size: [14, 44] });
+      FX.shock(tl, '#s07-cam', 540, 880, 2.0, { n: 3, color: 'rgba(255,255,255,.8)', size: 1800, width: 10 });
+      MK.shake(tl, '#s07-cam', 2.0, { amp: 40, dur: 0.5, rot: 2 });
+      MK.flash(tl, '#root', 2.0, { color: '#1fbf5b', peak: 0.4, dur: 0.22 });
+      stl.to(st, { sp: 2.5, a: 0.3, duration: 0.15 }, 2.0); stl.to(st, { sp: 0.3, a: 0.14, duration: 1.2 }, 2.2);
+      // the button gets pressed — the customer is through
+      MK.drive(tl, 2.45, 0.6, (lt) => gsap.set('#s07-btn span', { x: Math.sin(lt * 18) * 14 }));
+      APP.tap(tl, '#s07-btn', 2.75, { color: 'rgba(255,255,255,.6)' });
+      // ---------- "account baad mein offer karo": the account card is picked up and moved AFTER the order
+      tl.to(['#s07-btn', '#s07-fix'], { y: -260, scale: 0.75, duration: 0.45, ease: 'power3.inOut' }, 3.2);
+      tl.fromTo('#s07-k1', { opacity: 0, x: -300 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 3.3);
+      tl.fromTo('#s07-ar', { opacity: 0 }, { opacity: 1, duration: 0.1 }, 3.5);
+      MK.trimPath(tl, '#s07-ap', 3.5, 0.3, { end: [0, 1] });
+      tl.fromTo('#s07-k2', { opacity: 0, x: 300 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 3.6);
+      tl.fromTo('#s07-acc', { opacity: 0, x: 120, y: 700, rotation: -12, scale: 1.2 }, { opacity: 1, x: 120, y: 700, rotation: -6, scale: 1.2, duration: 0.25 }, 3.35);
+      MK.drive(tl, 3.75, 0.75, (lt, p) => { const e = gsap.parseEase('power2.inOut')(p); gsap.set('#s07-acc', { x: 120 + (680 - 120) * e, y: 700 + (1475 - 700) * e - Math.sin(p * Math.PI) * 260, rotation: -6 + 12 * e, scale: 1.2 - 0.25 * e }); });
+      MK.squash(tl, '#s07-k2', 4.5, { amt: 0.12 });
+      tl.to('#s07-k2', { borderColor: '#2a4bff', duration: 0.15 }, 4.5);
+      // ---------- draw loop last
+      let ang = 0;
+      MK.drive(tl, 0, 5.6, (lt) => { stl.seek(lt, true); ang = lt * 0.3 + (lt > 2 ? (lt - 2) * st.sp * 0.4 : 0); rx.clearRect(0, 0, 1080, 1920); rx.save(); rx.translate(540, 880); rx.rotate(ang); for (let i = 0; i < 20; i++) { rx.rotate(Math.PI / 10); rx.fillStyle = i % 2 ? `rgba(255,255,255,${st.a})` : 'rgba(0,0,0,0)'; rx.beginPath(); rx.moveTo(0, 0); rx.lineTo(1500, -170); rx.lineTo(1500, 170); rx.closePath(); rx.fill(); } rx.restore(); });
+      window.__timelines['s07'] = tl;
+    })();
+  </script>
+</template>

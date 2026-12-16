@@ -1,0 +1,147 @@
+<template>
+  <!-- s14 · 68.35–74.20 · "Customer ke phone mein, aapka app. Saari laundry, ek jagah. Slot, payment, live tracking... aur"
+       Style: HERO 3D PHONE ON A COLOUR STAGE — every screen arrives by a different 3D move; callout chips orbit.
+       · 0.13 "CUSTOMER KE PHONE MEIN": the phone corkscrews up from below (360° Y spin) onto a turntable glow.
+       · 1.41 "AAPKA APP": a "YOUR BRAND" ribbon wraps diagonally across the stage; the app's logo badge pops.
+       · 2.37 "SAARI LAUNDRY, EK JAGAH": six laundry logo tokens fly in from the frame edges in curved paths and drop into
+         the list, each row bumping as its token lands.
+       · 3.91 "SLOT": the phone flips (Y 180) to the slot screen; a finger taps the 6–8 PM slot; chip "SLOT ✓".
+       · 4.37 "PAYMENT": the screen slides up into Payment; ₹420 paid ✓ floods; chip "UPI ✓".
+       · 4.97 "LIVE TRACKING": the phone tilts back flat like a map; the rider dot runs the route, steps tick; chip
+         "LIVE 📍"; the stage colour shifts per screen. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a2e44; font-family: Inter, sans-serif; }
+    #o-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #o-bg { position: absolute; inset: 0; }
+    #o-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #o-phw { position: absolute; inset: 0; z-index: 10; perspective: 2400px; }
+    #o-orb { position: absolute; inset: 0; z-index: 11; pointer-events: none; }
+    /* two tapes wrap the stage: one behind the phone, one in front; both 3200px wide so their ends never enter the frame,
+       only the text inside them scrolls */
+    .o-rib { position: absolute; left: -1060px; width: 3200px; height: 112px; background: linear-gradient(180deg, #ffe27a, #ffd23f 45%, #e8b400); box-shadow: inset 0 6px 0 rgba(255,255,255,.45), inset 0 -8px 0 #b88a00, 0 18px 30px rgba(0,0,0,.45); overflow: hidden; opacity: 0; transform-origin: 50% 50%; }
+    .o-rib .tr { position: absolute; left: 0; top: 0; height: 112px; display: flex; align-items: center; gap: 60px; white-space: nowrap; font: 900 56px Inter; color: #1a1200; letter-spacing: .02em; }
+    #o-rib { top: 1160px; z-index: 6; transform: rotate(-12deg); }
+    #o-rib2 { top: 1380px; z-index: 13; transform: rotate(9deg); background: linear-gradient(180deg, #5ff0e8, #14c8c0 45%, #0a8f88); box-shadow: inset 0 6px 0 rgba(255,255,255,.4), inset 0 -8px 0 #076a65, 0 18px 30px rgba(0,0,0,.45); }
+    #o-rib2 .tr { color: #04262a; }
+    .o-tok { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 34px; z-index: 12; display: grid; place-items: center; color: #fff; font: 900 60px Inter; box-shadow: 0 10px 0 rgba(0,0,0,.25), 0 20px 30px rgba(0,0,0,.35); opacity: 0; }
+    .o-chip { position: absolute; z-index: 14; padding: 14px 28px; border-radius: 40px; background: #fff; color: #0d1b24; font: 900 50px Inter; white-space: nowrap; box-shadow: 0 10px 0 rgba(0,0,0,.25), 0 24px 40px rgba(0,0,0,.35); opacity: 0; }
+    #o-head { position: absolute; left: 0; width: 1080px; top: 150px; z-index: 20; text-align: center; }
+    #o-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+    <div id="o-cam">
+      <div id="o-bg"></div>
+      <canvas id="o-cv" width="1080" height="1920"></canvas>
+      <div class="o-rib" id="o-rib"><div class="tr"></div></div>
+      <div id="o-phw"></div>
+      <div id="o-orb"></div>
+      <div class="o-rib" id="o-rib2"><div class="tr"></div></div>
+      <div class="o-chip" id="o-c1" style="left:40px;top:760px">📅 SLOT ✓</div>
+      <div class="o-chip" id="o-c2" style="left:700px;top:980px">💳 UPI ✓</div>
+      <div class="o-chip" id="o-c3" style="left:60px;top:1200px">📍 LIVE</div>
+      <div id="o-head"></div>
+    </div>
+    <div id="o-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#o-cam');
+      const DUR = 5.85;
+      const T = { customer: 0.13, ke: 0.53, phone: 0.65, mein: 0.91, aapka: 1.41, app: 1.65, saari: 2.37, laundry: 2.55, ek: 2.97, jagah: 3.29, slot: 3.91, payment: 4.37, live: 4.97, tracking: 5.27, aur: 5.55 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#o-cv').getContext('2d');
+      const F1 = T.slot - 0.22, F2 = T.payment - 0.08, F3 = T.live - 0.1;
+
+      // ---------------------------------------------------------------- the phone and its four screens
+      const PH = { left: 300, top: 470, w: 480, h: 990 };
+      const { ph, s: home } = APP.phoneWith($('#o-phw'), LA.home(), { ...PH, r: 72, b: 14, depth: 32 });
+      const sl = APP.mount(ph.scr, LA.slot(), { w: ph.sw, h: ph.shh, z: 3 });
+      const pay = APP.mount(ph.scr, LA.pay({ total: 420 }), { w: ph.sw, h: ph.shh, z: 4 });
+      const trk = APP.mount(ph.scr, LA.track(), { w: ph.sw, h: ph.shh, z: 5 });
+      const K = ph.sw / 390, rows = [...home.querySelectorAll('.la-lr')];
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - T.customer + 0.1) / 0.6);
+        const up = E('power3.out')(q);
+        // corkscrew entrance, then a flip per screen change (180° each), last move = tilt back like a map
+        const flip1 = E('power3.inOut')(clamp((lt - F1) / 0.35));
+        const ry = lerp(-360, -10, up) + flip1 * 360 + Math.sin(lt * 1.3) * 5;
+        const tilt = E('power3.inOut')(clamp((lt - F3) / 0.4));
+        gsap.set(ph.el, { y: lerp(1200, 0, up) + Math.sin(lt * 2) * 8 - tilt * 60, scale: 1 - tilt * 0.04 });
+        ph.setTilt(lerp(20, 6, up) + tilt * 38, ry, lerp(-20, 0, up) + tilt * -8);
+        // which screen: slot after half of flip1, pay slides up over slot, track pops on the tilt
+        sl.style.opacity = flip1 > 0.5 ? '1' : '0';
+        const pu = E('power3.out')(clamp((lt - F2) / 0.3));
+        pay.style.opacity = lt > F2 ? '1' : '0'; gsap.set(pay, { y: lerp(844, 0, pu) });
+        const tk = clamp((lt - F3) / 0.2); trk.style.opacity = String(tk); { const k0 = +trk.dataset.scale, sc = k0 * lerp(1.2, 1, E('power2.out')(tk)); gsap.set(trk, { scale: sc, transformOrigin: '0 0', x: 390 * (k0 - sc) / 2, y: ph.shh * (1 - sc / k0) / 2 }); }  // keep the fit-to-phone scale (k0) — the pop is on top of it
+        // rows bump as tokens land
+        rows.forEach((r, i) => { const land = T.laundry + 0.25 + i * 0.12, d = lt - land; gsap.set(r, { scale: d > 0 ? 1 + 0.08 * Math.exp(-d * 9) * Math.cos(d * 30) : 1, boxShadow: d > 0 && d < 0.4 ? '0 0 0 3px #14c8c0' : 'none' }); });
+        // slot: chosen slot lights up after the tap
+        const s2 = LA.q(sl, 's2'); if (s2) { const on = lt > T.slot + 0.12; s2.style.outline = on ? '4px solid #ffd23f' : 'none'; gsap.set(s2, { scale: on && lt < T.slot + 0.3 ? 0.94 : 1 }); }
+        // pay: ok overlay
+        const ok = LA.q(pay, 'ok'); if (ok) ok.style.opacity = String(clamp((lt - T.payment - 0.3) / 0.15));
+        const okc = LA.q(pay, 'okc'); if (okc) gsap.set(okc, { scale: lerp(0.2, 1, E('back.out(3)')(clamp((lt - T.payment - 0.35) / 0.25))) });
+        // track: the rider runs the route; steps tick
+        const rk = clamp((lt - T.live) / 0.8), pts = [[0, 0], [0, -130], [140, -130], [140, -250], [270, -250]];
+        const seg = Math.min(3, Math.floor(rk * 4)), f = rk * 4 - seg, a = pts[seg], b = pts[seg + 1];
+        const rd = LA.q(trk, 'rider'); if (rd) gsap.set(rd, { x: lerp(a[0], b[0], f), y: lerp(a[1], b[1], f) });
+        const bar = LA.q(trk, 'bar'); if (bar) bar.style.height = (rk * 180) + 'px';
+        [0, 1, 2, 3].forEach((i) => { const ck = LA.q(trk, 'ck' + i); if (ck) gsap.set(ck, { scale: rk > i / 4 ? 1 : 0.4, opacity: rk > i / 4 ? 1 : 0.3 }); });
+        const lv = LA.q(trk, 'live'); if (lv) lv.style.opacity = String(0.5 + 0.5 * Math.abs(Math.sin(lt * 6)));
+      });
+      // finger tap on the slot
+      const f = FX.finger($('#o-cam'), { size: 190, z: 40 });
+      { const e = LA.q(sl, 's2'); if (e) { const p = LA.at(e, sl), x = PH.left + 14 + p.cx * K, y = PH.top + 14 + p.cy * K; FX.press(tl, f, x, y, T.slot + 0.02, { dur: 0.12, hold: 0.06, from: [x + 220, y + 500], out: [x + 260, y + 640] }); } }
+
+      // ---------------------------------------------------------------- YOUR BRAND ribbon, laundry tokens, chips
+      $('#o-rib .tr').innerHTML = Array.from({ length: 14 }, () => '<span>AAPKA APP ★ AAPKA BRAND ★</span>').join('');
+      $('#o-rib2 .tr').innerHTML = Array.from({ length: 14 }, () => '<span>CUSTOMER APP ✦ AAPKE NAAM SE ✦</span>').join('');
+      MK.drive(tl, 0, DUR, (lt) => {
+        const ro = clamp((lt - T.saari) / 0.25);
+        // each tape wipes in from opposite sides, then the text keeps running
+        [['#o-rib', T.aapka - 0.05, -1, -12], ['#o-rib2', T.app - 0.05, 1, 9]].forEach(([id, t0, dir, rot]) => {
+          const r = clamp((lt - t0) / 0.28), e = E('power4.out')(r);
+          // wipe on with a clip (never slide the band, so its ends never enter the frame)
+          gsap.set(id, { opacity: r > 0 ? 1 - ro : 0, clipPath: dir < 0 ? `inset(0 ${(1 - e) * 100}% 0 0)` : `inset(0 0 0 ${(1 - e) * 100}%)`, rotation: rot + dir * (1 - e) * 6, scaleY: (1 - ro) * (1 + 0.25 * Math.exp(-Math.max(0, lt - t0 - 0.28) * 10) * (r >= 1 ? 1 : 0)) });
+          gsap.set(id + ' .tr', { x: -((lt * 260) % 1100) * (dir < 0 ? 1 : -1) - (dir < 0 ? 0 : 1100) });
+        });
+      });
+      const TOK = [['S', '#14c8c0'], ['F', '#ff7a45'], ['W', '#6a5cff'], ['P', '#e0457b'], ['C', '#1747ff'], ['S', '#f0a800']];
+      const toks = TOK.map(([l, col]) => L.div($('#o-cam'), 'o-tok', l, `background:${col}`));
+      MK.drive(tl, 0, DUR, (lt) => {
+        toks.forEach((t, i) => {
+          const t0 = T.laundry - 0.15 + i * 0.12, k = clamp((lt - t0) / 0.4);
+          if (k <= 0 || k >= 1) { t.style.opacity = '0'; return; }
+          const a = (i / 6) * 6.283 + 0.5, sx = 540 + Math.cos(a) * 900, sy = 1000 + Math.sin(a) * 1100, ex = 420, ey = 860 + i * 70;
+          const e = E('power2.in')(k), x = lerp(sx, ex, e) + Math.sin(e * Math.PI) * 200 * (i % 2 ? 1 : -1), y = lerp(sy, ey, e);
+          t.style.opacity = '1'; gsap.set(t, { x, y, scale: lerp(1.3, 0.3, e), rotation: (1 - e) * 360 * (i % 2 ? 1 : -1) });
+        });
+        [['#o-c1', T.slot + 0.15, F2 + 0.4], ['#o-c2', T.payment + 0.4, F3 + 0.6], ['#o-c3', T.live + 0.1, 9]].forEach(([id, a, b]) => { const q = clamp((lt - a) / 0.22); gsap.set(id, { opacity: q, scale: lerp(0.3, 1, E('back.out(3)')(q)), y: Math.sin(lt * 3 + a) * 10, rotation: Math.sin(lt * 2 + a) * 3 }); });
+      });
+      // orbit text
+      const orb = FX.orbit($('#o-orb'), 'SLOT • PAYMENT • LIVE TRACKING • ', { cx: 540, cy: 1000, r: 470, size: 54, color: '#ffffff', tilt: 74 });
+      MK.drive(tl, 0, DUR, (lt) => { const q = clamp((lt - T.slot + 0.2) / 0.3); orb.draw(lt * 110, 74, q * 0.95, 540, 1000); });
+
+      // ---------------------------------------------------------------- stage: colour per screen, light beams, turntable
+      const STAGE = [[0, '#0a2e44', '#14c8c0'], [F1 + 0.18, '#2a1a6a', '#8a6cff'], [F2, '#0d1b3a', '#1747ff'], [F3, '#0b3a2a', '#16c46b']];
+      MK.drive(tl, 0, DUR, (lt) => {
+        let st = STAGE[0]; STAGE.forEach((s) => { if (lt > s[0]) st = s; });
+        $('#o-bg').style.background = `radial-gradient(ellipse at 50% 55%, ${st[2]}55 0%, ${st[1]} 55%, #050812 100%)`;
+        c.clearRect(0, 0, 1080, 1920);
+        const g = c.createRadialGradient(540, 1500, 0, 540, 1500, 520); g.addColorStop(0, st[2] + 'aa'); g.addColorStop(1, st[2] + '00'); c.fillStyle = g; c.beginPath(); c.ellipse(540, 1500, 520, 120, 0, 0, 6.283); c.fill();
+        c.strokeStyle = st[2] + '99'; c.lineWidth = 4; c.beginPath(); c.ellipse(540, 1500, 380 + Math.sin(lt * 3) * 10, 80, 0, 0, 6.283); c.stroke();
+        for (let i = 0; i < 5; i++) { const x = 140 + i * 200 + Math.sin(lt + i) * 30; const lg = c.createLinearGradient(x, 0, 540, 1500); lg.addColorStop(0, 'rgba(255,255,255,.10)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = lg; c.beginPath(); c.moveTo(x - 20, 0); c.lineTo(x + 20, 0); c.lineTo(600, 1500); c.lineTo(480, 1500); c.fill(); }
+        [F1 + 0.18, F2, F3].forEach((t) => L.ring(c, 540, 1000, clamp((lt - t) / 0.5), { r: 900, col: '255,255,255', w: 10 }));
+      });
+
+      // ---------------------------------------------------------------- headlines
+      const HL = [['CUSTOMER APP', T.customer, T.aapka - 0.05, '#ffffff', '#0a6f78', 112], ['AAPKA APP', T.aapka, T.saari - 0.05, '#ffd23f', '#7a5200', 130], ['SAARI LAUNDRY · EK JAGAH', T.saari, F1, '#ffffff', '#0a6f78', 76], ['SLOT · PAYMENT · LIVE', T.slot - 0.05, 9, '#ffffff', '#3b22b8', 84]];
+      HL.forEach(([txt, a, z, col, dk, size]) => { const w = L.word($('#o-head'), txt, { size, color: col, dark: dk, n: 12, step: 1.5 });
+        w.chars.forEach((ch, i) => tl.fromTo(ch, { opacity: 0, y: -90, rotationY: 90, transformPerspective: 600 }, { opacity: 1, y: 0, rotationY: 0, duration: 0.24, ease: 'back.out(2)', immediateRender: false }, a + i * 0.015));
+        if (z < 9) w.chars.forEach((ch, i) => tl.to(ch, { opacity: 0, y: 50, duration: 0.12 }, z - 0.06 + i * 0.004)); });
+      [T.customer + 0.5, F1 + 0.18, F2 + 0.1, F3 + 0.1].forEach((t, i) => FX.kick(tl, cam, t, { s: 1.04, r: i % 2 ? 1 : -1, dur: 0.35 }));
+      tl.fromTo('#o-flash', { opacity: 0.35 }, { opacity: 0, duration: 0.1, immediateRender: false }, F1 + 0.18);
+      window.__timelines['s14'] = tl;
+    })();
+  </script>
+</template>

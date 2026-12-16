@@ -8,8 +8,13 @@ const USAGE = `openfilm — a film is a function of time: given t, it draws that
   opsgen look    [what] [t | a-b]    check the film and draw it: a contact sheet with its sound and loudness
   opsgen render  [a-b]               the MP4, saved beside film.html
   opsgen tl      [--json]            the timeline in a few lines: every track, every clip's id and time
-  opsgen edit    '<ops json>'        edit it: add move trim len set delete dup split ramp freeze kf fade ripple track
+  opsgen edit    '<ops json>'        edit it: add move trim len set delete dup split ramp freeze kf fade ripple track cue prop lock slip roll slide grade
+  opsgen undo | redo                 the last agent edit or merge put back, or done again (Studio keeps its own undo)
+  opsgen merge   <base> <new>        a generator's new film.html merged over the person's (the person's changes and locked clips stay)
   opsgen get     [what] [--options]  media: free from OpsGen's library (music, sounds, transitions…), else a connected service
+  opsgen asset   "<brief>"           a picture made by ChatGPT (Codex), saved in assets/gen/; prints how to add it
+  opsgen script  write "<brief>"     a researched script in your voice (Hinglish/English): research → ideas → hook → critic → saved
+  opsgen research "<topic>"         what is trending on it (Instagram, TikTok, Pinterest, YouTube, Reddit, Facebook) → research/
   opsgen canvas  [apply <steps>]     the canvas beside the edit: read it, or lay out notes, files and what to make on it
   opsgen skills                      the skills this film can be made with; \`opsgen skill <name>\` prints one
   openfilm update                      the newest OpsGen; Studio starts again on it
@@ -123,6 +128,12 @@ opsgen skill remove <name>
 /* `openfilm` alone: the manual, the whole of what an agent needs to know. `get` takes any options its verb has,
    so it goes to Studio (studio/client.mjs) before the fixed options below are parsed. */
 const RAW = process.argv.slice(2);
+/* --brand <slug> / --length <seconds>: the brand workspace and target length, for this command and every agent it
+   starts (the env is inherited, so the agent's own `opsgen script check` grades against the same brand and length) */
+for (const [flag, env] of [['--brand', 'OPSGEN_BRAND'], ['--length', 'OPSGEN_LENGTH']]) {
+  const i = RAW.indexOf(flag);
+  if (i >= 0 && RAW[i + 1] && ['script', 'make', 'voice'].includes(RAW[0])) { process.env[env] = RAW[i + 1]; RAW.splice(i, 2); }
+}
 /* the command as the agent can type it here: the one that ran it when it says so (OPSGEN_RUN: the development
    checkout's .dev/bin/openfilm), through npx always the newest (npx keeps the first one it fetched for a bare name),
    else `openfilm` where it is installed */
@@ -158,10 +169,80 @@ const keptNotice = async (/** @type {string} */ from = '.') => {
   console.error(note.line);
   await note.said();
 };
-if (RAW[0] === 'tl' || RAW[0] === 'edit') {
+if (RAW[0] === 'merge') {
+  /* OpsGen: a generator's new film merged over the person's (src/agent-merge.mjs) */
+  const { filmDir } = await import('../src/agent-edit.mjs');
+  const result = (await import('../src/agent-merge.mjs')).mergeCommand(RAW.slice(1), filmDir);
+  for (const line of result.lines) console.log(line);
+  process.exitCode = result.code;
+} else if (RAW[0] === 'tl' || RAW[0] === 'edit' || RAW[0] === 'undo' || RAW[0] === 'redo') {
   /* OpsGen: the agent edit layer (src/agent-edit.mjs): the timeline in a few lines, edits as JSON operations */
   await keptNotice();
   const result = (await import('../src/agent-edit.mjs')).agentCommand(RAW[0], RAW.slice(1));
+  for (const line of result.lines) console.log(line);
+  process.exitCode = result.code;
+} else if (RAW[0] === 'rig') {
+  /* After-Effects-style rigs: pages, the visual editor, tracking (src/rig.mjs) */
+  let result;
+  try { result = await (await import('../src/rig.mjs')).rigCommand(RAW.slice(1)); }
+  catch (e) { result = { code: 1, lines: [`opsgen rig: ${e.message}`] }; }
+  for (const line of result.lines) console.log(line);
+  process.exitCode = result.code;
+} else if (RAW[0] === 'motion') {
+  /* the motion kit: install into a film, technique catalogue, expert tips, audio envelope (src/motion-kit) */
+  let result;
+  try { result = await (await import('../src/motion-kit/index.mjs')).motionCommand(RAW.slice(1)); }
+  catch (e) { result = { code: 1, lines: [`opsgen motion: ${e.message}`] }; }
+  for (const line of result.lines) console.log(line);
+  process.exitCode = result.code;
+} else if (RAW[0] === 'sfx') {
+  /* the sound-effects library (four sources) and typed cues → real sounds (src/sfx.mjs) */
+  let result;
+  try { result = await (await import('../src/sfx.mjs')).sfxCommand(RAW.slice(1)); }
+  catch (e) { result = { code: 1, lines: [`opsgen sfx: ${e.message}`] }; }
+  for (const line of result.lines) console.log(line);
+  process.exitCode = result.code;
+} else if (RAW[0] === 'hf') {
+  /* Higgsfield through the Codex Higgsfield app, free configurations only (src/higgsfield.mjs) */
+  let result;
+  try { result = await (await import('../src/higgsfield.mjs')).hfCommand(RAW.slice(1)); }
+  catch (e) { result = { code: 1, lines: [`opsgen hf: ${e.message}`] }; }
+  for (const line of result.lines) console.log(line);
+  process.exitCode = result.code;
+} else if (RAW[0] === 'voice') {
+  /* the person's own voice through ElevenLabs (src/voice.mjs): quota, clone, say */
+  let result;
+  try { result = await (await import('../src/voice.mjs')).voiceCommand(RAW.slice(1)); }
+  catch (e) { result = { code: 1, lines: [`opsgen voice: ${e.message}`] }; }
+  for (const line of result.lines) console.log(line);
+  process.exitCode = result.code;
+} else if (RAW[0] === 'make') {
+  /* the whole run for a brand (studio/server/make.mjs): brief → research → script → voice → assets → film → render */
+  let result;
+  try { result = await (await import('../studio/server/make.mjs')).makeRun(RAW.slice(1), (line) => console.error(line)); }
+  catch (e) { result = { code: 1, lines: [`opsgen make: ${e.message}`] }; }
+  for (const line of result.lines) console.log(line);
+  process.exitCode = result.code;
+} else if (RAW[0] === 'script' && !['write', 'daily', 'video', 'schedule'].includes(RAW[1] ?? '')) {
+  /* OpsGen's script engine, the parts that are code (src/scriptwriter.mjs): freshness, the critic, saving, the ledger */
+  let result;
+  try { result = (await import('../src/scriptwriter.mjs')).scriptCommand(RAW.slice(1)); }
+  catch (e) { result = { code: 2, lines: [`opsgen script: ${e.message}`] }; }
+  for (const line of result.lines) console.log(line);
+  process.exitCode = result.code;
+} else if (RAW[0] === 'script') {
+  /* write / daily / video: the script writer itself (studio/server/script.mjs), headless */
+  let result;
+  try { result = await (await import('../studio/server/script.mjs')).scriptRun(RAW.slice(1), (line) => console.error(line)); }
+  catch (e) { result = { code: 1, lines: [`opsgen script: ${e.message}`] }; }
+  for (const line of result.lines) console.log(line);
+  process.exitCode = result.code;
+} else if (RAW[0] === 'asset' || RAW[0] === 'research') {
+  /* OpsGen: the agent's hands beyond the timeline (src/agent-hands.mjs): a picture made by ChatGPT, a niche researched */
+  const hands = await import('../src/agent-hands.mjs');
+  let result;
+  try { result = await hands[RAW[0]](RAW.slice(1)); }
+  catch (e) { result = { code: 2, lines: [`opsgen ${RAW[0]}: ${e.message}`] }; }
   for (const line of result.lines) console.log(line);
   process.exitCode = result.code;
 } else if (RAW[0] === 'get') {

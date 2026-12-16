@@ -123,3 +123,27 @@ no video, songs or voices in the public repo · every user note becomes a rule.
 - **Footage edits**: `vm media` reverse / stabilize / denoise / key / reframe / track / beats / broll.
 - **Next**: live WebGL effects in Studio (move an effect, not only delete it); the voxel kit as an OpsGen page so
   chapters re-render inside Studio; recipes as Studio templates; multicam; nested sequences.
+
+
+## 8. Pass of 2026-11-18 (audit + shelves + montage)
+
+- Chat round trip verified (OpsGen chat -> Claude Code -> `opsgen tl`: "8.53 s, 9 tracks", checked against the CLI).
+- Studio reads a person-owned library (`~/.opsgen/user-library`): 25 reference reels as Templates, 296 film LUT looks, 59 hook sounds (`vm library build`).
+- `vm montage`: footage montage from a voice-over; tested twice with the 25 reels (46.5 s Hinglish voice; 11.5 s new English voice from the local Kokoro TTS).
+- Audit findings fixed: exported effect window ran past the film end (Studio refused the whole film) -> clamped; `vm montage` voice/words same-file crashes; effect planner repeated flashes -> family rotation and rationing; library test isolated from the person's library.
+- Open: LUT looks in the panel are approximations (exact via `vm grade --lut`); the 238 gl-transitions, 308 AE-equivalents, 41 render effects and Pocket's 10,625 rows are searchable, not drag-and-drop; canvas-video UI test still fails alone; EffectCraft never run; recipes-as-templates, nested sequences, macOS packaging not built.
+
+
+## 9. Pass of 2026-11-19 (pixel UI, style presets)
+
+- UI mockups chosen by the user: E2 Pixel Workshop, then F2 Agent Lens. Built: pixel skin (tokens + fonts), crew floor with coded pixel sprites, token
+  budget and receipts, Agent Lens window and `/api/projects/<id>/lens`, library "user root" panels (see section 8).
+- Style presets: `vm style` (learn, brief, note, docs), 25 reels learned with notes, editor drop marker (`data-style`), `vm montage --style`.
+- Fixed on the way: the agent prompt was over the app's 300-word cap (moved the editor guidance into the claude-editor skill); the rebrand had
+  renamed `?.openfilm` properties in the chat (skills list could crash): restored and the rebrand rule fixed; effect windows clamped to the film.
+- Open: crew state only for the live turn (not past turns); Undo per receipt; panel command footers; style presets reproduce pace/energy/effects/sound
+  and a written build plan, not the reels' bespoke graphics; people share is approximate (skin-tone blob, no face model); learn-from-URL not built.
+
+## Production line implementation
+
+The current architecture, working input routes and next acceptance gates are in [Production](PRODUCTION.md). The local EffectCraft backend now supports JSX authoring and native comp rendering. The desktop crew reads durable checkpoints and shows scene direction and reference evidence per film.

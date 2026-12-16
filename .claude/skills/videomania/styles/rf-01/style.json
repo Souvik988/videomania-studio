@@ -1,0 +1,107 @@
+{
+ "format": {
+  "w": 720,
+  "h": 1280,
+  "fps": 25.0,
+  "duration": 17.87,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 9,
+  "cuts_per_sec": 0.504,
+  "asl": 1.787,
+  "p10": 1.048,
+  "p50": 1.48,
+  "p90": 2.112,
+  "first_cut": 1.44
+ },
+ "energy": {
+  "mean": 0.114,
+  "events_per_sec": 0.448,
+  "event_gap_p50": 1.68,
+  "curve": [
+   0.211,
+   0.218,
+   0.197,
+   0.019,
+   0.078,
+   0.197,
+   0.127,
+   0.075,
+   0.03,
+   0.139,
+   0.244,
+   0.064,
+   0.036,
+   0.081,
+   0.174,
+   0.081,
+   0.054,
+   0.031
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 1,
+  "spikes_per_10s": 0.56
+ },
+ "frame": {
+  "graphic_density": 0.05,
+  "face_share": 0.022,
+  "luma": 0.538,
+  "contrast": 0.392,
+  "saturation": 0.08,
+  "ground": "mid",
+  "palette": [
+   {
+    "hex": "#f9f3ed",
+    "share": 0.439
+   },
+   {
+    "hex": "#060506",
+    "share": 0.381
+   },
+   {
+    "hex": "#c0b6b0",
+    "share": 0.065
+   },
+   {
+    "hex": "#46373d",
+    "share": 0.061
+   },
+   {
+    "hex": "#8b7a7b",
+    "share": 0.054
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.211,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": true
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -14.5,
+   "lra": 2.1,
+   "true_peak": -0.1
+  },
+  "hits_per_10s": 12.9,
+  "silence_share": 0.0,
+  "bpm": 117.0,
+  "dynamics_db": 6.1
+ },
+ "id": "rf-01",
+ "name": "Paper collage, word per beat",
+ "family": "kinetic-collage",
+ "tags": [
+  "muted"
+ ],
+ "source": "01_subscribe-to-motiondesigners-2d-imran-visuals-see-_933230354043913635.mp4",
+ "notes": "Cream paper ground with a faint grid. Small black headline words land one at a time next to a single hero object (lightbulb, clown emoji, sticky note, keyboard); exactly ONE accent word in coral/red. Halftone suit cut-out with a glowing round head on black for the pain beat. Objects slide/scale in with a soft drop shadow. Build: title-stagger words timed to the voice, one object per beat, one accent colour.",
+ "family_measured": "cinematic-edit",
+ "look": [
+  "editorial",
+  "paper",
+  "word-per-beat"
+ ]
+}

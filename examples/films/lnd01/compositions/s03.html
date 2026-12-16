@@ -1,0 +1,194 @@
+<template>
+  <!-- s03 · 7.80–14.90 · "Order WhatsApp pe. Pickup phone pe. Aur din bhar ek hi sawaal... 'bhaiya, mere kapde kahaan hain?'"
+       Style: CHAT STORM (dark WhatsApp thread) → RINGING KEYPAD PHONE → DAY CLOCK → THE QUESTION THAT MULTIPLIES.
+       · 0.10 "ORDER WHATSAPP PE": the real WhatsApp mark slams in top-left; a dark chat thread fills with order messages
+         at machine-gun speed (text, a photo of a kapdon ka dher, a voice note with a waveform, "kitna hua?"), the
+         thread scrolls, unread badge counts up.
+       · 1.22 "PICKUP PHONE PE": an old keypad phone flies in, rattles on its edge with ring waves; a missed-call badge
+         counts 1 → 17; the chat behind it tilts back in 3D.
+       · 3.22 "AUR DIN BHAR": the background becomes a sky; a sun arcs over and sets into a moon; a clock face spins its
+         hands 9 AM → 9 PM; the time label ticks.
+       · 4.30 "EK HI SAWAAL": every bubble is sucked into one point (vortex).
+       · 5.12 "BHAIYA, MERE KAPDE KAHAAN HAIN?": one giant white bubble slams out of that point; copies of it pop all
+         around in a spiral (tilted, smaller, fading), "?" marks rain, the phone keeps ringing, camera shakes. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b141a; font-family: Inter, sans-serif; }
+    #c-cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #c-sky { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, #ffb86b, #ffe3a8 50%, #fff3d6); }
+    #c-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 1; }
+    #c-chat { position: absolute; left: 120px; top: 250px; width: 840px; height: 1350px; border-radius: 48px; background: #0b141a; overflow: hidden; z-index: 5; box-shadow: 0 0 0 6px #1f2c33, 0 50px 90px rgba(0,0,0,.6); transform-origin: 50% 60%; }
+    #c-chat .hd { position: absolute; left: 0; right: 0; top: 0; height: 130px; background: #1f2c33; display: flex; align-items: center; gap: 20px; padding: 0 30px; z-index: 3; }
+    #c-chat .av { width: 84px; height: 84px; border-radius: 50%; background: #14c8c0; color: #052026; display: grid; place-items: center; font: 900 40px Inter; }
+    #c-chat .nm { color: #e9edef; font: 800 34px Inter; } #c-chat .st { color: #8696a0; font: 600 24px Inter; margin-top: 4px; }
+    #c-chat .bd { position: absolute; left: 0; right: 0; top: 130px; bottom: 0; background: #0b141a; background-image: radial-gradient(rgba(255,255,255,.035) 2px, transparent 3px); background-size: 40px 40px; }
+    #c-list { position: absolute; left: 26px; right: 26px; top: 0; }
+    .c-b { position: absolute; max-width: 600px; padding: 18px 24px 30px; border-radius: 26px; font: 600 36px/1.25 Inter; color: #e9edef; white-space: nowrap; opacity: 0; }
+    .c-b.o { right: 0; background: #005c4b; border-top-right-radius: 6px; }
+    .c-b.i { left: 0; background: #202c33; border-top-left-radius: 6px; }
+    .c-b small { position: absolute; right: 18px; bottom: 8px; font: 600 19px Inter; color: rgba(233,237,239,.6); }
+    .c-b img { display: block; width: 300px; height: 230px; object-fit: contain; background: #2a3942; border-radius: 16px; margin-bottom: 6px; }
+    .c-wave { display: flex; align-items: center; gap: 5px; height: 60px; }
+    .c-wave i { display: block; width: 6px; border-radius: 3px; background: #8fd6c7; }
+    #c-wa { position: absolute; left: 70px; top: 90px; z-index: 30; opacity: 0; width: 170px; height: 170px; filter: drop-shadow(0 16px 20px rgba(0,0,0,.5)); }
+    #c-badge { position: absolute; left: 196px; top: 86px; z-index: 31; min-width: 76px; height: 76px; padding: 0 16px; border-radius: 38px; background: #ff3b30; color: #fff; font: 900 42px/76px Inter; text-align: center; opacity: 0; box-shadow: 0 6px 0 #a01810; }
+    #c-ph { position: absolute; left: 640px; top: 900px; width: 340px; height: 518px; z-index: 40; opacity: 0; transform-origin: 50% 90%; }
+    #c-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 30px rgba(0,0,0,.6)); }
+    #c-phs { position: absolute; left: 92px; top: 88px; width: 170px; height: 130px; display: grid; place-items: center; text-align: center; font: 900 26px/1.1 'JB Mono', monospace; color: #04343a; transform: rotate(9deg); }
+    #c-miss { position: absolute; left: 860px; top: 860px; z-index: 41; padding: 10px 20px; border-radius: 30px; background: #ff3b30; color: #fff; font: 900 36px Inter; white-space: nowrap; opacity: 0; box-shadow: 0 6px 0 #a01810; }
+    #c-clock { position: absolute; left: 340px; top: 290px; width: 400px; height: 400px; z-index: 20; opacity: 0; }
+    #c-tlabel { position: absolute; left: 0; width: 1080px; top: 140px; z-index: 21; text-align: center; font: 900 110px 'JB Mono', monospace; color: #3a2000; opacity: 0; white-space: nowrap; }
+    #c-q { position: absolute; left: 90px; top: 700px; width: 900px; z-index: 60; opacity: 0; transform-origin: 20% 100%; }
+    #c-q .bb { position: relative; padding: 46px 54px 60px; border-radius: 60px 60px 60px 10px; background: #fff; color: #0b141a; font: 900 96px/1.05 Inter; letter-spacing: -.03em; box-shadow: 0 18px 0 #c9d3d6, 0 50px 80px rgba(0,0,0,.55); }
+    #c-q .bb::after { content: ''; position: absolute; left: -6px; bottom: -34px; width: 70px; height: 60px; background: #fff; clip-path: polygon(0 0, 100% 0, 0 100%); }
+    #c-q .bb b { color: #e8402f; }
+    #c-copies { position: absolute; inset: 0; z-index: 50; }
+    .c-cp { position: absolute; padding: 18px 26px 24px; border-radius: 30px 30px 30px 6px; background: #fff; color: #0b141a; font: 800 34px Inter; white-space: nowrap; opacity: 0; box-shadow: 0 8px 0 #c9d3d6; }
+    #c-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <div id="c-cam">
+      <div id="c-sky"></div>
+      <canvas id="c-cv" width="1080" height="1920"></canvas>
+      <div id="c-chat"><div class="hd"><div class="av">S</div><div><div class="nm">Sharma Ji · Laundry</div><div class="st" id="c-st">online</div></div></div><div class="bd"><div id="c-list"></div></div></div>
+      <svg id="c-clock" viewBox="0 0 400 400"><circle cx="200" cy="200" r="186" fill="#fff8e8" stroke="#3a2000" stroke-width="14"/><g id="c-ticks"></g><line id="c-hh" x1="200" y1="200" x2="200" y2="105" stroke="#3a2000" stroke-width="16" stroke-linecap="round"/><line id="c-mh" x1="200" y1="200" x2="200" y2="58" stroke="#e8402f" stroke-width="9" stroke-linecap="round"/><circle cx="200" cy="200" r="14" fill="#3a2000"/></svg>
+      <div id="c-tlabel">9:00 AM</div>
+      <img id="c-wa" src="assets/marks/whatsapp.svg" />
+      <div id="c-badge">0</div>
+      <div id="c-ph"><img src="assets/gen/keypad.png" /><div id="c-phs">CALLING…<br/>📞</div></div>
+      <div id="c-miss">17 missed</div>
+      <div id="c-copies"></div>
+      <div id="c-q"><div class="bb">Bhaiya, mere kapde <b>kahaan</b> hain?</div></div>
+    </div>
+    <div id="c-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#c-cam');
+      const DUR = 7.1;
+      const T = { order: 0.1, whatsapp: 0.32, pe: 0.72, pickup: 1.22, phone: 1.56, pe2: 1.8, aur: 3.22, din: 3.22, bhar: 3.56, ek: 3.94, sawaal: 4.3, bhaiya: 5.12, mere: 5.8, kapde: 5.92, kahaan: 6.22, hain: 6.44 };
+      const { clamp, lerp, R, E } = L;
+      const c = $('#c-cv').getContext('2d');
+      const SUCK = T.sawaal + 0.05, BOOM = T.bhaiya - 0.06;
+
+      // ---------------------------------------------------------------- the chat thread fills at machine-gun speed
+      const wave = () => `<div class="c-wave">▶&nbsp;${Array.from({ length: 26 }, (_, i) => `<i style="height:${10 + Math.abs(Math.sin(i * 1.7)) * 44}px"></i>`).join('')}</div>`;
+      const MSG = [
+        ['i', 'Bhaiya 3 shirt press karna hai', '9:02'], ['i', '<img src="assets/gen/dirty.png"/>Ye sab dhulna hai 🙏', '9:03'], ['o', 'Ok ji, shaam tak', '9:04'],
+        ['i', 'Pickup kab aaoge?', '9:31'], ['i', wave(), '9:32'], ['o', 'Ladka bhej raha hoon', '9:40'], ['i', 'Kitna hua??', '10:12'],
+        ['i', 'Saree dry clean bhi', '10:15'], ['i', 'Bhaiya??', '11:20'], ['i', 'Reply karo 😤', '11:48'], ['i', 'Kal wala order?', '12:30'],
+      ];
+      const list = $('#c-list');
+      const bub = MSG.map(([k, t, tm], i) => { const b = L.div(list, 'c-b ' + k, `${t}<small>${tm}${k === 'o' ? ' ✓✓' : ''}</small>`); return b; });
+      // layout once (heights), positions stacked top → bottom
+      let yy = 30; const tops = bub.map((b) => { const t = yy; yy += b.offsetHeight + 18; return t; });
+      bub.forEach((b, i) => { b.style.top = tops[i] + 'px'; });
+      const tIn = MSG.map((_, i) => T.order + 0.08 + i * 0.27);
+      MK.drive(tl, 0, DUR, (lt) => {
+        let last = -1;
+        bub.forEach((b, i) => {
+          const q = clamp((lt - tIn[i]) / 0.2);
+          if (q > 0) last = i;
+          const suck = E('power3.in')(clamp((lt - SUCK - i * 0.015) / 0.45));
+          b.style.opacity = String(q * (1 - suck));
+          const k = b.classList.contains('o') ? 1 : -1;
+          gsap.set(b, { scale: lerp(0.5, 1, E('back.out(2.4)')(q)) * (1 - suck * 0.9), x: lerp(k * 80, 0, E('power3.out')(q)) + suck * (420 - (k > 0 ? 600 : 200)), y: suck * (300 - tops[i]), rotation: suck * 200 * k });
+        });
+        // the thread scrolls to keep the newest bubble in view (spring)
+        const want = last < 0 ? 0 : Math.max(0, tops[last] + bub[last].offsetHeight - 1100);
+        const sc = last < 1 ? 0 : lerp(Math.max(0, tops[last - 1] + bub[last - 1].offsetHeight - 1100), want, E('power2.out')(clamp((lt - tIn[last]) / 0.25)));
+        list.style.transform = `translateY(${-sc}px)`;
+        $('#c-st').textContent = Math.floor(lt * 3) % 2 ? 'typing…' : 'online';
+        // chat panel: 3D tilt back when the phone arrives, fades before the question
+        const tilt = E('power2.inOut')(clamp((lt - T.pickup) / 0.4));
+        const gone = clamp((lt - SUCK - 0.35) / 0.3);
+        gsap.set('#c-chat', { rotationX: tilt * 16, rotationY: -tilt * 14, scale: 1 - tilt * 0.08, x: -tilt * 60, transformPerspective: 1600, opacity: 1 - gone, y: Math.sin(lt * 1.3) * 8 });
+        const enter = E('back.out(1.6)')(clamp(lt / 0.35));
+        const day = E('power2.inOut')(clamp((lt - T.din + 0.05) / 0.4));
+        gsap.set('#c-chat', { scale: (1 - tilt * 0.08) * lerp(0.6, 1, enter) * (1 - day * 0.12), y: day * 330 + Math.sin(lt * 1.3) * 8 });
+      });
+
+      // ---------------------------------------------------------------- WhatsApp mark + unread badge
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = clamp((lt - T.whatsapp + 0.08) / 0.2), gone = clamp((lt - SUCK) / 0.3);
+        gsap.set('#c-wa', { opacity: q * (1 - gone), scale: lerp(2.6, 1, E('power4.in')(q)) * (1 - gone * 0.6), rotation: lerp(-30, 0, q) + Math.sin(lt * 3) * 3 });
+        const n = bub.filter((_, i) => lt > tIn[i]).length;
+        const b = $('#c-badge'); b.textContent = String(n * 3 + (n ? 2 : 0));
+        const bp = clamp((lt - tIn[0]) / 0.15), lastIn = tIn.filter((x) => x < lt).pop() ?? 0;
+        gsap.set(b, { opacity: bp * (1 - gone), scale: 1 + 0.35 * Math.exp(-(lt - lastIn) * 12) });
+      });
+      FX.kick(tl, cam, T.whatsapp + 0.12, { s: 1.04, r: -1, dur: 0.4 });
+
+      // ---------------------------------------------------------------- the keypad phone flies in and rings
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = lt - (T.pickup - 0.05);
+        if (q < 0) { gsap.set(['#c-ph', '#c-miss'], { opacity: 0 }); return; }
+        const inn = E('back.out(1.4)')(clamp(q / 0.35));
+        const ring = Math.floor(lt * 2.2) % 2 === 0;
+        const buzz = ring ? Math.sin(lt * 90) * 9 : 0;
+        const boom = clamp((lt - BOOM) / 0.4);
+        gsap.set('#c-ph', { opacity: 1, x: lerp(700, 0, inn) + buzz + boom * 60, y: lerp(-300, 0, inn) - boom * 520, rotation: lerp(60, -8, inn) + buzz * 0.6 + boom * 18, scale: 1 - boom * 0.35 });
+        $('#c-phs').innerHTML = lt > T.aur ? 'CALLING…<br/>Sharma ji' : 'CALLING…<br/>Mrs. Gupta';
+        const m = Math.min(17, Math.floor(clamp((lt - T.phone) / 4.6) * 17) + 1);
+        const mp = clamp((lt - T.pe2) / 0.2);
+        $('#c-miss').textContent = m + ' missed';
+        gsap.set('#c-miss', { opacity: mp, scale: lerp(0.3, 1, E('back.out(3)')(mp)) * (1 + 0.15 * Math.abs(Math.sin(lt * 7))), x: -150 + boom * 60, y: 520 - boom * 520 });
+      });
+
+      // ---------------------------------------------------------------- the day: sky + sun → moon, clock spins 9 AM → 9 PM
+      const ticks = $('#c-ticks'); for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283; ticks.innerHTML += `<line x1="${200 + Math.sin(a) * 160}" y1="${200 - Math.cos(a) * 160}" x2="${200 + Math.sin(a) * 140}" y2="${200 - Math.cos(a) * 140}" stroke="#3a2000" stroke-width="8" stroke-linecap="round"/>`; }
+      MK.drive(tl, 0, DUR, (lt) => {
+        const d = clamp((lt - T.din) / (SUCK - T.din + 0.4));
+        const on = clamp((lt - T.din + 0.1) / 0.25) * (1 - clamp((lt - BOOM) / 0.3));
+        $('#c-sky').style.opacity = String(on);
+        // sky colour: day → dusk → night
+        const col = d < 0.5 ? `linear-gradient(180deg, #7cc8ff, #ffe3a8 70%, #fff3d6)` : d < 0.8 ? `linear-gradient(180deg, #ff8a5c, #ffb86b 60%, #ffd8a8)` : `linear-gradient(180deg, #0b1236, #1d2a6a 70%, #3b3f8a)`;
+        $('#c-sky').style.background = col;
+        gsap.set('#c-clock', { opacity: on, scale: lerp(0.4, 1, E('back.out(2)')(clamp((lt - T.din) / 0.3))), rotation: Math.sin(lt * 8) * 2 * on });
+        const hours = 9 + d * 12, hA = (hours % 12) * 30, mA = (hours * 360) % 360;
+        $('#c-hh').setAttribute('transform', `rotate(${hA} 200 200)`); $('#c-mh').setAttribute('transform', `rotate(${mA} 200 200)`);
+        const hh = Math.floor(hours), mm = Math.floor((hours % 1) * 60);
+        $('#c-tlabel').textContent = `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${hh >= 12 ? 'PM' : 'AM'}`;
+        $('#c-tlabel').style.color = d > 0.8 ? '#ffffff' : '#3a2000';
+        gsap.set('#c-tlabel', { opacity: on, y: Math.sin(lt * 4) * 4 });
+      });
+
+      // ---------------------------------------------------------------- THE QUESTION: one giant bubble, then copies spiral out
+      MK.drive(tl, 0, DUR, (lt) => {
+        const q = lt - BOOM;
+        if (q < 0) { gsap.set('#c-q', { opacity: 0 }); return; }
+        const f = clamp(q / 0.18), imp = q - 0.18, sq = imp > 0 ? Math.exp(-imp * 8) * Math.cos(imp * 30) : 0;
+        gsap.set('#c-q', { opacity: 1, scale: lerp(0.1, 1, E('back.out(2.2)')(f)) * (1 + sq * 0.06), rotation: lerp(-20, -3, f) + Math.sin(lt * 5) * 1.2, x: Math.sin(lt * 37) * 3 * clamp(1 - imp), y: Math.sin(lt * 2) * 6 });
+      });
+      const words = ['Bhaiya, kapde?', 'Kahaan hain??', 'Ready hua?', 'Bhaiya!!', 'Mera kurta?', 'Kitni der?', 'Kapde kahaan?', 'Hello??', 'Reply?', 'Bhaiya 😤'];
+      const cps = words.map((w, i) => L.div($('#c-copies'), 'c-cp', w));
+      MK.drive(tl, 0, DUR, (lt) => {
+        cps.forEach((e, i) => {
+          const t0 = BOOM + 0.35 + i * 0.1, q = clamp((lt - t0) / 0.25);
+          const a = i * 2.4 + 0.6, r = 560 + (i % 3) * 120;
+          const x = 540 + Math.cos(a) * r * 0.85 - 160, y = 960 + Math.sin(a) * r - 40;
+          e.style.opacity = String(q * 0.92);
+          gsap.set(e, { x, y, scale: lerp(0.2, 0.85 + (i % 3) * 0.12, E('back.out(3)')(q)), rotation: (i % 2 ? 8 : -8) + Math.sin(lt * 3 + i) * 4 });
+        });
+      });
+      FX.shock(tl, root, 540, 900, BOOM + 0.18, { n: 3, color: 'rgba(255,255,255,.9)', size: 1500, dur: 0.7, width: 12 });
+      FX.kick(tl, cam, BOOM + 0.18, { s: 1.08, r: 2, dur: 0.5 });
+      MK.shake(tl, cam, T.kahaan, { amp: 14, dur: 0.4, rot: 1 });
+      tl.fromTo('#c-flash', { opacity: 0.7 }, { opacity: 0, duration: 0.16, immediateRender: false }, BOOM + 0.16);
+
+      // ---------------------------------------------------------------- canvas: ring waves off the phone, vortex, "?" rain
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        if (lt < T.aur + 0.1) L.dots(c, lt, { col: 'rgba(255,255,255,.05)', gap: 60, r: 3, dx: 0, dy: -40 });
+        // phone ring waves
+        if (lt > T.phone && lt < BOOM + 1.5) { for (let k = 0; k < 3; k++) { const p = ((lt - T.phone) * 1.4 + k / 3) % 1; L.ring(c, 820, 1120, p, { r: 360, col: '255,90,78', w: 12 }); } }
+        // vortex into one point on "ek hi sawaal"
+        const v = clamp((lt - SUCK) / 0.7);
+        if (v > 0 && v < 1) { c.save(); c.translate(540, 900); for (let i = 0; i < 60; i++) { const q = R(70 + i), a = q() * 6.283 + v * 9, rr = (1 - v) * (200 + q() * 900); c.fillStyle = `rgba(37,211,102,${0.7 * (1 - v)})`; c.beginPath(); c.arc(Math.cos(a) * rr, Math.sin(a) * rr, 6 + q() * 10, 0, 6.283); c.fill(); } c.restore(); }
+        // "?" rain after the boom
+        if (lt > BOOM) { c.font = '900 90px Inter'; c.textAlign = 'center'; for (let i = 0; i < 22; i++) { const q = R(500 + i), sp = 500 + q() * 700, y = -120 + ((lt - BOOM) * sp + q() * 1900) % 2100, x = 60 + q() * 960; c.save(); c.translate(x, y); c.rotate((q() - 0.5) * 0.8 + lt * (q() - 0.5)); c.fillStyle = i % 3 ? 'rgba(255,255,255,.25)' : 'rgba(255,90,78,.6)'; c.fillText('?', 0, 0); c.restore(); } }
+      });
+      window.__timelines['s03'] = tl;
+    })();
+  </script>
+</template>

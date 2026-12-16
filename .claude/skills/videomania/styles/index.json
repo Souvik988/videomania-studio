@@ -1,0 +1,748 @@
+[
+ {
+  "id": "rf-01",
+  "name": "Paper collage, word per beat",
+  "family": "kinetic-collage",
+  "tags": [
+   "muted"
+  ],
+  "asl": 1.787,
+  "cuts_per_sec": 0.504,
+  "energy": 0.114,
+  "aspect": "9:16",
+  "duration": 17.87,
+  "notes": true
+ },
+ {
+  "id": "rf-02",
+  "name": "Black and red UI story",
+  "family": "kinetic-collage",
+  "tags": [
+   "graphic-heavy",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 4.308,
+  "cuts_per_sec": 0.232,
+  "energy": 0.16,
+  "aspect": "9:16",
+  "duration": 77.65,
+  "notes": true
+ },
+ {
+  "id": "rf-03",
+  "name": "Grid serif explainer",
+  "family": "kinetic-collage",
+  "tags": [
+   "light-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 8.943,
+  "cuts_per_sec": 0.056,
+  "energy": 0.156,
+  "aspect": "9:16",
+  "duration": 17.89,
+  "notes": true
+ },
+ {
+  "id": "rf-04",
+  "name": "Glass 3D UI counters",
+  "family": "ui-3d",
+  "tags": [
+   "graphic-heavy",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 11.448,
+  "cuts_per_sec": 0.0,
+  "energy": 0.376,
+  "aspect": "9:16",
+  "duration": 11.45,
+  "notes": true
+ },
+ {
+  "id": "rf-05",
+  "name": "Acid-yellow cut-out type",
+  "family": "kinetic-collage",
+  "tags": [
+   "graphic-heavy",
+   "light-ground",
+   "muted"
+  ],
+  "asl": 2.385,
+  "cuts_per_sec": 0.335,
+  "energy": 0.274,
+  "aspect": "9:16",
+  "duration": 11.93,
+  "notes": true
+ },
+ {
+  "id": "rf-06",
+  "name": "Hero 3D object and bullets",
+  "family": "kinetic-collage",
+  "tags": [
+   "graphic-heavy",
+   "light-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 9.867,
+  "cuts_per_sec": 0.0,
+  "energy": 0.118,
+  "aspect": "9:16",
+  "duration": 9.87,
+  "notes": true
+ },
+ {
+  "id": "rf-07",
+  "name": "Silver 3D AI icons",
+  "family": "ui-3d",
+  "tags": [
+   "graphic-heavy",
+   "light-ground",
+   "muted"
+  ],
+  "asl": 2.738,
+  "cuts_per_sec": 0.363,
+  "energy": 0.253,
+  "aspect": "9:16",
+  "duration": 19.31,
+  "notes": true
+ },
+ {
+  "id": "rf-08",
+  "name": "Agency showreel, neon",
+  "family": "showreel",
+  "tags": [
+   "talking-head",
+   "slow-cut",
+   "saturated"
+  ],
+  "asl": 8.238,
+  "cuts_per_sec": 0.121,
+  "energy": 0.066,
+  "aspect": "9:16",
+  "duration": 33.05,
+  "notes": true
+ },
+ {
+  "id": "rf-09",
+  "name": "Talking head and cinematic inserts",
+  "family": "talking-head",
+  "tags": [
+   "talking-head",
+   "dark-ground",
+   "slow-cut"
+  ],
+  "asl": 4.18,
+  "cuts_per_sec": 0.291,
+  "energy": 0.168,
+  "aspect": "9:16",
+  "duration": 37.86,
+  "notes": true
+ },
+ {
+  "id": "rf-10",
+  "name": "Paper cut-outs and doodles",
+  "family": "kinetic-collage",
+  "tags": [
+   "light-ground",
+   "slow-cut",
+   "muted",
+   "graphic-heavy"
+  ],
+  "asl": 15.0,
+  "cuts_per_sec": 0.0,
+  "energy": 0.146,
+  "aspect": "9:16",
+  "duration": 15.0,
+  "notes": true
+ },
+ {
+  "id": "rf-11",
+  "name": "Purple neon quote",
+  "family": "dark-neon",
+  "tags": [
+   "dark-ground",
+   "slow-cut"
+  ],
+  "asl": 5.515,
+  "cuts_per_sec": 0.091,
+  "energy": 0.16,
+  "aspect": "9:16",
+  "duration": 11.03,
+  "notes": true
+ },
+ {
+  "id": "rf-12",
+  "name": "Teal quote cut-outs",
+  "family": "kinetic-collage",
+  "tags": [
+   "graphic-heavy",
+   "effect-driven"
+  ],
+  "asl": 2.183,
+  "cuts_per_sec": 0.52,
+  "energy": 0.559,
+  "aspect": "9:16",
+  "duration": 15.38,
+  "notes": true
+ },
+ {
+  "id": "rf-13",
+  "name": "Minimal orb, one line",
+  "family": "dark-neon",
+  "tags": [
+   "dark-ground",
+   "muted"
+  ],
+  "asl": 1.322,
+  "cuts_per_sec": 0.75,
+  "energy": 0.174,
+  "aspect": "9:16",
+  "duration": 4.0,
+  "notes": true
+ },
+ {
+  "id": "rf-14",
+  "name": "Purple serif surreal",
+  "family": "kinetic-collage",
+  "tags": [
+   "graphic-heavy",
+   "light-ground"
+  ],
+  "asl": 2.716,
+  "cuts_per_sec": 0.471,
+  "energy": 0.271,
+  "aspect": "9:16",
+  "duration": 19.11,
+  "notes": true
+ },
+ {
+  "id": "rf-15",
+  "name": "Raw vs my edit",
+  "family": "before-after",
+  "tags": [
+   "graphic-heavy",
+   "slow-cut"
+  ],
+  "asl": 13.152,
+  "cuts_per_sec": 0.038,
+  "energy": 0.094,
+  "aspect": "9:16",
+  "duration": 26.3,
+  "notes": true
+ },
+ {
+  "id": "rf-16",
+  "name": "Flat vector story",
+  "family": "illustration",
+  "tags": [
+   "graphic-heavy",
+   "dark-ground",
+   "slow-cut"
+  ],
+  "asl": 5.98,
+  "cuts_per_sec": 0.189,
+  "energy": 0.112,
+  "aspect": "9:16",
+  "duration": 90.0,
+  "notes": true
+ },
+ {
+  "id": "rf-17",
+  "name": "Tutorial, yellow keywords",
+  "family": "talking-head",
+  "tags": [
+   "graphic-heavy",
+   "slow-cut"
+  ],
+  "asl": 11.233,
+  "cuts_per_sec": 0.133,
+  "energy": 0.183,
+  "aspect": "9:16",
+  "duration": 45.13,
+  "notes": true
+ },
+ {
+  "id": "rf-18",
+  "name": "Red and green brand explainer",
+  "family": "dark-neon",
+  "tags": [
+   "dark-ground",
+   "slow-cut",
+   "saturated"
+  ],
+  "asl": 5.518,
+  "cuts_per_sec": 0.121,
+  "energy": 0.104,
+  "aspect": "9:16",
+  "duration": 16.55,
+  "notes": true
+ },
+ {
+  "id": "rf-19",
+  "name": "Screen tutorial captions",
+  "family": "screen-tutorial",
+  "tags": [
+   "talking-head",
+   "dark-ground",
+   "slow-cut",
+   "saturated"
+  ],
+  "asl": 18.633,
+  "cuts_per_sec": 0.054,
+  "energy": 0.111,
+  "aspect": "9:16",
+  "duration": 37.3,
+  "notes": true
+ },
+ {
+  "id": "rf-20",
+  "name": "Marker-type poster",
+  "family": "poster",
+  "tags": [
+   "graphic-heavy",
+   "dark-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 19.867,
+  "cuts_per_sec": 0.05,
+  "energy": 0.0,
+  "aspect": "9:16",
+  "duration": 19.95,
+  "notes": true
+ },
+ {
+  "id": "rf-21",
+  "name": "Before and after cards",
+  "family": "before-after",
+  "tags": [
+   "talking-head",
+   "light-ground",
+   "slow-cut"
+  ],
+  "asl": 19.137,
+  "cuts_per_sec": 0.0,
+  "energy": 0.137,
+  "aspect": "9:16",
+  "duration": 19.14,
+  "notes": true
+ },
+ {
+  "id": "rf-22",
+  "name": "Editing promo montage",
+  "family": "showreel",
+  "tags": [
+   "talking-head",
+   "dark-ground"
+  ],
+  "asl": 2.517,
+  "cuts_per_sec": 0.411,
+  "energy": 0.275,
+  "aspect": "9:16",
+  "duration": 70.57,
+  "notes": true
+ },
+ {
+  "id": "rf-23",
+  "name": "Big captions, jump cuts",
+  "family": "talking-head",
+  "tags": [
+   "talking-head",
+   "dark-ground",
+   "slow-cut"
+  ],
+  "asl": 12.55,
+  "cuts_per_sec": 0.06,
+  "energy": 0.179,
+  "aspect": "9:16",
+  "duration": 50.2,
+  "notes": true
+ },
+ {
+  "id": "rf-24",
+  "name": "Before and after, architecture",
+  "family": "before-after",
+  "tags": [
+   "talking-head",
+   "light-ground",
+   "slow-cut"
+  ],
+  "asl": 17.1,
+  "cuts_per_sec": 0.0,
+  "energy": 0.074,
+  "aspect": "9:16",
+  "duration": 17.1,
+  "notes": true
+ },
+ {
+  "id": "rf-25",
+  "name": "Highlight-word tutorial",
+  "family": "talking-head",
+  "tags": [
+   "talking-head",
+   "dark-ground"
+  ],
+  "asl": 1.839,
+  "cuts_per_sec": 0.613,
+  "energy": 0.15,
+  "aspect": "9:16",
+  "duration": 40.75,
+  "notes": true
+ },
+ {
+  "id": "sc-01658e0d32664d5f",
+  "name": "Video editing reference",
+  "family": "kinetic-graphics",
+  "tags": [
+   "graphic-heavy",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 11.333,
+  "cuts_per_sec": 0.059,
+  "energy": 0.113,
+  "aspect": "9:16",
+  "duration": 34.0,
+  "notes": true
+ },
+ {
+  "id": "sc-33e172494ee53b8c",
+  "name": "More visual hook examples! ⬇️\n\nVisual hooks are essential fo",
+  "family": "talking-head",
+  "tags": [
+   "talking-head",
+   "slow-cut"
+  ],
+  "asl": 42.167,
+  "cuts_per_sec": 0.0,
+  "energy": 0.123,
+  "aspect": "9:16",
+  "duration": 42.17,
+  "notes": true
+ },
+ {
+  "id": "sc-3c0daa3b800fba56",
+  "name": "How many of these content creation terms do you actually kno",
+  "family": "talking-head",
+  "tags": [
+   "talking-head",
+   "dark-ground",
+   "slow-cut"
+  ],
+  "asl": 13.135,
+  "cuts_per_sec": 0.051,
+  "energy": 0.062,
+  "aspect": "9:16",
+  "duration": 39.41,
+  "notes": true
+ },
+ {
+  "id": "sc-548542f3120ee5f1",
+  "name": "Viral reel animation",
+  "family": "cinematic-edit",
+  "tags": [
+   "dark-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 20.0,
+  "cuts_per_sec": 0.0,
+  "energy": 0.06,
+  "aspect": "9:16",
+  "duration": 20.0,
+  "notes": true
+ },
+ {
+  "id": "sc-551b76328fc0f616",
+  "name": "5 VFX hooks that went viral 👀\n\nNot just cool effects — these",
+  "family": "talking-head",
+  "tags": [
+   "talking-head",
+   "dark-ground",
+   "slow-cut"
+  ],
+  "asl": 2.884,
+  "cuts_per_sec": 0.277,
+  "energy": 0.154,
+  "aspect": "9:16",
+  "duration": 14.42,
+  "notes": true
+ },
+ {
+  "id": "sc-5cc8d3beafebc73f",
+  "name": "Video Editor Motion Graphics Show Reel",
+  "family": "cinematic-edit",
+  "tags": [
+   "dark-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 20.019,
+  "cuts_per_sec": 0.0,
+  "energy": 0.071,
+  "aspect": "9:16",
+  "duration": 20.02,
+  "notes": true
+ },
+ {
+  "id": "sc-72162062bd9f0b53",
+  "name": "Before & After Video Editing | Motion Graphics Reel",
+  "family": "kinetic-graphics",
+  "tags": [
+   "graphic-heavy",
+   "light-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 45.0,
+  "cuts_per_sec": 0.0,
+  "energy": 0.022,
+  "aspect": "9:16",
+  "duration": 45.0,
+  "notes": true
+ },
+ {
+  "id": "sc-8dd5efd7d441faa5",
+  "name": "Visual hook technique",
+  "family": "talking-head",
+  "tags": [
+   "talking-head",
+   "dark-ground"
+  ],
+  "asl": 3.646,
+  "cuts_per_sec": 0.318,
+  "energy": 0.142,
+  "aspect": "9:16",
+  "duration": 22.04,
+  "notes": true
+ },
+ {
+  "id": "sc-99410405bf92c0c7",
+  "name": "How to edit viral reels in After Effects (1.5M views)",
+  "family": "cinematic-edit",
+  "tags": [
+   "dark-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 4.667,
+  "cuts_per_sec": 0.143,
+  "energy": 0.209,
+  "aspect": "9:16",
+  "duration": 14.0,
+  "notes": true
+ },
+ {
+  "id": "sc-9e7b2bd4acd540c0",
+  "name": "Learn how to create visual hooks like this!\n\nCheck out the A",
+  "family": "fast-edit",
+  "tags": [
+   "graphic-heavy",
+   "fast-cut"
+  ],
+  "asl": 0.991,
+  "cuts_per_sec": 1.182,
+  "energy": 0.205,
+  "aspect": "9:16",
+  "duration": 29.61,
+  "notes": true
+ },
+ {
+  "id": "sc-f4e8ce81cf1a7d5d",
+  "name": "edit video with motion graphics",
+  "family": "cinematic-edit",
+  "tags": [
+   "light-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 2.0,
+  "cuts_per_sec": 0.0,
+  "energy": 0.093,
+  "aspect": "9:16",
+  "duration": 2.0,
+  "notes": true
+ },
+ {
+  "id": "sc-line-test-01",
+  "name": "How to edit viral reels in After Effects (1.5M views)",
+  "family": "cinematic-edit",
+  "tags": [
+   "dark-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 4.667,
+  "cuts_per_sec": 0.143,
+  "energy": 0.209,
+  "aspect": "9:16",
+  "duration": 14.0,
+  "notes": true
+ },
+ {
+  "id": "sc-line-test-02",
+  "name": "edit video with motion graphics",
+  "family": "cinematic-edit",
+  "tags": [
+   "light-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 2.0,
+  "cuts_per_sec": 0.0,
+  "energy": 0.093,
+  "aspect": "9:16",
+  "duration": 2.0,
+  "notes": true
+ },
+ {
+  "id": "sc-line-test-04",
+  "name": "Viral reel animation",
+  "family": "cinematic-edit",
+  "tags": [
+   "dark-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 20.0,
+  "cuts_per_sec": 0.0,
+  "energy": 0.06,
+  "aspect": "9:16",
+  "duration": 20.0,
+  "notes": true
+ },
+ {
+  "id": "sc-line-test-05",
+  "name": "Motion Graphics & Video Editing Reel 2026",
+  "family": "kinetic-graphics",
+  "tags": [
+   "graphic-heavy",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 11.333,
+  "cuts_per_sec": 0.059,
+  "energy": 0.113,
+  "aspect": "9:16",
+  "duration": 34.0,
+  "notes": true
+ },
+ {
+  "id": "sc-line-test-06",
+  "name": "Before & After Video Editing | Motion Graphics Reel",
+  "family": "kinetic-graphics",
+  "tags": [
+   "graphic-heavy",
+   "light-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 45.0,
+  "cuts_per_sec": 0.0,
+  "energy": 0.022,
+  "aspect": "9:16",
+  "duration": 45.0,
+  "notes": true
+ },
+ {
+  "id": "sc-line-test-07",
+  "name": "Video Editor Motion Graphics Show Reel",
+  "family": "cinematic-edit",
+  "tags": [
+   "dark-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 20.019,
+  "cuts_per_sec": 0.0,
+  "energy": 0.071,
+  "aspect": "9:16",
+  "duration": 20.02,
+  "notes": true
+ },
+ {
+  "id": "sc-reel-mix-15-01",
+  "name": "How to edit viral reels in After Effects (1.5M views)",
+  "family": "cinematic-edit",
+  "tags": [
+   "dark-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 4.667,
+  "cuts_per_sec": 0.143,
+  "energy": 0.209,
+  "aspect": "9:16",
+  "duration": 14.0,
+  "notes": true
+ },
+ {
+  "id": "sc-reel-mix-15-02",
+  "name": "edit video with motion graphics",
+  "family": "cinematic-edit",
+  "tags": [
+   "light-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 2.0,
+  "cuts_per_sec": 0.0,
+  "energy": 0.093,
+  "aspect": "9:16",
+  "duration": 2.0,
+  "notes": true
+ },
+ {
+  "id": "sc-reel-mix-15-04",
+  "name": "Viral reel animation",
+  "family": "cinematic-edit",
+  "tags": [
+   "dark-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 20.0,
+  "cuts_per_sec": 0.0,
+  "energy": 0.06,
+  "aspect": "9:16",
+  "duration": 20.0,
+  "notes": true
+ },
+ {
+  "id": "sc-reel-mix-15-05",
+  "name": "Motion Graphics & Video Editing Reel 2026",
+  "family": "kinetic-graphics",
+  "tags": [
+   "graphic-heavy",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 11.333,
+  "cuts_per_sec": 0.059,
+  "energy": 0.113,
+  "aspect": "9:16",
+  "duration": 34.0,
+  "notes": true
+ },
+ {
+  "id": "sc-reel-mix-15-06",
+  "name": "Before & After Video Editing | Motion Graphics Reel",
+  "family": "kinetic-graphics",
+  "tags": [
+   "graphic-heavy",
+   "light-ground",
+   "slow-cut",
+   "muted"
+  ],
+  "asl": 45.0,
+  "cuts_per_sec": 0.0,
+  "energy": 0.022,
+  "aspect": "9:16",
+  "duration": 45.0,
+  "notes": true
+ }
+]

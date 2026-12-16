@@ -1,0 +1,88 @@
+{
+ "format": {
+  "w": 360,
+  "h": 640,
+  "fps": 30.0,
+  "duration": 2.0,
+  "aspect": "9:16"
+ },
+ "pace": {
+  "cuts": 0,
+  "cuts_per_sec": 0.0,
+  "asl": 2.0,
+  "p10": 2.0,
+  "p50": 2.0,
+  "p90": 2.0,
+  "first_cut": null
+ },
+ "energy": {
+  "mean": 0.093,
+  "events_per_sec": 0.5,
+  "event_gap_p50": 2.0,
+  "curve": [
+   0.105,
+   0.081
+  ],
+  "flashes": 0,
+  "flashes_per_10s": 0.0,
+  "spikes": 0,
+  "spikes_per_10s": 0.0
+ },
+ "frame": {
+  "graphic_density": 0.11,
+  "face_share": 0.25,
+  "luma": 0.651,
+  "contrast": 0.003,
+  "saturation": 0.105,
+  "ground": "light",
+  "palette": [
+   {
+    "hex": "#e2e2e2",
+    "share": 0.308
+   },
+   {
+    "hex": "#f8f8f8",
+    "share": 0.272
+   },
+   {
+    "hex": "#291d1c",
+    "share": 0.207
+   },
+   {
+    "hex": "#685a5a",
+    "share": 0.171
+   },
+   {
+    "hex": "#a19ea2",
+    "share": 0.042
+   }
+  ]
+ },
+ "hook": {
+  "energy_first_s": 0.105,
+  "flash_in_first_s": false,
+  "cut_in_first_2s": false
+ },
+ "audio": {
+  "loudness": {
+   "lufs": -11.3,
+   "lra": 0.0,
+   "true_peak": -1.0
+  },
+  "hits_per_10s": 16.0,
+  "silence_share": 0.0,
+  "bpm": 125.0,
+  "dynamics_db": 3.5
+ },
+ "id": "sc-f4e8ce81cf1a7d5d",
+ "name": "edit video with motion graphics",
+ "family": "cinematic-edit",
+ "tags": [
+  "light-ground",
+  "slow-cut",
+  "muted"
+ ],
+ "source": "ref2.mp4",
+ "notes": "Reference: https://www.pinterest.com/pin/773422936057628351",
+ "source_url": "https://www.pinterest.com/pin/773422936057628351"
+}

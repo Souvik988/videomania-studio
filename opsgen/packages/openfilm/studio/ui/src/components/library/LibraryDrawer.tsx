@@ -32,6 +32,7 @@ import { arrangedCategories } from '@/lib/library-categories';
 import { PLAIN } from './OnPicture';
 import { isClipMotion } from '@/lib/clip-presets';
 import { useLibraryArrangement } from './arrangement';
+import { onRailShow, railActive } from '@/lib/left-rail';
 
 type Category = 'media' | 'skill' | 'voice' | 'captions' | LibraryCategory;
 /* OpsGen's order (the person's own in Settings › Advanced, lib/library-categories): the media, the skills, then the
@@ -198,6 +199,11 @@ export function LibraryDrawer({ media, mediaScope, onMediaScope, mediaRequest, a
     return () => { dismissRef.current = () => false; };
   }, [dismissRef, closePreview, stopHover, picked, tried, player.item, voicePlayer.item]);
   const show = (next: Category) => { SHOWN.cat = next; setCat(next); setGroup(firstLine(next)); setQuery(''); setSource(''); setSkillOpen(null); closePreview(); };
+  /* the left rail opens one category at a time: follow it, and hide this row of tabs while it drives the drawer */
+  const showRef = React.useRef(show); showRef.current = show;
+  const [railDriven, setRailDriven] = React.useState(() => railActive() !== null);
+  React.useEffect(() => onRailShow((next) => { if (next && (CATEGORIES as string[]).includes(next)) { setRailDriven(true); showRef.current(next as Category); } }), []);
+  React.useEffect(() => { const r = railActive(); if (r && r !== SHOWN.cat && (CATEGORIES as string[]).includes(r)) showRef.current(r as Category); }, []);
   const pickGroup = (next: string) => { SHOWN.group[cat] = next; setGroup(next); setQuery(''); setSkillOpen(null); closePreview(); };
   /* a section of the text category opened or closed; opened, it shows its first line unless one of its lines is shown */
   const toggleText = (section: TextSection) => {
@@ -420,7 +426,7 @@ export function LibraryDrawer({ media, mediaScope, onMediaScope, mediaRequest, a
           spacing however wide the panel is, and more than fit scroll sideways (a wheel too), fading at the edge while
           the line under them runs whole; a button at the end takes them to their last (») and back to their first («),
           for a mouse without a sideways wheel */}
-      <div className="flex h-10 shrink-0 border-b border-[var(--border)] bg-[var(--bg-panel)]" data-studio-host-panel="">
+      <div className={`${railDriven ? 'hidden' : 'flex'} h-10 shrink-0 border-b border-[var(--border)] bg-[var(--bg-panel)]`} data-studio-host-panel="">
         <nav
           ref={bar.ref}
           onScroll={bar.read}

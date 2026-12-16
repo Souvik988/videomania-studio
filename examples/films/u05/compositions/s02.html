@@ -1,0 +1,147 @@
+<template>
+  <!-- s02 · 5.35–8.15 · "Phir bhi paisa sabse zyada... inhi ka."
+       Style: NEON DATA (black, neon grid floor, glowing bars).
+       · 0.00 the two blocks sit where s01 left them (top, side by side); a neon grid floor rolls in under them.
+       · 0.07 "PHIR BHI": both blocks lift on a bass pulse; a rupee-note vortex starts spinning between them.
+       · 0.69 "PAISA": notes and coins RAIN from the top and get SUCKED into both blocks along curved streams (glowing trails).
+       · 1.05 "SABSE ZYADA": two neon bars burst out of the floor under the blocks and SMASH through the ceiling (glass
+         shards, shock); the blocks ride up on top; "SABSE ZYADA" extruded type slams across the middle; Souvik pops up from
+         the bottom-left with a jaw-drop.
+       · 2.10 "INHI KA": gold crowns drop onto both blocks (bounce + squash + sparkle burst); the camera pulls back. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #040409; font-family: Inter, sans-serif; }
+    #b-cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+    #b-sky { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #1a0f3a 0%, #07051a 55%, #020206 100%); }
+    #b-grid { position: absolute; left: -600px; right: -600px; top: 1250px; height: 1100px; transform: perspective(500px) rotateX(64deg); transform-origin: 50% 0; background-image: linear-gradient(rgba(255,61,127,.55) 2px, transparent 2px), linear-gradient(90deg, rgba(80,200,255,.45) 2px, transparent 2px); background-size: 110px 110px; opacity: 0; }
+    #b-hz { position: absolute; left: 0; right: 0; top: 1240px; height: 20px; background: linear-gradient(90deg, rgba(255,61,127,0), #ff3d7f, rgba(255,61,127,0)); filter: blur(4px); opacity: 0; }
+    .b-bar { position: absolute; bottom: 670px; width: 300px; height: 0; border-radius: 22px 22px 0 0; z-index: 10; }
+    #b-bar1 { left: 120px; background: linear-gradient(180deg, #ff6b7a, #e23744 40%, rgba(226,55,68,.2)); box-shadow: 0 0 40px rgba(255,80,100,.8), inset 0 0 30px rgba(255,255,255,.25); }
+    #b-bar2 { left: 660px; background: linear-gradient(180deg, #9aa0ff, #3b5bff 40%, rgba(59,91,255,.2)); box-shadow: 0 0 40px rgba(110,130,255,.8), inset 0 0 30px rgba(255,255,255,.25); }
+    .b-bar::after { content: '↑'; position: absolute; left: 0; right: 0; top: 20px; text-align: center; font: 900 120px Inter; color: rgba(255,255,255,.85); }
+    #b-blocks { position: absolute; inset: 0; z-index: 30; }
+    #b-mid { position: absolute; left: 0; width: 1080px; top: 820px; text-align: center; z-index: 50; opacity: 0; white-space: nowrap; }
+    .b-crown { position: absolute; width: 230px; height: 160px; z-index: 40; opacity: 0; }
+    #b-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 45; pointer-events: none; }
+    #b-fx { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+    #b-flash { position: absolute; inset: 0; z-index: 200; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+    <div id="b-cam">
+      <div id="b-sky"></div><div id="b-grid"></div><div id="b-hz"></div>
+      <div class="b-bar" id="b-bar1"></div><div class="b-bar" id="b-bar2"></div>
+      <div id="b-blocks"></div>
+      <svg class="b-crown" id="b-cr1" viewBox="0 0 230 160"><path d="M14 146 L28 40 L78 92 L115 14 L152 92 L202 40 L216 146 Z" fill="#ffc94a" stroke="#8a5a00" stroke-width="8" stroke-linejoin="round"/><circle cx="115" cy="104" r="14" fill="#e23744"/><circle cx="62" cy="116" r="10" fill="#3ddc84"/><circle cx="168" cy="116" r="10" fill="#3b5bff"/></svg>
+      <svg class="b-crown" id="b-cr2" viewBox="0 0 230 160"><path d="M14 146 L28 40 L78 92 L115 14 L152 92 L202 40 L216 146 Z" fill="#ffc94a" stroke="#8a5a00" stroke-width="8" stroke-linejoin="round"/><circle cx="115" cy="104" r="14" fill="#e23744"/><circle cx="62" cy="116" r="10" fill="#3ddc84"/><circle cx="168" cy="116" r="10" fill="#3b5bff"/></svg>
+      <canvas id="b-cv" width="1080" height="1920"></canvas>
+      <div id="b-mid"></div>
+      <div id="b-fx"></div>
+    </div>
+    <div id="b-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s), root = $('#root'), cam = $('#b-cam'), fxl = $('#b-fx');
+      const DUR = 2.8;
+      const T = { phir: 0.068, bhi: 0.25, paisa: 0.686, sabse: 1.05, zyada: 1.486, inhi: 2.105, ka: 2.395 };
+      const { clamp, lerp, R } = U5, E = (n) => gsap.parseEase(n);
+      const c = $('#b-cv').getContext('2d');
+
+      // blocks at the exact spot s01 left them (centre 270,385 and 810,385 at 0.6 scale)
+      const zom = U5.logo($('#b-blocks'), 'zomato', { left: 60, top: 286, w: 420, h: 198, sub: '' });
+      const ub = U5.logo($('#b-blocks'), 'uber', { left: 600, top: 286, w: 420, h: 198, sub: '' });
+      zom.querySelector('b').style.fontSize = '92px'; ub.querySelector('b').style.fontSize = '104px';
+      FX.block($('#b-mid'), 'SABSE ZYADA', { size: 150, color: '#ffc94a', dark: '#7a3b00', n: 14, step: 1.7 });
+      const me = U5.mascot(root, ['m-wow', 'm-shock'], { left: -40, top: 1180, w: 420, h: 640, z: 70 });
+
+      // grid floor + horizon roll in
+      MK.drive(tl, 0, DUR, (lt) => {
+        const u = E('power2.out')(clamp(lt / 0.4));
+        gsap.set('#b-grid', { opacity: u, backgroundPositionY: `${lt * 260}px` });
+        gsap.set('#b-hz', { opacity: u * (0.7 + 0.3 * Math.sin(lt * 12)) });
+        gsap.set('#b-sky', { scale: 1 + lt * 0.02 });
+      });
+
+      // bars: burst out of the floor on "sabse", smash the ceiling on "zyada"
+      const BAR = T.sabse - 0.04, SMASH = T.zyada;
+      const top0 = 286, rise = 200; // blocks ride up with the bars
+      MK.drive(tl, 0, DUR, (lt) => {
+        const b = clamp((lt - BAR) / (SMASH - BAR)), e = E('power3.in')(b);
+        const h1 = lt < BAR ? 0 : lerp(0, 1400, e), h2 = lt < BAR ? 0 : lerp(0, 1500, e);
+        const after = lt - SMASH, wob = after > 0 ? Math.sin(after * 26) * 30 * Math.exp(-after * 7) : 0;
+        gsap.set('#b-bar1', { height: h1 + wob, opacity: lt < BAR ? 0 : 1 });
+        gsap.set('#b-bar2', { height: h2 - wob, opacity: lt < BAR ? 0 : 1 });
+        // blocks: pulse on phir, get pushed up by bars, settle; crowns arrive later
+        const pulse = lt > T.phir ? Math.sin(clamp((lt - T.phir) / 0.3) * Math.PI) * 30 : 0;
+        const up = lt < BAR ? 0 : E('power3.in')(b) * rise;
+        const settle = after > 0 ? Math.sin(after * 18) * 26 * Math.exp(-after * 6) : 0;
+        const pull = E('power2.inOut')(clamp((lt - T.inhi) / 0.6));
+        gsap.set(zom, { y: -pulse - up * 0.55 + settle + pull * 260, rotation: lt > SMASH ? Math.sin(after * 9) * 4 * Math.exp(-after * 3) : 0, scale: 1 + pulse / 300 - pull * 0.08 });
+        gsap.set(ub, { y: -pulse - up * 0.6 - settle + pull * 260, rotation: lt > SMASH ? -Math.sin(after * 9) * 4 * Math.exp(-after * 3) : 0, scale: 1 + pulse / 300 - pull * 0.08 });
+        gsap.set(cam, { scale: 1 - pull * 0.06 });
+      });
+      FX.shock(tl, root, 540, 200, SMASH, { n: 3, color: 'rgba(160,220,255,.85)', size: 1600, dur: 0.6, width: 12 });
+      FX.debris(tl, fxl, 270, 80, SMASH, { n: 22, seed: 4, colors: ['#bfe8ff', '#ffffff', '#7fd3ff'], size: [10, 40], power: 1200, gravity: 2600 });
+      FX.debris(tl, fxl, 810, 80, SMASH, { n: 22, seed: 9, colors: ['#bfe8ff', '#ffffff', '#7fd3ff'], size: [10, 40], power: 1200, gravity: 2600 });
+      FX.kick(tl, cam, SMASH, { s: 1.07, r: 1.8, dur: 0.5 });
+      tl.fromTo('#b-flash', { opacity: 0.7 }, { opacity: 0, duration: 0.25, immediateRender: false }, SMASH);
+      FX.slam(tl, $('#b-mid'), T.zyada + 0.04, { from: 3.2, dur: 0.22, shakeHost: cam, amp: 18 });
+      MK.drive(tl, T.zyada + 0.3, DUR, (lt) => { if (lt <= 0) return; gsap.set('#b-mid', { rotation: Math.sin(lt * 4) * 1.5, scale: 1 + Math.sin(lt * 8) * 0.015 }); });
+
+      // mascot: pops up wide-eyed on "sabse", jaw-drop on "zyada"
+      MK.drive(tl, 0, DUR, (lt) => {
+        if (lt < T.sabse) { me.hide(); gsap.set(me.el, { y: 700 }); return; }
+        const u = E('back.out(2)')(clamp((lt - T.sabse) / 0.3));
+        gsap.set(me.el, { y: lerp(700, 0, u), rotation: lerp(-20, 4, u) + Math.sin(lt * 7) * 1.5 });
+        me.show(lt < T.zyada ? 'm-wow' : 'm-shock', lt < T.zyada ? clamp((lt - T.sabse) / 0.3) : clamp((lt - T.zyada) / 0.25));
+      });
+
+      // crowns drop on "inhi ka"
+      [['#b-cr1', zom, T.inhi], ['#b-cr2', ub, T.inhi + 0.18]].forEach(([id, blk, t0]) => {
+        MK.drive(tl, 0, DUR, (lt) => {
+          if (lt < t0) { gsap.set(id, { opacity: 0 }); return; }
+          const q = lt - t0, f = clamp(q / 0.2);
+          let y = lerp(-600, 0, f * f), sy = 1;
+          if (q > 0.2) { const k = q - 0.2; y = -Math.abs(Math.sin(k * 12)) * 50 * Math.exp(-k * 7); sy = 1 - 0.18 * Math.exp(-k * 12); }
+          const sc = 1080 / (root.getBoundingClientRect().width || 1080), br = blk.getBoundingClientRect(), rr = root.getBoundingClientRect();
+          const cx = (br.left - rr.left + br.width / 2) * sc, ty = (br.top - rr.top) * sc;
+          gsap.set(id, { opacity: 1, left: cx - 115, top: ty - 140, y, scaleY: sy, rotation: Math.sin(q * 3) * 4, transformOrigin: '50% 100%' });
+        });
+      });
+      FX.shock(tl, root, 270, 300, T.inhi + 0.2, { n: 2, color: 'rgba(255,201,74,.9)', size: 700, dur: 0.5 });
+      FX.shock(tl, root, 810, 300, T.inhi + 0.38, { n: 2, color: 'rgba(255,201,74,.9)', size: 700, dur: 0.5 });
+
+      // canvas: note vortex, money streams into the blocks, sparkles, grain
+      const rects = () => [zom.getBoundingClientRect(), ub.getBoundingClientRect()];
+      MK.drive(tl, 0, DUR, (lt) => {
+        c.clearRect(0, 0, 1080, 1920);
+        const sc = 1080 / (root.getBoundingClientRect().width || 1080);
+        const [a, b] = rects();
+        const rr = root.getBoundingClientRect(), ax = (a.left - rr.left + a.width / 2) * sc, ay = (a.top - rr.top + a.height / 2) * sc, bx = (b.left - rr.left + b.width / 2) * sc, by = (b.top - rr.top + b.height / 2) * sc;
+        // money rain sucked into the two blocks
+        if (lt > T.paisa - 0.1) {
+          const act = clamp((lt - T.paisa + 0.1) / 0.3);
+          for (let i = 0; i < 70; i++) {
+            const r = R(50 + i), side = i % 2, ph = ((lt - T.paisa) * (0.7 + r() * 0.6) + r()) % 1;
+            if (ph < 0 || r() > act) continue;
+            const x0 = 120 + r() * 840, y0 = 1700 - r() * 300, tx = side ? bx : ax, ty = side ? by : ay;
+            const p = E('power2.in')(ph), mx = (x0 + tx) / 2 + (side ? 200 : -200), my = (y0 + ty) / 2;
+            const q = 1 - p, x = q * q * x0 + 2 * q * p * mx + p * p * tx, y = q * q * y0 + 2 * q * p * my + p * p * ty;
+            c.save(); c.translate(x, y); c.rotate(ph * 8 + i); c.globalAlpha = 1 - p * 0.7;
+            if (i % 3) { c.fillStyle = '#3ddc84'; c.fillRect(-26, -14, 52, 28); c.fillStyle = '#1e8c4f'; c.fillRect(-20, -8, 40, 16); c.fillStyle = '#c9ffd9'; c.font = '900 16px Inter'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('₹', 0, 1); }
+            else { c.fillStyle = '#ffc94a'; c.beginPath(); c.arc(0, 0, 16, 0, 6.283); c.fill(); c.fillStyle = '#8a5a00'; c.font = '900 16px Inter'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('₹', 0, 1); }
+            c.restore();
+          }
+          // glowing intake rings on both blocks
+          [[ax, ay], [bx, by]].forEach(([x, y], k) => { const pr = (lt * 2 + k * 0.5) % 1; c.strokeStyle = `rgba(255,201,74,${(0.6 * (1 - pr) * act).toFixed(2)})`; c.lineWidth = 6; c.beginPath(); c.ellipse(x, y + 60, 120 + pr * 160, 30 + pr * 40, 0, 0, 6.283); c.stroke(); });
+        }
+        // ceiling glass line + shards glint after smash
+        if (lt > SMASH && lt < SMASH + 0.8) { const q = (lt - SMASH) / 0.8; c.strokeStyle = `rgba(200,240,255,${(1 - q).toFixed(2)})`; c.lineWidth = 4; for (let i = 0; i < 9; i++) { const r = R(700 + i); c.beginPath(); c.moveTo(r() * 1080, 0); c.lineTo(r() * 1080, 60 + r() * 140); c.stroke(); } }
+        // crown sparkle bursts
+        [[270, T.inhi + 0.2], [810, T.inhi + 0.38]].forEach(([x, t0], k) => { if (lt > t0 && lt < t0 + 0.6) U5.burst(c, x, 300 + E('power2.inOut')(clamp((lt - T.inhi) / 0.6)) * 260 - 120, (lt - t0) / 0.6, { n: 14, r: 420, col: 'rgba(255,214,90,.55)', rot: k }); });
+        FX.grain(c, 1080, 1920, Math.floor(lt * 24) + 61, 0.05, 500);
+      });
+      window.__timelines['s02'] = tl;
+    })();
+  </script>
+</template>

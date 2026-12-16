@@ -1,0 +1,142 @@
+<template>
+  <!-- s02 · 4.30–9.12 · "Ek raaz bataun? Wo ek baar source code kharidte hain. Kahin se, sasta."
+       STYLE: NOIR MANNEQUIN documentary (faceless lacquered figure, crushed blacks, teal + blood red, floating dust, scope bars).
+       · 0.26 the lamp flickers on; the hooded mannequin appears out of black; green code crawls over its blank face.
+       · 0.43 "RAAZ": a dateline label scrambles in · 1.47 the desk camera punches to the box.
+       · 1.98 "SOURCE": the box leaks green light · 2.38 "CODE": a 3D helix of real code lines unwinds from the box and
+         ORBITS the mannequin's head, passing behind it (depth-tested occluder) · 2.52 "KHARIDTE": banknotes slide in from our side.
+       · 3.53 "KAHIN SE": a red crosshair hunts across the dark and finds nothing: "SOURCE: UNKNOWN".
+       · 4.17 "SASTA": a price tag on a cord drops and swings; the red light pulses on it. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s02-a, #s02-gl, #s02-b { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+    <canvas id="s02-a" width="1080" height="1920"></canvas>
+    <canvas id="s02-gl" width="1080" height="1920"></canvas>
+    <canvas id="s02-b" width="1080" height="1920"></canvas>
+  </div>
+  <script>
+    G3.scene('s02', 4.82, ({ q, c }) => {
+      const { clamp, lerp, R, E } = GF, K = T3.K; const a = c('#s02-a'), b = c('#s02-b');
+      const T = { ek: 0.26, raaz: 0.43, bat: 0.72, wo: 1.47, baar: 1.76, src: 1.98, code: 2.38, khar: 2.52, kahin: 3.53, se: 3.70, sasta: 4.17 };
+      const HEAD = { x: 0.553, y: 0.405 }; // the hood, in plate fractions
+      const st = T3.stage(q('#s02-gl'), { fov: 34, exposure: 1.1, bloom: 1.1, th: 0.6, vig: 0, grain: 0 }); const S = st.scene; st.cam.position.set(0, 0, 14); st.cam.lookAt(0, 0, 0);
+
+      // ------------------------------------------------------------ code ribbons: textured strips bent onto cylinders
+      const CODE = ['const app = buy("grocery-clone");', 'app.name  = "___________";', 'app.logo  = "./any.png";', 'app.color = randomColor();', 'deliver(app); // done :)', 'for (client of clients) {', '  copy(app); rename(app);', '}  // 0 new lines', 'import everything from "someone"', 'if (bug) { ignore(bug); }', 'license: "???"', 'author: "kisi aur ne likha"'];
+      const strips = CODE.map((l, i) => T3.ctex(1024, 72, (x) => { x.font = "700 46px 'JB Mono',monospace"; x.textBaseline = 'middle'; x.fillStyle = i % 4 === 3 ? '#ff5a62' : i % 3 === 1 ? '#d8ffe6' : '#3dff9a'; x.fillText(l, 12, 38); }));
+      const helix = [];
+      for (let i = 0; i < 36; i++) {
+        const seg = 26, m = T3.mesh(new THREE.PlaneGeometry(1, 1, seg, 1), new THREE.MeshBasicMaterial({ map: strips[i % 12].tex, transparent: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false, color: new THREE.Color(1.5, 1.5, 1.5) }), false);
+        m.seg = seg; m.frustumCulled = false; S.add(m); helix.push(m);
+      }
+      const bend = (m, rad, ang, span, h, tilt) => {
+        const p = m.geometry.attributes.position;
+        for (let j = 0; j < 2; j++) for (let i = 0; i <= m.seg; i++) { const u = i / m.seg, an = ang + (u - 0.5) * span; p.setXYZ(j * (m.seg + 1) + i, Math.sin(an) * rad, (j ? -h / 2 : h / 2) + (u - 0.5) * tilt, Math.cos(an) * rad); }
+        p.needsUpdate = true;
+      };
+      // invisible head + shoulders that write depth only, so half the orbit disappears behind the real ones
+      const occ = T3.ball(1, new THREE.MeshBasicMaterial({ colorWrite: false }), 32), occB = T3.ball(1, new THREE.MeshBasicMaterial({ colorWrite: false }), 32); occ.renderOrder = occB.renderOrder = -2; S.add(occ); S.add(occB);
+
+      // ------------------------------------------------------------ the price tag and the notes: real lit 3D
+      const tagT = T3.ctex(512, 700, (x, w, h) => {
+        x.fillStyle = '#e8dcc0'; x.beginPath(); x.moveTo(90, 0); x.lineTo(w - 90, 0); x.lineTo(w, 120); x.lineTo(w, h); x.lineTo(0, h); x.lineTo(0, 120); x.fill();
+        x.fillStyle = '#0a0a0c'; x.beginPath(); x.arc(w / 2, 92, 32, 0, 7); x.fill(); x.strokeStyle = '#b01a22'; x.lineWidth = 12; x.strokeRect(34, 180, w - 68, h - 220);
+        x.fillStyle = '#b01a22'; x.font = "900 118px 'Poppins ExtraBold'"; x.textAlign = 'center'; x.fillText('SASTA', w / 2, 370);
+        x.fillStyle = '#25201a'; x.font = "700 46px 'JB Mono'"; x.fillText('SOURCE CODE', w / 2, 480); x.fillText('1 × BUY', w / 2, 550); x.fillText('∞ × SELL', w / 2, 616);
+      });
+      const tag = new THREE.Group(); const tm = T3.plane(3.0, 4.1, T3.pbr(0xffffff, { map: tagT.tex, r: 0.8, ds: true, tr: true })); tm.position.y = -5.4; tag.add(tm);
+      const cord = T3.cyl(0.03, 0.03, 8, T3.pbr(0xcfc3a4, { r: 0.9 }), 8); cord.position.y = 0.4; tag.add(cord); T3.at(tag, 0, 7.4, 3); S.add(tag);
+      const noteT = T3.ctex(700, 320, (x, w, h) => {
+        x.fillStyle = '#c9b7d8'; x.fillRect(0, 0, w, h); x.strokeStyle = '#6a4d86'; x.lineWidth = 10; x.strokeRect(14, 14, w - 28, h - 28); x.lineWidth = 2;
+        for (let i = 0; i < 24; i++) { x.beginPath(); x.ellipse(w / 2, h / 2, 40 + i * 9, 20 + i * 5, 0, 0, 7); x.stroke(); }
+        x.fillStyle = '#4c2f6a'; x.font = "900 150px 'Poppins ExtraBold'"; x.textAlign = 'center'; x.fillText('₹', w / 2, h / 2 + 54);
+      });
+      const notes = [0, 1, 2].map(() => { const n = T3.sheet(3.2, 1.46, 14, 1, T3.pbr(0xffffff, { map: noteT.tex, r: 0.85, ds: true })); S.add(n); return n; });
+      const key = new THREE.PointLight(0xff2f3a, 60, 30); T3.at(key, 5, 3, 6); S.add(key); const fill = new THREE.PointLight(0x35ffc0, 30, 30); T3.at(fill, -5, 1, 6); S.add(fill); S.add(new THREE.HemisphereLight(0x8899aa, 0x110508, 1.1));
+
+      const SCR = '#$%&ABCDEF0123456789/<>';
+      const scram = (s, k, lt) => [...s].map((ch, i) => (i / s.length < k || ch === ' ' ? ch : SCR[Math.floor((Math.sin(i * 91 + Math.floor(lt * 26) * 37) * 0.5 + 0.5) * SCR.length) % SCR.length])).join('');
+
+      return (lt) => {
+        a.setTransform(1, 0, 0, 1, 0, 0); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, 1080, 1920); a.fillStyle = '#000'; a.fillRect(0, 0, 1080, 1920);
+        // ---- lamp flicker: dead → stutter → on
+        const fk = lt < 0.2 ? 0 : lt < 0.24 ? 0.8 : lt < 0.3 ? 0.1 : lt < 0.34 ? 1 : lt < 0.38 ? 0.3 : 1 - 0.06 * Math.sin(lt * 31) * Math.sin(lt * 13);
+        const sh = [[T.wo, 16], [T.sasta + 0.12, 14], [T.src, 10]].reduce((p, [t, k]) => { const s = T3.shake(lt, t, k, 0.3); return [p[0] + s[0], p[1] + s[1]]; }, [Math.sin(lt * 1.7) * 7, Math.cos(lt * 1.3) * 6]);
+        // ---- camera: slow creep, a punch to the box on "wo", back up to the face on "code"
+        const pB = K(lt, T.wo - 0.05, T.wo + 0.3, 'power3.inOut') * (1 - K(lt, T.code - 0.25, T.code + 0.15, 'power3.inOut')), pF = K(lt, T.code - 0.25, T.code + 0.2, 'power3.inOut'), away = K(lt, T.kahin - 0.1, T.kahin + 0.25, 'power2.inOut');
+        const z = 1.12 + lt * 0.018 + pB * 0.5 + pF * 0.1 - away * 0.08, ox = lerp(-70, -90, K(lt, 0, 4.8)) + pB * 60, oy = 30 - pB * 520 + pF * 90;
+        a.save(); a.globalAlpha = fk; D2.cover(a, 'man-desk', { z, x: ox + sh[0], y: oy + sh[1], rot: Math.sin(lt * 0.8) * 0.006, blur: away * 5 }); a.restore();
+        // plate → screen mapping (for light, occluder, labels)
+        const im = T3.img('man-desk'), iw = im.width || 1024, ih = im.height || 1536, k = Math.max(1080 / iw, 1920 / ih) * z;
+        const map = (u, v) => [540 + ox + sh[0] + (u - 0.5) * iw * k, 960 + oy + sh[1] + (v - 0.5) * ih * k];
+        const hd = map(HEAD.x, HEAD.y), bx = map(0.5, 0.79), VH = 2 * 14 * Math.tan((34 * Math.PI) / 360), w3 = (X, Y) => [((X - 540) / 1920) * VH, ((960 - Y) / 1920) * VH];
+
+        // ---- the red light breathes; green light leaks from the box
+        a.save(); a.globalCompositeOperation = 'lighter';
+        const g0 = a.createRadialGradient(1080, 760, 10, 1080, 760, 900); g0.addColorStop(0, `rgba(255,30,40,${(0.2 + 0.1 * Math.sin(lt * 5)) * fk})`); g0.addColorStop(1, 'rgba(255,30,40,0)'); a.fillStyle = g0; a.fillRect(0, 0, 1080, 1920);
+        const op = K(lt, T.src - 0.08, T.src + 0.2, 'power2.out') * (1 - away * 0.6);
+        if (op > 0) {
+          const gl = a.createRadialGradient(bx[0], bx[1] - 60, 10, bx[0], bx[1] - 60, 720); gl.addColorStop(0, `rgba(120,255,190,${0.95 * op})`); gl.addColorStop(0.25, `rgba(40,255,150,${0.42 * op})`); gl.addColorStop(1, 'rgba(40,255,150,0)'); a.fillStyle = gl; a.fillRect(0, 0, 1080, 1920);
+          for (let i = 0; i < 9; i++) {
+            const an = -Math.PI / 2 + (i - 4) * 0.19 + Math.sin(lt * 1.4 + i * 2) * 0.05, L = 1300, gg = a.createLinearGradient(bx[0], bx[1], bx[0] + Math.cos(an) * L, bx[1] + Math.sin(an) * L);
+            gg.addColorStop(0, `rgba(80,255,170,${0.22 * op})`); gg.addColorStop(1, 'rgba(80,255,170,0)'); a.fillStyle = gg; a.beginPath(); a.moveTo(bx[0] - 30 + i * 8, bx[1] - 80);
+            a.lineTo(bx[0] + Math.cos(an - 0.05) * L, bx[1] + Math.sin(an - 0.05) * L); a.lineTo(bx[0] + Math.cos(an + 0.05) * L, bx[1] + Math.sin(an + 0.05) * L); a.fill();
+          }
+        }
+        a.restore();
+
+        // ---- 3D: code helix rises out of the box, winds round the head
+        const hw = w3(...hd), bw = w3(bx[0], bx[1] - 60), sc = k * 0.8; occ.position.set(hw[0], hw[1], 0); occ.scale.set(1.5 * sc, 1.85 * sc, 1.4 * sc); occB.position.set(hw[0] - 0.2, hw[1] - 3.3 * sc, -0.2); occB.scale.set(2.4 * sc, 2.2 * sc, 1.3 * sc);
+        helix.forEach((m, i) => {
+          const p = clamp((lt - T.src - 0.06 - i * 0.028) / 0.7); m.visible = p > 0 && away < 1; if (!m.visible) return;
+          const e = E('power2.out')(p), lane = i % 9, yT = hw[1] + (lane - 5.6) * 0.5, rad = lerp(0.3, 2.7 + (lane % 3) * 0.34, e), ang = lane * 1.15 + Math.floor(i / 9) * 1.571 + lt * (1.5 + (lane % 2) * 0.5) * (lane % 2 ? 1 : -1) * 1.1;
+          bend(m, rad, ang, lerp(0.5, 1.5, e), 0.34, 0.2); m.position.set(lerp(bw[0], hw[0], e), lerp(bw[1], yT, e), 0); m.material.opacity = (0.35 + 0.65 * clamp(Math.cos(ang) * 0.6 + 0.5)) * clamp(p * 5) * (1 - away);
+        });
+        // ---- banknotes pushed in from the viewer's side on "kharidte"
+        notes.forEach((n, i) => {
+          const p = K(lt, T.khar + i * 0.1, T.khar + 0.4 + i * 0.1, 'power3.out'), o = K(lt, T.kahin - 0.16, T.kahin + 0.08, 'power3.in'); n.visible = p > 0 && o < 1; if (!n.visible) return;
+          const at = n.geometry.attributes.position, bs = n.base; for (let j = 0; j < at.count; j++) at.setZ(j, Math.sin(bs[j * 3] * 1.5 + lt * 7 + i) * 0.14 * (1 - p * 0.7)); at.needsUpdate = true; n.geometry.computeVertexNormals();
+          n.position.set(lerp(3.5 - i * 2, 1.7 - i * 1.6, p) + o * 5, lerp(-7, -3.05 - i * 0.1, p), lerp(6, 2.6 + i * 0.1, p)); n.rotation.set(-0.75, 0.15 - i * 0.1, lerp(0.9, 0.22 - i * 0.22, p));
+        });
+        // ---- SASTA tag drops on its cord and swings
+        const td = lt - T.sasta + 0.14; tag.visible = td > 0;
+        if (td > 0) { const p = clamp(td / 0.16); tag.position.y = lerp(16, 6.7, E('power3.in')(p)) + (td > 0.16 ? Math.exp(-(td - 0.16) * 8) * Math.sin((td - 0.16) * 34) * 0.4 : 0); tag.rotation.z = Math.sin(td * 6.2) * 0.13 * Math.exp(-td * 1.4); tag.rotation.y = Math.sin(td * 4.6) * 0.35; }
+        key.intensity = 60 + 40 * Math.sin(lt * 9); st.render(lt);
+
+        // ================================================================ overlay: dust, scope bars, labels, hunting crosshair
+        if (away > 0) { a.fillStyle = `rgba(0,0,0,${0.5 * away})`; a.fillRect(0, 0, 1080, 1920); }
+        const r = R(44);
+        for (let i = 0; i < 60; i++) { const x = r() * 1080 + Math.sin(lt * 0.7 + i) * 30, y = (r() * 1920 - lt * (14 + r() * 40) + 1920) % 1920, s = 1 + r() * 3.4; b.fillStyle = i % 3 ? `rgba(170,255,220,${0.2 * fk})` : `rgba(255,120,120,${0.3 * fk})`; b.beginPath(); b.arc(x, y, s, 0, 7); b.fill(); }
+        const bar = lerp(0, 130, E('power2.out')(K(lt, 0.1, 0.5))); b.fillStyle = '#000'; b.fillRect(0, 0, 1080, bar); b.fillRect(0, 1920 - bar, 1080, bar);
+        // code crawling across the faceless face: the only "expression" it has
+        if (lt > T.raaz && away < 0.5) {
+          b.save(); b.beginPath(); b.ellipse(hd[0] + 4, hd[1] + 4, 105 * k, 150 * k, 0.05, 0, 7); b.clip(); b.globalCompositeOperation = 'screen'; b.globalAlpha = 0.5 * K(lt, T.raaz, T.raaz + 0.5) * (1 - away * 2); b.font = "700 22px 'JB Mono',monospace"; b.fillStyle = '#4dffa6';
+          for (let i = 0; i < 22; i++) b.fillText(CODE[i % 12], hd[0] - 190 + Math.sin(i * 3) * 30, hd[1] - 250 + ((i * 28 + lt * 130) % 560)); b.restore();
+        }
+        // dateline
+        const lk = K(lt, T.raaz, T.raaz + 0.5);
+        if (lk > 0 && lt < T.wo + 0.5) {
+          b.save(); b.globalAlpha = 1 - K(lt, T.wo + 0.2, T.wo + 0.45); b.font = '800 108px Inter'; b.letterSpacing = '-3px'; b.fillStyle = '#fff'; b.shadowColor = 'rgba(255,30,40,.95)'; b.shadowBlur = 44; b.fillText(scram('EK RAAZ', lk, lt), 70, 330);
+          b.shadowBlur = 16; b.letterSpacing = '4px'; b.font = "700 36px 'JB Mono'"; b.fillStyle = '#ff6a70'; b.fillText(scram('FILE 01 · SOURCE CODE', lk, lt + 1), 76, 392); b.restore();
+        }
+        // "SOURCE CODE" spelled on the beat
+        const ck = K(lt, T.src, T.src + 0.12);
+        if (ck > 0 && away < 1) {
+          b.save(); b.globalAlpha = ck * (1 - away); b.textAlign = 'center'; b.font = "700 150px 'JB Mono'"; b.fillStyle = '#c9ffe2'; b.shadowColor = '#2dff93'; b.shadowBlur = 50;
+          b.fillText(scram('SOURCE', clamp((lt - T.src) / 0.22), lt), 540, 300); if (lt > T.code) b.fillText(scram('<CODE/>', clamp((lt - T.code) / 0.2), lt), 540, 450); b.restore();
+        }
+        // the hunt
+        if (lt > T.kahin - 0.12 && lt < T.sasta - 0.02) {
+          const xs = [200, 860, 330, 780, 540], ys = [560, 720, 1150, 1250, 900], f = (lt - T.kahin + 0.12) / 0.15, i = Math.min(4, Math.floor(f)), j = Math.min(4, i + 1), e = E('power3.inOut')(clamp(f - i)), x = lerp(xs[i], xs[j], e), y = lerp(ys[i], ys[j], e), s = 130 + Math.sin(lt * 40) * 8;
+          b.save(); b.strokeStyle = '#ff3a44'; b.shadowColor = '#ff3a44'; b.shadowBlur = 24; b.lineWidth = 5; b.beginPath(); b.arc(x, y, s * 0.6, 0, 7);
+          [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(([u, v]) => { b.moveTo(x + u * s, y + v * s); b.lineTo(x + u * s * 0.35, y + v * s * 0.35); }); b.stroke();
+          b.lineWidth = 1.5; b.globalAlpha = 0.5; b.beginPath(); b.moveTo(0, y); b.lineTo(1080, y); b.moveTo(x, 0); b.lineTo(x, 1920); b.stroke(); b.globalAlpha = 1;
+          b.font = "700 40px 'JB Mono'"; b.fillStyle = '#ff6a70'; b.fillText(`SOURCE: ${scram('UNKNOWN', 0, lt)}`, clamp(x + 100, 40, 560), y - 100); b.restore();
+        }
+        D2.grainInk(b, lt, 0.1);
+      };
+    });
+  </script>
+</template>

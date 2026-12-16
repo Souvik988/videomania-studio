@@ -48,6 +48,8 @@ async function withCard(name, run, { chat = false, again = false, mixed = false 
     const page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, locale: 'en-US', reducedMotion: 'reduce' });
     await page.addInitScript((withChat) => {
       localStorage.setItem('openfilm.project.layers', '1');
+      /* Properties open from the start, as a layer picked opens it: the picture keeps its place between clicks */
+      localStorage.setItem('openfilm.project.inspector', '1');
       if (withChat) window.openfilmHost = { version: 1, refer: () => {} };
     }, chat);
     await page.goto(`${studio.origin}/projects/${project.id}?key=${studio.key}`);
